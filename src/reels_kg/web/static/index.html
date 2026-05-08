@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reels Knowledge Graph</title>
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --border: #1e1e2e;
+  --text: #e0e0e8;
+  --text-dim: #8888a0;
+  --accent: #7c6ff7;
+  --accent-dim: #5a50b0;
+  --green: #4ade80;
+  --orange: #fb923c;
+  --pink: #f472b6;
+  --blue: #60a5fa;
+  --cyan: #22d3ee;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.app { display: grid; grid-template-columns: 320px 1fr; grid-template-rows: 56px 1fr; height: 100vh; }
+
+header {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 16px;
+  padding: 0 20px; background: var(--surface); border-bottom: 1px solid var(--border);
+}
+header h1 { font-size: 16px; font-weight: 600; }
+header .stats { display: flex; gap: 16px; margin-left: auto; font-size: 13px; color: var(--text-dim); }
+header .stat-val { color: var(--accent); font-weight: 600; }
+
+.sidebar {
+  background: var(--surface); border-right: 1px solid var(--border);
+  overflow-y: auto; padding: 12px;
+}
+.sidebar h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); margin: 12px 0 8px; }
+
+.search-box {
+  width: 100%; padding: 8px 12px; background: var(--bg); border: 1px solid var(--border);
+  border-radius: 6px; color: var(--text); font-size: 13px; outline: none;
+}
+.search-box:focus { border-color: var(--accent); }
+
+.reel-card {
+  padding: 10px; margin: 6px 0; background: var(--bg); border: 1px solid var(--border);
+  border-radius: 8px; cursor: pointer; transition: border-color 0.2s;
+}
+.reel-card:hover, .reel-card.active { border-color: var(--accent); }
+.reel-card .name { font-size: 14px; font-weight: 500; }
+.reel-card .meta { font-size: 11px; color: var(--text-dim); margin-top: 4px; }
+
+.entity-pill {
+  display: inline-block; padding: 3px 10px; margin: 2px; border-radius: 12px;
+  font-size: 11px; cursor: pointer; border: 1px solid var(--border);
+  transition: all 0.2s;
+}
+.entity-pill:hover { border-color: var(--accent); background: var(--accent-dim); }
+
+.main { overflow-y: auto; padding: 20px; }
+
+.tabs { display: flex; gap: 0; margin-bottom: 16px; border-bottom: 1px solid var(--border); }
+.tab {
+  padding: 8px 16px; font-size: 13px; cursor: pointer; color: var(--text-dim);
+  border-bottom: 2px solid transparent; transition: all 0.2s;
+}
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+.section { margin-bottom: 24px; }
+.section h3 { font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--accent); }
+.section-content {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 16px; font-size: 13px; line-height: 1.7; white-space: pre-wrap;
+}
+
+.dna-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dna-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px;
+}
+.dna-card h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-dim); margin-bottom: 6px; }
+.dna-card .value { font-size: 14px; font-weight: 500; }
+.dna-card .sub { font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+
+.tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; margin: 2px; }
+.tag-topic { background: #7c6ff720; color: var(--accent); }
+.tag-hook { background: #fb923c20; color: var(--orange); }
+.tag-usp { background: #4ade8020; color: var(--green); }
+.tag-virality { background: #f472b620; color: var(--pink); }
+.tag-formula { background: #60a5fa20; color: var(--blue); }
+.tag-gap { background: #22d3ee20; color: var(--cyan); }
+
+.retention-bar {
+  display: flex; align-items: center; gap: 8px; padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.retention-bar .ts { font-size: 11px; color: var(--text-dim); min-width: 40px; }
+.retention-bar .mechanic { font-size: 11px; padding: 2px 6px; border-radius: 3px; background: var(--accent-dim); color: white; }
+.retention-bar .desc { font-size: 12px; flex: 1; }
+
+#graph-container { width: 100%; height: 500px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; }
+
+.memory-section { margin-bottom: 28px; }
+.memory-section h3 { font-size: 15px; font-weight: 600; margin-bottom: 10px; color: var(--accent); }
+.cluster-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 14px; margin-bottom: 10px;
+}
+.cluster-topic { font-size: 15px; font-weight: 600; }
+.cluster-mentions { font-size: 11px; color: var(--text-dim); margin-left: 8px; }
+.cluster-related { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px; }
+.pattern-bar {
+  display: flex; align-items: center; gap: 8px; padding: 8px 12px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+  margin-bottom: 6px;
+}
+.pattern-bar .bar {
+  height: 6px; border-radius: 3px; background: var(--accent);
+  transition: width 0.3s;
+}
+.pattern-bar .label { font-size: 13px; min-width: 180px; }
+.pattern-bar .count { font-size: 11px; color: var(--text-dim); min-width: 30px; text-align: right; }
+.memory-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.type-badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+  margin: 3px; font-size: 12px;
+}
+.type-badge .dot { width: 8px; height: 8px; border-radius: 50%; }
+#force-graph-container {
+  width: 100%; height: 600px; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--bg); position: relative; overflow: hidden;
+}
+#force-graph-container canvas { border-radius: 12px; }
+.graph-legend {
+  position: absolute; top: 12px; right: 12px; background: rgba(18,18,26,0.92);
+  border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px;
+  font-size: 11px; max-height: 300px; overflow-y: auto; z-index: 10;
+}
+.graph-legend .leg-item { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
+.graph-legend .leg-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.graph-controls {
+  display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; align-items: center;
+}
+.graph-controls button {
+  padding: 5px 12px; border-radius: 6px; font-size: 11px; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text-dim); transition: all 0.2s;
+}
+.graph-controls button:hover, .graph-controls button.active { border-color: var(--accent); color: var(--accent); }
+.graph-controls .sep { width: 1px; height: 20px; background: var(--border); }
+.graph-stats {
+  display: flex; gap: 16px; font-size: 12px; color: var(--text-dim); margin-bottom: 8px;
+}
+.graph-stats .gs-val { color: var(--accent); font-weight: 600; }
+#mg-hover-tooltip {
+  position: fixed; background: rgba(18,18,26,0.95); border: 1px solid var(--accent);
+  border-radius: 8px; padding: 10px 14px; font-size: 12px; pointer-events: none;
+  display: none; z-index: 1000; max-width: 280px;
+}
+#mg-hover-tooltip .tt-name { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+#mg-hover-tooltip .tt-type { font-size: 11px; color: var(--text-dim); }
+#mg-hover-tooltip .tt-mentions { font-size: 11px; color: var(--accent); margin-top: 4px; }
+
+.empty-state { text-align: center; padding: 60px 20px; color: var(--text-dim); }
+.empty-state h2 { font-size: 18px; margin-bottom: 8px; color: var(--text); }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; padding: 8px; border-bottom: 2px solid var(--border); color: var(--text-dim); font-size: 11px; text-transform: uppercase; }
+td { padding: 8px; border-bottom: 1px solid var(--border); }
+tr:hover { background: var(--surface); }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Reels Knowledge Graph</h1>
+    <div style="margin-left:24px;display:flex;gap:8px">
+      <button id="btn-memory-graph" onclick="showMemoryGraph()" style="padding:6px 14px;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;font-size:12px;font-weight:600;">Memory Graph</button>
+      <a href="/analytics" style="padding:6px 14px;border-radius:6px;border:1px solid var(--green);color:var(--green);font-size:12px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center">Analytics Dashboard</a>
+    </div>
+    <div class="stats">
+      <span>Reels: <span class="stat-val" id="stat-reels">-</span></span>
+      <span>Entities: <span class="stat-val" id="stat-entities">-</span></span>
+      <span>Edges: <span class="stat-val" id="stat-edges">-</span></span>
+    </div>
+  </header>
+
+  <div class="sidebar">
+    <input class="search-box" id="search" placeholder="Search entities..." />
+
+    <h2>Reels</h2>
+    <div id="reel-list"></div>
+
+    <h2>Entity Types</h2>
+    <div id="entity-types"></div>
+  </div>
+
+  <div class="main">
+    <div id="welcome" class="empty-state">
+      <h2>Select a reel to view analysis</h2>
+      <p>Or search for entities in the sidebar</p>
+    </div>
+
+    <div id="reel-detail" style="display:none">
+      <h2 id="reel-title" style="font-size:18px;margin-bottom:4px"></h2>
+      <p id="reel-meta" style="font-size:12px;color:var(--text-dim);margin-bottom:16px"></p>
+
+      <div class="tabs">
+        <div class="tab active" data-tab="dna">Content DNA</div>
+        <div class="tab" data-tab="transcript">Transcript</div>
+        <div class="tab" data-tab="audit">Audit</div>
+        <div class="tab" data-tab="analysis">Full Analysis</div>
+        <div class="tab" data-tab="entities">Entities</div>
+        <div class="tab" data-tab="graph">Graph</div>
+      </div>
+
+      <div class="panel active" id="panel-dna"></div>
+      <div class="panel" id="panel-transcript"></div>
+      <div class="panel" id="panel-audit"></div>
+      <div class="panel" id="panel-analysis"></div>
+      <div class="panel" id="panel-entities"></div>
+      <div class="panel" id="panel-graph"></div>
+    </div>
+
+    <div id="search-results" style="display:none">
+      <h2 style="font-size:16px;margin-bottom:12px">Search Results</h2>
+      <div id="search-results-content"></div>
+    </div>
+
+    <div id="memory-graph-view" style="display:none">
+      <h2 style="font-size:20px;margin-bottom:4px;font-weight:700">Memory Graph</h2>
+      <p style="font-size:12px;color:var(--text-dim);margin-bottom:12px">Entity co-occurrence and content intelligence across <span id="mg-reel-count" style="color:var(--accent);font-weight:600">0</span> reels</p>
+
+      <div class="graph-stats" id="mg-graph-stats"></div>
+
+      <div class="graph-controls" id="mg-controls">
+        <button class="active" data-filter="all">All</button>
+        <span class="sep"></span>
+      </div>
+
+      <div id="force-graph-container">
+        <div class="graph-legend" id="mg-legend"></div>
+      </div>
+
+      <div id="mg-hover-tooltip">
+        <div class="tt-name"></div>
+        <div class="tt-type"></div>
+        <div class="tt-mentions"></div>
+      </div>
+
+      <div style="margin-top:32px">
+        <div class="memory-section">
+          <h3>Entity Universe</h3>
+          <div id="mg-type-summary"></div>
+        </div>
+
+        <div class="memory-grid">
+          <div class="memory-section">
+            <h3>Topic Clusters</h3>
+            <div id="mg-clusters"></div>
+          </div>
+          <div class="memory-section">
+            <h3>Hook Patterns</h3>
+            <div id="mg-hooks"></div>
+          </div>
+        </div>
+
+        <div class="memory-grid">
+          <div class="memory-section">
+            <h3>Content Formulas</h3>
+            <div id="mg-formulas"></div>
+          </div>
+          <div class="memory-section">
+            <h3>Virality Triggers</h3>
+            <div id="mg-virality"></div>
+          </div>
+        </div>
+
+        <div class="memory-section">
+          <h3>Content Gaps (Follow-up Ideas)</h3>
+          <div id="mg-gaps"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/d3-force@3"></script>
+<script src="https://unpkg.com/force-graph@1.47.1/dist/force-graph.min.js"></script>
+<script>
+const API = window.location.origin;
+let forceGraphInstance = null;
+let currentReel = null;
+
+async function fetchJSON(path) {
+  const res = await fetch(API + path);
+  return res.json();
+}
+
+async function loadStats() {
+  const s = await fetchJSON('/api/stats');
+  document.getElementById('stat-reels').textContent = s.reels;
+  document.getElementById('stat-entities').textContent = s.entities;
+  document.getElementById('stat-edges').textContent = s.edges;
+
+  const typesEl = document.getElementById('entity-types');
+  typesEl.innerHTML = Object.entries(s.entity_type_counts).map(([type, count]) =>
+    `<span class="entity-pill" onclick="filterByType('${type}')">${type} (${count})</span>`
+  ).join('');
+}
+
+async function loadReels() {
+  const reels = await fetchJSON('/api/reels');
+  const el = document.getElementById('reel-list');
+  el.innerHTML = reels.map(r => `
+    <div class="reel-card" data-id="${r.id}" onclick="selectReel(${r.id})">
+      <div class="name">${r.display_name || r.shortcode}</div>
+      <div class="meta">${r.duration_seconds ? r.duration_seconds.toFixed(0) + 's' : ''} &middot; ${r.status}</div>
+    </div>
+  `).join('');
+}
+
+async function selectReel(id) {
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('search-results').style.display = 'none';
+  document.getElementById('reel-detail').style.display = 'block';
+
+  document.querySelectorAll('.reel-card').forEach(c => c.classList.remove('active'));
+  const card = document.querySelector(`.reel-card[data-id="${id}"]`);
+  if (card) card.classList.add('active');
+
+  const reel = await fetchJSON(`/api/reels/${id}`);
+  currentReel = reel;
+
+  document.getElementById('reel-title').textContent = reel.display_name || reel.shortcode;
+  document.getElementById('reel-meta').innerHTML = `
+    <a href="${reel.url}" target="_blank">${reel.shortcode}</a> &middot;
+    ${reel.duration_seconds ? reel.duration_seconds.toFixed(0) + 's' : ''} &middot;
+    ${reel.status} &middot; ${reel.created_at || ''}
+  `;
+
+  loadContentDNA(id);
+  loadTranscript(reel);
+  loadAudit(reel);
+  loadFullAnalysis(reel);
+  loadReelEntities(reel);
+  loadReelGraph(id);
+}
+
+async function loadContentDNA(reelId) {
+  const el = document.getElementById('panel-dna');
+  try {
+    const dna = await fetchJSON(`/api/reels/${reelId}/content-dna`);
+    if (dna.raw) {
+      el.innerHTML = `<div class="section-content">${dna.raw}</div>`;
+      return;
+    }
+
+    let html = '<div class="dna-grid">';
+
+    html += dnaCard('Topic', dna.topic || '-', dna.subtopics ? dna.subtopics.map(s => `<span class="tag tag-topic">${s}</span>`).join('') : '');
+    html += dnaCard('Niche', dna.niche || '-', `<span class="tag tag-topic">${dna.content_pillar || ''}</span>`);
+
+    if (dna.hook) {
+      html += dnaCard('Hook', `<span class="tag tag-hook">${dna.hook.type || ''}</span> ${dna.hook.text || ''}`,
+        `<div class="sub">Strength: ${dna.hook.strength || '-'}</div><div class="sub">Scroll stop: ${dna.hook.scroll_stop_element || '-'}</div>`);
+    }
+
+    if (dna.usp) {
+      html += dnaCard('USP / Differentiator',
+        `<span class="tag tag-usp">${dna.usp.value_type || ''}</span>`,
+        `<div class="sub">${dna.usp.what_makes_it_different || '-'}</div><div class="sub" style="margin-top:4px">Angle: ${dna.usp.creator_angle || '-'}</div>`);
+    }
+
+    if (dna.content_formula) {
+      const f = dna.content_formula;
+      html += dnaCard('Content Formula',
+        `<span class="tag tag-formula">${f.structure || ''}</span>`,
+        `<div class="sub">${f.format || ''} &middot; ${f.length_category || ''} &middot; ${f.energy || ''} &middot; ${f.production_level || ''}</div>`);
+    }
+
+    if (dna.virality_signals) {
+      const v = dna.virality_signals;
+      html += dnaCard('Virality Signals',
+        `<span class="tag tag-virality">${v.share_trigger || ''}</span> ${v.save_worthy ? '&#x1f4be; Save-worthy' : ''}`,
+        `<div class="sub">Save: ${v.save_reason || '-'}</div><div class="sub">Share: ${v.share_reason || '-'}</div><div class="sub">Comments: ${v.comment_bait || '-'}</div>`);
+    }
+
+    if (dna.cta) {
+      html += dnaCard('CTA',
+        dna.cta.has_cta ? `<span class="tag tag-hook">${dna.cta.cta_type || ''}</span> "${dna.cta.cta_text || ''}"` : 'No CTA',
+        dna.cta.cta_placement ? `<div class="sub">Placement: ${dna.cta.cta_placement}</div>` : '');
+    }
+
+    html += '</div>';
+
+    if (dna.retention_mechanics && dna.retention_mechanics.length) {
+      html += '<div class="section" style="margin-top:16px"><h3>Retention Mechanics</h3>';
+      html += dna.retention_mechanics.map(r => `
+        <div class="retention-bar">
+          <span class="ts">${r.timestamp || ''}</span>
+          <span class="mechanic">${r.mechanic || ''}</span>
+          <span class="desc">${r.description || ''}</span>
+        </div>
+      `).join('');
+      html += '</div>';
+    }
+
+    if (dna.content_gaps && dna.content_gaps.length) {
+      html += '<div class="section" style="margin-top:16px"><h3>Content Gaps (Follow-up Ideas)</h3>';
+      html += dna.content_gaps.map(g => `<span class="tag tag-gap">${g}</span>`).join('');
+      html += '</div>';
+    }
+
+    el.innerHTML = html;
+  } catch (e) {
+    el.innerHTML = '<div class="section-content">Content DNA not available</div>';
+  }
+}
+
+function dnaCard(title, value, sub) {
+  return `<div class="dna-card"><h4>${title}</h4><div class="value">${value}</div>${sub ? `<div>${sub}</div>` : ''}</div>`;
+}
+
+function loadTranscript(reel) {
+  const el = document.getElementById('panel-transcript');
+  const text = reel.sections?.transcript || 'No transcript available';
+  el.innerHTML = `<div class="section-content">${escapeHtml(text)}</div>`;
+}
+
+function loadAudit(reel) {
+  const el = document.getElementById('panel-audit');
+  const text = reel.sections?.audit || 'No audit available';
+  el.innerHTML = `<div class="section-content">${escapeHtml(text)}</div>`;
+}
+
+function loadFullAnalysis(reel) {
+  const el = document.getElementById('panel-analysis');
+  const sectionOrder = ['categorize', 'content_dna', 'temporal', 'quality', 'audit', 'transcript', 'audio_describe', 'audio_strategy'];
+  let html = '';
+  for (const key of sectionOrder) {
+    const text = reel.sections?.[key];
+    if (text) {
+      html += `<div class="section"><h3>${key.replace(/_/g, ' ').toUpperCase()}</h3><div class="section-content">${escapeHtml(text)}</div></div>`;
+    }
+  }
+  el.innerHTML = html || '<div class="section-content">No analysis data</div>';
+}
+
+function loadReelEntities(reel) {
+  const el = document.getElementById('panel-entities');
+  if (!reel.entities || !reel.entities.length) {
+    el.innerHTML = '<div class="section-content">No entities extracted</div>';
+    return;
+  }
+  let html = '<table><thead><tr><th>Name</th><th>Type</th><th>Mentions</th></tr></thead><tbody>';
+  for (const e of reel.entities) {
+    html += `<tr><td>${escapeHtml(e.name)}</td><td><span class="entity-pill">${e.entity_type}</span></td><td>${e.mention_count}</td></tr>`;
+  }
+  html += '</tbody></table>';
+  el.innerHTML = html;
+}
+
+async function loadReelGraph(reelId) {
+  const el = document.getElementById('panel-graph');
+  const graphData = await fetchJSON('/api/graph');
+
+  const width = el.clientWidth || 800;
+  const height = 500;
+
+  const typeColors = {
+    reel: '#7c6ff7', topic: '#60a5fa', subtopic: '#818cf8', technique: '#4ade80',
+    product: '#fb923c', hook_type: '#f472b6', usp: '#22d3ee', content_formula: '#a78bfa',
+    niche: '#34d399', audience_segment: '#fbbf24', virality_trigger: '#f87171',
+    content_gap: '#38bdf8', retention_mechanic: '#c084fc', content_pillar: '#2dd4bf',
+    pacing_style: '#e879f9', narrative_arc: '#67e8f9', cta_type: '#fdba74',
+    hook_pattern: '#fb7185', aesthetic: '#86efac', object: '#94a3b8',
+  };
+
+  let svg = `<svg width="100%" height="${height}" viewBox="0 0 ${width} ${height}" style="background:var(--bg);border-radius:8px">`;
+
+  const nodeMap = {};
+  const nodes = graphData.nodes;
+  const cx = width / 2, cy = height / 2;
+
+  nodes.forEach((n, i) => {
+    const angle = (2 * Math.PI * i) / nodes.length;
+    const r = n.type === 'reel' ? 100 : 180 + Math.random() * 40;
+    nodeMap[n.id] = { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle), ...n };
+  });
+
+  for (const link of graphData.links) {
+    const s = nodeMap[link.source], t = nodeMap[link.target];
+    if (s && t) {
+      svg += `<line x1="${s.x}" y1="${s.y}" x2="${t.x}" y2="${t.y}" stroke="${typeColors[link.edge_type] || '#333'}" stroke-width="0.5" opacity="0.4"/>`;
+    }
+  }
+
+  for (const [id, n] of Object.entries(nodeMap)) {
+    const r = n.type === 'reel' ? 8 : 5;
+    const color = typeColors[n.type] || '#666';
+    svg += `<circle cx="${n.x}" cy="${n.y}" r="${r}" fill="${color}" opacity="0.9"><title>${n.label} (${n.type})</title></circle>`;
+    svg += `<text x="${n.x}" y="${n.y + r + 12}" text-anchor="middle" fill="var(--text-dim)" font-size="9">${n.label.length > 20 ? n.label.slice(0, 18) + '..' : n.label}</text>`;
+  }
+
+  svg += '</svg>';
+  el.innerHTML = svg;
+}
+
+async function filterByType(type) {
+  const entities = await fetchJSON(`/api/entities?entity_type=${type}`);
+  showSearchResults(entities, `Type: ${type}`);
+}
+
+async function searchEntities(query) {
+  if (!query.trim()) return;
+  const entities = await fetchJSON(`/api/entities?search=${encodeURIComponent(query)}`);
+  showSearchResults(entities, `Search: ${query}`);
+}
+
+function showSearchResults(entities, title) {
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('reel-detail').style.display = 'none';
+  document.getElementById('search-results').style.display = 'block';
+
+  const el = document.getElementById('search-results-content');
+  if (!entities.length) {
+    el.innerHTML = '<p style="color:var(--text-dim)">No results</p>';
+    return;
+  }
+  let html = '<table><thead><tr><th>Name</th><th>Type</th><th>Mentions</th></tr></thead><tbody>';
+  for (const e of entities) {
+    html += `<tr><td>${escapeHtml(e.name)}</td><td><span class="entity-pill">${e.entity_type}</span></td><td>${e.mention_count}</td></tr>`;
+  }
+  html += '</tbody></table>';
+  el.innerHTML = html;
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(`panel-${tab.dataset.tab}`).classList.add('active');
+  });
+});
+
+document.getElementById('search').addEventListener('keydown', e => {
+  if (e.key === 'Enter') searchEntities(e.target.value);
+});
+
+const TYPE_COLORS = {
+  topic: '#60a5fa', subtopic: '#818cf8', niche: '#34d399', content_pillar: '#2dd4bf',
+  hook_type: '#f472b6', hook_pattern: '#fb7185', usp: '#22d3ee',
+  content_formula: '#a78bfa', virality_trigger: '#f87171', content_gap: '#38bdf8',
+  retention_mechanic: '#c084fc', pacing_style: '#e879f9', narrative_arc: '#67e8f9',
+  audience_segment: '#fbbf24', cta_type: '#fdba74', object: '#94a3b8',
+  technique: '#4ade80', product: '#fb923c', aesthetic: '#86efac',
+  person: '#f0abfc', music_genre: '#fca5a5', text_overlay: '#bfdbfe',
+  reel: '#7c6ff7', service: '#fb923c', tool: '#4ade80', platform: '#60a5fa',
+  location: '#fbbf24', engagement_signal: '#f472b6',
+};
+
+let mgData = null;
+let activeFilter = 'all';
+let highlightedNode = null;
+
+async function showMemoryGraph() {
+  document.getElementById('welcome').style.display = 'none';
+  document.getElementById('reel-detail').style.display = 'none';
+  document.getElementById('search-results').style.display = 'none';
+  document.getElementById('memory-graph-view').style.display = 'block';
+  document.querySelectorAll('.reel-card').forEach(c => c.classList.remove('active'));
+
+  mgData = await fetchJSON('/api/memory-graph');
+  const mg = mgData;
+
+  document.getElementById('mg-reel-count').textContent = mg.total_reels;
+
+  // Stats bar
+  document.getElementById('mg-graph-stats').innerHTML = `
+    <span>Nodes: <span class="gs-val">${mg.nodes.length}</span></span>
+    <span>Connections: <span class="gs-val">${mg.co_occurrence.length}</span></span>
+    <span>Types: <span class="gs-val">${Object.keys(mg.type_summary).length}</span></span>
+  `;
+
+  // Filter buttons from actual types
+  const types = Object.keys(mg.type_summary).sort();
+  const controlsEl = document.getElementById('mg-controls');
+  controlsEl.innerHTML = `
+    <button class="active" data-filter="all" onclick="setGraphFilter('all',this)">All</button>
+    <span class="sep"></span>
+    ${types.slice(0, 12).map(t =>
+      `<button data-filter="${t}" onclick="setGraphFilter('${t}',this)" style="border-left:3px solid ${TYPE_COLORS[t]||'#666'}">${t.replace(/_/g,' ')}</button>`
+    ).join('')}
+  `;
+
+  // Legend
+  const legendEl = document.getElementById('mg-legend');
+  legendEl.innerHTML = types.map(t =>
+    `<div class="leg-item"><span class="leg-dot" style="background:${TYPE_COLORS[t]||'#666'}"></span><span>${t.replace(/_/g,' ')} (${mg.type_summary[t].count})</span></div>`
+  ).join('');
+
+  // Type summary
+  const tsEl = document.getElementById('mg-type-summary');
+  tsEl.innerHTML = Object.entries(mg.type_summary).map(([type, info]) =>
+    `<span class="type-badge"><span class="dot" style="background:${TYPE_COLORS[type]||'#666'}"></span>${type.replace(/_/g,' ')} <span style="color:var(--text-dim)">${info.count} (${info.total_mentions})</span></span>`
+  ).join('');
+
+  // Clusters
+  const clEl = document.getElementById('mg-clusters');
+  clEl.innerHTML = mg.topic_clusters.map(c => `
+    <div class="cluster-card">
+      <span class="cluster-topic">${escapeHtml(c.topic.name)}</span>
+      <span class="cluster-mentions">${c.topic.mentions} mentions</span>
+      <div class="cluster-related">${c.related.map(r =>
+        `<span class="entity-pill" style="border-color:${TYPE_COLORS[r.type]||'var(--border)'}">${escapeHtml(r.name)} <span style="color:var(--text-dim);font-size:10px">${r.type.replace(/_/g,' ')}</span></span>`
+      ).join('')}</div>
+    </div>
+  `).join('') || '<p style="color:var(--text-dim)">No topic clusters yet</p>';
+
+  renderPatternBars('mg-hooks', mg.hook_patterns, TYPE_COLORS['hook_type']);
+  renderPatternBars('mg-formulas', mg.content_formulas, TYPE_COLORS['content_formula']);
+  renderPatternBars('mg-virality', mg.virality_triggers, TYPE_COLORS['virality_trigger']);
+  renderPatternBars('mg-gaps', mg.content_gaps, TYPE_COLORS['content_gap']);
+
+  renderForceGraph(mg);
+}
+
+function setGraphFilter(filter, btn) {
+  activeFilter = filter;
+  document.querySelectorAll('#mg-controls button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderForceGraph(mgData);
+}
+
+function renderForceGraph(mg) {
+  const container = document.getElementById('force-graph-container');
+
+  if (forceGraphInstance) {
+    forceGraphInstance._destructor && forceGraphInstance._destructor();
+    const canvas = container.querySelector('canvas');
+    if (canvas) canvas.remove();
+  }
+
+  // Build nodes with co-occurrence degree
+  const nodeDegree = {};
+  mg.co_occurrence.forEach(link => {
+    nodeDegree[link.a] = (nodeDegree[link.a] || 0) + link.count;
+    nodeDegree[link.b] = (nodeDegree[link.b] || 0) + link.count;
+  });
+
+  let nodes = mg.nodes.map(n => ({
+    id: n.id,
+    name: n.name,
+    type: n.type,
+    mentions: n.mentions,
+    degree: nodeDegree[n.id] || 0,
+    val: Math.max(1, Math.min(6, 1 + Math.log2(1 + (n.mentions || 0)) + Math.log2(1 + (nodeDegree[n.id] || 0)) * 0.3)),
+  }));
+
+  let links = mg.co_occurrence.map(link => ({
+    source: link.a,
+    target: link.b,
+    count: link.count,
+  }));
+
+  // Filter
+  if (activeFilter !== 'all') {
+    const nodeIds = new Set(nodes.filter(n => n.type === activeFilter).map(n => n.id));
+    // Also include connected nodes
+    links.forEach(l => {
+      if (nodeIds.has(l.source)) nodeIds.add(l.target);
+      if (nodeIds.has(l.target)) nodeIds.add(l.source);
+    });
+    nodes = nodes.filter(n => nodeIds.has(n.id));
+    const finalIds = new Set(nodes.map(n => n.id));
+    links = links.filter(l => finalIds.has(l.source) && finalIds.has(l.target));
+  }
+
+  const tooltip = document.getElementById('mg-hover-tooltip');
+
+  forceGraphInstance = ForceGraph()(container)
+    .graphData({ nodes, links })
+    .backgroundColor('rgba(0,0,0,0)')
+    .width(container.clientWidth)
+    .height(600)
+    .nodeRelSize(1)
+    .nodeVal(n => n.val)
+    .nodeCanvasObjectMode(() => 'replace')
+    .nodeCanvasObject((node, ctx, globalScale) => {
+      const r = Math.max(3, Math.min(10, 3 + node.mentions * 1.2));
+      const color = TYPE_COLORS[node.type] || '#666';
+      const isHighlighted = highlightedNode === node.id;
+      const isDimmed = highlightedNode && !isHighlighted;
+
+      // Glow for highlighted
+      if (isHighlighted) {
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, r + 6, 0, 2 * Math.PI);
+        ctx.fillStyle = color + '30';
+        ctx.fill();
+      }
+
+      // Node circle
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, r, 0, 2 * Math.PI);
+      ctx.fillStyle = isDimmed ? color + '25' : color;
+      ctx.fill();
+
+      // Thin border
+      ctx.strokeStyle = isDimmed ? 'transparent' : color + '60';
+      ctx.lineWidth = 0.5;
+      ctx.stroke();
+
+      // Label
+      const showLabel = globalScale > 1.5 || node.mentions > 2 || isHighlighted;
+      if (showLabel) {
+        const fontSize = Math.max(8, Math.min(12, 10 / globalScale));
+        ctx.font = `${isHighlighted ? '600 ' : '400 '}${fontSize}px Inter, -apple-system, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillStyle = isDimmed ? 'rgba(224,224,232,0.15)' : isHighlighted ? '#fff' : 'rgba(224,224,232,0.6)';
+        const label = node.name.length > 20 ? node.name.slice(0, 18) + '..' : node.name;
+        ctx.fillText(label, node.x, node.y + r + 2);
+      }
+    })
+    .linkColor(link => {
+      if (!highlightedNode) return 'rgba(124,111,247,0.10)';
+      const src = typeof link.source === 'object' ? link.source.id : link.source;
+      const tgt = typeof link.target === 'object' ? link.target.id : link.target;
+      if (src === highlightedNode || tgt === highlightedNode) return 'rgba(124,111,247,0.5)';
+      return 'rgba(124,111,247,0.04)';
+    })
+    .linkWidth(link => {
+      if (!highlightedNode) return Math.min(2, 0.3 + link.count * 0.4);
+      const src = typeof link.source === 'object' ? link.source.id : link.source;
+      const tgt = typeof link.target === 'object' ? link.target.id : link.target;
+      if (src === highlightedNode || tgt === highlightedNode) return Math.min(3, 1 + link.count * 0.5);
+      return 0.2;
+    })
+    .linkDirectionalParticles(link => link.count > 3 ? 1 : 0)
+    .linkDirectionalParticleWidth(1.5)
+    .linkDirectionalParticleSpeed(0.005)
+    .linkDirectionalParticleColor(() => 'rgba(124,111,247,0.6)')
+    .onNodeHover(node => {
+      container.style.cursor = node ? 'pointer' : 'default';
+      highlightedNode = node ? node.id : null;
+      if (node) {
+        tooltip.style.display = 'block';
+        tooltip.querySelector('.tt-name').textContent = node.name;
+        tooltip.querySelector('.tt-type').textContent = node.type.replace(/_/g, ' ');
+        tooltip.querySelector('.tt-mentions').textContent = `${node.mentions} mention${node.mentions !== 1 ? 's' : ''} · ${node.degree} connections`;
+      } else {
+        tooltip.style.display = 'none';
+      }
+    })
+    .onNodeClick(node => {
+      if (node) forceGraphInstance.centerAt(node.x, node.y, 600).zoom(4, 600);
+    })
+    .d3Force('charge', null)
+    .cooldownTicks(200)
+    .d3AlphaDecay(0.015)
+    .d3VelocityDecay(0.25)
+    .warmupTicks(80);
+
+  // Strong repulsion so nodes spread out
+  forceGraphInstance.d3Force('charge',
+    d3.forceManyBody().strength(-120).distanceMax(300)
+  );
+  forceGraphInstance.d3Force('link').distance(60).strength(0.3);
+  forceGraphInstance.d3Force('center', d3.forceCenter(container.clientWidth / 2, 300).strength(0.05));
+  forceGraphInstance.d3Force('collide', d3.forceCollide().radius(n => Math.max(6, 6 + n.mentions * 1.2)).strength(0.7));
+
+  // Track mouse for tooltip positioning
+  container.addEventListener('mousemove', e => {
+    tooltip.style.left = (e.clientX + 14) + 'px';
+    tooltip.style.top = (e.clientY + 14) + 'px';
+  });
+
+  // Zoom to fit after layout settles
+  setTimeout(() => forceGraphInstance.zoomToFit(400, 60), 2000);
+}
+
+function renderPatternBars(elId, items, color) {
+  const el = document.getElementById(elId);
+  if (!items.length) { el.innerHTML = '<p style="color:var(--text-dim)">None yet</p>'; return; }
+  const maxMentions = Math.max(...items.map(i => i.mentions));
+  el.innerHTML = items.map(item => `
+    <div class="pattern-bar">
+      <span class="label">${escapeHtml(item.name)}</span>
+      <div style="flex:1"><div class="bar" style="width:${(item.mentions/maxMentions*100).toFixed(0)}%;background:${color}"></div></div>
+      <span class="count">${item.mentions}</span>
+    </div>
+  `).join('');
+}
+
+loadStats();
+loadReels();
+</script>
+</body>
+</html>

@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reels Analytics Dashboard</title>
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --surface2: #1a1a28;
+  --border: #1e1e2e;
+  --text: #e0e0e8;
+  --text-dim: #8888a0;
+  --text-muted: #555570;
+  --accent: #7c6ff7;
+  --accent-dim: #5a50b0;
+  --green: #4ade80;
+  --green-dim: #166534;
+  --orange: #fb923c;
+  --orange-dim: #9a3412;
+  --pink: #f472b6;
+  --red: #f87171;
+  --red-dim: #991b1b;
+  --blue: #60a5fa;
+  --cyan: #22d3ee;
+  --yellow: #fbbf24;
+  --purple: #a78bfa;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+a { color: var(--accent); text-decoration: none; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 24px; background: var(--surface); border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+}
+header h1 { font-size: 18px; font-weight: 700; }
+header .nav { display: flex; gap: 12px; }
+header .nav a {
+  padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 500;
+  border: 1px solid var(--border); color: var(--text-dim); transition: all 0.2s;
+}
+header .nav a:hover, header .nav a.active { border-color: var(--accent); color: var(--accent); }
+
+.page-section { margin-bottom: 48px; }
+.section-header { margin-bottom: 20px; }
+.section-header h2 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.section-header p { font-size: 13px; color: var(--text-dim); }
+.section-header .badge {
+  display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600;
+  margin-left: 12px;
+}
+
+/* Score Cards */
+.score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+.score-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px;
+}
+.score-card .label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); margin-bottom: 8px; }
+.score-card .value { font-size: 36px; font-weight: 700; line-height: 1; }
+.score-card .value .unit { font-size: 16px; font-weight: 400; color: var(--text-dim); }
+.score-card .bar { height: 4px; border-radius: 2px; background: var(--border); margin-top: 10px; overflow: hidden; }
+.score-card .bar .fill { height: 100%; border-radius: 2px; transition: width 0.6s ease; }
+.score-card .note { font-size: 12px; margin-top: 8px; }
+.score-card .note.green { color: var(--green); }
+.score-card .note.orange { color: var(--orange); }
+.score-card .note.red { color: var(--red); }
+
+.score-grid-2 { grid-template-columns: repeat(2, 1fr); }
+.score-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* Panel Cards */
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.panel h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.panel .subtitle { font-size: 12px; color: var(--text-dim); margin-bottom: 16px; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+/* Findings */
+.finding { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.finding:last-child { border-bottom: none; }
+.finding .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+.finding .text { font-size: 13px; flex: 1; line-height: 1.6; }
+.finding .severity {
+  font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; white-space: nowrap;
+}
+.sev-urgent { background: var(--red-dim); color: var(--red); }
+.sev-gap { background: var(--orange-dim); color: var(--orange); }
+.sev-strength { background: var(--green-dim); color: var(--green); }
+.sev-opportunity { background: #1e3a5f; color: var(--blue); }
+.dot-urgent { background: var(--red); }
+.dot-gap { background: var(--orange); }
+.dot-strength { background: var(--green); }
+.dot-opportunity { background: var(--blue); }
+
+/* Radar Chart */
+.radar-wrap { display: flex; justify-content: center; padding: 16px 0; }
+
+/* Donut Chart */
+.donut-wrap { display: flex; align-items: center; gap: 24px; justify-content: center; }
+.donut-legend { font-size: 13px; }
+.donut-legend .item { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+.donut-legend .swatch { width: 12px; height: 12px; border-radius: 3px; }
+
+/* Horizontal Bars */
+.h-bar { margin-bottom: 12px; }
+.h-bar .bar-header { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+.h-bar .bar-track { height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; position: relative; }
+.h-bar .bar-fill { height: 100%; border-radius: 4px; transition: width 0.6s ease; }
+.h-bar .bar-compare { position: absolute; top: 0; height: 100%; border-right: 2px dashed var(--text-dim); }
+.h-bar .bar-note { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+
+/* Signal Bars */
+.signal-bar { display: flex; align-items: center; gap: 16px; padding: 16px; background: var(--surface2); border-radius: 8px; margin-bottom: 8px; }
+.signal-bar .info { flex: 1; }
+.signal-bar .info .name { font-size: 14px; font-weight: 600; }
+.signal-bar .info .desc { font-size: 12px; color: var(--text-dim); }
+.signal-bar .bar-area { flex: 2; }
+.signal-bar .value { font-size: 14px; font-weight: 600; min-width: 50px; text-align: right; }
+.signal-bar .diff { font-size: 12px; font-weight: 600; min-width: 60px; text-align: right; }
+.diff-pos { color: var(--green); }
+.diff-neg { color: var(--red); }
+
+/* Combo Badges */
+.combo-row { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.combo-row:last-child { border-bottom: none; }
+.combo-badge { padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+.combo-score { font-size: 14px; font-weight: 700; margin-left: auto; }
+.combo-note { font-size: 11px; color: var(--text-dim); margin-left: 8px; }
+
+/* Table */
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; padding: 10px 8px; border-bottom: 2px solid var(--border); color: var(--text-dim); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+td { padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tr:hover { background: var(--surface2); }
+
+/* Score Circle */
+.score-circle {
+  width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; border: 3px solid;
+}
+.score-high { border-color: var(--green); color: var(--green); }
+.score-mid { border-color: var(--orange); color: var(--orange); }
+.score-low { border-color: var(--red); color: var(--red); }
+
+/* Mini Dimension Bars */
+.dim-bars { display: flex; gap: 4px; align-items: flex-end; }
+.dim-bar-item { text-align: center; }
+.dim-bar-item .bar { width: 20px; border-radius: 2px 2px 0 0; transition: height 0.3s; }
+.dim-bar-item .dim-label { font-size: 9px; color: var(--text-dim); margin-top: 2px; }
+
+/* Tags */
+.tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; margin: 2px; }
+.tag-green { background: #4ade8020; color: var(--green); }
+.tag-orange { background: #fb923c20; color: var(--orange); }
+.tag-red { background: #f8717120; color: var(--red); }
+.tag-blue { background: #60a5fa20; color: var(--blue); }
+.tag-purple { background: #a78bfa20; color: var(--purple); }
+
+/* Filters */
+.filters { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.filter-btn {
+  padding: 6px 14px; border-radius: 6px; font-size: 12px; cursor: pointer;
+  background: var(--surface2); border: 1px solid var(--border); color: var(--text-dim); transition: all 0.2s;
+}
+.filter-btn:hover, .filter-btn.active { border-color: var(--accent); color: var(--text); background: var(--accent-dim); }
+
+/* Opportunity Cards */
+.opp-card {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 18px;
+}
+.opp-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.opp-card p { font-size: 12px; color: var(--text-dim); line-height: 1.6; margin-bottom: 10px; }
+.opp-card .tags { display: flex; gap: 6px; margin-bottom: 8px; }
+
+/* Insight Feed */
+.insight-item { margin-bottom: 20px; }
+.insight-item .cat { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; margin-bottom: 6px; }
+.insight-item .cat-content { color: var(--orange); }
+.insight-item .cat-hook { color: var(--pink); }
+.insight-item .cat-trust { color: var(--red); }
+.insight-item .cat-mix { color: var(--cyan); }
+.insight-item p { font-size: 13px; line-height: 1.7; }
+
+/* Planning */
+.plan-row { display: flex; align-items: center; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.plan-row:last-child { border-bottom: none; }
+.plan-row .plan-label { font-size: 13px; font-weight: 500; min-width: 120px; }
+.plan-row .plan-bars { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.plan-row .plan-bar { height: 8px; border-radius: 4px; }
+.plan-row .plan-bar-label { font-size: 10px; color: var(--text-dim); }
+.plan-row .plan-diff { font-size: 13px; font-weight: 600; min-width: 60px; text-align: right; }
+
+.idea-card {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+}
+.idea-card .idea-type { font-size: 11px; color: var(--accent); font-weight: 600; }
+.idea-card .idea-score { font-size: 13px; color: var(--text-dim); float: right; }
+.idea-card h4 { font-size: 14px; font-weight: 600; margin: 6px 0; }
+.idea-card .hook-text { font-size: 12px; color: var(--text-dim); font-style: italic; margin-bottom: 8px; }
+.idea-card .difficulty { font-size: 11px; }
+
+/* Projected Impact */
+.impact-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.impact-row:last-child { border-bottom: none; }
+.impact-row .arrow { color: var(--green); font-weight: 600; }
+
+/* Trend Line */
+.trend-wrap { padding: 16px 0; }
+
+/* Loading */
+.loading { text-align: center; padding: 80px; color: var(--text-dim); font-size: 14px; }
+
+/* Nav sections */
+.section-nav {
+  display: flex; gap: 0; margin-bottom: 32px; border-bottom: 1px solid var(--border);
+  overflow-x: auto; position: sticky; top: 56px; background: var(--bg); z-index: 50; padding-top: 8px;
+}
+.section-nav a {
+  padding: 10px 16px; font-size: 13px; color: var(--text-dim); white-space: nowrap;
+  border-bottom: 2px solid transparent; transition: all 0.2s;
+}
+.section-nav a:hover { color: var(--text); }
+.section-nav a.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+@media (max-width: 768px) {
+  .score-grid, .score-grid-4 { grid-template-columns: 1fr 1fr; }
+  .two-col, .three-col { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Reels Analytics</h1>
+  <div class="nav">
+    <a href="/">Knowledge Graph</a>
+    <a href="/analytics" class="active">Analytics</a>
+  </div>
+</header>
+
+<div class="section-nav" id="section-nav">
+  <a href="#overview" class="active">Overview</a>
+  <a href="#creative-mix">Creative Mix</a>
+  <a href="#trust-signals">Trust Signals</a>
+  <a href="#hook-dna">Hook DNA</a>
+  <a href="#creative-intel">Creative Intelligence</a>
+  <a href="#creative-audit">Creative Audit</a>
+  <a href="#planning">AI Planning</a>
+</div>
+
+<div class="container" id="app">
+  <div class="loading" id="loading">Loading analytics...</div>
+</div>
+
+<script>
+const API = window.location.origin;
+let DATA = null;
+
+async function init() {
+  try {
+    const res = await fetch(API + '/api/analytics');
+    DATA = await res.json();
+    if (DATA.error) {
+      document.getElementById('loading').textContent = DATA.error;
+      return;
+    }
+    render();
+  } catch(e) {
+    document.getElementById('loading').textContent = 'Failed to load analytics: ' + e.message;
+  }
+}
+
+function render() {
+  const app = document.getElementById('app');
+  app.innerHTML = `
+    ${renderOverview()}
+    ${renderCreativeMix()}
+    ${renderTrustSignals()}
+    ${renderHookDNA()}
+    ${renderCreativeIntelligence()}
+    ${renderCreativeAudit()}
+    ${renderPlanning()}
+  `;
+  setupFilters();
+  setupNavHighlight();
+}
+
+// ─── EXECUTIVE OVERVIEW ───
+function renderOverview() {
+  const o = DATA.overview;
+  const scoreColor = o.reels_score >= 70 ? 'green' : o.reels_score >= 50 ? 'orange' : 'red';
+  const hookColor = o.hook_strength_score >= 70 ? 'green' : o.hook_strength_score >= 50 ? 'orange' : 'red';
+  const convColor = o.conversion_strength >= 70 ? 'green' : o.conversion_strength >= 50 ? 'orange' : 'red';
+  const freqNote = o.posting_frequency < 2 ? 'red' : o.posting_frequency < 3 ? 'orange' : 'green';
+  const faceNote = o.face_presence >= 60 ? 'green' : o.face_presence >= 40 ? 'orange' : 'red';
+
+  return `
+  <div class="page-section" id="overview">
+    <div class="section-header">
+      <h2>Executive Overview</h2>
+      <p>How healthy is your Instagram Reels content strategy?</p>
+    </div>
+
+    <div class="score-grid">
+      <div class="score-card">
+        <div class="label">Reels Performance Score</div>
+        <div class="value">${o.reels_score}<span class="unit">/100</span></div>
+        <div class="bar"><div class="fill" style="width:${o.reels_score}%;background:var(--${scoreColor})"></div></div>
+        <div class="note ${scoreColor}">${o.reels_score >= 70 ? 'Strong performance' : o.reels_score >= 50 ? 'Moderate — room to improve' : 'Needs attention'}</div>
+      </div>
+      <div class="score-card">
+        <div class="label">Avg Creative Score</div>
+        <div class="value">${o.avg_creative_score}<span class="unit">/${o.avg_creative_score_max}</span></div>
+        <div class="bar"><div class="fill" style="width:${o.avg_creative_score/o.avg_creative_score_max*100}%;background:var(--blue)"></div></div>
+        <div class="note" style="color:var(--text-dim)">Median: ${o.median_score} / Top: ${o.top_score}</div>
+      </div>
+      <div class="score-card">
+        <div class="label">Hook Strength Score</div>
+        <div class="value">${o.hook_strength_score}<span class="unit">%</span></div>
+        <div class="bar"><div class="fill" style="width:${o.hook_strength_score}%;background:var(--${hookColor})"></div></div>
+        <div class="note ${hookColor}">${o.hook_strength_score >= 70 ? 'Strong hooks' : 'Hooks need work'}</div>
+      </div>
+    </div>
+
+    <div class="score-grid">
+      <div class="score-card">
+        <div class="label">Conversion Strength</div>
+        <div class="value">${o.conversion_strength}<span class="unit">%</span></div>
+        <div class="bar"><div class="fill" style="width:${o.conversion_strength}%;background:var(--${convColor})"></div></div>
+        <div class="note ${convColor}">${o.conversion_strength >= 70 ? 'Strong conversion signals' : 'Improve CTAs'}</div>
+      </div>
+      <div class="score-card">
+        <div class="label">Posting Frequency</div>
+        <div class="value">${o.posting_frequency}<span class="unit"> reels/wk</span></div>
+        <div class="bar"><div class="fill" style="width:${Math.min(100, o.posting_frequency/5*100)}%;background:var(--${freqNote})"></div></div>
+        <div class="note ${freqNote}">${o.posting_frequency >= 3 ? 'Good cadence' : 'Low frequency — post more'}</div>
+      </div>
+      <div class="score-card">
+        <div class="label">Face Presence</div>
+        <div class="value">${o.face_presence}<span class="unit">%</span></div>
+        <div class="bar"><div class="fill" style="width:${o.face_presence}%;background:var(--${faceNote})"></div></div>
+        <div class="note ${faceNote}">${o.face_presence >= 60 ? 'Above industry avg' : `Below industry avg (${60}%)`}</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h3>Content Strength Profile</h3>
+        <div class="subtitle">How your content scores across 5 key dimensions</div>
+        <div class="radar-wrap">${renderRadar(o.content_strength_profile)}</div>
+      </div>
+      <div class="panel">
+        <h3>Creative Score Trend</h3>
+        <div class="subtitle">Your performance score over time</div>
+        <div class="trend-wrap">${renderTrendChart(o.score_trend)}</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Key Findings This Month</h3>
+      <div class="subtitle">Auto-generated from your content analysis</div>
+      ${o.key_findings.map(f => `
+        <div class="finding">
+          <div class="dot dot-${f.severity}"></div>
+          <div class="text">${f.text}</div>
+          <span class="severity sev-${f.severity}">${capitalize(f.severity)}</span>
+        </div>
+      `).join('')}
+    </div>
+  </div>`;
+}
+
+// ─── CREATIVE MIX ───
+function renderCreativeMix() {
+  const m = DATA.creative_mix;
+  const entries = Object.entries(m.current_mix);
+  const colors = ['#a78bfa','#60a5fa','#4ade80','#fb923c','#f472b6','#22d3ee','#fbbf24','#f87171','#94a3b8'];
+
+  return `
+  <div class="page-section" id="creative-mix">
+    <div class="section-header">
+      <h2>Creative Mix Analysis</h2>
+      <p>Are you running the right mix of content types?</p>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h3>Your Current Creative Mix</h3>
+        <div class="subtitle">Distribution of content types in your reels</div>
+        <div class="donut-wrap">
+          ${renderDonut(entries, colors)}
+          <div>
+            <div style="font-size:36px;font-weight:700;text-align:center">${m.total_reels}</div>
+            <div style="font-size:12px;color:var(--text-dim);text-align:center">Total Reels</div>
+          </div>
+          <div class="donut-legend">
+            ${entries.map(([k,v], i) => `
+              <div class="item"><span class="swatch" style="background:${colors[i%colors.length]}"></span>${capitalize(k)} ${v}%</div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Current vs Recommended Mix</h3>
+        <div class="subtitle">How your content strategy compares to what works</div>
+        ${renderMixComparison(m.current_mix, m.recommended_mix)}
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Creative Mix Insights</h3>
+      <div class="subtitle">Based on your current mix vs industry benchmarks</div>
+      ${m.insights.map(f => `
+        <div class="finding">
+          <div class="dot dot-${f.severity}"></div>
+          <div class="text">${f.text}</div>
+          <span class="severity sev-${f.severity}">${capitalize(f.severity)}</span>
+        </div>
+      `).join('')}
+    </div>
+  </div>`;
+}
+
+// ─── TRUST SIGNALS ───
+function renderTrustSignals() {
+  const t = DATA.trust_signals;
+  const trustColor = t.trust_score >= 60 ? 'green' : t.trust_score >= 40 ? 'orange' : 'red';
+
+  return `
+  <div class="page-section" id="trust-signals">
+    <div class="section-header">
+      <h2>Trust Signal Dashboard</h2>
+      <p>How credible does your content feel to viewers?</p>
+      <span class="badge" style="background:var(--${trustColor}-dim);color:var(--${trustColor})">Trust score: ${t.trust_score} / 100</span>
+    </div>
+
+    <div class="score-grid">
+      ${Object.entries(t.signals).map(([key, sig]) => {
+        const label = key.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+        const diff = sig.rate - sig.industry_avg;
+        const diffColor = diff >= 0 ? 'green' : 'red';
+        const diffNote = diff >= 0 ? `+${diff.toFixed(0)}pp vs avg` : `${diff.toFixed(0)}pp vs avg`;
+        return `
+        <div class="score-card">
+          <div class="label">${label}</div>
+          <div class="value" style="color:var(--${diff >= 0 ? 'green' : 'red'})">${sig.rate}<span class="unit">%</span></div>
+          <div class="bar"><div class="fill" style="width:${sig.rate}%;background:var(--${diffColor})"></div></div>
+          <div class="note ${diffColor}">${diffNote} (${sig.industry_avg}%)</div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="panel">
+      <h3>Trust Signal Presence</h3>
+      <div class="subtitle">% of your reels containing each signal — vs industry average</div>
+      ${Object.entries(t.signals).map(([key, sig]) => {
+        const label = key.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+        const diff = sig.rate - sig.industry_avg;
+        return `
+        <div class="signal-bar">
+          <div class="info">
+            <div class="name">${label}</div>
+            <div class="desc">Industry avg ${sig.industry_avg}%</div>
+          </div>
+          <div class="bar-area">
+            <div class="h-bar">
+              <div class="bar-track" style="position:relative">
+                <div class="bar-fill" style="width:${sig.rate}%;background:${diff >= 0 ? 'var(--green)' : 'var(--red)'}"></div>
+              </div>
+            </div>
+          </div>
+          <div class="value">${sig.rate}%</div>
+          <div class="diff ${diff >= 0 ? 'diff-pos' : 'diff-neg'}">${diff >= 0 ? '+' : ''}${diff.toFixed(0)}pp</div>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h3>Signal Impact on Creative Score</h3>
+        <div class="subtitle">Average creative score with vs without each trust signal</div>
+        ${renderSignalImpactChart(t.signal_impact)}
+      </div>
+
+      <div class="panel">
+        <h3>Signal Combination Scores</h3>
+        <div class="subtitle">Best performing content combinations</div>
+        ${t.signal_combinations.map((c, i) => `
+          <div class="combo-row">
+            <span style="color:var(--text-dim);font-size:12px;min-width:20px">${i+1}</span>
+            ${c.combo.split(' + ').map(s => `<span class="combo-badge" style="background:var(--accent-dim);color:var(--accent)">${s}</span>`).join('')}
+            <span class="combo-score">${c.avg_score}/40</span>
+            <span class="combo-note">${c.count} reel${c.count>1?'s':''}</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    ${t.insights.length ? `
+    <div class="panel">
+      <h3>What Your Trust Signals Are Telling You</h3>
+      <div class="subtitle">Automatic analysis of your content credibility signals</div>
+      ${t.insights.map(f => `
+        <div class="finding">
+          <div class="dot dot-${f.severity}"></div>
+          <div class="text">${f.text}</div>
+          <span class="severity sev-${f.severity}">${capitalize(f.severity)}</span>
+        </div>
+      `).join('')}
+    </div>` : ''}
+  </div>`;
+}
+
+// ─── HOOK DNA ───
+function renderHookDNA() {
+  const h = DATA.hook_dna;
+  const hookColor = h.avg_hook_score >= 4 ? 'green' : h.avg_hook_score >= 3 ? 'orange' : 'red';
+
+  return `
+  <div class="page-section" id="hook-dna">
+    <div class="section-header">
+      <h2>Hook DNA Breakdown</h2>
+      <p>What makes a scroll-stopping hook — broken into its component parts</p>
+      <span class="badge" style="background:var(--surface);border:1px solid var(--border);color:var(--text)">Avg hook score: ${h.avg_hook_score} / ${h.avg_hook_score_max}</span>
+    </div>
+
+    <div class="score-grid-4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px">
+      <div class="score-card" style="border-color:var(--green)">
+        <div class="label">Best Hook Type</div>
+        <div class="value" style="font-size:16px;font-weight:600">"${capitalize(h.best_hook_type)}"</div>
+        <div class="note" style="color:var(--text-dim)">Avg ${h.hook_types[0]?.avg_score || '-'}/5 &middot; used in ${h.hook_types[0]?.percentage || 0}% of reels</div>
+      </div>
+      <div class="score-card">
+        <div class="label">Avg Hook Score</div>
+        <div class="value">${h.avg_hook_score}<span class="unit">/5</span></div>
+        <div class="bar"><div class="fill" style="width:${h.avg_hook_score/5*100}%;background:var(--${hookColor})"></div></div>
+      </div>
+      <div class="score-card">
+        <div class="label">Hook Types Used</div>
+        <div class="value">${h.hook_types.length}</div>
+        <div class="note" style="color:var(--text-dim)">Unique opening strategies</div>
+      </div>
+      <div class="score-card">
+        <div class="label">Top Combo Score</div>
+        <div class="value">${h.top_combos[0]?.avg_score || '-'}<span class="unit">/40</span></div>
+        <div class="note" style="color:var(--text-dim)">${h.top_combos[0]?.combo || '-'}</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Hook Type Breakdown</h3>
+      <div class="subtitle">How you open the first 3 seconds — ranked by avg hook score</div>
+      ${h.hook_types.map((ht, i) => `
+        <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)">
+          <span style="color:var(--text-dim);font-size:14px;font-weight:700;min-width:24px">${i+1}</span>
+          <span style="font-size:14px;font-weight:600;min-width:180px">"${capitalize(ht.type)}"</span>
+          <span class="tag tag-green" style="font-size:11px">${ht.percentage}% of reels</span>
+          <div style="flex:1;height:8px;border-radius:4px;background:var(--border);overflow:hidden">
+            <div style="width:${ht.avg_score/5*100}%;height:100%;border-radius:4px;background:${ht.avg_score >= 4 ? 'var(--green)' : ht.avg_score >= 3 ? 'var(--orange)' : 'var(--red)'}"></div>
+          </div>
+          <span style="font-size:14px;font-weight:700;min-width:40px;text-align:right">${ht.avg_score}/5</span>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="panel">
+      <h3>Top Performing Hook Combinations</h3>
+      <div class="subtitle">Ranked by avg creative score — hook type + content category</div>
+      ${h.top_combos.map((c, i) => {
+        const parts = c.combo.split(' + ');
+        const perfColor = c.performance === 'high performing' ? 'green' : c.performance === 'moderate' ? 'orange' : 'red';
+        return `
+        <div class="combo-row">
+          <span style="color:var(--text-dim);font-size:14px;font-weight:700;min-width:24px">${i+1}</span>
+          <span class="combo-badge" style="background:#f472b620;color:var(--pink)">${capitalize(parts[0] || '')}</span>
+          <span style="color:var(--text-dim)">+</span>
+          <span class="combo-badge" style="background:#60a5fa20;color:var(--blue)">${capitalize(parts[1] || '')}</span>
+          <span style="font-size:12px;color:var(--text-dim);margin-left:8px">${c.percentage}% - ${c.performance}</span>
+          <span class="combo-score">${c.avg_score}/40</span>
+        </div>`;
+      }).join('')}
+    </div>
+
+    <div class="panel">
+      <h3>What Your Hook DNA Is Telling You</h3>
+      <div class="subtitle">Automatic analysis of your highest- and lowest-performing opening patterns</div>
+      ${h.insights.map(f => `
+        <div class="finding">
+          <div class="dot" style="background:var(--${f.severity === 'best_combination' ? 'blue' : f.severity === 'top_pattern' ? 'orange' : 'text-dim'})"></div>
+          <div class="text">${f.text}</div>
+          <span class="severity" style="background:var(--surface2);color:var(--${f.severity === 'best_combination' ? 'blue' : f.severity === 'top_pattern' ? 'orange' : 'text-dim'})">${f.severity.replace(/_/g, ' ')}</span>
+        </div>
+      `).join('')}
+    </div>
+  </div>`;
+}
+
+// ─── CREATIVE INTELLIGENCE ───
+function renderCreativeIntelligence() {
+  const ci = DATA.creative_intelligence;
+
+  return `
+  <div class="page-section" id="creative-intel">
+    <div class="section-header">
+      <h2>Creative Intelligence</h2>
+      <p>AI-extracted patterns from your reel data — what works, what doesn't</p>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h3>Patterns of High-Performing Reels</h3>
+        <div class="subtitle">Common signals in reels scoring ${ci.high_threshold}+ out of 40 (${ci.high_performing.count} reels)</div>
+        ${ci.high_performing.patterns.length ? ci.high_performing.patterns.map(p => `
+          <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)">
+            <div style="width:36px;height:36px;border-radius:8px;background:var(--green-dim);color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0">${p.letter}</div>
+            <div style="flex:1">
+              <div style="font-size:14px;font-weight:600">${p.label} <span class="tag tag-green">${p.category}</span></div>
+              <div style="font-size:12px;color:var(--text-dim);margin-top:4px">${p.description}</div>
+              <div style="font-size:11px;color:var(--green);margin-top:4px">Avg score: ${p.avg_score}/40</div>
+            </div>
+          </div>
+        `).join('') : '<p style="color:var(--text-dim);padding:16px 0">Not enough high-performing reels yet</p>'}
+      </div>
+
+      <div class="panel">
+        <h3>Patterns of Weak Reels</h3>
+        <div class="subtitle">Common signals in reels scoring below ${ci.low_threshold} out of 40 (${ci.weak.count} reels)</div>
+        ${ci.weak.patterns.length ? ci.weak.patterns.map(p => `
+          <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)">
+            <div style="width:36px;height:36px;border-radius:8px;background:var(--red-dim);color:var(--red);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0">${p.letter}</div>
+            <div style="flex:1">
+              <div style="font-size:14px;font-weight:600">${p.label} <span class="tag tag-red">${p.category}</span></div>
+              <div style="font-size:12px;color:var(--text-dim);margin-top:4px">${p.description}</div>
+              <div style="font-size:11px;color:var(--red);margin-top:4px">Avg score: ${p.avg_score}/40</div>
+            </div>
+          </div>
+        `).join('') : '<p style="color:var(--text-dim);padding:16px 0">No weak reels detected</p>'}
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>AI Signal Summary</h3>
+      <div class="subtitle">What the AI detected across all ${DATA.total_reels} reels</div>
+      <div class="score-grid" style="margin-top:16px">
+        <div class="score-card">
+          <div class="value">${ci.signal_summary.face_presence_rate}<span class="unit">%</span></div>
+          <div class="label" style="margin-top:4px">Face Presence Rate</div>
+        </div>
+        <div class="score-card">
+          <div class="value">${ci.signal_summary.cta_rate}<span class="unit">%</span></div>
+          <div class="label" style="margin-top:4px">CTA Rate</div>
+        </div>
+        <div class="score-card">
+          <div class="value">${ci.signal_summary.educational_rate}<span class="unit">%</span></div>
+          <div class="label" style="margin-top:4px">Educational Rate</div>
+        </div>
+      </div>
+      <div class="score-grid score-grid-2" style="margin-top:12px">
+        <div class="score-card">
+          <div class="value">${ci.signal_summary.avg_score}<span class="unit">/40</span></div>
+          <div class="label" style="margin-top:4px">Avg Score</div>
+        </div>
+        <div class="score-card">
+          <div class="value">${ci.signal_summary.avg_score_efficiency}<span class="unit">%</span></div>
+          <div class="label" style="margin-top:4px">Score Efficiency</div>
+        </div>
+      </div>
+    </div>
+
+    ${ci.opportunities.length ? `
+    <div class="panel">
+      <h3>Opportunity Map</h3>
+      <div class="subtitle">Specific content opportunities ranked by estimated impact</div>
+      <div class="three-col" style="margin-top:16px">
+        ${ci.opportunities.map(op => `
+          <div class="opp-card">
+            <h4>${op.title}</h4>
+            <p>${op.description}</p>
+            <div class="tags">
+              <span class="tag tag-${op.impact === 'High impact' ? 'green' : 'orange'}">${op.impact}</span>
+              <span class="tag tag-blue">${op.effort}</span>
+            </div>
+            ${op.current_rate !== null ? `<div style="font-size:11px;color:var(--text-dim)">Current rate: ${op.current_rate}%</div>` : ''}
+          </div>
+        `).join('')}
+      </div>
+    </div>` : ''}
+
+    <div class="panel">
+      <h3>AI Insight Feed</h3>
+      <div class="subtitle">Deeper strategic findings generated from your content patterns</div>
+      ${ci.ai_insights.map(ins => {
+        const catClass = ins.category.toLowerCase().includes('hook') ? 'hook' :
+                         ins.category.toLowerCase().includes('trust') ? 'trust' :
+                         ins.category.toLowerCase().includes('mix') ? 'mix' : 'content';
+        return `
+        <div class="insight-item">
+          <div class="cat cat-${catClass}">${ins.category}</div>
+          <p>${ins.text}</p>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+// ─── CREATIVE AUDIT ───
+function renderCreativeAudit() {
+  const ca = DATA.creative_audit;
+  const weaknessColor = ca.most_common_weakness.toLowerCase().includes('hook') ? 'orange' :
+                         ca.most_common_weakness.toLowerCase().includes('visual') ? 'blue' : 'red';
+
+  return `
+  <div class="page-section" id="creative-audit">
+    <div class="section-header">
+      <h2>Creative Audit</h2>
+      <p>Every reel scored, analysed, and improvable</p>
+    </div>
+
+    <div class="score-grid score-grid-4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px">
+      <div class="score-card">
+        <div class="label">Avg Creative Score</div>
+        <div class="value" style="color:${ca.avg_score >= 30 ? 'var(--green)' : 'var(--red)'}">${ca.avg_score}<span class="unit">/40</span></div>
+      </div>
+      <div class="score-card">
+        <div class="label">Urgent Fix Needed</div>
+        <div class="value">${ca.urgent_fix_count}</div>
+        <div class="note" style="color:var(--text-dim)">Scored below 20/40</div>
+      </div>
+      <div class="score-card">
+        <div class="label">Top Creative Score</div>
+        <div class="value" style="color:var(--green)">${ca.top_score}<span class="unit">/40</span></div>
+      </div>
+      <div class="score-card">
+        <div class="label">Most Common Weakness</div>
+        <div class="value" style="font-size:16px;color:var(--${weaknessColor})">${ca.most_common_weakness}</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="filters" id="audit-filters">
+        <button class="filter-btn active" data-filter="all">All reels</button>
+        <button class="filter-btn" data-filter="needs-fix">Needs fix</button>
+        <button class="filter-btn" data-filter="strong">Strong</button>
+        <button class="filter-btn" data-filter="weak-hook">Weak hook</button>
+        <button class="filter-btn" data-filter="no-cta">No CTA</button>
+      </div>
+
+      <table id="audit-table">
+        <thead>
+          <tr>
+            <th style="min-width:200px">Reel</th>
+            <th>Type</th>
+            <th>Score</th>
+            <th>Dimensions</th>
+            <th>Priority</th>
+            <th>Tags</th>
+            <th style="min-width:200px">Summary</th>
+          </tr>
+        </thead>
+        <tbody id="audit-tbody">
+          ${renderAuditRows(ca.reels)}
+        </tbody>
+      </table>
+      <div style="font-size:12px;color:var(--text-dim);margin-top:12px">Showing ${ca.reels.length} of ${ca.reels.length} reels</div>
+    </div>
+  </div>`;
+}
+
+function renderAuditRows(reels) {
+  return reels.map(r => {
+    const scoreClass = r.creative_score >= 30 ? 'score-high' : r.creative_score >= 22 ? 'score-mid' : 'score-low';
+    const priorityTag = r.priority === 'Urgent' ? 'tag-red' : r.priority === 'Improve' ? 'tag-orange' : 'tag-green';
+    const dimColors = { vis: '#a78bfa', hk: '#f472b6', tr: '#4ade80', cv: '#60a5fa', cl: '#fbbf24', eng: '#22d3ee', dur: '#fb923c' };
+
+    return `
+      <tr data-score="${r.creative_score}" data-hook="${r.dimensions.hk}" data-cta="${r.has_cta}">
+        <td>
+          <div style="font-size:13px;font-weight:500;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.hook_text || r.display_name}</div>
+          <div style="font-size:11px;color:var(--text-dim)">${r.tags.map(t => `<span class="tag tag-purple">${t}</span>`).join(' ')}</div>
+        </td>
+        <td><span class="tag tag-blue">${capitalize(r.content_category)}</span></td>
+        <td><div class="score-circle ${scoreClass}">${r.creative_score}</div></td>
+        <td>
+          <div class="dim-bars">
+            ${Object.entries(r.dimensions).map(([k,v]) => `
+              <div class="dim-bar-item">
+                <div class="bar" style="height:${v/5*40}px;background:${dimColors[k]||'var(--accent)'}"></div>
+                <div class="dim-label">${k.charAt(0).toUpperCase()+k.slice(1)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </td>
+        <td><span class="tag ${priorityTag}">${r.priority}</span></td>
+        <td>${r.tags.slice(0,3).map(t => `<span class="tag tag-purple">${t}</span>`).join('')}</td>
+        <td style="font-size:12px;color:var(--text-dim);max-width:220px">${r.strengths}</td>
+      </tr>`;
+  }).join('');
+}
+
+// ─── AI PLANNING ───
+function renderPlanning() {
+  const p = DATA.planning;
+  const pi = p.projected_impact;
+
+  return `
+  <div class="page-section" id="planning">
+    <div class="section-header">
+      <h2>AI Creative Planning Engine</h2>
+      <p>Your next 30 days — built from your data, gaps, and content intelligence</p>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h3>Recommended Creative Mix</h3>
+        <div class="subtitle">Current vs target distribution</div>
+        ${Object.entries(p.recommended_mix).filter(([k,v]) => v.current > 0 || v.target > 0).map(([cat, data]) => {
+          const diffColor = data.diff_pp > 0 ? 'diff-pos' : data.diff_pp < 0 ? 'diff-neg' : '';
+          const diffSign = data.diff_pp > 0 ? '+' : '';
+          return `
+          <div class="plan-row">
+            <div class="plan-label">${capitalize(cat)}</div>
+            <div class="plan-bars">
+              <div style="display:flex;align-items:center;gap:6px">
+                <span class="plan-bar-label" style="min-width:45px">Current</span>
+                <div style="flex:1;height:8px;border-radius:4px;background:var(--border);overflow:hidden">
+                  <div style="width:${data.current}%;height:100%;border-radius:4px;background:var(--pink)"></div>
+                </div>
+                <span style="font-size:12px;min-width:35px;text-align:right">${data.current}%</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px">
+                <span class="plan-bar-label" style="min-width:45px">Target</span>
+                <div style="flex:1;height:8px;border-radius:4px;background:var(--border);overflow:hidden">
+                  <div style="width:${data.target}%;height:100%;border-radius:4px;background:var(--green)"></div>
+                </div>
+                <span style="font-size:12px;min-width:35px;text-align:right">${data.target}%</span>
+              </div>
+            </div>
+            <div class="plan-diff ${diffColor}">${diffSign}${data.diff_pp}pp</div>
+          </div>`;
+        }).join('')}
+      </div>
+
+      <div class="panel">
+        <h3>Projected Score Impact</h3>
+        <div class="subtitle">Expected improvement after 4 weeks on plan</div>
+        <div class="impact-row">
+          <span>Avg creative score</span>
+          <span class="arrow">${pi.avg_score.current}/40 &rarr; <strong>${pi.avg_score.projected}/40</strong></span>
+        </div>
+        <div class="impact-row">
+          <span>Hook avg</span>
+          <span class="arrow">${pi.hook_avg.current}/5 &rarr; <strong>${pi.hook_avg.projected}/5</strong></span>
+        </div>
+        <div class="impact-row">
+          <span>Trust signal score</span>
+          <span class="arrow">${pi.trust_score.current}% &rarr; <strong>${pi.trust_score.projected}%</strong></span>
+        </div>
+
+        <div style="margin-top:20px;padding:16px;background:var(--surface2);border-radius:8px;text-align:center">
+          <div style="font-size:11px;color:var(--text-dim)">Projected avg creative score after 4 weeks</div>
+          <div style="font-size:42px;font-weight:700;color:var(--green)">${pi.avg_score.projected}<span style="font-size:16px;color:var(--text-dim)">/40</span></div>
+          <div style="font-size:13px;color:var(--green)">+${pi.projected_lift} pts from today</div>
+          <div style="font-size:11px;color:var(--text-dim);margin-top:4px">Based on shifting content mix to recommended targets over 4 weeks</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>AI Creative Idea Bank</h3>
+      <div class="subtitle">Data-backed ideas ranked by estimated performance</div>
+      <div class="three-col" style="margin-top:16px">
+        ${p.content_ideas.map((idea, i) => `
+          <div class="idea-card">
+            <span class="idea-type">${i+1} &middot; ${idea.type}</span>
+            <span class="idea-score">${idea.estimated_score}</span>
+            <h4>${idea.title}</h4>
+            <div class="hook-text">${idea.hook}</div>
+            <div class="difficulty">
+              <span class="tag tag-green">Difficulty: ${idea.difficulty}</span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+// ─── CHART HELPERS ───
+
+function renderRadar(profile) {
+  const dims = Object.entries(profile);
+  const n = dims.length;
+  const cx = 150, cy = 140, maxR = 110;
+  const angleStep = (2 * Math.PI) / n;
+
+  function point(i, val) {
+    const angle = angleStep * i - Math.PI / 2;
+    const r = (val / 100) * maxR;
+    return [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
+  }
+
+  let svg = `<svg width="300" height="300" viewBox="0 0 300 300">`;
+
+  // Grid rings
+  for (let ring = 25; ring <= 100; ring += 25) {
+    let pts = [];
+    for (let i = 0; i < n; i++) pts.push(point(i, ring).join(','));
+    svg += `<polygon points="${pts.join(' ')}" fill="none" stroke="var(--border)" stroke-width="1"/>`;
+  }
+
+  // Axis lines
+  for (let i = 0; i < n; i++) {
+    const [x, y] = point(i, 100);
+    svg += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--border)" stroke-width="1"/>`;
+  }
+
+  // Data polygon
+  let dataPts = [];
+  for (let i = 0; i < n; i++) dataPts.push(point(i, dims[i][1]).join(','));
+  svg += `<polygon points="${dataPts.join(' ')}" fill="var(--accent)" fill-opacity="0.2" stroke="var(--accent)" stroke-width="2"/>`;
+
+  // Data points + labels
+  for (let i = 0; i < n; i++) {
+    const [x, y] = point(i, dims[i][1]);
+    svg += `<circle cx="${x}" cy="${y}" r="4" fill="var(--accent)"/>`;
+
+    const [lx, ly] = point(i, 120);
+    const anchor = lx < cx - 10 ? 'end' : lx > cx + 10 ? 'start' : 'middle';
+    svg += `<text x="${lx}" y="${ly + 4}" text-anchor="${anchor}" fill="var(--text)" font-size="11" font-weight="500">${dims[i][0]}</text>`;
+  }
+
+  svg += '</svg>';
+  return svg;
+}
+
+function renderDonut(entries, colors) {
+  const total = entries.reduce((s, [,v]) => s + v, 0);
+  let offset = 0;
+  const r = 60, circ = 2 * Math.PI * r;
+
+  let svg = `<svg width="160" height="160" viewBox="0 0 160 160">`;
+  entries.forEach(([k, v], i) => {
+    const pct = v / total;
+    const dash = pct * circ;
+    const gap = circ - dash;
+    svg += `<circle cx="80" cy="80" r="${r}" fill="none" stroke="${colors[i % colors.length]}" stroke-width="24"
+      stroke-dasharray="${dash} ${gap}" stroke-dashoffset="${-offset}" transform="rotate(-90 80 80)"/>`;
+    offset += dash;
+  });
+  svg += '</svg>';
+  return svg;
+}
+
+function renderMixComparison(current, recommended) {
+  const allCats = [...new Set([...Object.keys(current), ...Object.keys(recommended)])];
+  return allCats.map(cat => {
+    const cur = current[cat] || 0;
+    const rec = recommended[cat] || 0;
+    return `
+    <div style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+        <span>${capitalize(cat)}</span>
+        <span style="color:var(--text-dim)">${cur}% / ${rec}%</span>
+      </div>
+      <div style="display:flex;gap:4px">
+        <div style="flex:1;height:8px;border-radius:4px;background:var(--border);overflow:hidden">
+          <div style="width:${cur}%;height:100%;border-radius:4px;background:var(--pink)"></div>
+        </div>
+        <div style="flex:1;height:8px;border-radius:4px;background:var(--border);overflow:hidden">
+          <div style="width:${rec}%;height:100%;border-radius:4px;background:var(--text-muted)"></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-dim);margin-top:2px">
+        <span>Your current %</span><span>Recommended %</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderSignalImpactChart(impacts) {
+  if (!impacts.length) return '<p style="color:var(--text-dim)">Not enough data</p>';
+  const maxVal = Math.max(...impacts.flatMap(i => [i.avg_with, i.avg_without]), 40);
+  return `
+  <div style="display:flex;align-items:flex-end;gap:24px;justify-content:center;padding:16px 0;height:200px">
+    ${impacts.map(imp => `
+      <div style="text-align:center">
+        <div style="display:flex;gap:4px;align-items:flex-end;justify-content:center;height:140px">
+          <div style="width:28px;border-radius:4px 4px 0 0;background:var(--pink);height:${imp.avg_with/maxVal*130}px" title="With: ${imp.avg_with}"></div>
+          <div style="width:28px;border-radius:4px 4px 0 0;background:var(--text-muted);height:${imp.avg_without/maxVal*130}px" title="Without: ${imp.avg_without}"></div>
+        </div>
+        <div style="font-size:11px;margin-top:6px">${imp.signal}</div>
+        <div style="font-size:11px;color:${imp.lift >= 0 ? 'var(--green)' : 'var(--red)'};font-weight:600">${imp.lift >= 0 ? '+' : ''}${imp.lift} pts</div>
+      </div>
+    `).join('')}
+  </div>
+  <div style="display:flex;gap:16px;justify-content:center;font-size:11px;color:var(--text-dim)">
+    <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--pink);margin-right:4px"></span>With signal</span>
+    <span><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--text-muted);margin-right:4px"></span>Without signal</span>
+  </div>`;
+}
+
+function renderTrendChart(trend) {
+  if (!trend.length) return '<p style="color:var(--text-dim)">Not enough data points</p>';
+  const W = 500, H = 180, pad = 40;
+  const maxScore = 40;
+  const minDate = trend[0].date, maxDate = trend[trend.length - 1].date;
+
+  function xPos(i) { return pad + (i / Math.max(1, trend.length - 1)) * (W - 2 * pad); }
+  function yPos(score) { return H - pad - ((score / maxScore) * (H - 2 * pad)); }
+
+  let svg = `<svg width="100%" height="${H}" viewBox="0 0 ${W} ${H}">`;
+
+  // Grid lines
+  for (let v = 0; v <= 40; v += 10) {
+    const y = yPos(v);
+    svg += `<line x1="${pad}" y1="${y}" x2="${W-pad}" y2="${y}" stroke="var(--border)" stroke-width="1"/>`;
+    svg += `<text x="${pad-8}" y="${y+4}" text-anchor="end" fill="var(--text-dim)" font-size="10">${v}</text>`;
+  }
+
+  // Line
+  let pathD = trend.map((t, i) => `${i === 0 ? 'M' : 'L'}${xPos(i)},${yPos(t.score)}`).join(' ');
+  svg += `<path d="${pathD}" fill="none" stroke="var(--pink)" stroke-width="2"/>`;
+
+  // Points
+  trend.forEach((t, i) => {
+    svg += `<circle cx="${xPos(i)}" cy="${yPos(t.score)}" r="4" fill="var(--pink)"><title>${t.name}: ${t.score}/40</title></circle>`;
+  });
+
+  // X labels
+  if (trend.length <= 10) {
+    trend.forEach((t, i) => {
+      svg += `<text x="${xPos(i)}" y="${H - 8}" text-anchor="middle" fill="var(--text-dim)" font-size="9">${t.date.slice(5)}</text>`;
+    });
+  } else {
+    [0, Math.floor(trend.length/2), trend.length-1].forEach(i => {
+      svg += `<text x="${xPos(i)}" y="${H - 8}" text-anchor="middle" fill="var(--text-dim)" font-size="9">${trend[i].date.slice(5)}</text>`;
+    });
+  }
+
+  svg += '</svg>';
+  return svg;
+}
+
+// ─── UTILITIES ───
+function capitalize(s) { return s ? s.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) : ''; }
+
+function setupFilters() {
+  const filters = document.getElementById('audit-filters');
+  if (!filters) return;
+  filters.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      filters.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      const tbody = document.getElementById('audit-tbody');
+      const rows = tbody.querySelectorAll('tr');
+      rows.forEach(row => {
+        const score = parseFloat(row.dataset.score);
+        const hook = parseFloat(row.dataset.hook);
+        const cta = row.dataset.cta === 'true' || row.dataset.cta === 'True';
+        let show = true;
+        if (filter === 'needs-fix') show = score < 25;
+        else if (filter === 'strong') show = score >= 30;
+        else if (filter === 'weak-hook') show = hook < 3;
+        else if (filter === 'no-cta') show = !cta;
+        row.style.display = show ? '' : 'none';
+      });
+    });
+  });
+}
+
+function setupNavHighlight() {
+  const navLinks = document.querySelectorAll('.section-nav a');
+  const sections = document.querySelectorAll('.page-section');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const link = document.querySelector(`.section-nav a[href="#${entry.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-100px 0px -60% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+}
+
+init();
+</script>
+</body>
+</html>
