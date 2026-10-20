@@ -100,3 +100,7 @@ WMV_MOCK_PROVIDERS = _bool("WMV_MOCK_PROVIDERS", False)
 WMV_WORDS_PER_SECOND = 2.6
 BRAND_MD = Path(__file__).parent / "brand.md"
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
+
+# ── Providers / idea discovery (P4) ──
+MOCK_PROVIDERS = WMV_MOCK_PROVIDERS  # deterministic fake LLM; no network, no cost
+IDEAS_CONCURRENCY = int(os.environ.get("WMV_IDEAS_CONCURRENCY", "4"))

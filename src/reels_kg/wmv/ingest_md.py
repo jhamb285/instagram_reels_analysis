@@ -849,6 +849,85 @@ def parse_styles(styles_yaml: str, source: str) -> ParseResult:
     return res
 
 
+# ── Emotion canonicalisation ──
+# The sources name ~73 emotions (pillar trigger/resolution lines, persona triggers, script arcs),
+# many of them near-duplicates or halves of "Anxiety / Dread". Ingest folds them into these
+# canonical emotions; the five MASTER_ANGLES weights are kept as priors for idea discovery.
+
+EMOTION_PRIORS: dict[str, float] = {"Relief": 0.30, "Belonging": 0.25, "Curiosity": 0.20, "FOMO": 0.15,
+                                    "Identity": 0.10}
+CANONICAL_EMOTIONS: dict[str, tuple[str, ...]] = {
+    "Relief": ("ease", "comfort", "simplicity", "satisfaction", "closure"),
+    "Belonging": ("community", "warmth", "affection", "attachment", "loyalty", "gratitude", "appreciation"),
+    "Curiosity": ("intrigue", "nagging curiosity", "discovery", "surprise", "tension", "desire"),
+    "FOMO": ("fear of missing out", "urgency", "pressure", "regret", "can't go back", "longing", "restlessness",
+             "dissatisfaction", "pain"),
+    "Identity": ("pride", "self-expression", "self-image alignment", "aspiration", "achievement", "empowerment",
+                 "autonomy", "independence", "self-direction", "personalization", "personalisation", "preference",
+                 "ownership", "investment"),
+    "Anxiety": ("dread", "uncertainty", "self-doubt", "overwhelm", "paralysis"),
+    "Nostalgia": ("warm memory",),
+    "Anticipation": ("excitement", "momentum"),
+    "Humour": ("humor", "delight", "fun"),
+    "Confidence": ("trust", "security", "protection", "deference", "dependence", "habit", "confidence in decisions",
+                   "decisiveness"),
+    "Permission": (),
+    "Value": ("good deal feeling",),
+    "Clarity": ("reframing",),
+    "Recognition": ("relatability",),
+}
+_EMOTION_ALIASES: dict[str, str] = {
+    normalize_title(alias): canon
+    for canon, aliases in CANONICAL_EMOTIONS.items() for alias in (canon, *aliases)
+}
+
+
+def canonical_emotion(title: str) -> str:
+    """Fold an emotion label onto its canonical name; unknown labels pass through unchanged."""
+    return _EMOTION_ALIASES.get(normalize_title(title), title)
+
+
+def canonicalize_emotions(db: WMVDB) -> dict:
+    """Merge every non-canonical emotion node into its canonical node (edges + feedback rewired).
+
+    Idempotent: a second run finds nothing to merge and rewrites the same meta.
+    """
+    merged = 0
+    for row in db.conn.execute("SELECT id, title FROM nodes WHERE type='emotion'").fetchall():
+        canon = canonical_emotion(row["title"])
+        if normalize_title(canon) == normalize_title(row["title"]):
+            continue
+        target = db.upsert_node("emotion", canon, status="active", commit=False)
+        for edge in db.conn.execute("SELECT * FROM edges WHERE src=? OR dst=?", (row["id"], row["id"])).fetchall():
+            src = target if edge["src"] == row["id"] else edge["src"]
+            dst = target if edge["dst"] == row["id"] else edge["dst"]
+            evidence = edge["evidence"] if edge["evidence"] else None
+            evidence = f"{evidence} [{row['title']}]" if evidence and row["title"] not in evidence else (
+                evidence or f"[{row['title']}]")
+            existing = db.conn.execute("SELECT weight FROM edges WHERE src=? AND dst=? AND type=?",
+                                       (src, dst, edge["type"])).fetchone()
+            weight = max(edge["weight"], existing["weight"]) if existing else edge["weight"]
+            db.upsert_edge(src, dst, edge["type"], weight=weight, evidence=evidence, commit=False)
+        db.conn.execute("UPDATE OR IGNORE feedback SET target=? WHERE target=? AND target_kind='node'",
+                        (target, row["id"]))
+        db.conn.execute("DELETE FROM feedback WHERE target=? AND target_kind='node'", (row["id"],))
+        db.conn.execute("DELETE FROM edges WHERE src=? OR dst=?", (row["id"], row["id"]))
+        db.conn.execute("DELETE FROM nodes WHERE id=?", (row["id"],))
+        merged += 1
+    canonical = 0
+    for canon, aliases in CANONICAL_EMOTIONS.items():
+        if db.find_node("emotion", canon) is None:
+            continue
+        meta: dict[str, Any] = {"canonical": True, "aliases": sorted(aliases)}
+        if canon in EMOTION_PRIORS:
+            meta["weight"] = EMOTION_PRIORS[canon]
+        db.upsert_node("emotion", canon, status="active", meta=meta, commit=False)
+        canonical += 1
+    db.conn.commit()
+    total = db.conn.execute("SELECT COUNT(*) FROM nodes WHERE type='emotion'").fetchone()[0]
+    return {"merged": merged, "canonical": canonical, "emotions": total}
+
+
 # ── Loader ──
 
 @dataclass
@@ -959,11 +1038,12 @@ class Loader:
 
     def resolve(self, ref: Ref, source: str) -> list[int]:
         if ref.title:
-            row = self.db.find_node(ref.type, ref.title)
+            title = canonical_emotion(ref.title) if ref.type == "emotion" else ref.title
+            row = self.db.find_node(ref.type, title)
             if row:
                 return [row["id"]]
             if ref.autocreate:
-                return [self.db.upsert_node(ref.type, ref.title, status="new", source_file=source,
+                return [self.db.upsert_node(ref.type, title, status="new", source_file=source,
                                             meta={"autocreated": True}, commit=False)]
             return []
         if ref.meta:
@@ -975,7 +1055,8 @@ class Loader:
     def load(self, results: list[ParseResult]) -> None:
         for res in results:
             for node in res.nodes:
-                self.db.upsert_node(node.type, node.title, body=node.body, status=node.status,
+                title = canonical_emotion(node.title) if node.type == "emotion" else node.title
+                self.db.upsert_node(node.type, title, body=node.body, status=node.status,
                                     source_file=node.source or res.source, source_anchor=node.anchor,
                                     meta=node.meta, commit=False)
         self.db.conn.commit()
@@ -1028,8 +1109,10 @@ def ingest_all(db: WMVDB, sources: Sources | None = None) -> dict:
     results = parse_all(sources or Sources())
     loader = Loader(db)
     loader.load(results)
+    emotions = canonicalize_emotions(db)
     killed = apply_kill_rules(db)
     return {
+        "emotions": emotions,
         "parsed": {r.source: {t: r.count(t) for t in sorted({n.type for n in r.nodes})} for r in results},
         "kill_gated_hooks": killed,
         "warnings": loader.warnings,

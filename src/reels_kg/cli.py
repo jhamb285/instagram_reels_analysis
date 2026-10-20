@@ -417,3 +417,43 @@ def wmv_extract(
         console.print(f"{p.name}: +{stats.nodes_created} nodes, {stats.nodes_merged} merged, "
                       f"+{stats.edges_added} edges, {stats.edges_queued} queued, ${stats.cost_usd:.4f}")
     db.close()
+
+
+@wmv_app.command("ideas")
+def wmv_ideas(
+    n: int = typer.Option(10, "--n", min=1, max=10, help="How many ideas (transfer mode always makes 3)"),
+    mock: bool = typer.Option(False, "--mock", help="Use the deterministic mock LLM (no API calls, no cost)"),
+    db_path: Optional[Path] = typer.Option(None, "--db", help="WMV DB path (default: WMV_DB_PATH)"),
+    mode: str = typer.Option("gap", "--mode", help="gap | transfer"),
+    angle_id: Optional[int] = typer.Option(None, "--angle-id"),
+    persona_id: Optional[int] = typer.Option(None, "--persona-id"),
+    emotion: Optional[str] = typer.Option(None, "--emotion", help="Emotion name or node id"),
+    structure_id: Optional[int] = typer.Option(None, "--structure-id", help="Required for --mode transfer"),
+    seed: Optional[int] = typer.Option(None, "--seed", help="Fix the sampling seed"),
+) -> None:
+    """Idea discovery: gap search over the mind map, scored and diversified, one LLM call per idea."""
+    from .wmv.db import WMVDB
+    from .wmv.ideas import DiscoveryError, Filters, discover, make_client, resolve_emotion
+
+    db = WMVDB(db_path)
+    db.migrate()
+    try:
+        filters = Filters(angle_id=angle_id, persona_id=persona_id, emotion_id=resolve_emotion(db, emotion),
+                          structure_id=structure_id)
+        result = discover(db, n, filters, mode, client=make_client(mock=True if mock else None), seed=seed)
+    except DiscoveryError as e:
+        console.print(f"[red]{e}[/red]")
+        raise typer.Exit(1)
+    finally:
+        db.close()
+    table = Table(title=f"{len(result['ideas'])} ideas · pool {result['pool']} · seed {result['seed']} · ${result['cost_usd']:.4f}")
+    for col in ("id", "score", "angle", "persona", "emotion", "format", "title / hook A"):
+        table.add_column(col, overflow="fold")
+    for idea in result["ideas"]:
+        members = {p["type"]: p["title"] for p in idea["provenance"]}
+        table.add_row(str(idea["id"]), f"{idea['score'].get('total', 0):.2f}", members.get("angle", ""),
+                      members.get("persona", ""), members.get("emotion", ""), members.get("format", ""),
+                      f"{idea['title']}\nA: {idea['hooks'].get('A', '')}")
+    console.print(table)
+    for error in result["errors"]:
+        console.print(f"[yellow]failed: {error}[/yellow]")
