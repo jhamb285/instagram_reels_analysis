@@ -1,0 +1,42 @@
+{
+  "language": {"spoken": "English", "onScreen": "English", "isEnglish": true},
+  "duration": "0:31.5",
+  "transcript": {
+    "segments": [
+      {"start": "0:00", "end": "0:02.8", "text": "Guess how many pasta shapes the average kitchen owns."},
+      {"start": "0:02.8", "end": "0:06.5", "text": "Twenty three. And you only cook with one of them."},
+      {"start": "0:06.5", "end": "0:13", "text": "The other shapes sit in the back of the cupboard waiting for a dinner party that never happens."},
+      {"start": "0:13", "end": "0:22", "text": "So I made a chart. Every shape, the sauce it actually wants, and how long it really takes."},
+      {"start": "0:22", "end": "0:28", "text": "Pick one tonight. Not the spaghetti. Something brave."},
+      {"start": "0:28", "end": "0:31.5", "text": "Save this for the next time you stand there staring."}
+    ],
+    "full": "Guess how many pasta shapes the average kitchen owns. Twenty three. And you only cook with one of them. The other shapes sit in the back of the cupboard waiting for a dinner party that never happens. So I made a chart. Every shape, the sauce it actually wants, and how long it really takes. Pick one tonight. Not the spaghetti. Something brave. Save this for the next time you stand there staring."
+  },
+  "hook": {"verbatim": "Guess how many pasta shapes the average kitchen owns.", "type": "question", "onScreenText": "GUESS", "durationSeconds": 2.8, "whyItWorks": "An easy guess invites the viewer to answer in their head, then the reveal turns into a personal jab."},
+  "beats": [
+    {"index": 0, "start": "0:00", "end": "0:02.8", "label": "Guess hook", "purpose": "Open an information gap the viewer can answer", "spoken": "Asks the viewer to guess a count", "onScreenText": "GUESS", "visual": "Shelf of jars, counter ticking"},
+    {"index": 1, "start": "0:02.8", "end": "0:06.5", "label": "Reveal + jab", "purpose": "Pay off the number and turn it on the viewer", "spoken": "Reveals the number and says the viewer uses one", "onScreenText": "23 vs 1", "visual": "Counter lands, one jar glows"},
+    {"index": 2, "start": "0:06.5", "end": "0:13", "label": "Relatable roast", "purpose": "Make the waste feel funny and familiar", "spoken": "Jokes about unused items waiting for an imaginary occasion", "onScreenText": null, "visual": "Dusty jars in a dark cupboard"},
+    {"index": 3, "start": "0:13", "end": "0:22", "label": "Solution", "purpose": "Show the one tool that fixes it", "spoken": "Introduces a single chart that sorts everything", "onScreenText": "THE CHART", "visual": "Chart fills the frame, items snap into a grid"},
+    {"index": 4, "start": "0:22", "end": "0:28", "label": "Permission", "purpose": "Give the viewer a tiny dare", "spoken": "Dares the viewer to try something new tonight", "onScreenText": "BE BRAVE", "visual": "Hand picks an odd shape"},
+    {"index": 5, "start": "0:28", "end": "0:31.5", "label": "CTA", "purpose": "Ask for a save", "spoken": "Asks to save the video", "onScreenText": "SAVE THIS", "visual": "Save icon pulse"}
+  ],
+  "shots": [
+    {"index": 0, "at": "0:00", "framing": "closeup", "movement": "slow push", "setting": "kitchen shelf", "subject": "jars"},
+    {"index": 1, "at": "0:13", "framing": "text_only", "movement": null, "setting": null, "subject": "chart"}
+  ],
+  "textOverlay": {"style": "bold sans slabs", "position": "center", "fontFeel": "chunky", "colors": "white on black", "density": "moderate", "captionsBurnedIn": true},
+  "audio": {"type": "voiceover", "pace": "fast", "tone": "deadpan, playful", "musicCharacter": "light percussion", "speechPresent": true},
+  "cta": {"type": "save", "placement": "end", "verbatim": "Save this for the next time you stand there staring."},
+  "caption": {"structure": "hook_plus_body", "length": "short", "hasHookLine": true, "hasCta": true, "formatting": "two lines"},
+  "hashtags": {"count": 3, "pattern": "niche", "examples": ["#pasta", "#cookinghacks", "#dinner"]},
+  "slides": [],
+  "transferablePattern": {
+    "summary": "Guess-and-reveal: ask [audience] to guess a surprising count, reveal it, then jab at how little of it they use. One simple tool sorts everything and the video ends with a small dare.",
+    "structureTemplate": ["Guess question about a count", "Reveal number → personal jab", "Funny roast of the wasted [resource]", "One [product] that sorts it all", "Tiny dare for tonight", "Save CTA"],
+    "whyItWorks": ["The guess makes the viewer participate", "The jab is self-diagnosis, not a lecture", "The dare gives permission"],
+    "adaptationNotes": ["Swap the count for something [audience] underuses", "Keep the reveal number as the punchline"],
+    "avoid": ["The pasta-shape count", "The chart", "The 'something brave' line"]
+  },
+  "contentFlags": []
+}

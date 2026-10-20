@@ -10,6 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
+from ..wmv.content_routes import router as wmv_content_router
 from ..wmv.routes import router as wmv_router
 from .analytics import compute_analytics
 
@@ -21,6 +22,7 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 STATIC_DIR = Path(__file__).parent / "static"
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 app.include_router(wmv_router)
+app.include_router(wmv_content_router)
 
 
 def get_db() -> sqlite3.Connection:

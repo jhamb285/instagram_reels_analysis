@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WMV Scripts</title>
+<style>
+:root { --bg:#0a0a0f; --surface:#12121a; --surface-2:#181824; --border:#1e1e2e; --text:#e0e0e8; --dim:#8888a0; --accent:#f4c430; --ok:#4ade80; --err:#f87171; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Inter',-apple-system,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+header { display:flex; align-items:center; gap:12px; padding:10px 16px; background:var(--surface); border-bottom:1px solid var(--border); flex-wrap:wrap; }
+header h1 { font-size:15px; font-weight:600; } header h1 em { color:var(--accent); font-style:normal; }
+main { display:grid; grid-template-columns:300px 1fr; gap:16px; padding:16px; max-width:1300px; margin:0 auto; }
+@media (max-width: 860px) { main { grid-template-columns:1fr; } }
+input, select, textarea { background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font:inherit; font-size:14px; padding:8px 10px; width:100%; }
+textarea { min-height:70px; resize:vertical; }
+input:focus, select:focus, textarea:focus { outline:none; border-color:var(--accent); }
+button { font:inherit; font-size:13px; border-radius:8px; padding:8px 12px; cursor:pointer; background:var(--surface-2); color:var(--text); border:1px solid var(--border); }
+button.primary { background:var(--accent); color:#111; font-weight:600; border-color:var(--accent); }
+button.danger { color:var(--err); } button:disabled { opacity:.5; cursor:default; }
+.card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px; min-width:0; }
+.card h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin-bottom:10px; }
+.card h3 { font-size:14px; margin:14px 0 6px; }
+.row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px; }
+.row > * { flex:0 0 auto; width:auto; }
+.list { list-style:none; margin-top:10px; }
+.list li { padding:8px 10px; border-radius:8px; cursor:pointer; font-size:13px; border:1px solid transparent; }
+.list li:hover { background:var(--surface-2); } .list li.on { border-color:var(--accent); }
+.list .meta { color:var(--dim); font-size:11px; }
+.badge { font-size:10px; text-transform:uppercase; letter-spacing:.06em; padding:1px 6px; border-radius:6px; background:var(--surface-2); color:var(--dim); }
+.badge.approved, .badge.exported { color:#111; background:var(--ok); } .badge.rejected { color:#111; background:var(--err); } .badge.in_review { color:#111; background:var(--accent); }
+.muted { color:var(--dim); font-size:12px; }
+.hook { display:flex; gap:10px; align-items:flex-start; background:var(--surface-2); border-radius:8px; padding:8px 10px; margin:6px 0; font-size:13px; cursor:pointer; }
+.hook input { width:auto; margin-top:3px; } .hook .k { color:var(--accent); font-weight:600; }
+.slab { display:inline-block; font-size:11px; letter-spacing:.06em; border:1px solid var(--border); border-radius:4px; padding:1px 6px; margin-left:6px; color:var(--dim); }
+table { width:100%; border-collapse:collapse; font-size:13px; } th, td { text-align:left; padding:6px; border-bottom:1px solid var(--border); vertical-align:top; } th { color:var(--dim); font-weight:500; font-size:11px; text-transform:uppercase; }
+.report .pass { color:var(--ok); } .report .fail { color:var(--err); } .report { font-size:12px; } .report li { margin-left:16px; }
+pre { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:10px; font-size:11px; overflow:auto; max-height:360px; }
+.empty { color:var(--dim); padding:40px; text-align:center; }
+.err { color:var(--err); font-size:13px; }
+a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header><h1><em>WMV</em> Scripts</h1><nav id="wmv-nav"></nav></header>
+<main>
+  <aside class="card">
+    <h2>New from a brief</h2>
+    <textarea id="brief" placeholder="One idea, e.g. 'the group chat that never decides'"></textarea>
+    <div class="row"><select id="city"><option value="dubai">Dubai</option><option value="bangalore">Bangalore</option></select><button class="primary" id="write">Write</button></div>
+    <div id="briefStatus" class="muted"></div>
+    <h2 style="margin-top:18px">Scripts</h2>
+    <select id="filter"><option value="">All</option><option>in_review</option><option>drafted</option><option>approved</option><option>exported</option><option>rejected</option></select>
+    <ul class="list" id="list"></ul>
+  </aside>
+  <section class="card" id="detail"><div class="empty">Pick a script on the left.</div></section>
+</main>
+<script src="nav.js"></script>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+function el(tag, attrs, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') node.className = v; else if (k === 'text') node.textContent = v; else if (k.startsWith('on')) node[k] = v; else node.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) if (kid != null) node.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  return node;
+}
+async function api(path, opts = {}) {
+  const res = await fetch('api/' + path, { credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, ...opts });
+  if (res.status === 401) { location.href = 'login'; throw new Error('login'); }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(typeof data.detail === 'string' ? data.detail : res.statusText);
+  return data;
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let styles = [];
+let current = null;
+
+async function loadList() {
+  const rows = await api('scripts' + ($('filter').value ? '?status=' + $('filter').value : ''));
+  const ul = $('list'); ul.textContent = '';
+  for (const s of rows) {
+    ul.append(el('li', { class: current === s.id ? 'on' : '', onclick: () => { location.hash = s.id; } },
+      el('div', {}, `#${s.id} `, s.conceptTitle || '(writing…)'),
+      el('div', { class: 'meta' }, el('span', { class: 'badge ' + s.status, text: s.status }), ` ${s.origin}${s.style_id ? ' · ' + s.style_id : ''}${s.passed === false ? ' · flagged' : ''}`)));
+  }
+  if (!rows.length) ul.append(el('li', { class: 'muted', text: 'No scripts yet. Use Copy or write from a brief.' }));
+}
+
+function reportBox(report) {
+  const box = el('div', { class: 'report' });
+  if (!report || report.passed == null) return box;
+  box.append(el('div', { class: report.passed ? 'pass' : 'fail', text: report.passed ? `Guardrails passed (attempt ${report.attempt})` : `Guardrails flagged after ${report.attempt} attempts — fix or regenerate` }));
+  const sim = report.similarity || {};
+  box.append(el('div', { class: 'muted', text: `Similarity to source: ${Math.round((sim.containment || 0) * 100)}% containment, longest run ${sim.longestRun || 0} words` }));
+  const v = (report.wmv && report.wmv.violations) || [];
+  if (v.length) box.append(el('ul', {}, v.map((x) => el('li', { text: `${x.rule}: ${x.detail}${x.where ? ' (' + x.where + ')' : ''}` }))));
+  for (const c of (report.claims && report.claims.blocked) || []) box.append(el('div', { class: 'fail', text: `claim: ${c.phrase} (${c.category})` }));
+  if (report.impersonation && !report.impersonation.passed) box.append(el('div', { class: 'fail', text: 'names the source creator: ' + report.impersonation.hits.join(', ') }));
+  if ((report.history || []).length > 1) box.append(el('div', { class: 'muted', text: `Earlier attempts: ${report.history.slice(0, -1).map((h) => (h.wmv.violations || []).map((x) => x.rule).join('/') || 'similarity').join(' · ')}` }));
+  return box;
+}
+
+async function review(id, action) {
+  const pick = (document.querySelector('input[name=hook]:checked') || {}).value;
+  const body = { action, notes: $('notes').value || null, reason_tag: $('reason').value || '' };
+  if (pick) body.hook_pick = pick;
+  $('reviewStatus').textContent = action + '…';
+  try {
+    const r = await api(`scripts/${id}/review`, { method: 'POST', body: JSON.stringify(body) });
+    $('reviewStatus').textContent = action === 'regenerate' ? `Regenerating (job #${r.job_id})…` : `Marked ${r.status}.`;
+    let done = `Marked ${r.status}.`;
+    if (r.job_id) { const j = await waitJob(r.job_id); done = j.status === 'done' ? 'Regenerated: new version below.' : 'Regenerate failed: ' + j.error; }
+    await loadList(); await show(id);
+    if ($('reviewStatus')) $('reviewStatus').textContent = done;
+  } catch (e) { $('reviewStatus').textContent = e.message; }
+}
+
+async function waitJob(jobId) {
+  for (;;) { const j = await api('jobs/' + jobId); if (j.status === 'done' || j.status === 'failed') return j; await sleep(1500); }
+}
+
+async function exportJson(id) {
+  try {
+    const data = await api(`scripts/${id}/export`);
+    const text = JSON.stringify({ [data.key]: data.entry }, null, 2);
+    $('exportBox').textContent = '';
+    const blob = new Blob([text], { type: 'application/json' });
+    $('exportBox').append(el('div', { class: 'row' }, el('a', { href: URL.createObjectURL(blob), download: data.key + '.json', text: 'Download ' + data.key + '.json' }),
+      el('span', { class: 'muted', text: 'or run scripts/pull-approved.mjs in wmv-hyperframes' })), el('pre', { text }));
+  } catch (e) { $('exportBox').textContent = e.message; }
+}
+
+async function show(id) {
+  current = Number(id);
+  const d0 = $('detail'); d0.textContent = '';
+  let s;
+  try { s = await api('scripts/' + id); } catch (e) { d0.append(el('div', { class: 'err', text: e.message })); return; }
+  const d = s.draft || {};
+  if (!d.lines) {
+    const job = s.latest_job || {};
+    d0.append(el('div', { class: 'empty', text: job.status === 'failed' ? 'Writing failed: ' + (job.error || '') : `Writing… (${job.stage || 'queued'})` }));
+    if (job.status !== 'failed') { setTimeout(() => { if (current === Number(id)) show(id); }, 2000); }
+    return;
+  }
+  const style = styles.find((x) => x.id === d.style_id) || {};
+  d0.append(el('div', { class: 'row', style: 'margin-top:0' }, el('h2', { style: 'margin:0', text: `#${s.id} · ${s.origin}` }), el('span', { class: 'badge ' + s.status, text: s.status }),
+    s.reference_id ? el('a', { href: 'copy?ref=' + s.reference_id, class: 'muted', text: 'reference #' + s.reference_id }) : null));
+  d0.append(el('h3', { style: 'font-size:18px', text: d.conceptTitle }), el('div', { class: 'muted', text: `${d.word_count} spoken words · ~${d.runtime_s}s · ${(d.city || 'dubai')} · tokens: ${(d.tokens_used || []).join(', ') || 'none'}` }));
+
+  d0.append(el('h3', { text: 'Hooks (pick one)' }));
+  for (const k of ['a', 'b', 'c']) {
+    const h = (d.hooks || {})[k]; if (!h) continue;
+    const id_ = 'hook-' + k;
+    d0.append(el('label', { class: 'hook', for: id_ }, el('input', { type: 'radio', name: 'hook', id: id_, value: k, checked: (s.hook_pick || 'a') === k ? 'checked' : null }),
+      el('div', {}, el('span', { class: 'k', text: k.toUpperCase() + ' · ' + h.type + ' ' }), h.say, el('span', { class: 'slab', text: h.on_screen }), el('div', { class: 'muted', text: h.visual }))));
+  }
+  d0.append(el('h3', { text: 'Lines' }), el('table', {}, el('tr', {}, el('th', { text: '#' }), el('th', { text: 'Say' }), el('th', { text: 'On screen' }), el('th', { text: 'Visual' }), el('th', { text: 'Scene' })),
+    (d.lines || []).map((l, i) => { const sc = (d.scene_plan || [])[i] || {}; return el('tr', {}, el('td', { text: i + 1 }), el('td', { text: l.say }), el('td', { text: l.on_screen }), el('td', { class: 'muted', text: l.visual }), el('td', { class: 'muted', text: [sc.style_component, sc.reuse_example].filter(Boolean).join(' · ') })); })));
+  d0.append(el('h3', { text: 'Style' }), el('div', {}, el('b', { text: style.name || d.style_id || '?' }), ` (${d._style_source || '?'}) `, el('span', { class: 'muted', text: d._style_reason || '' })));
+  if (style.recipe) d0.append(el('div', { class: 'muted', text: style.recipe }));
+  d0.append(el('h3', { text: 'Caption' }), el('pre', { text: (d.caption || '') + '\n\n' + (d.hashtags || []).map((h) => '#' + h).join(' ') }));
+  d0.append(el('h3', { text: 'End card' }), el('div', { text: `${(d.end_card || {}).payoff || ''} → ${(d.end_card || {}).line || ''} → ${(d.end_card || {}).url || ''}` }));
+  if (d.faceless_alternative) d0.append(el('div', { class: 'muted', text: 'No-voice cut: ' + d.faceless_alternative }));
+  d0.append(el('h3', { text: 'Guardrails' }), reportBox(s.guardrail_report));
+  d0.append(el('h3', { text: 'Review' }), el('textarea', { id: 'notes', placeholder: 'Notes (fed back into a regenerate)' }),
+    el('div', { class: 'row' }, el('input', { id: 'reason', placeholder: 'reason tag (e.g. too-stat-led)', style: 'width:220px' }),
+      el('button', { class: 'primary', text: 'Approve', onclick: () => review(s.id, 'approve') }),
+      el('button', { text: 'Regenerate', onclick: () => review(s.id, 'regenerate') }),
+      el('button', { class: 'danger', text: 'Reject', onclick: () => review(s.id, 'reject') }),
+      el('button', { text: 'Export JSON', disabled: !['approved', 'exported'].includes(s.status), onclick: () => exportJson(s.id) })),
+    el('div', { id: 'reviewStatus', class: 'muted' }), el('div', { id: 'exportBox' }));
+  if (s.review_notes) d0.append(el('div', { class: 'muted', text: 'Last notes: ' + s.review_notes }));
+  document.querySelectorAll('.list li').forEach((li) => li.classList.toggle('on', li.textContent.startsWith('#' + s.id + ' ')));
+}
+
+$('write').onclick = async () => {
+  const brief = $('brief').value.trim(); if (!brief) return;
+  $('write').disabled = true; $('briefStatus').textContent = 'Queued…';
+  try {
+    const q = await api('scripts/generate', { method: 'POST', body: JSON.stringify({ brief, city: $('city').value }) });
+    location.hash = q.script_id; await loadList();
+    const j = await waitJob(q.job_id); $('briefStatus').textContent = j.status === 'done' ? '' : j.error;
+    await loadList(); await show(q.script_id);
+  } catch (e) { $('briefStatus').textContent = e.message; } finally { $('write').disabled = false; }
+};
+$('filter').onchange = loadList;
+window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (id) { show(id); loadList(); } });
+(async () => {
+  try { styles = await api('styles'); } catch (e) { styles = []; }
+  await loadList();
+  const id = location.hash.slice(1); if (id) show(id);
+})();
+</script>
+</body>
+</html>

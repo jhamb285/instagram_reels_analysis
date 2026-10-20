@@ -13,9 +13,26 @@ def is_tweet_url(url: str) -> bool:
     return bool(re.search(r"(twitter\.com|x\.com)/\w+/status/\d+", url))
 
 
+def is_tiktok_url(url: str) -> bool:
+    return bool(re.search(r"(^|[/.])tiktok\.com/", url))
+
+
+def extract_tiktok_id(url: str) -> str:
+    """`tt_<video id>` for /@user/video/<id> (and /photo/<id>); short vm./vt. links use their code."""
+    match = re.search(r"/(?:video|photo)/(\d+)", url)
+    if match:
+        return f"tt_{match.group(1)}"
+    short = re.search(r"(?:vm|vt)\.tiktok\.com/([A-Za-z0-9]+)", url)
+    if short:
+        return f"tt_{short.group(1)}"
+    raise ValueError(f"Cannot extract TikTok video ID from URL: {url}")
+
+
 def extract_shortcode(url: str) -> str:
     if is_tweet_url(url):
         return extract_tweet_id(url)
+    if is_tiktok_url(url):
+        return extract_tiktok_id(url)
     match = re.search(r"/(?:reel|p)/([A-Za-z0-9_-]+)", url)
     if not match:
         raise ValueError(f"Cannot extract shortcode from URL: {url}")
@@ -46,6 +63,8 @@ def normalize_url(url: str) -> str:
         user_match = re.search(r"(?:twitter\.com|x\.com)/(\w+)/status/", url)
         username = user_match.group(1) if user_match else "unknown"
         return f"https://x.com/{username}/status/{tid}"
+    if is_tiktok_url(url):
+        return url.split("?")[0].rstrip("/")
     shortcode = extract_shortcode(url)
     post_type = detect_post_type(url)
     prefix = "reel" if post_type == "reel" else "p"

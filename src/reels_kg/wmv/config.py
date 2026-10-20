@@ -45,7 +45,7 @@ LOGIN_RATE_WINDOW_SECONDS = 60
 
 # ── LLM ──
 WMV_GEMINI_MODEL = os.environ.get("WMV_GEMINI_MODEL", "gemini-2.5-flash")
-WMV_DAILY_USD_CAP = _float("WMV_DAILY_USD_CAP", 2.0)
+WMV_DAILY_USD_CAP = _float("WMV_DAILY_USD_CAP", 3.0)
 # Rough Gemini Flash text pricing used only for the soft daily cap (USD per 1M tokens).
 GEMINI_USD_PER_M_INPUT = _float("WMV_GEMINI_USD_PER_M_INPUT", 0.30)
 GEMINI_USD_PER_M_OUTPUT = _float("WMV_GEMINI_USD_PER_M_OUTPUT", 2.50)
@@ -63,3 +63,40 @@ REELS_SOURCE_DB = _path("WMV_REELS_SOURCE_DB", "~/.kronus/brain.sqlite")
 
 STYLES_YAML = Path(__file__).parent / "styles.yaml"
 STATIC_DIR = Path(__file__).parent / "static"
+
+# ── P2/P3: reference pipeline, writer, worker ──
+# Gemini key: GEMINI_API_KEY wins, else the reels-kg GOOGLE_AI_STUDIO_KEY.
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_AI_STUDIO_KEY", "")
+WMV_GEMINI_FALLBACK_MODEL = os.environ.get("WMV_GEMINI_FALLBACK_MODEL", "gemini-2.0-flash")
+# Rough video token rate for cost logging when the API returns no usage metadata.
+GEMINI_VIDEO_TOKENS_PER_SECOND = 300
+
+WMV_MEDIA_DIR = _path("WMV_MEDIA_DIR", "./wmv-media")
+WMV_MEDIA_MAX_BYTES = int(os.environ.get("WMV_MEDIA_MAX_BYTES", str(512 * 1024 * 1024)))
+WMV_INLINE_MAX_BYTES = int(os.environ.get("WMV_INLINE_MAX_BYTES", str(20 * 1024 * 1024)))
+REEL_HARD_MAX_SECONDS = 600  # Kashify: analyse in full up to 10 min, clip beyond
+REEL_MAX_SECONDS = 90  # Kashify: longer than this gets a `long_reel` note
+
+# Apify (ported from Kashify docs/VIRAL_ENGINE.md defaults)
+APIFY_TOKEN = os.environ.get("APIFY_TOKEN", "")
+APIFY_BASE_URL = os.environ.get("APIFY_BASE_URL", "https://api.apify.com/v2")
+APIFY_INSTAGRAM_POSTS_ACTOR = os.environ.get("APIFY_INSTAGRAM_POSTS_ACTOR", "apify/instagram-scraper")
+APIFY_INSTAGRAM_PROFILE_ACTOR = os.environ.get("APIFY_INSTAGRAM_PROFILE_ACTOR", "apify/instagram-profile-scraper")
+APIFY_POSTS_UNIT_COST_USD = _float("APIFY_POSTS_UNIT_COST_USD", 0.0027)
+APIFY_PROFILE_UNIT_COST_USD = _float("APIFY_PROFILE_UNIT_COST_USD", 0.0026)
+APIFY_RUN_TIMEOUT_SECONDS = int(os.environ.get("APIFY_RUN_TIMEOUT_SECONDS", "200"))
+WMV_PROFILE_PULL_ITEMS = int(os.environ.get("WMV_PROFILE_PULL_ITEMS", "30"))
+WMV_PROFILE_TOP_N = int(os.environ.get("WMV_PROFILE_TOP_N", "10"))
+WMV_VIRAL_RATIO = _float("WMV_VIRAL_RATIO", 2.0)  # views / median views at or above this → viral_flag
+
+# Guardrails (Kashify lib/viral/config.ts)
+VIRAL_SIMILARITY_MAX_CONTAINMENT = _float("VIRAL_SIMILARITY_MAX_CONTAINMENT", 0.35)
+VIRAL_SIMILARITY_MAX_LONGEST_RUN = 8
+WMV_GUARDRAIL_RETRIES = 2  # attempts = 1 + retries
+
+# Worker / mocks
+WMV_WORKER = _bool("WMV_WORKER", False)
+WMV_MOCK_PROVIDERS = _bool("WMV_MOCK_PROVIDERS", False)
+WMV_WORDS_PER_SECOND = 2.6
+BRAND_MD = Path(__file__).parent / "brand.md"
+FIXTURES_DIR = Path(__file__).parent / "fixtures"

@@ -1,0 +1,24 @@
+{
+  "conceptTitle": "The plans you never see",
+  "hooks": {
+    "a": {"say": "Guess how many {{city}} venues post tonight's plan on Instagram.", "on_screen": "GUESS.", "visual": "Story rings fill the frame, a counter ticks under them"},
+    "b": {"say": "Your thumb scrolled past tonight's plan. Again.", "on_screen": "AGAIN?", "visual": "Scroll odometer spins, a story ring slides off screen"},
+    "c": {"say": "A rooftop just posted a secret set. You don't follow them.", "on_screen": "POSTED. MISSED.", "visual": "One story ring lights up, then locks with a padlock"}
+  },
+  "lines": [
+    {"say": "Quick question. Where do tonight's plans actually live?", "on_screen": "WHERE?", "visual": "Black field, one serif question"},
+    {"say": "In {{city_venues_scanned}} venues' Instagram stories. Gone by morning.", "on_screen": "STORIES.", "visual": "Rings multiply into a wall, then fade like they expire"},
+    {"say": "You follow twelve of them. Maybe. Half are brunch.", "on_screen": "TWELVE.", "visual": "Twelve rings stay lit, six turn into brunch plates"},
+    {"say": "The rest hide on ticket platforms and social sites you never open.", "on_screen": "THE REST.", "visual": "Unbranded ticket cards and feeds stack up and blur"},
+    {"say": "Where's My Vibe reads all of it, every day, and puts it on one map.", "on_screen": "ONE MAP.", "visual": "Everything snaps onto the city map, sorted by vibe"},
+    {"say": "You just pick. Tonight is allowed.", "on_screen": "wheresmyvibe.com", "visual": "End card: payoff, Tonight is allowed., wheresmyvibe.com"}
+  ],
+  "caption": "Tonight's plans are already posted.\nYou just never see them.\n\nOne map, sorted by vibe: wheresmyvibe.com",
+  "hashtags": ["dubainightlife", "thingstodo", "tonight", "wheresmyvibe"],
+  "tokens_used": ["city", "city_venues_scanned"],
+  "runtime_s": 32,
+  "word_count": 62,
+  "end_card": {"payoff": "You just pick.", "line": "Tonight is allowed.", "url": "wheresmyvibe.com"},
+  "faceless_alternative": "Cut it as type only: each line becomes a slab on the beat, captions carry the copy, no voiceover.",
+  "notes": ["Venue count comes from {{city_venues_scanned}} at build time."]
+}
