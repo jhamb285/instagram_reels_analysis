@@ -65,6 +65,8 @@ def valid_bearer(header: str | None) -> bool:
 
 
 def is_authenticated(request: Request) -> bool:
+    if config.WMV_AUTH_DISABLED:  # open access, explicitly switched on per deployment
+        return True
     return valid_bearer(request.headers.get("authorization")) or valid_session(
         request.cookies.get(SESSION_COOKIE)
     )

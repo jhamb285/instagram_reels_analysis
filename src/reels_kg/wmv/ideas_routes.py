@@ -18,7 +18,7 @@ router = APIRouter(tags=["wmv-ideas"])
 
 
 def _page(request: Request, name: str) -> Response:
-    if not auth.valid_session(request.cookies.get(auth.SESSION_COOKIE)):
+    if not auth.is_authenticated(request):
         return RedirectResponse("/wmv/login", status_code=303)
     return _secure(HTMLResponse((config.STATIC_DIR / name).read_text()))
 

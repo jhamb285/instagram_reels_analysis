@@ -32,6 +32,8 @@ def _bool(env: str, default: bool) -> bool:
 
 
 # ── Storage ──
+# Open access: skip login and bearer checks entirely (off unless set).
+WMV_AUTH_DISABLED = _bool("WMV_AUTH_DISABLED", False)
 WMV_DB_PATH = _path("WMV_DB_PATH", "./wmv-content.sqlite")
 
 # ── Auth ──

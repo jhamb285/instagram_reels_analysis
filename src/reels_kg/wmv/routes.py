@@ -69,7 +69,7 @@ def wmv_root_redirect() -> RedirectResponse:
 
 @router.get("/", response_class=HTMLResponse)
 def mindmap_page(request: Request) -> Response:
-    if not auth.valid_session(request.cookies.get(auth.SESSION_COOKIE)):
+    if not auth.is_authenticated(request):
         return RedirectResponse("/wmv/login", status_code=303)
     return _secure(HTMLResponse((config.STATIC_DIR / "mindmap.html").read_text()))
 
