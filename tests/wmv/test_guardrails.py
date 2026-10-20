@@ -252,3 +252,13 @@ def test_guardrail_feedback_for_similarity_impersonation_and_claims():
     outcome = g.run_script_guardrails(data, [SOURCE], "pastaqueen", None, allowed_tokens=TOKENS)
     assert "Too close to the source" in outcome.feedback and "source creator" in outcome.feedback
     assert "disallowed claims" in outcome.feedback
+
+
+def test_feature_claims_are_flagged():
+    from reels_kg.wmv.guardrails import WORD_RULES
+
+    pattern = dict((rule, rx) for rule, rx, _ in WORD_RULES)["feature_claim"]
+    for text in ("Free, ticketed, community.", "see the real-time crowd vibe", "Book your table now", "buy tickets here"):
+        assert pattern.search(text), text
+    for text in ("Your maps app shows places.", "every venue's stories", "ticket platforms"):
+        assert not pattern.search(text), text

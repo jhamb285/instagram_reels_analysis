@@ -191,6 +191,10 @@ WORD_RULES = (
     ("ai", re.compile(r"\bA\.?I\b", re.I), 'Never say "AI" (the engine, not the car).'),
     ("download", re.compile(r"\bdownload\w*", re.I), 'Never say "download": WMV is a free website, no app.'),
     ("exhibit", re.compile(r"\bexhibit\w*", re.I), 'Never use the word "exhibit".'),
+    # Features WMV doesn't have: community/chat isn't live, there is no crowd data, and it doesn't sell or book.
+    ("feature_claim", re.compile(r"\bcommunit(?:y|ies)\b|\b(?:real[- ]time|live)\s+crowd|\bcrowd\s+(?:vibe|level|meter|size|data)"
+                                 r"|\bbook\s+(?:a\s+|your\s+)?(?:table|tickets?)\b|\bbuy\s+(?:your\s+)?tickets?\b", re.I),
+     "Don't claim features WMV doesn't have."),
 )
 MIN_LINES, MAX_LINES, MAX_WORDS = 5, 7, 100
 
@@ -277,6 +281,8 @@ _FEEDBACK = {
     "ai": 'Remove the word "AI" everywhere (say what WMV does instead).',
     "download": 'Remove "download": WMV is a free website, there is nothing to install.',
     "exhibit": 'Never use the word "exhibit".',
+    "feature_claim": "Remove claims about features WMV doesn't have (no community or chat, no crowd data, no booking or ticket sales). "
+                     "WMV reads venues' Instagram stories and posts plus ticket platforms and social sites, and puts tonight on one map sorted by vibe: {items}.",
     "brand_name": 'Only Instagram may be named. Replace these with "ticket platforms", "social sites" or "your maps app": {items}.',
     "typed_number": "No typed numbers of two or more digits. Use a {{{{token}}}} for real counts or write small joke numbers as words: {items}.",
     "emoji": "No emojis.",

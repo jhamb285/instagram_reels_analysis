@@ -47,6 +47,7 @@ BRAND_NAMES: dict[str, bool] = {
 VOX_RULES = """- One idea per script. 5–7 short lines, about 35–40 s, under 100 spoken words.
 - Simple, friendly, explainer-style and funny. Roast the behaviour, never the person.
 - Never use the word "exhibit".
+- Never claim features WMV doesn't have: no community or chat features, no crowd or "real-time vibe" data, no booking, no ticket sales. WMV finds what's on and links out.
 - Copy may say WMV scans venues' Instagram stories and posts plus ticket platforms and social sites, every day. Only Instagram is named; the rest stay unbranded ("ticket platforms", "social sites", "your maps app").
 - No "AI", no "download", no emojis, no app-store language (it is a free website).
 - Every number the viewer reads as a fact is a {{token}} filled from live data at build time; narrative numbers are words used as jokes ("You follow twelve. Maybe.").
