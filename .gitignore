@@ -12,3 +12,6 @@ build/
 *.sqlite-journal
 *.sqlite-wal
 *.sqlite-shm
+.venv/
+.coverage
+htmlcov/

@@ -345,3 +345,75 @@ def retry_failed() -> None:
 
 if __name__ == "__main__":
     app()
+
+
+# ── WMV content system ──
+
+wmv_app = typer.Typer(name="wmv", help="WMV content system: mind map ingest and extraction")
+app.add_typer(wmv_app, name="wmv")
+
+
+@wmv_app.command("ingest")
+def wmv_ingest(
+    db_path: Optional[Path] = typer.Option(None, "--db", help="WMV DB path (default: WMV_DB_PATH)"),
+    skip_reels: bool = typer.Option(False, "--skip-reels", help="Don't import reels from the brain DB"),
+    show_warnings: bool = typer.Option(False, "--warnings", help="Print every parser warning"),
+) -> None:
+    """Deterministic ingest of the marketing + video sources (safe to re-run; upserts only)."""
+    from .wmv.db import WMVDB
+    from .wmv.ingest_md import ingest_all
+    from .wmv.ingest_reels import import_reels
+
+    db = WMVDB(db_path)
+    report = ingest_all(db)
+    reels = {"skipped": "--skip-reels"} if skip_reels else import_reels(db)
+    stats = db.stats()
+    db.close()
+
+    table = Table(title=f"WMV mind map — {db.db_path}")
+    table.add_column("Node type")
+    table.add_column("Count", justify="right")
+    for node_type, count in stats["nodes_by_type"].items():
+        table.add_row(node_type, str(count))
+    console.print(table)
+    edges = Table(title="Edges")
+    edges.add_column("Edge type")
+    edges.add_column("Count", justify="right")
+    for edge_type, count in stats["edges_by_type"].items():
+        edges.add_row(edge_type, str(count))
+    console.print(edges)
+    console.print(f"Statuses: {stats['nodes_by_status']}")
+    console.print(f"Reels import: {reels}")
+    console.print(f"Kill-gated hooks: {report['kill_gated_hooks']} · feedback rows: {stats['feedback']}")
+    console.print(f"[yellow]{len(report['warnings'])} parser warnings[/yellow]")
+    if show_warnings:
+        for warning in report["warnings"]:
+            console.print(f"  - {warning}")
+
+
+@wmv_app.command("extract")
+def wmv_extract(
+    db_path: Optional[Path] = typer.Option(None, "--db", help="WMV DB path (default: WMV_DB_PATH)"),
+    paths: Optional[list[Path]] = typer.Argument(None, help="Markdown files (default: founder/research/tone prose)"),
+    dry_run: bool = typer.Option(False, "--dry-run", help="List the files and estimated cost; no API calls"),
+) -> None:
+    """Gemini prose extraction (costs money; respects WMV_DAILY_USD_CAP). Low-confidence edges → review queue."""
+    from .wmv import config as wmv_config
+    from .wmv.db import WMVDB
+    from .wmv.extract import default_prose_sources, estimate_cost_usd, extract_document, make_client
+
+    files = list(paths) if paths else default_prose_sources()
+    est = sum(estimate_cost_usd(p.stat().st_size + 4000, 8192 * 4) for p in files)
+    console.print(f"{len(files)} files · worst-case estimate ${est:.3f} · cap ${wmv_config.WMV_DAILY_USD_CAP:.2f}")
+    if dry_run:
+        for p in files:
+            console.print(f"  - {p}")
+        return
+    db = WMVDB(db_path)
+    db.migrate()
+    client = make_client()
+    for p in files:
+        stats = extract_document(db, client, p, f"marketing:{p.name}")
+        console.print(f"{p.name}: +{stats.nodes_created} nodes, {stats.nodes_merged} merged, "
+                      f"+{stats.edges_added} edges, {stats.edges_queued} queued, ${stats.cost_usd:.4f}")
+    db.close()

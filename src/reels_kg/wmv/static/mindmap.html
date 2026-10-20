@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>WMV Galaxy</title>
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --surface-2: #181824;
+  --border: #1e1e2e;
+  --text: #e0e0e8;
+  --text-dim: #8888a0;
+  --accent: #f4c430;
+  --killed: #555566;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); overflow: hidden; }
+button { font: inherit; color: inherit; }
+
+.app { display: grid; grid-template-rows: auto auto 1fr; height: 100vh; height: 100dvh; }
+header {
+  display: flex; align-items: center; gap: 12px; padding: 10px 16px;
+  background: var(--surface); border-bottom: 1px solid var(--border); flex-wrap: wrap;
+}
+header h1 { font-size: 15px; font-weight: 600; white-space: nowrap; }
+header h1 em { color: var(--accent); font-style: normal; }
+.search {
+  flex: 1 1 200px; min-width: 0; padding: 7px 12px; background: var(--bg); border: 1px solid var(--border);
+  border-radius: 8px; color: var(--text); font-size: 14px; outline: none;
+}
+.search:focus { border-color: var(--accent); }
+.stats { font-size: 12px; color: var(--text-dim); white-space: nowrap; }
+.stats b { color: var(--accent); font-weight: 600; }
+.toggle {
+  display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-dim); cursor: pointer;
+  padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); user-select: none;
+}
+.toggle.on { color: var(--text); border-color: var(--killed); background: #22222c; }
+.logout { background: none; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 12px; color: var(--text-dim); cursor: pointer; }
+
+.chips { display: flex; gap: 6px; padding: 8px 16px; overflow-x: auto; background: var(--surface); border-bottom: 1px solid var(--border); scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 14px;
+  font-size: 12px; border: 1px solid var(--border); background: var(--bg); cursor: pointer; user-select: none;
+}
+.chip .dot { width: 8px; height: 8px; border-radius: 50%; }
+.chip .n { color: var(--text-dim); }
+.chip.off { opacity: 0.35; }
+
+.stage { position: relative; overflow: hidden; }
+svg { width: 100%; height: 100%; display: block; touch-action: none; }
+.link { stroke: #2a2a3c; stroke-opacity: 0.7; }
+.link.kills { stroke: #f87171; stroke-dasharray: 3 3; }
+.link.picked { stroke: var(--accent); }
+.link.rejected { stroke: #f87171; }
+.link.hl { stroke: var(--accent); stroke-opacity: 1; }
+.node circle { stroke: var(--bg); stroke-width: 1.2px; cursor: pointer; }
+.node.graveyard circle { fill-opacity: 0.35; stroke: var(--killed); stroke-dasharray: 2 2; }
+.node.dim { opacity: 0.12; }
+.node.match circle { stroke: var(--accent); stroke-width: 3px; }
+.node.sel circle { stroke: #fff; stroke-width: 3px; }
+.node text { font-size: 10px; fill: var(--text); pointer-events: none; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+.empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text-dim); font-size: 14px; text-align: center; padding: 16px; }
+
+.panel {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 380px; max-width: 100%;
+  background: var(--surface); border-left: 1px solid var(--border); overflow-y: auto;
+  transform: translateX(100%); transition: transform 0.2s ease; padding: 16px 16px 32px;
+}
+.panel.open { transform: translateX(0); }
+.panel .close { position: sticky; top: 0; float: right; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; width: 32px; height: 32px; cursor: pointer; font-size: 16px; }
+.badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin-right: 6px; color: #111; font-weight: 600; }
+.status { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; border: 1px solid var(--border); color: var(--text-dim); }
+.status.killed, .status.rejected { color: #f87171; border-color: #5b2a2a; }
+.status.saved, .status.produced { color: var(--accent); border-color: #5a4a14; }
+.panel h2 { font-size: 17px; line-height: 1.35; margin: 10px 0 8px; }
+.panel h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); margin: 18px 0 6px; }
+.panel .body { font-size: 13px; line-height: 1.55; white-space: pre-wrap; color: #cfcfdb; }
+.prov { font-size: 11px; font-family: ui-monospace, Menlo, monospace; color: var(--text-dim); word-break: break-all; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
+.meta { font-size: 12px; color: var(--text-dim); }
+.meta div { margin: 3px 0; }
+.meta b { color: var(--text); font-weight: 500; }
+.nb { display: flex; align-items: flex-start; gap: 8px; padding: 6px 8px; margin: 3px 0; border-radius: 6px; cursor: pointer; font-size: 13px; border: 1px solid transparent; }
+.nb:hover { border-color: var(--border); background: var(--surface-2); }
+.nb .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex: 0 0 auto; }
+.nb .via { font-size: 11px; color: var(--text-dim); }
+.nb.graveyard { opacity: 0.55; text-decoration: line-through; }
+
+@media (max-width: 720px) {
+  header { padding: 8px 12px; gap: 8px; }
+  .stats { display: none; }
+  .chips { padding: 6px 12px; }
+  .panel { top: auto; left: 0; width: 100%; height: 62%; border-left: 0; border-top: 1px solid var(--border); border-radius: 14px 14px 0 0; transform: translateY(100%); }
+  .panel.open { transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>WMV <em>Galaxy</em></h1>
+    <input id="search" class="search" type="search" placeholder="Search nodes…" autocomplete="off">
+    <div class="toggle" id="graveyard" role="switch" aria-checked="false" tabindex="0">&#9760; Graveyard</div>
+    <div class="stats" id="stats"></div>
+    <form method="post" action="logout"><button class="logout" type="submit">Log out</button></form>
+  </header>
+  <div class="chips" id="chips"></div>
+  <div class="stage" id="stage">
+    <svg id="svg"></svg>
+    <div class="empty" id="empty" hidden></div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+const TYPE_COLORS = {
+  pillar: '#a78bfa', angle: '#f4c430', persona: '#60a5fa', emotion: '#f472b6', enemy: '#f87171',
+  hook: '#4ade80', format: '#22d3ee', story_thread: '#fb923c', creator_ref: '#c084fc', reel: '#94a3b8',
+  structure: '#2dd4bf', script: '#facc15', style: '#e879f9', live_hook: '#86efac', idea: '#fda4af',
+};
+const GRAVEYARD = new Set(['killed', 'rejected']);
+const state = { includeKilled: false, hidden: new Set(['reel', 'structure']), graph: null, selected: null, query: '' };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const color = t => TYPE_COLORS[t] || '#888';
+
+async function api(path) {
+  const res = await fetch(path, { credentials: 'same-origin' });
+  if (res.status === 401) { location.href = 'login'; throw new Error('unauthorised'); }
+  if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
+  return res.json();
+}
+
+try { const saved = JSON.parse(localStorage.getItem('wmv-galaxy-hidden') || 'null'); if (Array.isArray(saved)) state.hidden = new Set(saved); } catch (e) { /* storage unavailable */ }
+
+const svg = d3.select('#svg');
+const zoomLayer = svg.append('g');
+const linkLayer = zoomLayer.append('g');
+const nodeLayer = zoomLayer.append('g');
+let simulation = null, nodeSel = null, linkSel = null, currentZoom = 1;
+const zoom = d3.zoom().scaleExtent([0.1, 6]).on('zoom', e => { zoomLayer.attr('transform', e.transform); currentZoom = e.transform.k; updateLabels(); });
+svg.call(zoom).on('dblclick.zoom', null);
+svg.on('click', e => { if (e.target === svg.node()) closePanel(); });
+
+async function load() {
+  state.graph = await api(`api/graph?include_killed=${state.includeKilled}`);
+  const stats = await api('api/stats');
+  document.getElementById('stats').innerHTML = `<b>${stats.nodes}</b> nodes · <b>${stats.edges}</b> edges · <b>${stats.review_queue_pending}</b> to review`;
+  renderChips();
+  render();
+}
+
+function renderChips() {
+  const counts = d3.rollup(state.graph.nodes, v => v.length, d => d.type);
+  const types = Object.keys(TYPE_COLORS).filter(t => counts.has(t));
+  const chips = document.getElementById('chips');
+  chips.innerHTML = types.map(t => `<div class="chip ${state.hidden.has(t) ? 'off' : ''}" data-type="${t}" role="button" tabindex="0">
+    <span class="dot" style="background:${color(t)}"></span>${t.replace('_', ' ')} <span class="n">${counts.get(t)}</span></div>`).join('');
+  chips.querySelectorAll('.chip').forEach(chip => chip.addEventListener('click', () => {
+    const t = chip.dataset.type;
+    state.hidden.has(t) ? state.hidden.delete(t) : state.hidden.add(t);
+    try { localStorage.setItem('wmv-galaxy-hidden', JSON.stringify([...state.hidden])); } catch (e) { /* ignore */ }
+    renderChips(); render();
+  }));
+}
+
+function render() {
+  const nodes = state.graph.nodes.filter(n => !state.hidden.has(n.type)).map(n => ({ ...n }));
+  const ids = new Set(nodes.map(n => n.id));
+  const links = state.graph.links.filter(l => ids.has(l.source) && ids.has(l.target)).map(l => ({ ...l }));
+  const empty = document.getElementById('empty');
+  empty.hidden = nodes.length > 0;
+  empty.textContent = state.graph.nodes.length ? 'Every type is filtered out. Tap a chip to show it.' : 'The graph is empty. Run `reels-kg wmv ingest` first.';
+
+  const { width, height } = document.getElementById('stage').getBoundingClientRect();
+  if (simulation) simulation.stop();
+  simulation = d3.forceSimulation(nodes)
+    .force('link', d3.forceLink(links).id(d => d.id).distance(l => l.type === 'exemplifies' ? 40 : 70).strength(0.4))
+    .force('charge', d3.forceManyBody().strength(-90).distanceMax(400))
+    .force('center', d3.forceCenter(width / 2, height / 2))
+    .force('collide', d3.forceCollide().radius(d => radius(d) + 2))
+    .force('x', d3.forceX(width / 2).strength(0.03))
+    .force('y', d3.forceY(height / 2).strength(0.03));
+
+  linkSel = linkLayer.selectAll('line').data(links, d => `${d.source.id ?? d.source}-${d.target.id ?? d.target}-${d.type}`)
+    .join('line').attr('class', d => `link ${d.type}`).attr('stroke-width', d => 0.6 + d.weight);
+  nodeSel = nodeLayer.selectAll('g.node').data(nodes, d => d.id).join(enter => {
+    const g = enter.append('g').attr('class', 'node');
+    g.append('circle');
+    g.append('text').attr('dy', -10).attr('text-anchor', 'middle');
+    return g;
+  });
+  nodeSel.classed('graveyard', d => GRAVEYARD.has(d.status))
+    .on('click', (e, d) => { e.stopPropagation(); select(d.id); })
+    .call(d3.drag()
+      .on('start', (e, d) => { if (!e.active) simulation.alphaTarget(0.2).restart(); d.fx = d.x; d.fy = d.y; })
+      .on('drag', (e, d) => { d.fx = e.x; d.fy = e.y; })
+      .on('end', (e, d) => { if (!e.active) simulation.alphaTarget(0); d.fx = null; d.fy = null; }));
+  nodeSel.select('circle').attr('r', radius).attr('fill', d => color(d.type));
+  nodeSel.select('text').text(d => d.title.length > 42 ? d.title.slice(0, 40) + '…' : d.title);
+  nodeSel.select('title').remove();
+  nodeSel.append('title').text(d => `${d.type}: ${d.title}${GRAVEYARD.has(d.status) ? ` (${d.status})` : ''}`);
+
+  simulation.on('tick', () => {
+    linkSel.attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+    nodeSel.attr('transform', d => `translate(${d.x},${d.y})`);
+  });
+  applySearch();
+  updateLabels();
+}
+
+function radius(d) { return 4 + Math.min(14, Math.sqrt(d.degree || 0) * 2.2); }
+
+function updateLabels() {
+  if (!nodeSel) return;
+  const q = state.query;
+  nodeSel.select('text').style('display', d =>
+    (d.degree >= 8 || currentZoom > 1.6 || d.id === state.selected || (q && d.title.toLowerCase().includes(q)) || ['pillar', 'angle'].includes(d.type) && currentZoom > 0.8) ? null : 'none');
+}
+
+function applySearch() {
+  const q = state.query;
+  nodeSel.classed('match', d => !!q && d.title.toLowerCase().includes(q))
+    .classed('dim', d => !!q && !d.title.toLowerCase().includes(q));
+  updateLabels();
+}
+
+document.getElementById('search').addEventListener('input', e => { state.query = e.target.value.trim().toLowerCase(); applySearch(); });
+document.getElementById('search').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !state.query) return;
+  const hit = nodeSel.data().find(d => d.title.toLowerCase().includes(state.query));
+  if (hit) { select(hit.id); focusOn(hit); }
+});
+
+const graveyardBtn = document.getElementById('graveyard');
+function toggleGraveyard() {
+  state.includeKilled = !state.includeKilled;
+  graveyardBtn.classList.toggle('on', state.includeKilled);
+  graveyardBtn.setAttribute('aria-checked', String(state.includeKilled));
+  load().catch(showError);
+}
+graveyardBtn.addEventListener('click', toggleGraveyard);
+graveyardBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleGraveyard(); } });
+
+function focusOn(d) {
+  const { width, height } = document.getElementById('stage').getBoundingClientRect();
+  const k = Math.max(currentZoom, 1.4);
+  svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity.translate(width / 2 - d.x * k, height / 2 - d.y * k).scale(k));
+}
+
+async function select(id) {
+  state.selected = id;
+  const data = await api(`api/nodes/${id}`);
+  const near = new Set(data.neighbours.filter(n => n.hop === 1).map(n => n.id));
+  nodeSel.classed('sel', d => d.id === id).classed('dim', d => d.id !== id && !near.has(d.id) && !!near.size);
+  linkSel.classed('hl', l => (l.source.id === id || l.target.id === id));
+  updateLabels();
+  renderPanel(data);
+}
+
+function renderPanel({ node, neighbours, edges }) {
+  const via = new Map();
+  edges.forEach(e => {
+    if (e.source === node.id) via.set(e.target, `${e.type} →`);
+    else if (e.target === node.id) via.set(e.source, `← ${e.type}`);
+  });
+  const metaRows = Object.entries(node.meta || {})
+    .filter(([, v]) => v !== '' && v !== null && !(Array.isArray(v) && !v.length) && typeof v !== 'object' || Array.isArray(v))
+    .slice(0, 14)
+    .map(([k, v]) => `<div><b>${esc(k.replace(/_/g, ' '))}:</b> ${esc(Array.isArray(v) ? v.join(' · ') : v)}</div>`).join('');
+  const hop = h => neighbours.filter(n => n.hop === h).map(n => `
+    <div class="nb ${GRAVEYARD.has(n.status) ? 'graveyard' : ''}" data-id="${n.id}">
+      <span class="dot" style="background:${color(n.type)}"></span>
+      <div><div>${esc(n.title)}</div><div class="via">${esc(n.type)}${h === 1 && via.has(n.id) ? ' · ' + esc(via.get(n.id)) : ''}</div></div>
+    </div>`).join('') || '<div class="meta">None</div>';
+  const panel = document.getElementById('panel');
+  panel.innerHTML = `
+    <button class="close" aria-label="Close" onclick="closePanel()">&times;</button>
+    <span class="badge" style="background:${color(node.type)}">${esc(node.type.replace('_', ' '))}</span>
+    <span class="status ${esc(node.status)}">${esc(node.status)}</span>
+    <h2>${esc(node.title)}</h2>
+    ${node.body ? `<div class="body">${esc(node.body)}</div>` : ''}
+    <h3>Provenance</h3>
+    <div class="prov">${esc(node.source_file || 'unknown')}${node.source_anchor ? ' ' + esc(node.source_anchor) : ''}</div>
+    ${metaRows ? `<h3>Details</h3><div class="meta">${metaRows}</div>` : ''}
+    <h3>Neighbours · 1 hop (${neighbours.filter(n => n.hop === 1).length})</h3>${hop(1)}
+    <h3>2 hops (${neighbours.filter(n => n.hop === 2).length})</h3>${hop(2)}`;
+  panel.classList.add('open');
+  panel.scrollTop = 0;
+  panel.querySelectorAll('.nb').forEach(el => el.addEventListener('click', () => {
+    const id = Number(el.dataset.id);
+    const d = nodeSel.data().find(n => n.id === id);
+    if (d) focusOn(d);
+    select(id).catch(showError);
+  }));
+}
+
+function closePanel() {
+  state.selected = null;
+  document.getElementById('panel').classList.remove('open');
+  if (nodeSel) { nodeSel.classed('sel', false); linkSel.classed('hl', false); applySearch(); }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+
+function showError(err) {
+  const empty = document.getElementById('empty');
+  empty.hidden = false;
+  empty.textContent = `Could not load the graph: ${err.message}`;
+}
+
+let resizeTimer;
+window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => state.graph && render(), 250); });
+load().catch(showError);
+</script>
+</body>
+</html>

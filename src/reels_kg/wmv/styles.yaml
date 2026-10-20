@@ -1,0 +1,449 @@
+# WMV animation styles (curated). 17 styles from the vox2 review board STYLES/ITEMS
+# (wmv-hyperframes/videos/renders/vox2/web/index.html) + ~/.claude/skills/wmv-motion-styles.
+# beat_affinities use the motion beat map: hook 0-3s, spiral 3-11s, turn 11-13s, product 13-25s, resolve 25-30s.
+# examples[].concept maps to scripts: c10/c01/c02/c03/c05/c06 = motion series, chow = explainer,
+# csr = showreel, cmon = vox-myth-monday, cguess/cpieces/cmoney/casleep = vox2-*.
+styles:
+- id: maxtype
+  name: Maximalist Type
+  sub: house style · V4
+  description: One giant word per beat; category bands flood the frame on the drop. Chosen as the series style.
+    Hooks marked A–C sit in front of these full videos.
+  mood_tags:
+  - loud
+  - bold
+  - spectacle
+  - house
+  beat_affinities:
+  - hook
+  - turn
+  - product
+  - resolve
+  recipe: 'Skill G: black #0b0b0b, giant cropped Roboto 900 slabs, Instrument Serif italic silver lines, gold #f4c430
+    accents and full-frame gold floods on the drop, crop marks, real story rings/posters/map.'
+  examples:
+  - file: WMV_Motion_10_v4-maxtype_dubai.mp4
+    concept: c10
+    kind: full
+  - file: WMV_Motion_01_dubai.mp4
+    concept: c01
+    kind: full
+  - file: WMV_Motion_02_dubai.mp4
+    concept: c02
+    kind: full
+  - file: WMV_Motion_03_dubai.mp4
+    concept: c03
+    kind: full
+  - file: WMV_Motion_05_dubai.mp4
+    concept: c05
+    kind: full
+  - file: WMV_Motion_06_dubai.mp4
+    concept: c06
+    kind: full
+  - file: WMV_Explainer_dubai.mp4
+    concept: chow
+    kind: full
+  - file: WMV_Motion_10_v4-maxtype_dubai_hookA.mp4
+    concept: c10
+    kind: hook
+    hook: A
+  - file: WMV_Motion_10_v4-maxtype_dubai_hookB.mp4
+    concept: c10
+    kind: hook
+    hook: B
+  - file: WMV_Motion_01_dubai_hookA.mp4
+    concept: c01
+    kind: hook
+    hook: A
+  - file: WMV_Motion_01_dubai_hookB.mp4
+    concept: c01
+    kind: hook
+    hook: B
+  - file: WMV_Motion_01_dubai_hookC.mp4
+    concept: c01
+    kind: hook
+    hook: C
+  - file: WMV_Motion_02_dubai_hookA.mp4
+    concept: c02
+    kind: hook
+    hook: A
+  - file: WMV_Motion_02_dubai_hookB.mp4
+    concept: c02
+    kind: hook
+    hook: B
+  - file: WMV_Motion_02_dubai_hookC.mp4
+    concept: c02
+    kind: hook
+    hook: C
+  - file: WMV_Motion_03_dubai_hookA.mp4
+    concept: c03
+    kind: hook
+    hook: A
+  - file: WMV_Motion_03_dubai_hookB.mp4
+    concept: c03
+    kind: hook
+    hook: B
+  - file: WMV_Motion_05_dubai_hookA.mp4
+    concept: c05
+    kind: hook
+    hook: A
+  - file: WMV_Motion_05_dubai_hookB.mp4
+    concept: c05
+    kind: hook
+    hook: B
+  - file: WMV_Motion_05_dubai_hookC.mp4
+    concept: c05
+    kind: hook
+    hook: C
+  - file: WMV_Motion_06_dubai_hookA.mp4
+    concept: c06
+    kind: hook
+    hook: A
+  - file: WMV_Motion_06_dubai_hookB.mp4
+    concept: c06
+    kind: hook
+    hook: B
+  - file: WMV_Motion_06_dubai_hookC.mp4
+    concept: c06
+    kind: hook
+    hook: C
+  - file: WMV_Explainer_dubai_hookA.mp4
+    concept: chow
+    kind: hook
+    hook: A
+  - file: WMV_Explainer_dubai_hookB.mp4
+    concept: chow
+    kind: hook
+    hook: B
+  - file: WMV_Explainer_dubai_hookC.mp4
+    concept: chow
+    kind: hook
+    hook: C
+- id: voxA
+  name: Vox · evidence desk
+  sub: chosen Vox look
+  description: Warm graph paper, taped documents, halftone cut-outs, gold highlighter, a desk camera that pans between
+    "documents".
+  mood_tags:
+  - investigative
+  - warm
+  - playful
+  - explainer
+  beat_affinities:
+  - spiral
+  - product
+  recipe: 'Vox evidence desk: warm graph paper, taped documents, halftone cut-outs, gold highlighter, desk camera
+    panning between documents.'
+  examples:
+  - file: WMV_Vox2_guess_dubai_hookB.mp4
+    concept: cguess
+    kind: hook
+    hook: B
+  - file: WMV_Vox2_guess_dubai_hookC.mp4
+    concept: cguess
+    kind: hook
+    hook: C
+  - file: WMV_Vox2_pieces_dubai_hookB.mp4
+    concept: cpieces
+    kind: hook
+    hook: B
+  - file: WMV_Vox2_pieces_dubai_hookC.mp4
+    concept: cpieces
+    kind: hook
+    hook: C
+  - file: WMV_Vox2_money_dubai_hookB.mp4
+    concept: cmoney
+    kind: hook
+    hook: B
+  - file: WMV_Vox2_money_dubai_hookC.mp4
+    concept: cmoney
+    kind: hook
+    hook: C
+  - file: WMV_Vox2_asleep_dubai_hookB.mp4
+    concept: casleep
+    kind: hook
+    hook: B
+  - file: WMV_Vox2_asleep_dubai_hookC.mp4
+    concept: casleep
+    kind: hook
+    hook: C
+  - file: WMV_Vox_A_dubai.mp4
+    concept: cmon
+    kind: full
+- id: voxB
+  name: Vox · black card dossier
+  sub: Vox alternative
+  description: Folded black card, gold case-file rules, red stamps and the real dark site map.
+  mood_tags:
+  - investigative
+  - serious
+  - dramatic
+  beat_affinities:
+  - spiral
+  - turn
+  recipe: Folded black card, gold case-file rules, red stamps, the real dark site map.
+  examples:
+  - file: WMV_Vox_B_dubai.mp4
+    concept: cmon
+    kind: full
+- id: voxC
+  name: Vox · map-first
+  sub: Vox alternative
+  description: The city map is the canvas in every frame; evidence is pinned onto districts.
+  mood_tags:
+  - investigative
+  - geographic
+  - calm
+  beat_affinities:
+  - product
+  - resolve
+  recipe: 'Map-first: the city map is the canvas in every frame; evidence pinned onto districts.'
+  examples:
+  - file: WMV_Vox_C_dubai.mp4
+    concept: cmon
+    kind: full
+- id: win95
+  name: Win-95 error
+  sub: round 3 style
+  description: Frozen error dialogs, progress bars and a pixelated real story.
+  mood_tags:
+  - deadpan
+  - roast
+  - retro
+  - glitch
+  beat_affinities:
+  - hook
+  - spiral
+  recipe: 'Skill A: dirty off-white paper, cascading Win-95 error dialogs with bevelled borders, pixelated real
+    poster, seeded horizontal tear on the swap, cursor hourglass.'
+  examples:
+  - file: WMV_Motion_10_v4-maxtype_dubai_style.mp4
+    concept: c10
+    kind: test
+  - file: WMV_Motion_10_v4-maxtype_dubai_hookC.mp4
+    concept: c10
+    kind: hook
+    hook: C
+- id: found
+  name: Found footage
+  sub: round 3 style
+  description: Paper, film strips and intertitle cards.
+  mood_tags:
+  - casual
+  - playful
+  - nostalgic
+  - archival
+  beat_affinities:
+  - hook
+  - spiral
+  recipe: 'Skill B: warm grained paper, 35 mm film strip of greyscale posters stepping per 8th, black intertitle
+    cards in high-contrast serif, seeded judder and flicker.'
+  examples:
+  - file: WMV_Motion_01_dubai_style.mp4
+    concept: c01
+    kind: test
+  - file: WMV_Motion_01_dubai_hookD.mp4
+    concept: c01
+    kind: hook
+    hook: D
+  - file: WMV_Motion_01_dubai_hookE.mp4
+    concept: c01
+    kind: hook
+    hook: E
+- id: cream
+  name: Editorial cream
+  sub: round 3 style
+  description: A carousel-like editorial layout with terracotta timestamps.
+  mood_tags:
+  - casual
+  - playful
+  - editorial
+  - warm
+  beat_affinities:
+  - hook
+  - spiral
+  recipe: 'Skill C: cream with 40 px grid, tight black grotesk headlines, terracotta numbered markers/timestamps,
+    mono labels, white chat/stat cards sliding like a carousel.'
+  examples:
+  - file: WMV_Motion_02_dubai_style.mp4
+    concept: c02
+    kind: test
+  - file: WMV_Motion_02_dubai_hookD.mp4
+    concept: c02
+    kind: hook
+    hook: D
+  - file: WMV_Motion_02_dubai_hookE.mp4
+    concept: c02
+    kind: hook
+    hook: E
+- id: specimen
+  name: Specimen grid
+  sub: round 3 style
+  description: A Filatov-style specimen grid filled cell by cell, with stamps.
+  mood_tags:
+  - deadpan
+  - analytical
+  - editorial
+  beat_affinities:
+  - hook
+  - spiral
+  recipe: 'Skill D: warm white sheet rotated -2 deg, 3x3 hairline specimen grid with mono labels, each cell a different
+    treatment, red pen strike on the swap.'
+  examples:
+  - file: WMV_Motion_03_dubai_style.mp4
+    concept: c03
+    kind: test
+  - file: WMV_Motion_03_dubai_hookC.mp4
+    concept: c03
+    kind: hook
+    hook: C
+  - file: WMV_Motion_03_dubai_hookD.mp4
+    concept: c03
+    kind: hook
+    hook: D
+- id: heat
+  name: False-colour scan
+  sub: round 3 style
+  description: 'A thermal scan of your Fridays: only the same venues glow.'
+  mood_tags:
+  - concerned
+  - analytical
+  - moody
+  beat_affinities:
+  - spiral
+  - turn
+  recipe: 'Skill E: pure black, grid of posters as false-colour heat maps (SVG feComponentTransfer), scanline sweeps
+    on beats, hot tiles pulse.'
+  examples:
+  - file: WMV_Motion_05_dubai_style.mp4
+    concept: c05
+    kind: test
+- id: particle
+  name: Particle swarm
+  sub: round 3 style
+  description: App swarms orbit and collapse into one core at the drop.
+  mood_tags:
+  - loud
+  - spectacle
+  - abstract
+  beat_affinities:
+  - turn
+  - product
+  recipe: 'Skill F: canvas particle swarms in app colours (pure functions of timeline time, seeded), collapsing
+    into one gold accretion disk at the drop.'
+  examples:
+  - file: WMV_Motion_06_dubai_style.mp4
+    concept: c06
+    kind: test
+- id: showreel
+  name: Showreel toolkit
+  sub: 60 fps motion blur
+  description: One gold ring carried through type, cards, a 3D floor and the map; loops.
+  mood_tags:
+  - loud
+  - premium
+  - kinetic
+  beat_affinities:
+  - product
+  - resolve
+  recipe: One gold ring carried through type, cards, a 3D floor and the map at 60 fps with real motion blur; loops.
+  examples:
+  - file: WMV_Showreel.mp4
+    concept: csr
+    kind: full
+- id: v1
+  name: Showreel grid
+  sub: design study V1
+  description: A gold dot that becomes the colon, a swipe marker, a ledger tick and the map.
+  mood_tags:
+  - premium
+  - minimal
+  - kinetic
+  beat_affinities:
+  - hook
+  - product
+  recipe: 'Design study: a gold dot becomes the 9:48 colon, a swipe marker, a ledger tick, then bursts into the
+    venue map.'
+  examples:
+  - file: WMV_Motion_10_v1-showreel_dubai.mp4
+    concept: c10
+    kind: study
+- id: v2
+  name: Dark precision
+  sub: design study V2
+  description: 'One warm light: phone glow, a bezier clock, a galaxy settling onto venues.'
+  mood_tags:
+  - moody
+  - premium
+  - cinematic
+  beat_affinities:
+  - spiral
+  - resolve
+  recipe: 'Dark precision: one warm light source (phone glow, bezier clock), a galaxy settling onto venues.'
+  examples:
+  - file: WMV_Motion_10_v2-precision_dubai.mp4
+    concept: c10
+    kind: study
+- id: v3
+  name: One shape, never cut
+  sub: design study V3
+  description: One shape morphs from notification to map to the venue's story.
+  mood_tags:
+  - minimal
+  - continuous
+  - calm
+  beat_affinities:
+  - product
+  - resolve
+  recipe: One shape morphs notification to reel to clock to map to event card, never cut.
+  examples:
+  - file: WMV_Motion_10_v3-oneshape_dubai.mp4
+    concept: c10
+    kind: study
+- id: v5
+  name: City of light
+  sub: design study V5 · 3D
+  description: Her window in a 3D city built from 120 real venue coordinates.
+  mood_tags:
+  - cinematic
+  - 3d
+  - geographic
+  beat_affinities:
+  - turn
+  - product
+  recipe: 'City of light: her window in a 3D city built from 120 real venue coordinates; venues light up on the
+    drop.'
+  examples:
+  - file: WMV_Motion_10_v5-city3d_dubai.mp4
+    concept: c10
+    kind: study
+- id: v6
+  name: Liquid glass keynote
+  sub: design study V6
+  description: A refracting glass phone, black floods and iris blades in one take.
+  mood_tags:
+  - premium
+  - keynote
+  - glossy
+  beat_affinities:
+  - product
+  recipe: 'Liquid glass keynote: refracting glass phone, black floods and iris blades in one take.'
+  examples:
+  - file: WMV_Motion_10_v6-glass_dubai.mp4
+    concept: c10
+    kind: study
+- id: v0
+  name: The window
+  sub: first build · baseline
+  description: Flat illustration with simple zooms. Kept to show the jump in quality.
+  mood_tags:
+  - flat
+  - simple
+  - baseline
+  beat_affinities:
+  - spiral
+  recipe: 'First build: flat illustration with simple zooms. Kept as a quality baseline.'
+  examples:
+  - file: WMV_Motion_10_v0_dubai.mp4
+    concept: c10
+    kind: study
