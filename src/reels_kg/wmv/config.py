@@ -47,7 +47,7 @@ WMV_TRUSTED_PROXIES = tuple(p.strip() for p in os.environ.get("WMV_TRUSTED_PROXI
                             if p.strip())
 
 # ── LLM ──
-WMV_GEMINI_MODEL = os.environ.get("WMV_GEMINI_MODEL", "gemini-2.5-flash")
+WMV_GEMINI_MODEL = os.environ.get("WMV_GEMINI_MODEL", "gemini-3.5-flash")
 WMV_DAILY_USD_CAP = _float("WMV_DAILY_USD_CAP", 3.0)
 # Rough Gemini Flash text pricing used only for the soft daily cap (USD per 1M tokens).
 GEMINI_USD_PER_M_INPUT = _float("WMV_GEMINI_USD_PER_M_INPUT", 0.30)
@@ -70,7 +70,7 @@ STATIC_DIR = Path(__file__).parent / "static"
 # ── P2/P3: reference pipeline, writer, worker ──
 # Gemini key: GEMINI_API_KEY wins, else the reels-kg GOOGLE_AI_STUDIO_KEY.
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_AI_STUDIO_KEY", "")
-WMV_GEMINI_FALLBACK_MODEL = os.environ.get("WMV_GEMINI_FALLBACK_MODEL", "gemini-2.0-flash")
+WMV_GEMINI_FALLBACK_MODEL = os.environ.get("WMV_GEMINI_FALLBACK_MODEL", "gemini-2.5-flash")
 # Rough video token rate for cost logging when the API returns no usage metadata.
 GEMINI_VIDEO_TOKENS_PER_SECOND = 300
 
