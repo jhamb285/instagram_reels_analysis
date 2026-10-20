@@ -76,6 +76,9 @@ WMV_GEMINI_FALLBACK_MODEL = os.environ.get("WMV_GEMINI_FALLBACK_MODEL", "gemini-
 # Rough video token rate for cost logging when the API returns no usage metadata.
 GEMINI_VIDEO_TOKENS_PER_SECOND = 300
 
+# Kronus Telegram reels: the bot copies its reels-kg DB here after each reel; the worker re-imports on change.
+WMV_REELS_WATCH_DB = os.environ.get("WMV_REELS_WATCH_DB", "")
+WMV_REELS_WATCH_SECONDS = _float("WMV_REELS_WATCH_SECONDS", 60.0)
 WMV_MEDIA_DIR = _path("WMV_MEDIA_DIR", "./wmv-media")
 # P5 animation library: the slim 720p renders named in styles.yaml (served at /wmv/media/library/<file>).
 WMV_LIBRARY_DIR = _path("WMV_LIBRARY_DIR",

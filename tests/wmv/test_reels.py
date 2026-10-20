@@ -390,3 +390,24 @@ def test_make_thumbs_writes_360px_jpgs_and_skips_existing(db, source, tmp_path):
                             str(out / "CCC333.jpg")], capture_output=True, text=True, check=True)
     assert probe.stdout.strip() == "360"
     assert reels.make_thumbs(db, [tmp_path / "videos"], out)["skipped"] == 1
+
+
+def test_kronus_sync_imports_only_when_the_source_changes(db, source):
+    import os
+
+    from reels_kg.wmv.jobs import sync_kronus_reels
+
+    first = sync_kronus_reels(db, source)
+    assert first and first["reels"] > 0
+    assert sync_kronus_reels(db, source) is None  # unchanged file → no re-import
+    st = source.stat()
+    os.utime(source, ns=(st.st_atime_ns, st.st_mtime_ns + 1_000_000_000))
+    assert sync_kronus_reels(db, source) is not None
+
+
+def test_kronus_sync_is_off_without_a_watch_path(db, monkeypatch):
+    from reels_kg.wmv import config
+    from reels_kg.wmv.jobs import sync_kronus_reels
+
+    monkeypatch.setattr(config, "WMV_REELS_WATCH_DB", "")
+    assert sync_kronus_reels(db) is None

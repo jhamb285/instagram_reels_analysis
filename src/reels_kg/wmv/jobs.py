@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import logging
 import threading
+import time
+from pathlib import Path
 from typing import Any, Callable
 
 from . import config, store
@@ -173,6 +175,26 @@ def drain(db: WMVDB, max_jobs: int = 100) -> list[dict]:
     return done
 
 
+def sync_kronus_reels(db: WMVDB, source: Path | None = None) -> dict | None:
+    """Import reels when the Kronus reels-kg DB changes (the Telegram bot scp's it here after each reel).
+
+    Keyed on the source file's mtime, kept in wmv_meta, so an unchanged file is never re-imported.
+    """
+    path = Path(source or config.WMV_REELS_WATCH_DB).expanduser() if (source or config.WMV_REELS_WATCH_DB) else None
+    if path is None or not path.exists():
+        return None
+    mtime = str(path.stat().st_mtime_ns)
+    row = db.conn.execute("SELECT value FROM wmv_meta WHERE key='kronus_reels_mtime'").fetchone()
+    if row and row[0] == mtime:
+        return None
+    from .ingest_reels import import_reels
+    result = import_reels(db, path)
+    db.conn.execute("INSERT OR REPLACE INTO wmv_meta(key, value) VALUES('kronus_reels_mtime', ?)", (mtime,))
+    db.conn.commit()
+    log.info("wmv: imported Kronus reels from %s: %s", path, result)
+    return result
+
+
 class Worker(threading.Thread):
     def __init__(self, db_path: Any = None, poll_seconds: float = 2.0):
         super().__init__(name="wmv-worker", daemon=True)
@@ -187,6 +209,7 @@ class Worker(threading.Thread):
             requeued = store.requeue_stale_jobs(db)
             if requeued:
                 log.info("wmv worker requeued %s stale running job(s)", requeued)
+            last_reel_sync = float("-inf")
             while not self.stop_event.is_set():
                 try:
                     job = run_next(db)
@@ -194,6 +217,12 @@ class Worker(threading.Thread):
                     log.exception("wmv worker loop error")
                     job = None
                 if job is None:
+                    if time.monotonic() - last_reel_sync >= config.WMV_REELS_WATCH_SECONDS:
+                        last_reel_sync = time.monotonic()
+                        try:
+                            sync_kronus_reels(db)
+                        except Exception:  # noqa: BLE001 — a bad source file must not stop the worker
+                            log.exception("wmv Kronus reels sync failed")
                     self.stop_event.wait(self.poll_seconds)
         finally:
             db.close()
