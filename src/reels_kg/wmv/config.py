@@ -80,6 +80,9 @@ WMV_MEDIA_DIR = _path("WMV_MEDIA_DIR", "./wmv-media")
 # P5 animation library: the slim 720p renders named in styles.yaml (served at /wmv/media/library/<file>).
 WMV_LIBRARY_DIR = _path("WMV_LIBRARY_DIR",
                         "~/Desktop/WMV-AJ/AI_Video/wmv-hyperframes/videos/renders/vox2/slim")
+# Saved reels page: one <shortcode>.jpg per imported reel (made by `reels-kg wmv reel-thumbs`),
+# served at /wmv/media/reel-thumbs/<file>.
+WMV_REEL_THUMBS_DIR = _path("WMV_REEL_THUMBS_DIR", "./reel-thumbs")
 WMV_MEDIA_MAX_BYTES = int(os.environ.get("WMV_MEDIA_MAX_BYTES", str(512 * 1024 * 1024)))
 WMV_INLINE_MAX_BYTES = int(os.environ.get("WMV_INLINE_MAX_BYTES", str(20 * 1024 * 1024)))
 REEL_HARD_MAX_SECONDS = 600  # Kashify: analyse in full up to 10 min, clip beyond

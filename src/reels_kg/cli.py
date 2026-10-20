@@ -457,3 +457,52 @@ def wmv_ideas(
     console.print(table)
     for error in result["errors"]:
         console.print(f"[yellow]failed: {error}[/yellow]")
+
+
+@wmv_app.command("import-reels")
+def wmv_import_reels(
+    source: Path = typer.Option(..., "--source", help="Kronus brain.sqlite with the saved reels (opened read-only)"),
+    db_path: Optional[Path] = typer.Option(None, "--db", help="WMV DB path (default: WMV_DB_PATH)"),
+) -> None:
+    """Import/refresh the saved reels as `reel` nodes (upsert by shortcode/url; safe to re-run)."""
+    from .wmv.db import WMVDB
+    from .wmv.ingest_reels import import_reels
+
+    db = WMVDB(db_path)
+    db.migrate()
+    try:
+        result = import_reels(db, source)
+    finally:
+        db.close()
+    if result.get("skipped"):
+        console.print(f"[red]{result['skipped']}[/red]")
+        raise typer.Exit(1)
+    console.print(f"Imported {result['reels']} reels · {result['entities']} entities · {result['edges']} edges · "
+                  f"{result['pending']} new pending links")
+
+
+@wmv_app.command("reel-thumbs")
+def wmv_reel_thumbs(
+    videos: list[Path] = typer.Option(..., "--videos", help="Folder of <shortcode>.mp4 / <shortcode>/ images (repeatable)"),
+    out: Path = typer.Option(..., "--out", help="Thumbnail folder (serve it with WMV_REEL_THUMBS_DIR)"),
+    db_path: Optional[Path] = typer.Option(None, "--db", help="WMV DB path (default: WMV_DB_PATH)"),
+) -> None:
+    """One 360px JPG per imported reel at ~1 s (first image for carousels). Existing thumbs are kept."""
+    from .wmv.db import WMVDB
+    from .wmv.reels import ensure_schema, make_thumbs
+
+    db = WMVDB(db_path)
+    ensure_schema(db)
+    try:
+        result = make_thumbs(db, list(videos), out)
+    finally:
+        db.close()
+    if result.get("error"):
+        console.print(f"[red]{result['error']}[/red]")
+        raise typer.Exit(1)
+    console.print(f"{result['made']} made · {result['skipped']} already there · {len(result['missing'])} without "
+                  f"local media · {len(result['failed'])} failed → {result['out']}")
+    if result["missing"]:
+        console.print(f"[yellow]no media: {', '.join(result['missing'])}[/yellow]")
+    if result["failed"]:
+        console.print(f"[yellow]ffmpeg failed: {', '.join(result['failed'])}[/yellow]")

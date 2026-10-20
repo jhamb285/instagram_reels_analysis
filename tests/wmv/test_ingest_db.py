@@ -160,7 +160,7 @@ def _fake_brain(path):
 def test_import_reels_reads_readonly_and_maps_entities(db, tmp_path):
     _fake_brain(tmp_path / "brain.sqlite")
     result = import_reels(db, tmp_path / "brain.sqlite")
-    assert result == {"reels": 1, "entities": 1, "edges": 1}
+    assert result == {"reels": 1, "entities": 1, "edges": 1, "pending": 1}
 
 
 def test_import_reels_is_idempotent(db, tmp_path):
