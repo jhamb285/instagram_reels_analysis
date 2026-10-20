@@ -247,7 +247,11 @@ def normalize_script(raw: Any, city: str = "dubai") -> dict:
         raise ScriptParseError("No lines")
 
     end_raw = root.get("end_card") if isinstance(root.get("end_card"), dict) else {}
-    end_card = {"payoff": _str(end_raw.get("payoff")), "line": _str(end_raw.get("line")), "url": _str(end_raw.get("url"))}
+    # The end card is fixed brand copy, so repair it here instead of spending a retry on it.
+    if lines[-1]["say"] and not lines[-1]["say"].rstrip().endswith(brand.END_CARD_LINE):
+        lines[-1]["say"] = f'{lines[-1]["say"].rstrip()} {brand.END_CARD_LINE}'
+    end_card = {"payoff": _str(end_raw.get("payoff")) or lines[-1]["say"].replace(brand.END_CARD_LINE, "").strip(),
+                "line": brand.END_CARD_LINE, "url": brand.SITE}
     text_all = " ".join([*(line["say"] for line in lines), *(h["say"] for h in hooks.values()), _str(root.get("caption"))])
     tokens_used = list(dict.fromkeys([*(_str(t).strip("{} ") for t in _list(root.get("tokens_used")) if _str(t)),
                                       *TOKEN_RE.findall(text_all)]))

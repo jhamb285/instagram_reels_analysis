@@ -226,3 +226,13 @@ def test_run_script_job_appends_versions(cdb):
                                          "previous_title": "x"}, gemini=gemini)
     assert second["version"] == 2 and len(store.get_script(cdb, first["script_id"])["versions"]) == 2
     assert json.loads(json.dumps(store.list_scripts(cdb)))[0]["conceptTitle"] == "The plans you never see"
+
+
+def test_normalize_repairs_missing_end_card():
+    from reels_kg.wmv import brand
+    from reels_kg.wmv.writer import normalize_script
+
+    raw = {"hooks": {"a": {"say": "Q?"}}, "lines": [{"say": "One."}, {"say": "Your Friday happens."}]}
+    out = normalize_script(raw)
+    assert out["lines"][-1]["say"] == f"Your Friday happens. {brand.END_CARD_LINE}"
+    assert out["end_card"] == {"payoff": "Your Friday happens.", "line": brand.END_CARD_LINE, "url": brand.SITE}

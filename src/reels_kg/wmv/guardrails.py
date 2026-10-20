@@ -192,7 +192,7 @@ WORD_RULES = (
     ("download", re.compile(r"\bdownload\w*", re.I), 'Never say "download": WMV is a free website, no app.'),
     ("exhibit", re.compile(r"\bexhibit\w*", re.I), 'Never use the word "exhibit".'),
     # Features WMV doesn't have: community/chat isn't live, there is no crowd data, and it doesn't sell or book.
-    ("feature_claim", re.compile(r"\bcommunit(?:y|ies)\b|\b(?:real[- ]time|live)\s+crowd|\bcrowd\s+(?:vibe|level|meter|size|data)"
+    ("feature_claim", re.compile(r"\bcommunit(?:y|ies)\b(?!\s+(?:events?|gigs?|meetups?|nights?))|\b(?:real[- ]time|live)\s+crowd|\bcrowd\s+(?:vibe|level|meter|size|data)"
                                  r"|\bbook\s+(?:a\s+|your\s+)?(?:table|tickets?)\b|\bbuy\s+(?:your\s+)?tickets?\b", re.I),
      "Don't claim features WMV doesn't have."),
 )
