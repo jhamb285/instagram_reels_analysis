@@ -35,5 +35,5 @@ fi
 # --proxy-headers + --forwarded-allow-ips: trust X-Forwarded-For from nginx on localhost only, so
 # request.client (and the /wmv/login rate limit) sees the real visitor IP.
 exec "$UVICORN" reels_kg.web.app:app \
-  --host 127.0.0.1 --port 6350 --workers 1 \
+  --host 127.0.0.1 --port "${WMV_PORT:-6350}" --workers 1 \
   --proxy-headers --forwarded-allow-ips=127.0.0.1
