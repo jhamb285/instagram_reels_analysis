@@ -653,6 +653,7 @@ def _estimate_cost(prompt: str, output_chars: int = 1500) -> float:
 
 
 RATE_LIMIT_RETRIES = 4
+MAX_RETRY_WAIT_SECONDS = 90
 _RETRY_DELAY_RE = re.compile(r"retryDelay'?\"?:\s*'?\"?(\d+(?:\.\d+)?)s")
 
 
@@ -666,7 +667,10 @@ def _analyze_with_backoff(client: TextClient, prompt: str) -> str:
             if not is_transient(e) or attempt == RATE_LIMIT_RETRIES:
                 raise
             match = _RETRY_DELAY_RE.search(str(e))
-            time.sleep(float(match.group(1)) + 1 if match else 6.0 * (2 ** attempt))
+            delay = float(match.group(1)) + 1 if match else 6.0 * (2 ** attempt)
+            if delay > MAX_RETRY_WAIT_SECONDS:  # a daily quota says "come back in hours": fail now, don't hang
+                raise
+            time.sleep(delay)
     raise AssertionError("unreachable")
 
 

@@ -595,3 +595,16 @@ def test_non_transient_idea_error_is_reported_not_raised(monkeypatch):
     monkeypatch.setattr(ideas.time, "sleep", lambda s: None)
     parsed, _, _, error = ideas._call_with_retry(_FlakyClient(["400 INVALID_ARGUMENT"]), lambda f: "p", lambda raw: raw)
     assert parsed is None and "INVALID_ARGUMENT" in error
+
+
+def test_daily_quota_fails_fast_instead_of_sleeping(monkeypatch):
+    import pytest
+
+    from reels_kg.wmv import ideas
+
+    waits = []
+    monkeypatch.setattr(ideas.time, "sleep", waits.append)
+    client = _FlakyClient(["429 RESOURCE_EXHAUSTED PerDay {'retryDelay': '54282s'}"])
+    with pytest.raises(RuntimeError):
+        ideas._analyze_with_backoff(client, "prompt")
+    assert waits == [] and client.calls == 1
