@@ -564,3 +564,34 @@ def test_mini_graph_builder_is_reusable(tmp_path, no_sources):
     db.close()
     assert g["larry"] > 0
     shutil.rmtree(tmp_path / "no-sources", ignore_errors=True)
+
+
+class _FlakyClient:
+    def __init__(self, errors):
+        self.errors = list(errors)
+        self.calls = 0
+
+    def analyze_text(self, prompt, system=None, max_tokens=2048, disable_thinking=False):
+        self.calls += 1
+        if self.errors:
+            raise RuntimeError(self.errors.pop(0))
+        from reels_kg.wmv.ideas_prompt import MockIdeaClient
+        return MockIdeaClient().analyze_text(prompt, system, max_tokens, disable_thinking)
+
+
+def test_rate_limited_idea_call_waits_and_retries(monkeypatch):
+    from reels_kg.wmv import ideas
+
+    waits = []
+    monkeypatch.setattr(ideas.time, "sleep", waits.append)
+    client = _FlakyClient(["429 RESOURCE_EXHAUSTED {'retryDelay': '11s'}"])
+    out = ideas._analyze_with_backoff(client, "prompt")
+    assert out and client.calls == 2 and waits == [12.0]
+
+
+def test_non_transient_idea_error_is_reported_not_raised(monkeypatch):
+    from reels_kg.wmv import ideas
+
+    monkeypatch.setattr(ideas.time, "sleep", lambda s: None)
+    parsed, _, _, error = ideas._call_with_retry(_FlakyClient(["400 INVALID_ARGUMENT"]), lambda f: "p", lambda raw: raw)
+    assert parsed is None and "INVALID_ARGUMENT" in error

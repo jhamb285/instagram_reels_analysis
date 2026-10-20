@@ -19,6 +19,7 @@ import json
 import math
 import random
 import re
+import time
 import zlib
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -651,6 +652,24 @@ def _estimate_cost(prompt: str, output_chars: int = 1500) -> float:
     return estimate_cost_usd(len(prompt) + len(IDEA_SYSTEM), output_chars)
 
 
+RATE_LIMIT_RETRIES = 4
+_RETRY_DELAY_RE = re.compile(r"retryDelay'?\"?:\s*'?\"?(\d+(?:\.\d+)?)s")
+
+
+def _analyze_with_backoff(client: TextClient, prompt: str) -> str:
+    """Retry rate-limit / overload errors (free-tier Gemini allows ~5 requests a minute), waiting as asked."""
+    from .gemini import is_transient
+    for attempt in range(RATE_LIMIT_RETRIES + 1):
+        try:
+            return client.analyze_text(prompt, system=IDEA_SYSTEM, max_tokens=2048, disable_thinking=True)
+        except Exception as e:  # noqa: BLE001
+            if not is_transient(e) or attempt == RATE_LIMIT_RETRIES:
+                raise
+            match = _RETRY_DELAY_RE.search(str(e))
+            time.sleep(float(match.group(1)) + 1 if match else 6.0 * (2 ** attempt))
+    raise AssertionError("unreachable")
+
+
 def _call_with_retry(client: TextClient, build, parse) -> tuple[Any, list[str], float, str | None]:
     """One call, one retry on bad JSON or brand flags. Returns (parsed, flags, cost, error)."""
     flags: list[str] = []
@@ -659,7 +678,10 @@ def _call_with_retry(client: TextClient, build, parse) -> tuple[Any, list[str], 
     parsed = None
     for attempt in range(2):
         prompt = build(flags if attempt else None)
-        raw = client.analyze_text(prompt, system=IDEA_SYSTEM, max_tokens=2048, disable_thinking=True)
+        try:
+            raw = _analyze_with_backoff(client, prompt)
+        except Exception as e:  # noqa: BLE001 — one failed idea must not sink the whole batch
+            return None, flags, cost, f"{type(e).__name__}: {str(e)[:200]}"
         cost += _estimate_cost(prompt, len(raw or ""))
         try:
             parsed = parse(raw)
