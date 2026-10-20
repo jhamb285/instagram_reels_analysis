@@ -63,3 +63,7 @@ REELS_SOURCE_DB = _path("WMV_REELS_SOURCE_DB", "~/.kronus/brain.sqlite")
 
 STYLES_YAML = Path(__file__).parent / "styles.yaml"
 STATIC_DIR = Path(__file__).parent / "static"
+
+# ── Providers / idea discovery (P4) ──
+MOCK_PROVIDERS = os.getenv("WMV_MOCK_PROVIDERS") == "1"  # deterministic fake LLM; no network, no cost
+IDEAS_CONCURRENCY = int(os.environ.get("WMV_IDEAS_CONCURRENCY", "4"))

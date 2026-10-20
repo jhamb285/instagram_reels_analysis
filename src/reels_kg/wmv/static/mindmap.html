@@ -97,6 +97,27 @@ svg { width: 100%; height: 100%; display: block; touch-action: none; }
   .panel { top: auto; left: 0; width: 100%; height: 62%; border-left: 0; border-top: 1px solid var(--border); border-radius: 14px 14px 0 0; transform: translateY(100%); }
   .panel.open { transform: translateY(0); }
 }
+/* ── Lens view + idea links (P4) ── */
+.p4nav { display: flex; gap: 6px; }
+.p4nav a { font-size: 12px; text-decoration: none; color: var(--text-dim); padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+#lens { position: absolute; inset: 0; background: var(--bg); }
+#lens[hidden] { display: none; }
+#lens .ring { fill: none; stroke: var(--border); stroke-dasharray: 2 4; }
+#lens .lnode { cursor: pointer; }
+#lens .lnode circle { stroke: var(--bg); stroke-width: 1.5px; }
+#lens .lnode.focal circle { stroke: #fff; stroke-width: 3px; }
+#lens .lnode.graveyard circle { fill-opacity: 0.35; stroke: var(--killed); stroke-dasharray: 2 2; }
+#lens .lnode text { font-size: 10px; fill: var(--text); pointer-events: none; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+#lens .lnode.h2 text { display: none; }
+#lens .lnode.h2:hover text { display: block; }
+#lens .llink { stroke: #2a2a3c; stroke-opacity: 0.8; }
+#lens .llink.h1 { stroke: #44445a; }
+.gen { margin-top: 14px; width: 100%; padding: 9px; border: 0; border-radius: 8px; background: var(--accent); color: #111; font-weight: 600; font-size: 14px; cursor: pointer; }
+.gen:disabled { opacity: 0.5; cursor: progress; }
+.gen-msg { font-size: 12px; color: var(--text-dim); margin-top: 6px; }
+.gen-msg a { color: var(--accent); }
+.gen-msg.err { color: #f87171; }
+/* ── end Lens (P4) ── */
 </style>
 </head>
 <body>
@@ -105,12 +126,14 @@ svg { width: 100%; height: 100%; display: block; touch-action: none; }
     <h1>WMV <em>Galaxy</em></h1>
     <input id="search" class="search" type="search" placeholder="Search nodes…" autocomplete="off">
     <div class="toggle" id="graveyard" role="switch" aria-checked="false" tabindex="0">&#9760; Graveyard</div>
+    <div class="toggle" id="lensToggle" role="switch" aria-checked="false" tabindex="0" title="2-hop radial view around the selected node">&#9678; Lens</div><nav class="p4nav"><a href="ideas">Ideas</a><a href="gaps">Gaps</a></nav>
     <div class="stats" id="stats"></div>
     <form method="post" action="logout"><button class="logout" type="submit">Log out</button></form>
   </header>
   <div class="chips" id="chips"></div>
   <div class="stage" id="stage">
     <svg id="svg"></svg>
+    <svg id="lens" hidden></svg>
     <div class="empty" id="empty" hidden></div>
     <aside class="panel" id="panel" aria-live="polite"></aside>
   </div>
@@ -291,6 +314,7 @@ function renderPanel({ node, neighbours, edges }) {
     <h3>2 hops (${neighbours.filter(n => n.hop === 2).length})</h3>${hop(2)}`;
   panel.classList.add('open');
   panel.scrollTop = 0;
+  if (window.lensPanelHook) window.lensPanelHook(node, panel);
   panel.querySelectorAll('.nb').forEach(el => el.addEventListener('click', () => {
     const id = Number(el.dataset.id);
     const d = nodeSel.data().find(n => n.id === id);
@@ -315,6 +339,115 @@ function showError(err) {
 let resizeTimer;
 window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => state.graph && render(), 250); });
 load().catch(showError);
+</script>
+<script>
+/* ── Lens view (P4): 2-hop radial neighbourhood + "Generate ideas from here" ── */
+(() => {
+  const lensSvg = d3.select('#lens');
+  const toggle = document.getElementById('lensToggle');
+  const lens = { on: false, focal: null };
+  const IDEA_SLOTS = { angle: 'angle_id', persona: 'persona_id', emotion: 'emotion', structure: 'structure_id', format: 'format_id', live_hook: 'live_hook_id' };
+
+  function setLens(on) {
+    lens.on = on;
+    toggle.classList.toggle('on', on);
+    toggle.setAttribute('aria-checked', String(on));
+    document.getElementById('lens').hidden = !on;
+    if (!on) return;
+    const start = state.selected ?? lens.focal ?? (state.graph && [...state.graph.nodes].sort((a, b) => b.degree - a.degree)[0]?.id);
+    if (start != null) select(start).catch(showError);
+  }
+  toggle.addEventListener('click', () => setLens(!lens.on));
+  toggle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setLens(!lens.on); } });
+
+  async function drawLens(id) {
+    lens.focal = id;
+    const data = await api(`api/nodes/${id}`);
+    const { width, height } = document.getElementById('stage').getBoundingClientRect();
+    const panelOpen = document.getElementById('panel').classList.contains('open') && width > 720;
+    const cx = panelOpen ? (width - 380) / 2 : width / 2, cy = height / 2;
+    const r1 = Math.min(cx, cy) * 0.42, r2 = Math.min(cx, cy) * 0.82;
+    const hop1 = data.neighbours.filter(n => n.hop === 1);
+    const hop2 = data.neighbours.filter(n => n.hop === 2 && (state.includeKilled || !GRAVEYARD.has(n.status))).slice(0, 140);
+    const pos = new Map([[id, { ...data.node, x: cx, y: cy, hop: 0 }]]);
+    hop1.forEach((n, i) => { const a = (i / Math.max(1, hop1.length)) * 2 * Math.PI - Math.PI / 2; pos.set(n.id, { ...n, a, x: cx + r1 * Math.cos(a), y: cy + r1 * Math.sin(a) }); });
+    const parentAngle = n => {
+      const e = data.edges.find(e => (e.source === n.id && pos.get(e.target)?.hop === 1) || (e.target === n.id && pos.get(e.source)?.hop === 1));
+      return e ? pos.get(e.source === n.id ? e.target : e.source).a : 0;
+    };
+    hop2.map(n => ({ n, a: parentAngle(n) })).sort((x, y) => x.a - y.a).forEach(({ n }, i, arr) => {
+      const a = (i / Math.max(1, arr.length)) * 2 * Math.PI - Math.PI / 2;
+      pos.set(n.id, { ...n, a, x: cx + r2 * Math.cos(a), y: cy + r2 * Math.sin(a) });
+    });
+    const links = data.edges.filter(e => pos.has(e.source) && pos.has(e.target) && (e.source === id || e.target === id || pos.get(e.source).hop + pos.get(e.target).hop === 3));
+    lensSvg.selectAll('*').remove();
+    const g = lensSvg.append('g');
+    lensSvg.call(d3.zoom().scaleExtent([0.3, 5]).on('zoom', e => g.attr('transform', e.transform)));
+    g.selectAll('circle.ring').data([r1, r2]).join('circle').attr('class', 'ring').attr('cx', cx).attr('cy', cy).attr('r', d => d);
+    g.selectAll('line').data(links).join('line')
+      .attr('class', e => `llink ${(e.source === id || e.target === id) ? 'h1' : ''}`)
+      .attr('x1', e => pos.get(e.source).x).attr('y1', e => pos.get(e.source).y)
+      .attr('x2', e => pos.get(e.target).x).attr('y2', e => pos.get(e.target).y);
+    const nodes = g.selectAll('g.lnode').data([...pos.values()], d => d.id).join('g')
+      .attr('class', d => `lnode h${d.hop ?? 0} ${d.id === id ? 'focal' : ''} ${GRAVEYARD.has(d.status) ? 'graveyard' : ''}`)
+      .attr('transform', d => `translate(${d.x},${d.y})`)
+      .on('click', (e, d) => { e.stopPropagation(); select(d.id).catch(showError); });
+    nodes.append('circle').attr('r', d => d.id === id ? 14 : d.hop === 1 ? 7 : 4).attr('fill', d => color(d.type));
+    nodes.append('text').attr('dy', d => d.id === id ? -20 : -10).attr('text-anchor', 'middle')
+      .text(d => d.title.length > 34 ? d.title.slice(0, 32) + '…' : d.title);
+    nodes.append('title').text(d => `${d.type}: ${d.title}`);
+  }
+
+  async function postJSON(path, body) {
+    const res = await fetch(path, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (res.status === 401) { location.href = 'login'; throw new Error('unauthorised'); }
+    if (!res.ok) { let d = await res.text(); try { d = JSON.parse(d).detail; } catch (e) { /* plain text */ } throw new Error(d); }
+    return res.json();
+  }
+
+  async function generateFrom(node, btn, msg) {
+    btn.disabled = true;
+    msg.className = 'gen-msg';
+    msg.textContent = 'Writing 5 ideas around this node…';
+    const body = { n: 5 };
+    if (IDEA_SLOTS[node.type]) body[IDEA_SLOTS[node.type]] = node.id; else body.focus_id = node.id;
+    try {
+      const res = await postJSON('api/ideas/discover', body);
+      msg.innerHTML = `${res.ideas.length} new ideas: ${res.ideas.map(i => esc(i.title)).join(' · ')}. <a href="ideas">Open the idea deck</a>`;
+    } catch (err) {
+      msg.className = 'gen-msg err';
+      msg.textContent = `Discover failed: ${err.message}`;
+    } finally { btn.disabled = false; }
+  }
+
+  window.lensPanelHook = (node, panel) => {
+    const btn = document.createElement('button');
+    btn.className = 'gen';
+    btn.textContent = 'Generate ideas from here';
+    const msg = document.createElement('div');
+    msg.className = 'gen-msg';
+    const anchor = panel.querySelector('h3');
+    panel.insertBefore(msg, anchor);
+    panel.insertBefore(btn, msg);
+    btn.addEventListener('click', () => generateFrom(node, btn, msg));
+    if (lens.on) drawLens(node.id).catch(showError);
+  };
+
+  // Deep link from the idea deck: #node=123 (optionally &lens=1).
+  const m = location.hash.match(/node=(\d+)/);
+  if (m) {
+    const id = Number(m[1]);
+    const wait = setInterval(() => {
+      if (!nodeSel) return;
+      clearInterval(wait);
+      if (/lens=1/.test(location.hash)) setLens(true);
+      select(id).catch(showError);
+      const d = nodeSel.data().find(n => n.id === id);
+      if (d) setTimeout(() => focusOn(d), 600);
+    }, 150);
+  }
+})();
+/* ── end Lens (P4) ── */
 </script>
 </body>
 </html>

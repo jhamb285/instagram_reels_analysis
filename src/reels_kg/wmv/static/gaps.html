@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>WMV Gaps</title>
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --surface-2: #181824;
+  --border: #1e1e2e;
+  --text: #e0e0e8;
+  --text-dim: #8888a0;
+  --accent: #f4c430;
+  --bad: #f87171;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+button { font: inherit; color: inherit; }
+header {
+  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 10px 16px;
+  background: var(--surface); border-bottom: 1px solid var(--border); flex-wrap: wrap;
+}
+header h1 { font-size: 15px; font-weight: 600; white-space: nowrap; }
+header h1 em { color: var(--accent); font-style: normal; }
+nav { display: flex; gap: 6px; }
+nav a { font-size: 12px; text-decoration: none; color: var(--text-dim); padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+nav a.on { color: var(--text); border-color: var(--accent); }
+.spacer { flex: 1; }
+.logout { background: none; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 12px; color: var(--text-dim); cursor: pointer; }
+
+.intro { padding: 12px 16px 4px; font-size: 13px; color: var(--text-dim); line-height: 1.5; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 6px 16px 10px; font-size: 11px; color: var(--text-dim); }
+.legend .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: middle; margin-right: 4px; border: 1px solid var(--border); }
+.msg { padding: 0 16px 8px; font-size: 13px; color: var(--text-dim); min-height: 18px; }
+.msg.err { color: var(--bad); }
+.msg a { color: var(--accent); }
+
+.wrap { overflow: auto; margin: 0 16px 24px; border: 1px solid var(--border); border-radius: 10px; max-height: calc(100dvh - 190px); }
+table { border-collapse: separate; border-spacing: 0; font-size: 12px; }
+th, td { border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); }
+thead th { position: sticky; top: 0; z-index: 2; background: var(--surface); height: 120px; vertical-align: bottom; padding: 6px 4px; min-width: 52px; }
+thead th span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-weight: 500; color: var(--text-dim); max-height: 110px; overflow: hidden; text-overflow: ellipsis; }
+th.corner { left: 0; z-index: 3; min-width: 170px; text-align: left; vertical-align: bottom; color: var(--text-dim); font-weight: 500; }
+tbody th { position: sticky; left: 0; z-index: 1; background: var(--surface); text-align: left; padding: 6px 10px; font-weight: 500; min-width: 170px; max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+td { padding: 0; }
+td button { width: 100%; height: 44px; border: 0; background: transparent; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 11px; position: relative; }
+td button:hover, td button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+td button .n { font-weight: 600; font-size: 12px; }
+td button .s { color: var(--text-dim); font-size: 10px; }
+td button.linked::after { content: ''; position: absolute; top: 3px; right: 3px; width: 5px; height: 5px; border-radius: 50%; background: #60a5fa; }
+td button.busy { opacity: 0.4; cursor: progress; }
+
+.results { margin: 0 16px 32px; display: grid; gap: 8px; }
+.res { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+.res b { display: block; margin-bottom: 2px; }
+.res .p { color: var(--text-dim); font-size: 12px; }
+
+@media (max-width: 720px) {
+  header { padding: 8px 12px; gap: 8px; }
+  th.corner, tbody th { min-width: 120px; max-width: 140px; }
+  thead th { min-width: 44px; height: 110px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>WMV <em>Gaps</em></h1>
+  <nav><a href="./">Galaxy</a><a href="ideas">Ideas</a><a href="gaps" class="on">Gaps</a></nav>
+  <div class="spacer"></div>
+  <form method="post" action="logout"><button class="logout" type="submit">Log out</button></form>
+</header>
+<p class="intro">Every active angle against every active persona. Dark cells are gaps: no ideas or scripts yet. Brighter cells have a higher best idea score. Tap a cell to discover 3 ideas for that pair.</p>
+<div class="legend" id="legend">
+  <span><span class="sw" style="background:#14141c"></span>empty gap</span>
+  <span><span class="sw" style="background:rgba(244,196,48,.25)"></span>low score</span>
+  <span><span class="sw" style="background:rgba(244,196,48,.85)"></span>high score</span>
+  <span><span class="sw" style="background:#1d2a3f"></span>has scripts</span>
+  <span>● blue dot = the mind map links the pair</span>
+  <span>number = ideas · s = scripts</span>
+</div>
+<div class="msg" id="msg" aria-live="polite"></div>
+<div class="wrap"><table id="grid"></table></div>
+<div class="results" id="results"></div>
+
+<script>
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = id => document.getElementById(id);
+async function api(path, opts = {}) {
+  const res = await fetch(path, { credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, ...opts });
+  if (res.status === 401) { location.href = 'login'; throw new Error('unauthorised'); }
+  if (!res.ok) { let d = await res.text(); try { d = JSON.parse(d).detail; } catch (e) { /* plain text */ } throw new Error(d); }
+  return res.json();
+}
+function say(html, err = false) { const m = $('msg'); m.innerHTML = html; m.classList.toggle('err', err); }
+
+function cellColor(c) {
+  if (c.best_score != null) return `rgba(244,196,48,${(0.15 + Math.max(0, Math.min(1, c.best_score)) * 0.75).toFixed(2)})`;
+  if (c.scripts) return '#1d2a3f';
+  return '#14141c';
+}
+
+async function load() {
+  const grid = await api('api/gapgrid');
+  const cells = new Map(grid.cells.map(c => [`${c.angle_id}:${c.persona_id}`, c]));
+  const head = `<thead><tr><th class="corner">angle ↓ · persona →</th>${grid.personas.map(p => `<th title="${esc(p.title)}"><span>${esc(p.title)}</span></th>`).join('')}</tr></thead>`;
+  const rows = grid.angles.map(a => `<tr><th title="${esc(a.title)}">${esc(a.title)}</th>${grid.personas.map(p => {
+    const c = cells.get(`${a.id}:${p.id}`);
+    const dark = c.best_score != null && c.best_score > 0.55;
+    const label = `${a.title} × ${p.title}: ${c.ideas} ideas (${c.saved} saved, ${c.rejected} rejected), ${c.scripts} scripts${c.best_score != null ? `, best score ${c.best_score.toFixed(2)}` : ''}`;
+    return `<td><button class="${c.linked >= 1 ? 'linked' : ''}" style="background:${cellColor(c)};${dark ? 'color:#111' : ''}" data-a="${a.id}" data-p="${p.id}" title="${esc(label)}" aria-label="${esc(label)}">
+      <span class="n">${c.ideas || ''}</span>${c.scripts ? `<span class="s">${c.scripts}s</span>` : ''}</button></td>`;
+  }).join('')}</tr>`).join('');
+  $('grid').innerHTML = head + `<tbody>${rows}</tbody>`;
+  const gaps = grid.cells.filter(c => !c.ideas && !c.scripts).length;
+  say(`${gaps} of ${grid.cells.length} pairs are open gaps.`);
+}
+
+$('grid').addEventListener('click', async e => {
+  const btn = e.target.closest('button[data-a]');
+  if (!btn || btn.classList.contains('busy')) return;
+  btn.classList.add('busy');
+  say('Writing 3 ideas for this pair…');
+  try {
+    const res = await api('api/ideas/discover', { method: 'POST', body: JSON.stringify({ n: 3, angle_id: Number(btn.dataset.a), persona_id: Number(btn.dataset.p) }) });
+    $('results').innerHTML = res.ideas.map(i => `<div class="res"><b>${esc(i.title)}</b><div class="p">${esc(i.pitch)}</div></div>`).join('');
+    say(`${res.ideas.length} new ideas. <a href="ideas">Open the idea deck</a> to save or reject them.`);
+    await load();
+  } catch (err) { say(`Discover failed: ${esc(err.message)}`, true); }
+  finally { btn.classList.remove('busy'); }
+});
+
+load().catch(err => say(`Could not load the grid: ${esc(err.message)}`, true));
+</script>
+</body>
+</html>
