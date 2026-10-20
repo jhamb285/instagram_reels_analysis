@@ -78,6 +78,16 @@ def model_candidates() -> list[str]:
     return seen
 
 
+TRANSIENT_RETRIES = 3
+TRANSIENT_BACKOFF_SECONDS = 4.0
+_TRANSIENT_RE = re.compile(r"\b(?:429|500|503|504)\b|UNAVAILABLE|RESOURCE_EXHAUSTED|DEADLINE_EXCEEDED|high demand", re.I)
+
+
+def is_transient(error: BaseException) -> bool:
+    """Overload / rate-limit errors worth retrying on the same model (Gemini 503 'high demand' is common)."""
+    return bool(_TRANSIENT_RE.search(str(error)))
+
+
 def is_schema_rejection(error: BaseException) -> bool:
     message = str(error)
     return bool(re.search(r"response_schema|responseSchema|schema|INVALID_ARGUMENT", message, re.I)) and \
@@ -186,13 +196,17 @@ class GeminiClient:
     def _with_models(self, label: str, call) -> GeminiResult:
         last: BaseException | None = None
         for model in self.models:
-            try:
-                return call(model)
-            except GeminiUnavailable:
-                raise
-            except Exception as error:  # noqa: BLE001 — try the next model in the chain
-                last = error
-                log.warning("gemini %s failed on %s: %s", label, model, error)
+            for attempt in range(TRANSIENT_RETRIES + 1):
+                try:
+                    return call(model)
+                except GeminiUnavailable:
+                    raise
+                except Exception as error:  # noqa: BLE001 — retry transient errors, then try the next model
+                    last = error
+                    log.warning("gemini %s failed on %s (attempt %d): %s", label, model, attempt + 1, error)
+                    if not is_transient(error) or attempt == TRANSIENT_RETRIES:
+                        break
+                    time.sleep(TRANSIENT_BACKOFF_SECONDS * (2 ** attempt))
         raise RuntimeError(f"{label}: every Gemini model failed ({', '.join(self.models)}): {last}") from last
 
     def multimodal_json(self, parts: list[Part], schema: dict | None, label: str,

@@ -60,7 +60,7 @@ def test_text_json_returns_text_and_usage():
 
 
 def test_model_fallback_on_error():
-    c, sdk = client([fail("500 boom"), ok()])
+    c, sdk = client([fail("400 INVALID_ARGUMENT boom"), ok()])
     assert c.text_json("hi", None, "t").usage.model == "fallback"
     assert [call[0] for call in sdk.models.calls] == ["primary", "fallback"]
 
@@ -183,3 +183,39 @@ def test_parse_json_object(text, expected):
 def test_parse_json_object_rejects(text):
     with pytest.raises(ValueError):
         gm.parse_json_object(text)
+
+
+def test_transient_errors_retry_same_model_then_succeed(monkeypatch):
+    from reels_kg.wmv import gemini as g
+
+    monkeypatch.setattr(g.time, "sleep", lambda s: None)
+    client = object.__new__(g.GeminiClient)
+    client.models = ["m1", "m2"]
+    calls = []
+
+    def call(model):
+        calls.append(model)
+        if len(calls) < 3:
+            raise RuntimeError("503 UNAVAILABLE. This model is currently experiencing high demand.")
+        return "ok"
+
+    assert client._with_models("t", call) == "ok"
+    assert calls == ["m1", "m1", "m1"]
+
+
+def test_non_transient_errors_move_to_next_model(monkeypatch):
+    from reels_kg.wmv import gemini as g
+
+    monkeypatch.setattr(g.time, "sleep", lambda s: None)
+    client = object.__new__(g.GeminiClient)
+    client.models = ["m1", "m2"]
+    calls = []
+
+    def call(model):
+        calls.append(model)
+        if model == "m1":
+            raise RuntimeError("404 NOT_FOUND model retired")
+        return "ok"
+
+    assert client._with_models("t", call) == "ok"
+    assert calls == ["m1", "m2"]
