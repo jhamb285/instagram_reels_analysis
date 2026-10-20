@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="data:,">
 <title>WMV Ideas</title>
 <style>
 :root {
@@ -27,9 +28,6 @@ header {
 }
 header h1 { font-size: 15px; font-weight: 600; white-space: nowrap; }
 header h1 em { color: var(--accent); font-style: normal; }
-nav { display: flex; gap: 6px; }
-nav a { font-size: 12px; text-decoration: none; color: var(--text-dim); padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
-nav a.on { color: var(--text); border-color: var(--accent); }
 .spacer { flex: 1; }
 .logout { background: none; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 12px; color: var(--text-dim); cursor: pointer; }
 
@@ -87,12 +85,13 @@ nav a.on { color: var(--text); border-color: var(--accent); }
   .deck { grid-template-columns: 1fr; padding: 4px 16px 40px; }
   .hint { display: none; }
 }
+[hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <header>
   <h1>WMV <em>Ideas</em></h1>
-  <nav><a href="./">Galaxy</a><a href="ideas" class="on">Ideas</a><a href="gaps">Gaps</a></nav>
+  <nav id="wmv-nav"></nav>
   <div class="spacer"></div>
   <form method="post" action="logout"><button class="logout" type="submit">Log out</button></form>
 </header>
@@ -113,6 +112,7 @@ nav a.on { color: var(--text); border-color: var(--accent); }
 <div class="msg" id="msg" aria-live="polite"></div>
 <main class="deck" id="deck"></main>
 
+<script src="nav.js"></script>
 <script>
 const TYPE_COLORS = {
   pillar: '#a78bfa', angle: '#f4c430', persona: '#60a5fa', emotion: '#f472b6', enemy: '#f87171',

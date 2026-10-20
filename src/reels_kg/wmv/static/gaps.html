@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="data:,">
 <title>WMV Gaps</title>
 <style>
 :root {
@@ -24,9 +25,6 @@ header {
 }
 header h1 { font-size: 15px; font-weight: 600; white-space: nowrap; }
 header h1 em { color: var(--accent); font-style: normal; }
-nav { display: flex; gap: 6px; }
-nav a { font-size: 12px; text-decoration: none; color: var(--text-dim); padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
-nav a.on { color: var(--text); border-color: var(--accent); }
 .spacer { flex: 1; }
 .logout { background: none; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 12px; color: var(--text-dim); cursor: pointer; }
 
@@ -62,12 +60,13 @@ td button.busy { opacity: 0.4; cursor: progress; }
   th.corner, tbody th { min-width: 120px; max-width: 140px; }
   thead th { min-width: 44px; height: 110px; }
 }
+[hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <header>
   <h1>WMV <em>Gaps</em></h1>
-  <nav><a href="./">Galaxy</a><a href="ideas">Ideas</a><a href="gaps" class="on">Gaps</a></nav>
+  <nav id="wmv-nav"></nav>
   <div class="spacer"></div>
   <form method="post" action="logout"><button class="logout" type="submit">Log out</button></form>
 </header>
@@ -84,6 +83,7 @@ td button.busy { opacity: 0.4; cursor: progress; }
 <div class="wrap"><table id="grid"></table></div>
 <div class="results" id="results"></div>
 
+<script src="nav.js"></script>
 <script>
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const $ = id => document.getElementById(id);

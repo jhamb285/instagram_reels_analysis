@@ -106,4 +106,18 @@ login_limiter = RateLimiter(config.LOGIN_RATE_LIMIT, config.LOGIN_RATE_WINDOW_SE
 
 
 def client_ip(request: Request) -> str:
-    return request.client.host if request.client else "unknown"
+    """The real client IP for rate limiting.
+
+    Behind nginx, uvicorn's --proxy-headers already rewrites request.client from X-Forwarded-For.
+    If it didn't (flag missing), the peer is the proxy itself: then take the right-most
+    X-Forwarded-For hop, the one nginx appended, which the client cannot spoof.
+    """
+    peer = request.client.host if request.client else "unknown"
+    if peer in config.WMV_TRUSTED_PROXIES:
+        hops = [h.strip() for h in request.headers.get("x-forwarded-for", "").split(",") if h.strip()]
+        if hops:
+            return hops[-1]
+        real = request.headers.get("x-real-ip", "").strip()
+        if real:
+            return real
+    return peer

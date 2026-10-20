@@ -14,9 +14,9 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 from pydantic import BaseModel, Field
 
-from . import auth, config, jobs, store
+from . import auth, config, jobs, library, store
 from .db import WMVDB
-from .export import ExportError, export_all, export_script
+from .export import ExportError, export_all, export_script, mark_exported
 from .review import ReviewError, review_script
 from .routes import _secure
 from .styles import catalogue_json
@@ -92,6 +92,27 @@ def thumbnail(name: str, request: Request) -> Response:
     if not path.is_file():
         raise HTTPException(404, "Not found")
     return FileResponse(path, media_type="image/jpeg")
+
+
+@router.get("/media/library/{name}", include_in_schema=False)
+def library_video(name: str, request: Request) -> Response:
+    """A library video (WMV_LIBRARY_DIR). FileResponse answers Range requests, so <video> can seek."""
+    if not auth.is_authenticated(request):
+        raise HTTPException(401, "Login required")
+    path = library.video_path(name)
+    if path is None:
+        raise HTTPException(404, "Not found")
+    return FileResponse(path, media_type="video/mp4", headers={"Cache-Control": "private, max-age=86400"})
+
+
+@router.get("/media/library-posters/{name}", include_in_schema=False)
+def library_poster(name: str, request: Request) -> Response:
+    if not auth.is_authenticated(request):
+        raise HTTPException(401, "Login required")
+    path = library.poster_path(name)
+    if path is None:
+        raise HTTPException(404, "Not found")
+    return FileResponse(path, media_type="image/jpeg", headers={"Cache-Control": "private, max-age=86400"})
 
 
 # ── API ──
@@ -235,10 +256,25 @@ def export(script_id: int, db: WMVDB = Depends(get_content_db)) -> JSONResponse:
     return JSONResponse(data, headers={"Content-Disposition": f'inline; filename="{data["key"]}.json"'})
 
 
+@api.post("/scripts/{script_id}/mark-exported")
+def mark_script_exported(script_id: int, request: Request, db: WMVDB = Depends(get_content_db)) -> dict:
+    """Called by pull-approved.mjs after it merged the script into vo-scripts.json. Idempotent."""
+    try:
+        return mark_exported(db, script_id, source=_source(request))
+    except ExportError as e:
+        raise HTTPException(404 if "not found" in str(e) else 409, str(e)) from e
+
+
 @api.get("/exports")
-def exports(db: WMVDB = Depends(get_content_db)) -> dict:
-    """Every approved script as {key: vo-scripts entry} (what pull-approved.mjs merges)."""
-    return export_all(db)
+def exports(status: Literal["approved"] | None = Query(None), db: WMVDB = Depends(get_content_db)) -> dict:
+    """{key: vo-scripts entry}. Default: approved + exported scripts. ?status=approved: the bundle of
+    approved scripts not yet exported (what pull-approved.mjs merges, then marks exported)."""
+    return export_all(db, statuses=("approved",) if status == "approved" else None)
+
+
+@api.get("/library")
+def library_api(db: WMVDB = Depends(get_content_db)) -> dict:
+    return library.library(db)
 
 
 @api.get("/styles")

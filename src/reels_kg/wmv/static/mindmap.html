@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="data:,">
 <title>WMV Galaxy</title>
 <style>
 :root {
@@ -98,8 +99,6 @@ svg { width: 100%; height: 100%; display: block; touch-action: none; }
   .panel.open { transform: translateY(0); }
 }
 /* ── Lens view + idea links (P4) ── */
-.p4nav { display: flex; gap: 6px; }
-.p4nav a { font-size: 12px; text-decoration: none; color: var(--text-dim); padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
 #lens { position: absolute; inset: 0; background: var(--bg); }
 #lens[hidden] { display: none; }
 #lens .ring { fill: none; stroke: var(--border); stroke-dasharray: 2 4; }
@@ -110,6 +109,8 @@ svg { width: 100%; height: 100%; display: block; touch-action: none; }
 #lens .lnode text { font-size: 10px; fill: var(--text); pointer-events: none; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
 #lens .lnode.h2 text { display: none; }
 #lens .lnode.h2:hover text { display: block; }
+#lens .crowded .lnode.h1 text { display: none; }
+#lens .crowded .lnode.h1:hover text { display: block; }
 #lens .llink { stroke: #2a2a3c; stroke-opacity: 0.8; }
 #lens .llink.h1 { stroke: #44445a; }
 .gen { margin-top: 14px; width: 100%; padding: 9px; border: 0; border-radius: 8px; background: var(--accent); color: #111; font-weight: 600; font-size: 14px; cursor: pointer; }
@@ -118,6 +119,7 @@ svg { width: 100%; height: 100%; display: block; touch-action: none; }
 .gen-msg a { color: var(--accent); }
 .gen-msg.err { color: #f87171; }
 /* ── end Lens (P4) ── */
+[hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -126,7 +128,7 @@ svg { width: 100%; height: 100%; display: block; touch-action: none; }
     <h1>WMV <em>Galaxy</em></h1>
     <input id="search" class="search" type="search" placeholder="Search nodes…" autocomplete="off">
     <div class="toggle" id="graveyard" role="switch" aria-checked="false" tabindex="0">&#9760; Graveyard</div>
-    <div class="toggle" id="lensToggle" role="switch" aria-checked="false" tabindex="0" title="2-hop radial view around the selected node">&#9678; Lens</div><nav class="p4nav"><a href="ideas">Ideas</a><a href="gaps">Gaps</a></nav>
+    <div class="toggle" id="lensToggle" role="switch" aria-checked="false" tabindex="0" title="2-hop radial view around the selected node">&#9678; Lens</div><nav id="wmv-nav"></nav>
     <div class="stats" id="stats"></div>
     <form method="post" action="logout"><button class="logout" type="submit">Log out</button></form>
   </header>
@@ -352,9 +354,9 @@ load().catch(showError);
     lens.on = on;
     toggle.classList.toggle('on', on);
     toggle.setAttribute('aria-checked', String(on));
-    document.getElementById('lens').hidden = !on;
+    document.getElementById('lens').toggleAttribute('hidden', !on);  // SVG has no .hidden property
     if (!on) return;
-    const start = state.selected ?? lens.focal ?? (state.graph && [...state.graph.nodes].sort((a, b) => b.degree - a.degree)[0]?.id);
+    const start = state.selected ?? lens.focal ?? (state.graph && state.graph.nodes.filter(n => !state.hidden.has(n.type)).sort((a, b) => b.degree - a.degree)[0]?.id);
     if (start != null) select(start).catch(showError);
   }
   toggle.addEventListener('click', () => setLens(!lens.on));
@@ -364,8 +366,11 @@ load().catch(showError);
     lens.focal = id;
     const data = await api(`api/nodes/${id}`);
     const { width, height } = document.getElementById('stage').getBoundingClientRect();
-    const panelOpen = document.getElementById('panel').classList.contains('open') && width > 720;
-    const cx = panelOpen ? (width - 380) / 2 : width / 2, cy = height / 2;
+    const open = document.getElementById('panel').classList.contains('open');
+    const panelOpen = open && width > 720;
+    // Phones: the panel is a bottom sheet over 62% of the stage, so centre the lens in the strip above it.
+    const sheetOpen = open && width <= 720;
+    const cx = panelOpen ? (width - 380) / 2 : width / 2, cy = sheetOpen ? height * 0.19 : height / 2;
     const r1 = Math.min(cx, cy) * 0.42, r2 = Math.min(cx, cy) * 0.82;
     const hop1 = data.neighbours.filter(n => n.hop === 1);
     const hop2 = data.neighbours.filter(n => n.hop === 2 && (state.includeKilled || !GRAVEYARD.has(n.status))).slice(0, 140);
@@ -381,7 +386,8 @@ load().catch(showError);
     });
     const links = data.edges.filter(e => pos.has(e.source) && pos.has(e.target) && (e.source === id || e.target === id || pos.get(e.source).hop + pos.get(e.target).hop === 3));
     lensSvg.selectAll('*').remove();
-    const g = lensSvg.append('g');
+    // Too many 1-hop labels for the ring (or a phone strip): show them on hover only.
+    const g = lensSvg.append('g').classed('crowded', hop1.length > Math.max(6, r1 / 6));
     lensSvg.call(d3.zoom().scaleExtent([0.3, 5]).on('zoom', e => g.attr('transform', e.transform)));
     g.selectAll('circle.ring').data([r1, r2]).join('circle').attr('class', 'ring').attr('cx', cx).attr('cy', cy).attr('r', d => d);
     g.selectAll('line').data(links).join('line')

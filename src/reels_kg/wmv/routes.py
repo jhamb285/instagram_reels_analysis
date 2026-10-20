@@ -36,7 +36,7 @@ def get_db() -> Iterator[WMVDB]:
 
 _LOGIN_HTML = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WMV Content</title>
+<link rel="icon" href="data:,"><title>WMV Content</title>
 <style>
 :root{{--bg:#0a0a0f;--surface:#12121a;--border:#1e1e2e;--text:#e0e0e8;--dim:#8888a0;--accent:#f4c430;--err:#f87171}}
 *{{box-sizing:border-box;margin:0;padding:0}}

@@ -3,44 +3,106 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
 <title>WMV Library</title>
 <style>
-:root { --bg:#0a0a0f; --surface:#12121a; --surface-2:#181824; --border:#1e1e2e; --text:#e0e0e8; --dim:#8888a0; --accent:#f4c430; }
+:root { --bg:#0a0a0f; --surface:#12121a; --surface-2:#181824; --border:#1e1e2e; --text:#e0e0e8; --dim:#8888a0; --accent:#f4c430; --ok:#4ade80; --err:#f87171; }
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:'Inter',-apple-system,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
 header { display:flex; align-items:center; gap:12px; padding:10px 16px; background:var(--surface); border-bottom:1px solid var(--border); flex-wrap:wrap; }
-header h1 { font-size:15px; font-weight:600; } header h1 em { color:var(--accent); font-style:normal; }
-main { max-width:1200px; margin:0 auto; padding:16px; display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:12px; }
+header h1 { font-size:15px; font-weight:600; white-space:nowrap; } header h1 em { color:var(--accent); font-style:normal; }
+.toolbar { max-width:1300px; margin:0 auto; padding:12px 16px 0; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.toolbar select { background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font:inherit; font-size:13px; padding:7px 10px; min-width:0; max-width:100%; }
+.note { color:var(--dim); font-size:12px; line-height:1.5; }
+.note.warn { color:var(--err); }
+main { max-width:1300px; margin:0 auto; padding:12px 16px 40px; display:flex; flex-direction:column; gap:14px; }
 .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px; min-width:0; }
-.card h2 { font-size:15px; } .sub { color:var(--dim); font-size:12px; margin-bottom:8px; }
-.tags { display:flex; gap:4px; flex-wrap:wrap; margin:6px 0; } .tag { font-size:11px; padding:2px 7px; border-radius:10px; background:var(--surface-2); color:var(--dim); }
-p { font-size:13px; margin:6px 0; } details { font-size:12px; color:var(--dim); } li { margin-left:16px; word-break:break-all; }
-.note { grid-column:1/-1; color:var(--dim); font-size:12px; }
+.card h2 { font-size:16px; } .sub { color:var(--dim); font-size:12px; margin:2px 0 8px; }
+.tags { display:flex; gap:4px; flex-wrap:wrap; margin:6px 0; }
+.tag { font-size:11px; padding:2px 8px; border-radius:10px; background:var(--surface-2); color:var(--dim); }
+.tag.beat { color:var(--accent); border:1px solid #5a4a14; background:none; }
+.tags .lbl { font-size:11px; color:var(--dim); margin-right:2px; padding:2px 0; }
+p.desc { font-size:13px; line-height:1.5; margin:6px 0; color:#cfcfdb; }
+.recipe { font-size:12px; color:var(--dim); line-height:1.5; }
+.used { margin:10px 0 4px; font-size:12px; display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.used a { color:var(--text); text-decoration:none; border:1px solid var(--border); border-radius:8px; padding:2px 8px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.used a:hover { border-color:var(--accent); }
+.used .st { font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--dim); margin-left:4px; }
+.vids { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:10px; margin-top:10px; }
+figure { min-width:0; }
+video { width:100%; aspect-ratio:9/16; background:#000; border-radius:8px; display:block; object-fit:cover; }
+figcaption { font-size:11px; color:var(--dim); margin-top:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+figcaption b { color:var(--accent); font-weight:600; }
+.miss { aspect-ratio:9/16; border:1px dashed #5b2a2a; border-radius:8px; display:grid; place-items:center; font-size:11px; color:var(--err); padding:8px; text-align:center; word-break:break-all; }
+.more { margin-top:8px; font:inherit; font-size:12px; background:none; border:1px solid var(--border); color:var(--text); border-radius:8px; padding:6px 10px; cursor:pointer; }
+@media (max-width:520px) { .vids { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+[hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <header><h1><em>WMV</em> Library</h1><nav id="wmv-nav"></nav></header>
-<main id="grid"><p class="note">The 17 animation styles and the existing videos built in each (styles.yaml). The video player arrives with the slim 720p copies in P5.</p></main>
+<div class="toolbar">
+  <select id="jump" aria-label="Jump to style"><option value="">Jump to a style…</option></select>
+  <span class="note" id="summary">Loading…</span>
+</div>
+<main id="grid"></main>
 <script src="nav.js"></script>
 <script>
 'use strict';
+const SHOW = 6;  // examples shown before "show all"
 function el(tag, attrs, ...kids) {
   const node = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs || {})) { if (k === 'class') node.className = v; else if (k === 'text') node.textContent = v; else node.setAttribute(k, v); }
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') node.className = v; else if (k === 'text') node.textContent = v; else if (k.startsWith('on')) node[k] = v; else node.setAttribute(k, v);
+  }
   for (const kid of kids.flat()) if (kid != null) node.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
   return node;
 }
-(async () => {
-  const res = await fetch('api/styles', { credentials: 'same-origin' });
-  if (res.status === 401) { location.href = 'login'; return; }
-  const styles = await res.json();
-  const grid = document.getElementById('grid');
-  for (const s of styles) {
-    grid.append(el('section', { class: 'card' }, el('h2', { text: s.name }), el('div', { class: 'sub', text: `${s.id} · ${s.sub}` }),
-      el('div', { class: 'tags' }, [...s.mood_tags, ...s.beat_affinities.map((b) => 'beat:' + b)].map((t) => el('span', { class: 'tag', text: t }))),
-      el('p', { text: s.description }),
-      el('details', {}, el('summary', { text: `${s.examples.length} example video${s.examples.length === 1 ? '' : 's'}` }), el('ul', {}, s.examples.map((e) => el('li', { text: `${e.file} (${e.kind}${e.hook ? ' ' + e.hook : ''})` }))))));
+function clip(e) {
+  const label = e.kind === 'hook' ? `hook ${e.hook || ''}`.trim() : e.kind;
+  const cap = el('figcaption', { title: e.file }, el('b', { text: label }), ' ', e.file.replace(/^WMV_/, '').replace(/\.mp4$/, ''));
+  if (!e.exists) return el('figure', {}, el('div', { class: 'miss', text: 'missing: ' + e.file }), cap);
+  // preload="none": nothing downloads until play; the poster is a single cached frame.
+  return el('figure', {}, el('video', { src: e.url, poster: e.poster, preload: 'none', controls: '', playsinline: '', muted: null }), cap);
+}
+function card(s) {
+  const tags = el('div', { class: 'tags' }, el('span', { class: 'lbl', text: 'mood' }), s.mood_tags.map((t) => el('span', { class: 'tag', text: t })));
+  const beats = el('div', { class: 'tags' }, el('span', { class: 'lbl', text: 'beats' }), s.beat_affinities.map((b) => el('span', { class: 'tag beat', text: b })));
+  const used = el('div', { class: 'used' }, el('span', { class: 'note', text: s.scripts.length ? `Used by ${s.scripts.length} script${s.scripts.length === 1 ? '' : 's'}:` : 'No scripts use this style yet.' }),
+    s.scripts.slice(0, 12).map((x) => el('a', { href: 'scripts#' + x.id, title: x.conceptTitle }, `#${x.id} ${x.conceptTitle || '(writing…)'}`, el('span', { class: 'st', text: x.status }))));
+  const vids = el('div', { class: 'vids' });
+  const render = (all) => { vids.textContent = ''; (all ? s.examples : s.examples.slice(0, SHOW)).forEach((e) => vids.append(clip(e))); };
+  render(false);
+  const kids = [el('h2', { text: s.name }), el('div', { class: 'sub', text: `${s.id} · ${s.sub} · ${s.examples.length} video${s.examples.length === 1 ? '' : 's'}` }),
+    tags, beats, el('p', { class: 'desc', text: s.description }), s.recipe ? el('div', { class: 'recipe', text: s.recipe }) : null, used, vids];
+  if (s.examples.length > SHOW) {
+    const more = el('button', { class: 'more', type: 'button', text: `Show all ${s.examples.length}` });
+    more.onclick = () => { const all = more.dataset.all !== '1'; render(all); more.dataset.all = all ? '1' : ''; more.textContent = all ? 'Show fewer' : `Show all ${s.examples.length}`; };
+    kids.push(more);
   }
+  return el('section', { class: 'card', id: 'style-' + s.id }, kids);
+}
+// Only one video plays at a time.
+document.addEventListener('play', (ev) => { document.querySelectorAll('video').forEach((v) => { if (v !== ev.target) v.pause(); }); }, true);
+(async () => {
+  const grid = document.getElementById('grid');
+  let data;
+  try {
+    const res = await fetch('api/library', { credentials: 'same-origin' });
+    if (res.status === 401) { location.href = 'login'; return; }
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    data = await res.json();
+  } catch (e) { document.getElementById('summary').textContent = 'Could not load the library: ' + e.message; return; }
+  const f = data.files;
+  const vids = data.styles.reduce((n, s) => n + s.examples.length, 0);
+  const summary = document.getElementById('summary');
+  summary.textContent = `${data.styles.length} styles · ${vids} example videos.`;
+  if (!f.dir_ok) { summary.className = 'note warn'; summary.textContent += ` The video folder is not on this server (${f.dir}).`; }
+  else if (f.missing.length) { summary.className = 'note warn'; summary.textContent += ` ${f.missing.length} missing: ${f.missing.join(', ')}`; }
+  const jump = document.getElementById('jump');
+  for (const s of data.styles) { grid.append(card(s)); jump.append(el('option', { value: s.id, text: `${s.name} (${s.examples.length})` })); }
+  jump.onchange = () => { if (jump.value) document.getElementById('style-' + jump.value).scrollIntoView({ behavior: 'smooth' }); };
 })();
 </script>
 </body>

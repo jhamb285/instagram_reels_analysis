@@ -138,10 +138,30 @@ def export_script(db: WMVDB, script_id: int) -> dict:
     return {"key": key, "entry": entry}
 
 
-def export_all(db: WMVDB) -> dict:
+def export_all(db: WMVDB, statuses: tuple[str, ...] | None = None) -> dict:
+    """{key: entry} for every script in `statuses` (default: approved and exported)."""
     store.ensure_schema(db)
+    statuses = statuses or EXPORTABLE
+    if not set(statuses) <= set(EXPORTABLE):
+        raise ExportError(f"statuses must be within {EXPORTABLE}")
+    marks = ",".join("?" * len(statuses))
     out = {}
-    for row in db.conn.execute("SELECT id FROM scripts WHERE status IN ('approved','exported') ORDER BY id").fetchall():
+    for row in db.conn.execute(f"SELECT id FROM scripts WHERE status IN ({marks}) ORDER BY id", statuses).fetchall():
         exported = export_script(db, int(row["id"]))
         out[exported["key"]] = exported["entry"]
     return out
+
+
+def mark_exported(db: WMVDB, script_id: int, source: str = "web") -> dict:
+    """approved → exported (idempotent for an already exported script)."""
+    store.ensure_schema(db)
+    script = store.get_script(db, script_id, with_versions=False)
+    if script is None:
+        raise ExportError(f"script {script_id} not found")
+    if script["status"] not in EXPORTABLE:
+        raise ExportError(f"script {script_id} is {script['status']}; only approved scripts can be marked exported")
+    already = script["status"] == "exported"
+    if not already:
+        store.update_script(db, script_id, status="exported")
+        db.add_feedback(script_id, "exported", reason_tag="", notes=None, source=source, target_kind="script")
+    return {"script_id": script_id, "status": "exported", "key": build_entry(script)[0], "already": already}

@@ -42,6 +42,9 @@ WMV_COOKIE_SECURE = _bool("WMV_COOKIE_SECURE", True)
 WMV_SESSION_MAX_AGE = int(os.environ.get("WMV_SESSION_MAX_AGE", str(7 * 24 * 3600)))
 LOGIN_RATE_LIMIT = 5  # attempts
 LOGIN_RATE_WINDOW_SECONDS = 60
+# Reverse proxies whose X-Forwarded-For we trust for the client IP (nginx on the same box).
+WMV_TRUSTED_PROXIES = tuple(p.strip() for p in os.environ.get("WMV_TRUSTED_PROXIES", "127.0.0.1,::1").split(",")
+                            if p.strip())
 
 # ── LLM ──
 WMV_GEMINI_MODEL = os.environ.get("WMV_GEMINI_MODEL", "gemini-2.5-flash")
@@ -72,6 +75,9 @@ WMV_GEMINI_FALLBACK_MODEL = os.environ.get("WMV_GEMINI_FALLBACK_MODEL", "gemini-
 GEMINI_VIDEO_TOKENS_PER_SECOND = 300
 
 WMV_MEDIA_DIR = _path("WMV_MEDIA_DIR", "./wmv-media")
+# P5 animation library: the slim 720p renders named in styles.yaml (served at /wmv/media/library/<file>).
+WMV_LIBRARY_DIR = _path("WMV_LIBRARY_DIR",
+                        "~/Desktop/WMV-AJ/AI_Video/wmv-hyperframes/videos/renders/vox2/slim")
 WMV_MEDIA_MAX_BYTES = int(os.environ.get("WMV_MEDIA_MAX_BYTES", str(512 * 1024 * 1024)))
 WMV_INLINE_MAX_BYTES = int(os.environ.get("WMV_INLINE_MAX_BYTES", str(20 * 1024 * 1024)))
 REEL_HARD_MAX_SECONDS = 600  # Kashify: analyse in full up to 10 min, clip beyond

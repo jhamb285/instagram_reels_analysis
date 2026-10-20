@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
 <title>WMV Scripts</title>
 <style>
 :root { --bg:#0a0a0f; --surface:#12121a; --surface-2:#181824; --border:#1e1e2e; --text:#e0e0e8; --dim:#8888a0; --accent:#f4c430; --ok:#4ade80; --err:#f87171; }
@@ -38,7 +39,15 @@ table { width:100%; border-collapse:collapse; font-size:13px; } th, td { text-al
 pre { background:var(--bg); border:1px solid var(--border); border-radius:8px; padding:10px; font-size:11px; overflow:auto; max-height:360px; }
 .empty { color:var(--dim); padding:40px; text-align:center; }
 .err { color:var(--err); font-size:13px; }
-a { color:var(--accent); }
+a { color:var(--accent); overflow-wrap:anywhere; }
+@media (max-width: 600px) {
+  table.lines, table.lines tbody, table.lines tr, table.lines td { display:block; width:100%; }
+  table.lines tr:first-child { display:none; }
+  table.lines tr { border-bottom:1px solid var(--border); padding:6px 0; }
+  table.lines td { border:0; padding:2px 0; }
+  table.lines td[data-label]::before { content:attr(data-label) ' '; color:var(--dim); font-size:10px; text-transform:uppercase; letter-spacing:.06em; }
+}
+[hidden] { display: none !important; }
 </style>
 </head>
 <body>
@@ -158,8 +167,8 @@ async function show(id) {
     d0.append(el('label', { class: 'hook', for: id_ }, el('input', { type: 'radio', name: 'hook', id: id_, value: k, checked: (s.hook_pick || 'a') === k ? 'checked' : null }),
       el('div', {}, el('span', { class: 'k', text: k.toUpperCase() + ' · ' + h.type + ' ' }), h.say, el('span', { class: 'slab', text: h.on_screen }), el('div', { class: 'muted', text: h.visual }))));
   }
-  d0.append(el('h3', { text: 'Lines' }), el('table', {}, el('tr', {}, el('th', { text: '#' }), el('th', { text: 'Say' }), el('th', { text: 'On screen' }), el('th', { text: 'Visual' }), el('th', { text: 'Scene' })),
-    (d.lines || []).map((l, i) => { const sc = (d.scene_plan || [])[i] || {}; return el('tr', {}, el('td', { text: i + 1 }), el('td', { text: l.say }), el('td', { text: l.on_screen }), el('td', { class: 'muted', text: l.visual }), el('td', { class: 'muted', text: [sc.style_component, sc.reuse_example].filter(Boolean).join(' · ') })); })));
+  d0.append(el('h3', { text: 'Lines' }), el('table', { class: 'lines' }, el('tr', {}, el('th', { text: '#' }), el('th', { text: 'Say' }), el('th', { text: 'On screen' }), el('th', { text: 'Visual' }), el('th', { text: 'Scene' })),
+    (d.lines || []).map((l, i) => { const sc = (d.scene_plan || [])[i] || {}; return el('tr', {}, el('td', { text: i + 1 }), el('td', { text: l.say }), el('td', { 'data-label': 'On screen', text: l.on_screen }), el('td', { class: 'muted', 'data-label': 'Visual', text: l.visual }), el('td', { class: 'muted', 'data-label': 'Scene', text: [sc.style_component, sc.reuse_example].filter(Boolean).join(' · ') })); })));
   d0.append(el('h3', { text: 'Style' }), el('div', {}, el('b', { text: style.name || d.style_id || '?' }), ` (${d._style_source || '?'}) `, el('span', { class: 'muted', text: d._style_reason || '' })));
   if (style.recipe) d0.append(el('div', { class: 'muted', text: style.recipe }));
   d0.append(el('h3', { text: 'Caption' }), el('pre', { text: (d.caption || '') + '\n\n' + (d.hashtags || []).map((h) => '#' + h).join(' ') }));
