@@ -26,3 +26,14 @@ APIFY_TOKEN = os.environ.get("APIFY_TOKEN", "")
 APIFY_BASE_URL = os.environ.get("APIFY_BASE_URL", "https://api.apify.com/v2")
 APIFY_SCRAPER_ACTOR = os.environ.get("APIFY_SCRAPER_ACTOR", "apify~instagram-scraper")
 APIFY_TIMEOUT_SECONDS = int(os.environ.get("APIFY_TIMEOUT_SECONDS", "180"))
+
+# Model provider: "claude" = headless Claude Code on the logged-in subscription (no API key),
+# "gemini" = GOOGLE_AI_STUDIO_KEY
+REELS_LLM = os.environ.get("REELS_LLM", "gemini").strip().lower()
+CLAUDE_BIN = os.environ.get("CLAUDE_BIN", "claude")
+CLAUDE_MODEL = os.environ.get("CLAUDE_MODEL", "sonnet")
+CLAUDE_TIMEOUT_SECONDS = int(os.environ.get("CLAUDE_TIMEOUT_SECONDS", "600"))
+CLAUDE_MAX_FRAMES = int(os.environ.get("CLAUDE_MAX_FRAMES", "16"))
+CLAUDE_MIN_FRAME_INTERVAL = float(os.environ.get("CLAUDE_MIN_FRAME_INTERVAL", "2"))
+WHISPER_BIN = os.environ.get("WHISPER_BIN", "whisper-cli")
+WHISPER_MODEL = Path(os.environ.get("WHISPER_MODEL", "~/.cache/whisper-cpp/ggml-base.bin")).expanduser()

@@ -21,6 +21,19 @@ def _parse_json(text: str) -> dict | None:
         return None
 
 
+def _ask_all(client: GoogleAIClient, media, tasks: dict[str, tuple[str, str | None, int]], ask) -> dict[str, str]:
+    """Every analysis prompt for one post: a single batched call when the client supports it
+    (ClaudeCodeClient), otherwise one call per prompt with the usual pause in between."""
+    if hasattr(client, "ask_all"):
+        return client.ask_all(media, {name: (prompt, system) for name, (prompt, system, _) in tasks.items()})
+    answers: dict[str, str] = {}
+    for i, (name, (prompt, system, max_tokens)) in enumerate(tasks.items()):
+        if i:
+            client.wait_between_calls()
+        answers[name] = ask(media, prompt, system=system, max_tokens=max_tokens)
+    return answers
+
+
 def analyze_video(
     client: GoogleAIClient,
     video_path: str,
@@ -37,49 +50,24 @@ def analyze_video(
 
     video_file = client.upload_video(trimmed)
 
-    sections: dict[str, AnalysisSection] = {}
-
     try:
-        text = client.analyze_with_video(video_file, prompts.CATEGORIZE, max_tokens=512)
-        sections["categorize"] = AnalysisSection(text=text)
-        client.wait_between_calls()
-
-        text = client.analyze_with_video(video_file, prompts.CONTENT_DNA, max_tokens=4096)
-        sections["content_dna"] = AnalysisSection(text=text)
-        client.wait_between_calls()
-
-        text = client.analyze_with_video(video_file, prompts.TEMPORAL, max_tokens=1024)
-        sections["temporal"] = AnalysisSection(text=text)
-        client.wait_between_calls()
-
-        text = client.analyze_with_video(video_file, prompts.QUALITY, max_tokens=1024)
-        sections["quality"] = AnalysisSection(text=text)
-        client.wait_between_calls()
-
-        text = client.analyze_with_video(
-            video_file, prompts.AUDIT, system=prompts.STRATEGIST_SYSTEM, max_tokens=1536
-        )
-        sections["audit"] = AnalysisSection(text=text)
-        client.wait_between_calls()
-
-        text = client.analyze_with_video(video_file, prompts.TRANSCRIPT, max_tokens=4096)
-        sections["transcript"] = AnalysisSection(text=text)
-        client.wait_between_calls()
-
-        text = client.analyze_with_video(video_file, prompts.AUDIO_DESCRIBE, max_tokens=768)
-        sections["audio_describe"] = AnalysisSection(text=text)
-        client.wait_between_calls()
-
-        text = client.analyze_with_video(video_file, prompts.AUDIO_STRATEGY, max_tokens=768)
-        sections["audio_strategy"] = AnalysisSection(text=text)
-        client.wait_between_calls()
-
-        text = client.analyze_with_video(video_file, prompts.DISPLAY_NAME, max_tokens=32)
-        display_name = text.strip().strip("\"'").split("\n")[0].strip()
-        sections["display_name_gen"] = AnalysisSection(text=display_name)
-
+        answers = _ask_all(client, video_file, {
+            "categorize": (prompts.CATEGORIZE, None, 512),
+            "content_dna": (prompts.CONTENT_DNA, None, 4096),
+            "temporal": (prompts.TEMPORAL, None, 1024),
+            "quality": (prompts.QUALITY, None, 1024),
+            "audit": (prompts.AUDIT, prompts.STRATEGIST_SYSTEM, 1536),
+            "transcript": (prompts.TRANSCRIPT, None, 4096),
+            "audio_describe": (prompts.AUDIO_DESCRIBE, None, 768),
+            "audio_strategy": (prompts.AUDIO_STRATEGY, None, 768),
+            "display_name_gen": (prompts.DISPLAY_NAME, None, 32),
+        }, client.analyze_with_video)
     finally:
         client.delete_file(video_file)
+
+    display_name = answers.pop("display_name_gen").strip().strip("\"'").split("\n")[0].strip()
+    sections = {name: AnalysisSection(text=text) for name, text in answers.items()}
+    sections["display_name_gen"] = AnalysisSection(text=display_name)
 
     cat_data = _parse_json(sections["categorize"].text) or {}
     categorization = Categorization(**{
@@ -269,38 +257,22 @@ def analyze_carousel(
     name = Path(image_paths[0]).parent.name
     image_files = client.upload_images(image_paths)
 
-    sections: dict[str, AnalysisSection] = {}
-
     try:
-        text = client.analyze_with_images(image_files, prompts.CAROUSEL_CATEGORIZE, max_tokens=512)
-        sections["categorize"] = AnalysisSection(text=text)
-        client.wait_between_calls()
-
-        text = client.analyze_with_images(image_files, prompts.CAROUSEL_CONTENT_DNA, max_tokens=4096)
-        sections["content_dna"] = AnalysisSection(text=text)
-        client.wait_between_calls()
-
-        text = client.analyze_with_images(image_files, prompts.CAROUSEL_STRUCTURE, max_tokens=2048)
-        sections["carousel_structure"] = AnalysisSection(text=text)
-        client.wait_between_calls()
-
-        text = client.analyze_with_images(image_files, prompts.CAROUSEL_VISUAL, max_tokens=1024)
-        sections["carousel_visual"] = AnalysisSection(text=text)
-        client.wait_between_calls()
-
-        text = client.analyze_with_images(
-            image_files, prompts.CAROUSEL_AUDIT, system=prompts.STRATEGIST_SYSTEM, max_tokens=1536
-        )
-        sections["audit"] = AnalysisSection(text=text)
-        client.wait_between_calls()
-
-        text = client.analyze_with_images(image_files, prompts.CAROUSEL_DISPLAY_NAME, max_tokens=32)
-        display_name = text.strip().strip("\"'").split("\n")[0].strip()
-        sections["display_name_gen"] = AnalysisSection(text=display_name)
-
+        answers = _ask_all(client, image_files, {
+            "categorize": (prompts.CAROUSEL_CATEGORIZE, None, 512),
+            "content_dna": (prompts.CAROUSEL_CONTENT_DNA, None, 4096),
+            "carousel_structure": (prompts.CAROUSEL_STRUCTURE, None, 2048),
+            "carousel_visual": (prompts.CAROUSEL_VISUAL, None, 1024),
+            "audit": (prompts.CAROUSEL_AUDIT, prompts.STRATEGIST_SYSTEM, 1536),
+            "display_name_gen": (prompts.CAROUSEL_DISPLAY_NAME, None, 32),
+        }, client.analyze_with_images)
     finally:
         for f in image_files:
             client.delete_file(f)
+
+    display_name = answers.pop("display_name_gen").strip().strip("\"'").split("\n")[0].strip()
+    sections = {name: AnalysisSection(text=text) for name, text in answers.items()}
+    sections["display_name_gen"] = AnalysisSection(text=display_name)
 
     cat_data = _parse_json(sections["categorize"].text) or {}
     categorization = Categorization(**{

@@ -106,8 +106,7 @@ def screenshot(
     path: Path = typer.Argument(..., help="Path to a screenshot image file"),
 ) -> None:
     """Ingest a screenshot image and run it through analyze -> extract -> bridge."""
-    from .api_client import GoogleAIClient
-    from .pipeline import ingest_screenshot, stage_analyze, stage_extract, stage_bridge
+    from .pipeline import ingest_screenshot, make_client, stage_analyze, stage_extract, stage_bridge
 
     db = ReelsDB()
     db.migrate()
@@ -118,7 +117,7 @@ def screenshot(
         db.close()
         return
 
-    client = GoogleAIClient()
+    client = make_client()
 
     console.rule("[bold]Analyze[/]")
     analyzed = stage_analyze(db, client)
@@ -152,11 +151,10 @@ def download() -> None:
 @app.command()
 def analyze() -> None:
     """Analyze all downloaded reels."""
-    from .api_client import GoogleAIClient
-    from .pipeline import stage_analyze
+    from .pipeline import make_client, stage_analyze
     db = ReelsDB()
     db.migrate()
-    client = GoogleAIClient()
+    client = make_client()
     n = stage_analyze(db, client)
     console.print(f"\nAnalyzed {n} reels")
     db.close()
@@ -165,11 +163,10 @@ def analyze() -> None:
 @app.command()
 def extract() -> None:
     """Extract knowledge graph entities from analyzed reels."""
-    from .api_client import GoogleAIClient
-    from .pipeline import stage_extract
+    from .pipeline import make_client, stage_extract
     db = ReelsDB()
     db.migrate()
-    client = GoogleAIClient()
+    client = make_client()
     n = stage_extract(db, client)
     console.print(f"\nExtracted entities from {n} reels")
     db.close()

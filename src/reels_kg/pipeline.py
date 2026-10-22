@@ -222,6 +222,15 @@ def stage_bridge(db: ReelsDB) -> int:
     return bridged
 
 
+def make_client() -> GoogleAIClient:
+    """REELS_LLM=claude → headless Claude Code (subscription, no API key); default Gemini."""
+    if config.REELS_LLM == "claude":
+        from .claude_client import ClaudeCodeClient
+
+        return ClaudeCodeClient()  # type: ignore[return-value]  # same duck-typed interface
+    return GoogleAIClient()
+
+
 def run_pipeline(urls: list[str]) -> dict[str, int]:
     db = ReelsDB()
     db.migrate()
@@ -234,7 +243,7 @@ def run_pipeline(urls: list[str]) -> dict[str, int]:
     downloaded = stage_download(db)
     console.print(f"  Downloaded {downloaded} reels\n")
 
-    client = GoogleAIClient()
+    client = make_client()
 
     console.rule("[bold]Stage 3: Analyze[/]")
     analyzed = stage_analyze(db, client)
