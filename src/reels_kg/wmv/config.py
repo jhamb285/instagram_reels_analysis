@@ -73,6 +73,11 @@ STATIC_DIR = Path(__file__).parent / "static"
 # Gemini key: GEMINI_API_KEY wins, else the reels-kg GOOGLE_AI_STUDIO_KEY.
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_AI_STUDIO_KEY", "")
 WMV_GEMINI_FALLBACK_MODEL = os.environ.get("WMV_GEMINI_FALLBACK_MODEL", "gemini-2.5-flash")
+# Who answers the copy pipeline's AI calls (blueprint, script, style pick): "gemini" (API key) or "mac_claude"
+# (queued in ai_requests and answered by `reels-kg wmv agent` on the Mac with headless Claude; see relay.py).
+WMV_AI_PROVIDER = os.environ.get("WMV_AI_PROVIDER", "gemini").strip().lower()
+WMV_RELAY_CLAIM_TIMEOUT = _float("WMV_RELAY_CLAIM_TIMEOUT", 600.0)  # seconds unclaimed before "Mac offline"
+WMV_RELAY_ANSWER_TIMEOUT = _float("WMV_RELAY_ANSWER_TIMEOUT", 1500.0)  # seconds a claimed call may take
 # Rough video token rate for cost logging when the API returns no usage metadata.
 GEMINI_VIDEO_TOKENS_PER_SECOND = 300
 

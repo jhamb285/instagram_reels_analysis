@@ -497,6 +497,20 @@ def wmv_regroup(db_path: Optional[Path] = typer.Option(None, "--db", help="WMV D
                   f"unsorted · {result['work_items_hidden']} work items hidden")
 
 
+@wmv_app.command("agent")
+def wmv_agent(
+    once: bool = typer.Option(False, "--once", help="Answer what's queued, then exit (no reel intake)"),
+    no_intake: bool = typer.Option(False, "--no-intake", help="Don't run the 30-minute reel intake"),
+) -> None:
+    """Mac agent: answer the server's copy AI calls with headless Claude, and run reel intake every 30 min."""
+    import logging
+
+    from .wmv.mac_agent import serve
+
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
+    serve(once=once, intake=not no_intake)
+
+
 @wmv_app.command("reel-thumbs")
 def wmv_reel_thumbs(
     videos: list[Path] = typer.Option(..., "--videos", help="Folder of <shortcode>.mp4 / <shortcode>/ images (repeatable)"),

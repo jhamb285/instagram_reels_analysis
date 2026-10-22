@@ -159,6 +159,15 @@ function refLink(ref) {
   if (ref.script_id) return el('a', { href: 'scripts#' + ref.script_id, text: `Script #${ref.script_id} · ${ref.script_status} →` });
   return el('a', { href: 'copy?ref=' + ref.ref_id, text: `Reference #${ref.ref_id} · ${ref.status} →` });
 }
+// One plain line for the card; the full error stays in the tooltip.
+function friendlyError(message) {
+  const m = String(message || 'failed');
+  if (/RESOURCE_EXHAUSTED|\b429\b|quota/i.test(m)) return 'The free Gemini limit ran out. Copies now run on Claude on your Mac: press Retry copy.';
+  if (/^mac_offline/.test(m)) return "Your Mac didn't pick this up. Make sure it's on, then press Retry copy.";
+  const plain = m.replace(/^[a-z_]+:\s*/, '');
+  return plain.length > 140 ? plain.slice(0, 137) + '…' : plain;
+}
+const errEl = message => el('div', { class: 'err', text: friendlyError(message), title: String(message || '') });
 function copyControl(url, copy) {
   const box = el('span', { class: 'cstate', onclick: (e) => e.stopPropagation() });
   if (copyJobs.has(url)) { box.append(copyJobs.get(url)); return box; }
@@ -167,7 +176,7 @@ function copyControl(url, copy) {
   const btn = el('button', { class: 'copy', type: 'button', text: copy.ref ? 'Retry copy' : 'Copy for WMV' });
   btn.onclick = (e) => { e.stopPropagation(); runCopy(url, box); };
   box.append(btn);
-  if (copy.ref && copy.ref.error) box.append(el('div', { class: 'err', text: copy.ref.error }));
+  if (copy.ref && copy.ref.error) box.append(errEl(copy.ref.error));
   return box;
 }
 async function follow(jobId, label, live) {
@@ -192,10 +201,10 @@ async function runCopy(url, box) {
     }
     const sjob = await follow(scriptJob, 'Writing script', live);
     live.textContent = '';
-    if (sjob.status !== 'done') live.append(el('span', { class: 'err', text: sjob.error || 'script failed' }), ' ');
+    if (sjob.status !== 'done') live.append(errEl(sjob.error || 'script failed'), ' ');
     live.append(el('a', { href: 'scripts#' + scriptId, text: `Script #${scriptId} →` }));
   } catch (err) {
-    live.textContent = ''; live.append(el('span', { class: 'err', text: err.message }));
+    live.textContent = ''; live.append(errEl(err.message));
     copyJobs.delete(url);
   }
 }

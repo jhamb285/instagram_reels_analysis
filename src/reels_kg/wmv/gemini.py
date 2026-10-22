@@ -5,6 +5,7 @@
 - Model chain: WMV_GEMINI_MODEL first, then WMV_GEMINI_FALLBACK_MODEL.
 - JSON mode with a responseSchema; if a model rejects the schema, retry in plain JSON mode.
 - WMV_MOCK_PROVIDERS=1 swaps in fixture responses (see mock_providers.py); never a real call.
+- WMV_AI_PROVIDER=mac_claude sends the calls to headless Claude on the Mac instead (relay.py).
 """
 from __future__ import annotations
 
@@ -233,6 +234,10 @@ def get_gemini() -> GeminiLike:
         from .mock_providers import MockGemini
 
         return MockGemini()
+    if config.WMV_AI_PROVIDER == "mac_claude":
+        from .relay import RelayClient
+
+        return RelayClient()
     return GeminiClient()
 
 
