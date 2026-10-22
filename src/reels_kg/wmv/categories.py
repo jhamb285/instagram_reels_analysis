@@ -1,10 +1,10 @@
-"""What the mind map shows: 7 categories over the 15 stored node types (a display layer, no schema change).
+"""What the mind map shows: 6 categories over the 15 stored node types (a display layer, no schema change).
 
 Stored types stay as they are because idea discovery, the importers and the writer need their distinctions
 (story-shape structures vs formats, persona × angle, live hooks). The map, the legend and the clean-up page
 group them like a content OS would: a few things you browse (categories) and a few you filter by (facets).
 
-- Content = idea + story_thread + script (one pipeline, the stage is a badge)
+- Content = angle + idea + story_thread + script (WMV's arguments and what's built on them; the stage is a badge)
 - Format = format + structure groups (what's on screen, the story shape, the type of opening)
 - Hook = hook + live_hook
 - persona, enemy and style are filters/tags, not dots; attention/CTA structure groups are reel tags
@@ -30,21 +30,20 @@ class Category:
 
 CATEGORIES: tuple[Category, ...] = (
     Category("content", "Content", "#fb923c",
-             "What WMV makes or plans to make: ideas, founder story threads and scripts.", 0),
-    Category("angle", "Angle", "#f4c430", "One of WMV's arguments for why the app matters (A1–A12).", 1),
-    Category("pillar", "Pillar", "#a78bfa", "A psychology principle a video leans on, e.g. FOMO, loss aversion.", 2),
-    Category("emotion", "Emotion", "#f472b6", "The feeling a video should leave the viewer with, e.g. relief.", 2),
+             "What WMV says and makes: its angles (A1–A12, the big dots), ideas, founder story threads and scripts.", 0),
+    Category("pillar", "Pillar", "#a78bfa", "A psychology principle a video leans on, e.g. FOMO, loss aversion.", 1),
+    Category("emotion", "Emotion", "#f472b6", "The feeling a video should leave the viewer with, e.g. relief.", 1),
     Category("hook", "Hook", "#4ade80",
-             "An opening line: the first 1–3 seconds. Live hooks quote a live number from the app.", 3),
+             "An opening line: the first 1–3 seconds. Live hooks quote a live number from the app.", 2),
     Category("format", "Format", "#22d3ee",
-             "How a video is built: what's on screen, the story shape and the type of opening.", 4),
-    Category("reel", "Reel", "#94a3b8", "A reference reel you sent to Kronus, analysed.", 5),
+             "How a video is built: what's on screen, the story shape and the type of opening.", 3),
+    Category("reel", "Reel", "#94a3b8", "A reference reel you sent to Kronus, analysed.", 4),
 )
-LANES = ("Content", "Angle", "Why it works", "Hook", "Format", "Reel")
+LANES = ("Content", "Why it works", "Hook", "Format", "Reel")
 
-_DIRECT = {"pillar": "pillar", "emotion": "emotion", "angle": "angle", "hook": "hook", "live_hook": "hook",
+_DIRECT = {"pillar": "pillar", "emotion": "emotion", "angle": "content", "hook": "hook", "live_hook": "hook",
            "reel": "reel", "format": "format", "idea": "content", "story_thread": "content", "script": "content"}
-_SUB = {"live_hook": "live number", "idea": "idea", "story_thread": "thread", "script": "script"}
+_SUB = {"angle": "angle", "live_hook": "live number", "idea": "idea", "story_thread": "thread", "script": "script"}
 _STRUCTURE_SUB = {STORY_SHAPE: "story shape", HOOK: "hook type"}
 TAG_ONLY_TYPES = ("persona", "enemy", "style", "creator_ref")  # filters / panel tags, never dots
 

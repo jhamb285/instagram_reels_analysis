@@ -143,7 +143,7 @@ function say(html, err = false) { const m = $('msg'); m.innerHTML = html; m.clas
 async function loadTypes(keep) {
   state.types = await api('cleanup/types');
   const sel = $('type');
-  // Grouped like the mind map's 7 categories; persona/enemy/style sit under "Filters and tags".
+  // Grouped like the mind map's 6 categories; persona/enemy/style sit under "Filters and tags".
   const groups = [];
   state.types.forEach(t => { let g = groups.find(x => x.name === t.category); if (!g) groups.push(g = { name: t.category, items: [] }); g.items.push(t); });
   const order = ['Content', 'Angle', 'Pillar', 'Emotion', 'Hook', 'Format', 'Reel', 'Filters and tags'];

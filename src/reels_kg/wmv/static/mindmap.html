@@ -182,7 +182,7 @@ svg { width: 100%; height: 100%; display: block; touch-action: none; }
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script>
-// The 7 categories, facets and tag groups come from api/categories (categories.py); these are the fallbacks.
+// The 6 categories, facets and tag groups come from api/categories (categories.py); these are the fallbacks.
 // Persona, enemy and style are filters/tags, never dots (their nodes have cat == null).
 const TAG_COLORS = { persona: '#60a5fa', enemy: '#f87171', style: '#e879f9', structure: '#2dd4bf', creator_ref: '#c084fc' };
 const GRAVEYARD = new Set(['killed', 'rejected']);
@@ -287,14 +287,18 @@ function render() {
   const { width, height } = document.getElementById('stage').getBoundingClientRect();
   if (simulation) simulation.stop();
   const lanes = state.layout === 'lanes';
-  const laneCount = state.lanes.length || 6;
+  const laneCount = state.lanes.length || 5;
   const laneX = d => width * ((state.catBy[d.cat]?.lane ?? 0) + 0.5) / laneCount;
+  // Angles stand in a neat column on the left of Content, A1 at the top, so their names stack readably.
+  const angles = nodes.filter(d => d.sub === 'angle').sort((a, b) => a.title.localeCompare(b.title, undefined, { numeric: true }));
+  const angleY = d => height * (0.15 + 0.7 * (angles.indexOf(d) + 0.5) / Math.max(1, angles.length));
+  const nodeX = d => lanes && d.sub === 'angle' ? width * 0.4 / laneCount : laneX(d) + (lanes && d.cat === 'content' ? width * 0.33 / laneCount : 0);
   simulation = d3.forceSimulation(nodes)
     .force('link', d3.forceLink(links).id(d => d.id).distance(l => l.type === 'exemplifies' ? 40 : 70).strength(lanes ? 0.05 : 0.4))
     .force('charge', d3.forceManyBody().strength(lanes ? -30 : -90).distanceMax(lanes ? 120 : 400))
     .force('collide', d3.forceCollide().radius(d => radius(d) + 2))
-    .force('x', lanes ? d3.forceX(laneX).strength(1) : d3.forceX(width / 2).strength(0.03))
-    .force('y', d3.forceY(height / 2).strength(lanes ? 0.06 : 0.03));
+    .force('x', lanes ? d3.forceX(nodeX).strength(1) : d3.forceX(width / 2).strength(0.03))
+    .force('y', d3.forceY(d => lanes && d.sub === 'angle' ? angleY(d) : height / 2).strength(d => lanes && d.sub === 'angle' ? 1 : lanes ? 0.06 : 0.03));
   if (!lanes) simulation.force('center', d3.forceCenter(width / 2, height / 2));
   laneLayer.selectAll('*').remove();
   if (lanes) {
@@ -319,7 +323,8 @@ function render() {
       .on('start', (e, d) => { if (!e.active) simulation.alphaTarget(0.2).restart(); d.fx = d.x; d.fy = d.y; })
       .on('drag', (e, d) => { d.fx = e.x; d.fy = e.y; })
       .on('end', (e, d) => { if (!e.active) simulation.alphaTarget(0); d.fx = null; d.fy = null; }));
-  nodeSel.select('circle').attr('r', radius).attr('fill', d => color(d));
+  nodeSel.select('circle').attr('r', radius).attr('fill', d => color(d))
+    .attr('stroke', d => d.sub === 'angle' ? '#fff' : null).attr('stroke-width', d => d.sub === 'angle' ? 2 : null);
   nodeSel.select('text').text(d => d.title.length > 42 ? d.title.slice(0, 40) + '…' : d.title);
   nodeSel.select('title').remove();
   nodeSel.append('title').text(d => `${catLabel(d)}: ${d.title}${GRAVEYARD.has(d.status) ? ` (${d.status})` : ''}`);
@@ -332,17 +337,18 @@ function render() {
   updateLabels();
 }
 
-function radius(d) { return 4 + Math.min(14, Math.sqrt(d.degree || 0) * 2.2); }
+// Angles sit inside Content but stay the big ringed dots: everything else hangs off them.
+function radius(d) { return Math.max(d.sub === 'angle' ? 11 : 0, 4 + Math.min(14, Math.sqrt(d.degree || 0) * 2.2)); }
 
 function updateLabels() {
   if (!nodeSel) return;
   const q = state.query;
-  // Lanes: name the few dots that anchor each column (angles, formats, the busiest pillars/emotions/content);
+  // Lanes: name the few dots that anchor each column (angles, formats, the busiest pillars/emotions);
   // hooks and reels get names on hover or zoom. Galaxy keeps the old degree rule.
   const narrow = document.getElementById('stage').getBoundingClientRect().width < 720;
   const anchor = d => state.layout === 'lanes'
-    ? !narrow && (d.cat === 'angle' || d.cat === 'format' && d.degree >= 8 || ['pillar', 'emotion'].includes(d.cat) && d.degree >= 9 || d.cat === 'content' && d.degree >= 6)
-    : d.degree >= 8 && d.cat !== 'hook' || ['pillar', 'angle', 'emotion'].includes(d.cat) && currentZoom > 0.8;
+    ? !narrow && (d.sub === 'angle' || d.cat === 'format' && d.degree >= 8 || ['pillar', 'emotion'].includes(d.cat) && d.degree >= 9)
+    : d.degree >= 8 && d.cat !== 'hook' || (['pillar', 'emotion'].includes(d.cat) || d.sub === 'angle') && currentZoom > 0.8;
   nodeSel.select('text').style('display', d =>
     (anchor(d) || currentZoom > 1.6 || d.id === state.selected || (q && d.title.toLowerCase().includes(q))) ? null : 'none');
 }

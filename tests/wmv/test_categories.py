@@ -1,4 +1,4 @@
-"""Display categories: 15 stored node types shown as 7 categories plus filters/tags."""
+"""Display categories: 15 stored node types shown as 6 categories plus filters/tags."""
 from __future__ import annotations
 
 import pytest
@@ -17,14 +17,14 @@ def test_should_place_every_stored_type_in_a_category_or_as_a_tag():
     assert unplaced == []
 
 
-def test_should_show_seven_categories():
-    assert [c.label for c in categories.CATEGORIES] == ["Content", "Angle", "Pillar", "Emotion", "Hook", "Format",
-                                                        "Reel"]
+def test_should_show_six_categories():
+    assert [c.label for c in categories.CATEGORIES] == ["Content", "Pillar", "Emotion", "Hook", "Format", "Reel"]
 
 
 @pytest.mark.parametrize("node_type, meta, expected", [
     ("pillar", {}, ("pillar", "")),
     ("live_hook", {}, ("hook", "live number")),
+    ("angle", {}, ("content", "angle")),
     ("idea", {}, ("content", "idea")),
     ("story_thread", {}, ("content", "thread")),
     ("script", {}, ("content", "script")),
