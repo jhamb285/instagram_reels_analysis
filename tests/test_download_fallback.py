@@ -121,3 +121,19 @@ def test_should_not_reset_extracted_reel_when_link_is_resent(db: ReelsDB):
     db.update_reel(reel["id"], status=ReelStatus.EXTRACTED.value)
 
     assert ingest_urls(db, [REEL_URL]) == 0
+
+
+def test_should_make_thumbnail_only_for_extracted_reels_without_one(db: ReelsDB, tmp_path: Path, monkeypatch):
+    from reels_kg import pipeline
+    from reels_kg.wmv import reels as wmv_reels
+
+    ingest_urls(db, [REEL_URL, "https://www.instagram.com/reel/OtherReel01/"])
+    db.update_reel(db.get_reel_by_shortcode("DbximNrulzn")["id"], status=ReelStatus.EXTRACTED.value)
+    video = tmp_path / "DbximNrulzn.mp4"
+    video.write_bytes(b"x")
+    monkeypatch.setattr(config, "VIDEOS_DIR", tmp_path)
+    monkeypatch.setattr(wmv_reels, "make_thumb", lambda media, out: out.write_bytes(b"jpg") or True)
+
+    made = pipeline.stage_thumbs(db, tmp_path / "thumbs")
+
+    assert (made, sorted(p.name for p in (tmp_path / "thumbs").iterdir())) == (1, ["DbximNrulzn.jpg"])

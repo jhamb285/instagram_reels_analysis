@@ -16,14 +16,15 @@ CLI + web dashboard that downloads Instagram reels, analyzes them with Gemini AI
 - **SSH**: `root@91.99.102.124` (key: `~/.ssh/id_ed25519`)
 
 ## After Every Pipeline Run
-Push the local DB to the server so the dashboard stays in sync:
+Push the local DB and the reel thumbnails (made by `reels-kg run` in `./reel-thumbs`) to the server so the dashboard and the WMV Reels page stay in sync:
 ```bash
 scp ~/.kronus/brain.sqlite root@91.99.102.124:/opt/reels-kg/brain.sqlite
+rsync -a reel-thumbs/ root@91.99.102.124:/opt/reels-kg/reel-thumbs/
 ```
 
 ## Telegram reel intake (Kronus group "instagram_reels_analysis")
 - Pull **every** Instagram / TikTok / X link out of the message (one message can hold many, one per line). When the message says "N messages arrived while you were busy", collect the links from all of them.
-- Run them in **one** command: `reels-kg run <url1> <url2> …`, then the scp above **once**.
+- Run them in **one** command: `reels-kg run <url1> <url2> …`, then the scp + rsync above **once**.
 - Re-sending a link that failed earlier retries it automatically.
 - Reply short: one line per link (`✅ display-name` or `❌ shortcode: one-line reason`), then `Reels page: http://91.99.102.124:6360/wmv/reels` (new reels appear there about a minute after the scp).
 - If Claude hits its usage limit, say so in one line and offer to retry later (just re-send the links).

@@ -222,6 +222,23 @@ def stage_bridge(db: ReelsDB) -> int:
     return bridged
 
 
+def stage_thumbs(db: ReelsDB, out_dir: Path | None = None) -> int:
+    """A thumbnail for every analysed reel that lacks one (the WMV Reels page shows them)."""
+    from .wmv.reels import THUMB_RE, find_media, make_thumb
+
+    out_dir = out_dir or config.THUMBS_DIR
+    out_dir.mkdir(parents=True, exist_ok=True)
+    made = 0
+    for row in db.conn.execute("SELECT shortcode, local_path FROM reels WHERE status=?", (ReelStatus.EXTRACTED.value,)):
+        out = out_dir / f"{row['shortcode']}.jpg"
+        if not THUMB_RE.match(out.name) or out.is_file():
+            continue
+        media = find_media(row["shortcode"], row["local_path"], [config.VIDEOS_DIR])
+        if media and make_thumb(media, out):
+            made += 1
+    return made
+
+
 def make_client() -> GoogleAIClient:
     """REELS_LLM=claude → headless Claude Code (subscription, no API key); default Gemini."""
     if config.REELS_LLM == "claude":
@@ -255,7 +272,8 @@ def run_pipeline(urls: list[str]) -> dict[str, int]:
 
     console.rule("[bold]Stage 5: Bridge[/]")
     bridged = stage_bridge(db)
-    console.print()
+    thumbs = stage_thumbs(db)
+    console.print(f"  Thumbnails made: {thumbs} → {config.THUMBS_DIR}\n")
 
     stats = db.stats()
     console.rule("[bold]Summary[/]")

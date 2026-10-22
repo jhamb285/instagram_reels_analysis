@@ -13,6 +13,8 @@ MODEL_FALLBACK = "gemini-3.5-flash"  # gemini-2.0-flash is retired
 DB_PATH = Path(os.environ.get("REELS_DB_PATH", "~/.kronus/brain.sqlite")).expanduser()
 
 VIDEOS_DIR = Path(os.environ.get("REELS_VIDEOS_DIR", "./videos")).resolve()
+# One <shortcode>.jpg per reel for the WMV Reels page; rsync this folder to /opt/reels-kg/reel-thumbs
+THUMBS_DIR = Path(os.environ.get("REELS_THUMBS_DIR", "./reel-thumbs")).resolve()
 
 MAX_VIDEO_SECONDS = 60
 MAX_AUDIO_SECONDS = 30
