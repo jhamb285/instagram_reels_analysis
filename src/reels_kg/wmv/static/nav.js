@@ -1,7 +1,7 @@
-// Shared WMV top nav: Mind map · Reels · Ideas · Gaps · Copy · Scripts · Library. Relative links (all pages live under /wmv/).
+// Shared WMV top nav: Mind map · Reels · Ideas · Gaps · Copy · Scripts · Library · Clean up. Relative links (all pages live under /wmv/).
 // Every page has <nav id="wmv-nav"> in its header; a page without one gets a small floating pill as a fallback.
 (function () {
-  const links = [['./', 'Mind map'], ['reels', 'Reels'], ['ideas', 'Ideas'], ['gaps', 'Gaps'], ['copy', 'Copy'], ['scripts', 'Scripts'], ['library', 'Library']];
+  const links = [['./', 'Mind map'], ['reels', 'Reels'], ['ideas', 'Ideas'], ['gaps', 'Gaps'], ['copy', 'Copy'], ['scripts', 'Scripts'], ['library', 'Library'], ['cleanup', 'Clean up']];
   const here = location.pathname.replace(/\/+$/, '').split('/').pop();
   const current = here === 'wmv' || here === '' ? './' : here;
   const css = `

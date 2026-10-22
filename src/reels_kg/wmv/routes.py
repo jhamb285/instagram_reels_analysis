@@ -149,3 +149,4 @@ def api_review_queue(
 router.include_router(api)
 
 from .ideas_routes import router as ideas_router; router.include_router(ideas_router)  # noqa: E402,E702 (P4 ideas)
+from .cleanup_routes import router as cleanup_router; router.include_router(cleanup_router)  # noqa: E402,E702 (clean-up)

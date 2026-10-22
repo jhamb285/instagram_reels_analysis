@@ -5,7 +5,7 @@ import sqlite3
 
 import pytest
 
-from reels_kg.wmv.db import WMVDB, normalize_title
+from reels_kg.wmv.db import SCHEMA_VERSION, WMVDB, normalize_title
 from reels_kg.wmv.ingest_md import Sources, ingest_all
 from reels_kg.wmv.ingest_reels import import_reels
 
@@ -124,7 +124,7 @@ def test_upsert_edge_rejects_unknown_type(db):
 
 def test_migrate_is_idempotent(db):
     db.migrate()
-    assert db.schema_version() == 1
+    assert db.schema_version() == SCHEMA_VERSION
 
 
 def test_graph_filters_types(db):

@@ -17,7 +17,7 @@ from typing import Any, Iterable
 
 from . import config
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 NODE_TYPES = (
     "pillar", "angle", "persona", "emotion", "enemy", "hook", "format", "story_thread",
@@ -25,6 +25,7 @@ NODE_TYPES = (
 )
 NODE_STATUSES = ("active", "killed", "new", "saved", "rejected", "produced")
 GRAVEYARD_STATUSES = ("killed", "rejected")
+REMOVED_STATUS = "rejected"  # what a node removed on the clean-up page is stored as (hidden everywhere)
 EDGE_TYPES = (
     "uses_psychology", "targets_persona", "evokes_emotion", "fights_enemy", "exemplifies",
     "derived_from", "rendered_in", "similar_to", "kills", "picked", "rejected", "references",
@@ -157,6 +158,17 @@ CREATE TABLE IF NOT EXISTS wmv_meta (
     value TEXT NOT NULL
 );
 """,
+    2: """
+CREATE TABLE IF NOT EXISTS curation (
+    type        TEXT NOT NULL,
+    norm_title  TEXT NOT NULL,
+    action      TEXT NOT NULL DEFAULT 'removed' CHECK(action IN ('removed')),
+    prev_status TEXT NOT NULL DEFAULT 'active',
+    note        TEXT NOT NULL DEFAULT '',
+    created_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+    PRIMARY KEY (type, norm_title)
+);
+""",
 }
 
 _QUOTES = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "…": "..."})
@@ -260,6 +272,8 @@ class WMVDB:
         if not norm:
             raise ValueError(f"Node title {title!r} is empty after normalization")
 
+        if self.is_removed(node_type, norm):  # removed on the clean-up page: re-imports keep it hidden
+            status = REMOVED_STATUS
         row = self.conn.execute(
             "SELECT id, body, meta_json FROM nodes WHERE type=? AND norm_title=?", (node_type, norm)
         ).fetchone()
@@ -295,6 +309,11 @@ class WMVDB:
         if commit:
             self.conn.commit()
         return int(row["id"])
+
+    def is_removed(self, node_type: str, norm_title: str) -> bool:
+        return self.conn.execute(
+            "SELECT 1 FROM curation WHERE type=? AND norm_title=? AND action='removed'", (node_type, norm_title)
+        ).fetchone() is not None
 
     def set_status(self, node_id: int, status: str, commit: bool = True) -> None:
         if status not in NODE_STATUSES:
