@@ -152,12 +152,9 @@ def download_carousel(url: str, output_dir: Path | None = None) -> tuple[list[st
             f"For private posts, run `instaloader --login YOUR_USERNAME` first."
         )
 
-    renamed: list[Path] = []
-    for i, img in enumerate(images, 1):
-        new_name = slide_dir / f"{shortcode}_{i}{img.suffix.lower()}"
-        if img != new_name:
-            img.rename(new_name)
-        renamed.append(new_name)
+    # two passes through temp names so a rename never lands on a slide not yet moved
+    staged = [img.rename(img.with_name(f".slide_{i}{img.suffix.lower()}")) for i, img in enumerate(images, 1)]
+    renamed = [tmp.rename(slide_dir / f"{shortcode}_{i}{tmp.suffix}") for i, tmp in enumerate(staged, 1)]
 
     combined_hash = _hash_files(renamed)
     return [str(p) for p in renamed], combined_hash
@@ -209,9 +206,14 @@ def _apify_download_images(url: str, slide_dir: Path, shortcode: str) -> list[Pa
 
 
 def _find_images(directory: Path) -> list[Path]:
+    """Images in slide order: by the trailing number (_2 before _10), then by name."""
+    def order(p: Path) -> tuple[int, str]:
+        tail = p.stem.rsplit("_", 1)[-1]
+        return (int(tail) if tail.isdigit() else 10**9, p.name)
+
     return sorted(
         [p for p in directory.iterdir() if p.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp")],
-        key=lambda p: p.name,
+        key=order,
     )
 
 

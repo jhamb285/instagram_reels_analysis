@@ -281,7 +281,9 @@ def _media_from(path: Path) -> Path | None:
 def find_media(shortcode: str, local_path: str | None, video_dirs: Iterable[Path]) -> Path | None:
     """The reel's own local_path first, then <dir>/<shortcode>.<video|image> or a <dir>/<shortcode>/ image folder."""
     candidates: list[Path] = []
-    if local_path:
+    if local_path and local_path.startswith("["):  # carousels store a JSON list of slide paths
+        candidates += [Path(p).expanduser() for p in json.loads(local_path)[:1]]
+    elif local_path:
         candidates.append(Path(local_path).expanduser())
     for base in video_dirs:
         base = Path(base).expanduser()

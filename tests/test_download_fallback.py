@@ -137,3 +137,19 @@ def test_should_make_thumbnail_only_for_extracted_reels_without_one(db: ReelsDB,
     made = pipeline.stage_thumbs(db, tmp_path / "thumbs")
 
     assert (made, sorted(p.name for p in (tmp_path / "thumbs").iterdir())) == (1, ["DbximNrulzn.jpg"])
+
+
+def test_should_keep_slide_order_when_carousel_has_ten_or_more_slides(tmp_path: Path, monkeypatch):
+    shortcode = "ABC123"
+    slide_dir = tmp_path / shortcode
+    slide_dir.mkdir()
+    for i in range(1, 12):
+        (slide_dir / f"{shortcode}_{i}.jpg").write_bytes(f"slide {i}".encode())
+
+    def instaloader_noop(*args, **kwargs):
+        return None
+
+    monkeypatch.setattr(download.subprocess, "run", instaloader_noop)
+    paths, _ = download.download_carousel(f"https://www.instagram.com/p/{shortcode}/", tmp_path)
+
+    assert [Path(p).read_bytes() for p in paths] == [f"slide {i}".encode() for i in range(1, 12)]
