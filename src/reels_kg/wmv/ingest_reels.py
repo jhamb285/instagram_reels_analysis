@@ -12,11 +12,13 @@ import sqlite3
 from pathlib import Path
 from typing import Any
 
-from . import config, reels
+from . import config, reels, taxonomy
 from .db import WMVDB, normalize_title
+from .regroup import add_reel_tags, upsert_group
 
 # reel_entities.entity_type → WMV node type. Only structural "how the reel works" entities
 # become nodes; topics/tools/people stay in reels-kg (but appear in each reel's top entities).
+# taxonomy.place folds each one into a group node (or a tag on the reel); see taxonomy.py.
 ENTITY_TYPE_MAP = {
     "hook_type": "structure", "hook_pattern": "structure", "content_formula": "structure",
     "narrative_arc": "structure", "retention_mechanic": "structure", "virality_trigger": "structure",
@@ -187,6 +189,27 @@ def _upsert_reel(db: WMVDB, row: sqlite3.Row, meta: dict, label: str) -> int:
                           source_anchor=f"reels.id={row['id']}", meta=meta, commit=False)
 
 
+def _import_entities(db: WMVDB, src: sqlite3.Connection, label: str
+                     ) -> tuple[dict[int, int], dict[int, tuple[str, str]]]:
+    """(entity id → group node id, entity id → reel tag). Dropped entities are in neither."""
+    marks = ",".join("?" * len(ENTITY_TYPE_MAP))
+    nodes: dict[int, int] = {}
+    tags: dict[int, tuple[str, str]] = {}
+    for e in src.execute(f"SELECT * FROM reel_entities WHERE entity_type IN ({marks})", list(ENTITY_TYPE_MAP)):
+        node_type = ENTITY_TYPE_MAP[e["entity_type"]]
+        spot = taxonomy.place(node_type, e["name"], e["entity_type"])
+        if spot.group:
+            nodes[e["id"]] = upsert_group(db, node_type, spot.group, alias=e["name"], source_file=label)
+        elif spot.tag:
+            tags[e["id"]] = spot.tag
+        elif spot.unsorted:  # no rule fits: its own node, status new, for review on the clean-up page
+            nodes[e["id"]] = db.upsert_node(
+                node_type, e["name"], status="new", source_file=label, source_anchor=f"reel_entities.id={e['id']}",
+                meta={"entity_type": e["entity_type"], "mentions": e["mention_count"], "from_reels": True,
+                      "unsorted": True}, commit=False)
+    return nodes, tags
+
+
 def import_reels(db: WMVDB, source_db: Path | None = None) -> dict:
     path = Path(source_db or config.REELS_SOURCE_DB).expanduser()
     empty = {"reels": 0, "entities": 0, "edges": 0, "pending": 0}
@@ -209,24 +232,26 @@ def import_reels(db: WMVDB, source_db: Path | None = None) -> dict:
                     pending += 1
                 continue
             reel_ids[r["id"]] = _upsert_reel(db, r, reel_meta(r, top.get(r["id"], [])), label)
-        marks = ",".join("?" * len(ENTITY_TYPE_MAP))
-        entity_ids: dict[int, int] = {}
-        for e in src.execute(f"SELECT * FROM reel_entities WHERE entity_type IN ({marks})", list(ENTITY_TYPE_MAP)):
-            entity_ids[e["id"]] = db.upsert_node(
-                ENTITY_TYPE_MAP[e["entity_type"]], e["name"], status="active", source_file=label,
-                source_anchor=f"reel_entities.id={e['id']}",
-                meta={"entity_type": e["entity_type"], "mentions": e["mention_count"], "from_reels": True},
-                commit=False)
-        edges = 0
+        entity_ids, entity_tags = _import_entities(db, src, label)
+        links: dict[tuple[int, int], float] = {}
+        tags: dict[tuple[int, str], list[str]] = {}
         for edge in src.execute(
             "SELECT source_id, target_id, weight FROM reel_edges WHERE source_type='reel' AND target_type='entity' "
             "AND edge_type='features'"
         ):
-            s, d = reel_ids.get(edge["source_id"]), entity_ids.get(edge["target_id"])
-            if s and d:
-                db.upsert_edge(s, d, "exemplifies", weight=edge["weight"], evidence="reels-kg features", commit=False)
-                edges += 1
+            reel = reel_ids.get(edge["source_id"])
+            if not reel:
+                continue
+            if (node := entity_ids.get(edge["target_id"])) is not None:  # several entities can share one group
+                links[(reel, node)] = max(links.get((reel, node), 0.0), edge["weight"])
+            elif (tag := entity_tags.get(edge["target_id"])) is not None:
+                tags.setdefault((reel, tag[0]), []).append(tag[1])
+        for (reel, node), weight in links.items():
+            db.upsert_edge(reel, node, "exemplifies", weight=weight, evidence="reels-kg features", commit=False)
+        for (reel, key), values in tags.items():
+            add_reel_tags(db, reel, key, values)
         db.conn.commit()
-        return {"reels": len(reel_ids), "entities": len(entity_ids), "edges": edges, "pending": pending}
+        return {"reels": len(reel_ids), "entities": len(set(entity_ids.values())), "edges": len(links),
+                "pending": pending}
     finally:
         src.close()

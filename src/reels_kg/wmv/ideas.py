@@ -33,6 +33,7 @@ from .ideas_prompt import (
     IDEA_SYSTEM, BrandContext, IdeaParseError, MockIdeaClient, TupleText, brand_flags, build_idea_prompt,
     build_transfer_prompt, idea_text, load_brand_rules, parse_idea, parse_variants,
 )
+from .taxonomy import STORY_SHAPE
 
 SLOTS = ("angle", "persona", "emotion", "format", "structure", "live_hook")
 REQUIRED_SLOTS = ("angle", "persona", "emotion", "format")
@@ -55,7 +56,7 @@ FALLBACK_FORMATS = {
 }
 # Reel-derived structure kinds that describe a whole video (single-word pacing/CTA tags are too thin).
 # Structures without an entity_type (e.g. P2 blueprints) always qualify.
-STRUCTURE_KINDS = {"content_formula", "narrative_arc"}
+STRUCTURE_KINDS = {"content_formula", "narrative_arc"}  # nodes imported before taxonomy groups
 DEFAULT_PRIOR = 0.05
 SMOOTHING = 2.0
 OPTIONAL_SLOT_RATE = 0.3
@@ -274,17 +275,23 @@ def seed_live_hooks(db: WMVDB, hyperframes_root: Path | None = None) -> list[int
 
 # ── Slot pools ──
 
+def _is_story_shape(meta: dict) -> bool:
+    """Taxonomy groups carry a kind (only story shapes are structures for ideas); older nodes an entity_type."""
+    if "kind" in meta:
+        return meta["kind"] == STORY_SHAPE
+    return meta.get("entity_type", "content_formula") in STRUCTURE_KINDS
+
+
 def slot_pools(snap: Snapshot) -> dict[str, list[int]]:
     def active(node_type: str) -> list[int]:
         return sorted(n["id"] for n in snap.of_type(node_type) if n["status"] == "active")
 
     emotions = [n["id"] for n in snap.of_type("emotion") if n["meta"].get("canonical")]
     formats = [i for i in active("format") if snap.title(i).strip().lower() not in FORMAT_EXCLUDE
-               and not _FORMAT_EXCLUDE_RE.search(snap.title(i))]
+               and not _FORMAT_EXCLUDE_RE.search(snap.title(i)) and snap.nodes[i]["meta"].get("for_ideas", True)]
     return {"angle": active("angle"), "persona": active("persona"),
             "emotion": sorted(emotions) or active("emotion"), "format": formats,
-            "structure": [i for i in active("structure")
-                          if snap.nodes[i]["meta"].get("entity_type", "content_formula") in STRUCTURE_KINDS],
+            "structure": [i for i in active("structure") if _is_story_shape(snap.nodes[i]["meta"])],
             "live_hook": active("live_hook")}
 
 

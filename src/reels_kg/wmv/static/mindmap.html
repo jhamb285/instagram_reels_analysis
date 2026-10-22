@@ -21,7 +21,7 @@ html, body { height: 100%; }
 body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); overflow: hidden; }
 button { font: inherit; color: inherit; }
 
-.app { display: grid; grid-template-rows: auto auto 1fr; height: 100vh; height: 100dvh; }
+.app { display: grid; grid-template-rows: auto auto auto 1fr; grid-template-columns: minmax(0, 1fr); height: 100vh; height: 100dvh; }
 header {
   display: flex; align-items: center; gap: 12px; padding: 10px 16px;
   background: var(--surface); border-bottom: 1px solid var(--border); flex-wrap: wrap;
@@ -51,6 +51,37 @@ header h1 em { color: var(--accent); font-style: normal; }
 .chip .dot { width: 8px; height: 8px; border-radius: 50%; }
 .chip .n { color: var(--text-dim); }
 .chip.off { opacity: 0.35; }
+
+.facets { display: flex; gap: 8px; align-items: center; padding: 6px 16px; background: var(--surface); border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+.facets::-webkit-scrollbar { display: none; }
+.facets label { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-dim); white-space: nowrap; }
+.facets select { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 5px 8px; font: inherit; font-size: 12px; max-width: 200px; }
+.facets select.on { border-color: var(--accent); color: var(--accent); }
+.facets button { flex: 0 0 auto; background: none; border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; font-size: 12px; color: var(--text-dim); cursor: pointer; }
+.facets .hint { font-size: 12px; color: var(--accent); white-space: nowrap; }
+
+#outline { position: absolute; inset: 0; overflow-y: auto; background: var(--bg); padding: 14px 16px 40px; }
+#outline .wrap { max-width: 920px; margin: 0 auto; }
+#outline h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); margin: 18px 0 8px; }
+#outline .intro { font-size: 13px; color: var(--text-dim); line-height: 1.5; }
+#outline details { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; margin: 6px 0; }
+#outline summary { cursor: pointer; padding: 10px 12px; font-size: 14px; font-weight: 600; list-style: none; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+#outline summary::-webkit-details-marker { display: none; }
+#outline summary::before { content: '▸'; color: var(--text-dim); font-size: 12px; }
+#outline details[open] > summary::before { content: '▾'; }
+#outline summary .cnt { font-size: 12px; color: var(--text-dim); font-weight: 400; }
+#outline .tags { display: flex; flex-wrap: wrap; gap: 4px; padding: 0 12px 8px; }
+#outline .sec { padding: 4px 12px 10px; }
+#outline .sec h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-dim); margin: 8px 0 4px; font-weight: 600; }
+#outline .item { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 6px; padding: 4px 6px; font-size: 13px; line-height: 1.4; cursor: pointer; color: var(--text); }
+#outline .item:hover { background: var(--surface-2); }
+#outline .item.dead { opacity: 0.5; text-decoration: line-through; }
+.tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 2px 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tag i { font-style: normal; color: var(--text-dim); }
+.legend-row { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; font-size: 13px; line-height: 1.45; border-bottom: 1px solid var(--border); }
+.legend-row .dot { width: 9px; height: 9px; border-radius: 50%; margin-top: 5px; flex: 0 0 auto; }
+.legend-row b { font-weight: 600; }
+.legend-row span.n { color: var(--text-dim); font-size: 12px; }
 
 .stage { position: relative; overflow: hidden; }
 svg { width: 100%; height: 100%; display: block; touch-action: none; }
@@ -92,9 +123,11 @@ svg { width: 100%; height: 100%; display: block; touch-action: none; }
 .nb.graveyard { opacity: 0.55; text-decoration: line-through; }
 
 @media (max-width: 720px) {
-  header { padding: 8px 12px; gap: 8px; }
+  header { padding: 8px 12px; gap: 6px; }
+  header .search { order: 5; flex: 1 1 100%; }
+  header .toggle { padding: 5px 8px; }
   .stats { display: none; }
-  .chips { padding: 6px 12px; }
+  .chips, .facets { padding: 6px 12px; }
   .panel { top: auto; left: 0; width: 100%; height: 62%; border-left: 0; border-top: 1px solid var(--border); border-radius: 14px 14px 0 0; transform: translateY(100%); }
   .panel.open { transform: translateY(0); }
 }
@@ -128,14 +161,18 @@ svg { width: 100%; height: 100%; display: block; touch-action: none; }
     <h1>WMV <em>Galaxy</em></h1>
     <input id="search" class="search" type="search" placeholder="Search nodes…" autocomplete="off">
     <div class="toggle" id="graveyard" role="switch" aria-checked="false" tabindex="0">&#9760; Graveyard</div>
-    <div class="toggle" id="lensToggle" role="switch" aria-checked="false" tabindex="0" title="2-hop radial view around the selected node">&#9678; Lens</div><nav id="wmv-nav"></nav>
+    <div class="toggle" id="lensToggle" role="switch" aria-checked="false" tabindex="0" title="2-hop radial view around the selected node">&#9678; Lens</div>
+    <div class="toggle" id="outlineToggle" role="switch" aria-checked="false" tabindex="0" title="Angles as a list with their hooks, ideas and scripts">&#9776; Outline</div>
+    <div class="toggle" id="legendBtn" role="button" tabindex="0" title="What each colour means">&#9432; What's what</div><nav id="wmv-nav"></nav>
     <div class="stats" id="stats"></div>
     <form method="post" action="logout"><button class="logout" type="submit">Log out</button></form>
   </header>
   <div class="chips" id="chips"></div>
+  <div class="facets" id="facets"></div>
   <div class="stage" id="stage">
     <svg id="svg"></svg>
     <svg id="lens" hidden></svg>
+    <div id="outline" hidden></div>
     <div class="empty" id="empty" hidden></div>
     <aside class="panel" id="panel" aria-live="polite"></aside>
   </div>
@@ -149,7 +186,24 @@ const TYPE_COLORS = {
   structure: '#2dd4bf', script: '#facc15', style: '#e879f9', live_hook: '#86efac', idea: '#fda4af',
 };
 const GRAVEYARD = new Set(['killed', 'rejected']);
-const state = { includeKilled: false, hidden: new Set(['reel', 'structure']), graph: null, selected: null, query: '' };
+// Pillar/emotion/enemy work as filters (the facet bar) rather than dots; reels and styles are reference material.
+const DEFAULT_HIDDEN = ['pillar', 'emotion', 'enemy', 'style', 'story_thread', 'live_hook', 'creator_ref', 'reel'];
+const HIDDEN_KEY = 'wmv-galaxy-hidden-v2';
+const state = { includeKilled: false, hidden: new Set(DEFAULT_HIDDEN), graph: null, selected: null, query: '',
+  facets: {}, adj: new Map(), types: {}, showLoose: false, loose: 0 };
+// facet → the node types its values come from
+const FACETS = [
+  { key: 'why', label: 'Why it works', types: ['pillar', 'emotion'] },
+  { key: 'against', label: 'Against', types: ['enemy'] },
+  { key: 'format', label: 'Format', types: ['format'] },
+  { key: 'structure', label: 'Structure', types: ['structure'] },
+];
+// edge type → plain words, for the side panel
+const EDGE_WORDS = {
+  uses_psychology: 'why it works', evokes_emotion: 'why it works', targets_persona: 'for', fights_enemy: 'against',
+  exemplifies: 'example of', derived_from: 'came from', rendered_in: 'styled as', picked: 'picked', rejected: 'rejected',
+  kills: 'rules out', similar_to: 'similar to', references: 'refers to',
+};
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const color = t => TYPE_COLORS[t] || '#888';
 
@@ -160,7 +214,7 @@ async function api(path) {
   return res.json();
 }
 
-try { const saved = JSON.parse(localStorage.getItem('wmv-galaxy-hidden') || 'null'); if (Array.isArray(saved)) state.hidden = new Set(saved); } catch (e) { /* storage unavailable */ }
+try { const saved = JSON.parse(localStorage.getItem(HIDDEN_KEY) || 'null'); if (Array.isArray(saved)) state.hidden = new Set(saved); } catch (e) { /* storage unavailable */ }
 
 const svg = d3.select('#svg');
 const zoomLayer = svg.append('g');
@@ -173,6 +227,16 @@ svg.on('click', e => { if (e.target === svg.node()) closePanel(); });
 
 async function load() {
   state.graph = await api(`api/graph?include_killed=${state.includeKilled}`);
+  state.adj = new Map();
+  state.graph.links.forEach(l => {
+    if (!state.adj.has(l.source)) state.adj.set(l.source, new Set());
+    if (!state.adj.has(l.target)) state.adj.set(l.target, new Set());
+    state.adj.get(l.source).add(l.target);
+    state.adj.get(l.target).add(l.source);
+  });
+  try { (await api('api/cleanup/types')).forEach(t => { state.types[t.type] = t; }); } catch (e) { /* definitions are optional */ }
+  renderFacets();
+  if (!document.getElementById('outline').hidden) renderOutline();
   const stats = await api('api/stats');
   document.getElementById('stats').innerHTML = `<b>${stats.nodes}</b> nodes · <b>${stats.edges}</b> edges · <b>${stats.review_queue_pending}</b> to review`;
   renderChips();
@@ -183,23 +247,40 @@ function renderChips() {
   const counts = d3.rollup(state.graph.nodes, v => v.length, d => d.type);
   const types = Object.keys(TYPE_COLORS).filter(t => counts.has(t));
   const chips = document.getElementById('chips');
-  chips.innerHTML = types.map(t => `<div class="chip ${state.hidden.has(t) ? 'off' : ''}" data-type="${t}" role="button" tabindex="0">
+  chips.innerHTML = types.map(t => `<div class="chip ${state.hidden.has(t) ? 'off' : ''}" data-type="${t}" role="button" tabindex="0" title="${esc(state.types[t]?.definition || '')}">
     <span class="dot" style="background:${color(t)}"></span>${t.replace('_', ' ')} <span class="n">${counts.get(t)}</span></div>`).join('');
   chips.querySelectorAll('.chip').forEach(chip => chip.addEventListener('click', () => {
     const t = chip.dataset.type;
     state.hidden.has(t) ? state.hidden.delete(t) : state.hidden.add(t);
-    try { localStorage.setItem('wmv-galaxy-hidden', JSON.stringify([...state.hidden])); } catch (e) { /* ignore */ }
+    try { localStorage.setItem(HIDDEN_KEY, JSON.stringify([...state.hidden])); } catch (e) { /* ignore */ }
     renderChips(); render();
   }));
 }
 
 function render() {
-  const nodes = state.graph.nodes.filter(n => !state.hidden.has(n.type)).map(n => ({ ...n }));
-  const ids = new Set(nodes.map(n => n.id));
-  const links = state.graph.links.filter(l => ids.has(l.source) && ids.has(l.target)).map(l => ({ ...l }));
+  const picks = Object.values(state.facets).filter(Boolean);
+  const passes = n => picks.every(id => n.id === id || state.adj.get(id)?.has(n.id));
+  // With a filter on, show everything linked to the pick whatever its type (that's the question being asked).
+  let nodes = state.graph.nodes.filter(n => picks.length ? passes(n) : !state.hidden.has(n.type)).map(n => ({ ...n }));
+  let ids = new Set(nodes.map(n => n.id));
+  let links = state.graph.links.filter(l => ids.has(l.source) && ids.has(l.target));
+  // Dots with no visible link (e.g. hooks whose pillars are hidden) only add noise: hide them unless asked.
+  const linkedIds = new Set(links.flatMap(l => [l.source, l.target]));
+  const loose = nodes.filter(n => !linkedIds.has(n.id) && !picks.includes(n.id));
+  state.loose = loose.length;
+  if (!state.showLoose && loose.length) {
+    const drop = new Set(loose.map(n => n.id));
+    nodes = nodes.filter(n => !drop.has(n.id));
+    ids = new Set(nodes.map(n => n.id));
+  }
+  links = links.map(l => ({ ...l }));
+  const looseBtn = document.getElementById('looseToggle');
+  if (looseBtn) looseBtn.textContent = state.showLoose ? `Hide unlinked (${state.loose})` : `Show unlinked (${state.loose})`;
   const empty = document.getElementById('empty');
   empty.hidden = nodes.length > 0;
-  empty.textContent = state.graph.nodes.length ? 'Every type is filtered out. Tap a chip to show it.' : 'The graph is empty. Run `reels-kg wmv ingest` first.';
+  empty.textContent = !state.graph.nodes.length ? 'The graph is empty. Run `reels-kg wmv ingest` first.'
+    : picks.length ? 'Nothing shown matches every filter. Clear one, or turn on more types above.'
+    : 'Every type is filtered out. Tap a chip to show it.';
 
   const { width, height } = document.getElementById('stage').getBoundingClientRect();
   if (simulation) simulation.stop();
@@ -290,13 +371,20 @@ async function select(id) {
 function renderPanel({ node, neighbours, edges }) {
   const via = new Map();
   edges.forEach(e => {
-    if (e.source === node.id) via.set(e.target, `${e.type} →`);
-    else if (e.target === node.id) via.set(e.source, `← ${e.type}`);
+    const word = EDGE_WORDS[e.type] || e.type.replace(/_/g, ' ');
+    if (e.source === node.id) via.set(e.target, `${word} →`);
+    else if (e.target === node.id) via.set(e.source, `← ${word}`);
   });
   const metaRows = Object.entries(node.meta || {})
     .filter(([, v]) => v !== '' && v !== null && !(Array.isArray(v) && !v.length) && typeof v !== 'object' || Array.isArray(v))
     .slice(0, 14)
-    .map(([k, v]) => `<div><b>${esc(k.replace(/_/g, ' '))}:</b> ${esc(Array.isArray(v) ? v.join(' · ') : v)}</div>`).join('');
+    .filter(([k]) => !['group', 'from_reels', 'kind', 'for_ideas', 'canonical'].includes(k))
+    .map(([k, v]) => `<div><b>${esc(k === 'aliases' ? `merged from (${v.length})` : k.replace(/_/g, ' '))}:</b> ${esc(Array.isArray(v) ? (v.length > 10 ? v.slice(0, 10).join(' · ') + ` · +${v.length - 10} more` : v.join(' · ')) : v)}</div>`).join('');
+  const tagGroups = [['For', ['persona']], ['Why it works', ['pillar', 'emotion']], ['Against', ['enemy']],
+    ['How it\'s built', ['structure']], ['Format', ['format']]]
+    .map(([label, types]) => [label, neighbours.filter(n => n.hop === 1 && types.includes(n.type) && !GRAVEYARD.has(n.status))])
+    .filter(([, list]) => list.length)
+    .map(([label, list]) => `<div style="margin:4px 0"><span class="meta">${label}:</span> ${list.map(n => `<span class="tag nbtag" data-id="${n.id}"><span class="dot" style="width:7px;height:7px;border-radius:50%;background:${color(n.type)}"></span>${esc(n.title)}</span>`).join(' ')}</div>`).join('');
   const hop = h => neighbours.filter(n => n.hop === h).map(n => `
     <div class="nb ${GRAVEYARD.has(n.status) ? 'graveyard' : ''}" data-id="${n.id}">
       <span class="dot" style="background:${color(n.type)}"></span>
@@ -309,6 +397,7 @@ function renderPanel({ node, neighbours, edges }) {
     <span class="status ${esc(node.status)}">${esc(node.status)}</span>
     <h2>${esc(node.title)}</h2>
     ${node.body ? `<div class="body">${esc(node.body)}</div>` : ''}
+    ${tagGroups ? `<h3>Tags</h3>${tagGroups}` : ''}
     <h3>Provenance</h3>
     <div class="prov">${esc(node.source_file || 'unknown')}${node.source_anchor ? ' ' + esc(node.source_anchor) : ''}</div>
     ${metaRows ? `<h3>Details</h3><div class="meta">${metaRows}</div>` : ''}
@@ -317,13 +406,103 @@ function renderPanel({ node, neighbours, edges }) {
   panel.classList.add('open');
   panel.scrollTop = 0;
   if (window.lensPanelHook) window.lensPanelHook(node, panel);
-  panel.querySelectorAll('.nb').forEach(el => el.addEventListener('click', () => {
+  panel.querySelectorAll('.nb, .nbtag').forEach(el => el.addEventListener('click', () => {
     const id = Number(el.dataset.id);
     const d = nodeSel.data().find(n => n.id === id);
     if (d) focusOn(d);
     select(id).catch(showError);
   }));
 }
+
+// ── Facet bar: show only what links to a chosen pillar/emotion, enemy, format or structure ──
+function renderFacets() {
+  const bar = document.getElementById('facets');
+  const live = state.graph.nodes.filter(n => !GRAVEYARD.has(n.status));
+  bar.innerHTML = '<span class="meta">Filter:</span>' + FACETS.map(f => {
+    const opts = live.filter(n => f.types.includes(n.type)).sort((a, b) => b.degree - a.degree || a.title.localeCompare(b.title));
+    if (!opts.length) return '';
+    const on = state.facets[f.key];
+    return `<label>${f.label}<select data-facet="${f.key}" class="${on ? 'on' : ''}"><option value="">Any</option>${opts.map(n =>
+      `<option value="${n.id}" ${n.id === on ? 'selected' : ''}>${esc(n.title.length > 44 ? n.title.slice(0, 42) + '…' : n.title)}${f.types.length > 1 ? ` (${n.type})` : ''}</option>`).join('')}</select></label>`;
+  }).join('') + (Object.values(state.facets).some(Boolean) ? '<button id="facetClear">Clear filters</button>' : '')
+    + `<button id="looseToggle" title="Dots with no link to anything shown">${state.showLoose ? 'Hide' : 'Show'} unlinked (${state.loose})</button>`;
+  bar.querySelectorAll('select').forEach(sel => sel.addEventListener('change', () => {
+    state.facets[sel.dataset.facet] = sel.value ? Number(sel.value) : null;
+    renderFacets(); render();
+    if (!document.getElementById('outline').hidden) renderOutline();
+  }));
+  document.getElementById('looseToggle').addEventListener('click', () => { state.showLoose = !state.showLoose; render(); });
+  const clear = document.getElementById('facetClear');
+  if (clear) clear.addEventListener('click', () => { state.facets = {}; renderFacets(); render(); if (!document.getElementById('outline').hidden) renderOutline(); });
+}
+
+// ── Outline: each angle with its personas, why-it-works and enemy as tags, then hooks, ideas, scripts, formats ──
+function renderOutline() {
+  const box = document.getElementById('outline');
+  const byId = new Map(state.graph.nodes.map(n => [n.id, n]));
+  const picks = Object.values(state.facets).filter(Boolean);
+  const passes = n => picks.every(id => n.id === id || state.adj.get(id)?.has(n.id));
+  const linked = (id, types) => [...(state.adj.get(id) || [])].map(i => byId.get(i)).filter(n => n && types.includes(n.type))
+    .sort((a, b) => b.degree - a.degree || a.title.localeCompare(b.title));
+  const tag = (n, label) => `<span class="tag" data-id="${n.id}" title="${esc(label)}"><span class="dot" style="width:7px;height:7px;border-radius:50%;background:${color(n.type)}"></span>${esc(n.title)}</span>`;
+  const items = list => list.map(n => `<button class="item ${GRAVEYARD.has(n.status) ? 'dead' : ''}" data-id="${n.id}">${esc(n.title)}</button>`).join('');
+  const section = (title, list) => { const shown = list.filter(passes); return shown.length ? `<h4>${title} (${shown.length})</h4>${items(shown)}` : ''; };
+  const angles = state.graph.nodes.filter(n => n.type === 'angle').sort((a, b) => a.title.localeCompare(b.title, undefined, { numeric: true }));
+  const angleHtml = angles.map(a => {
+    const tags = [...linked(a.id, ['persona']).map(n => tag(n, 'for')), ...linked(a.id, ['pillar', 'emotion']).map(n => tag(n, 'why it works')),
+      ...linked(a.id, ['enemy']).map(n => tag(n, 'against'))].join('');
+    const parts = [['Hooks', ['hook', 'live_hook']], ['Ideas', ['idea']], ['Scripts', ['script']], ['Formats', ['format']], ['Story threads', ['story_thread']]]
+      .map(([t, types]) => [t, linked(a.id, types)]);
+    const total = parts.reduce((sum, [, l]) => sum + l.filter(passes).length, 0);
+    return `<details><summary>${esc(a.title)} <span class="cnt">${total} linked</span></summary>
+      ${tags ? `<div class="tags">${tags}</div>` : ''}
+      <div class="sec">${parts.map(([t, l]) => section(t, l)).join('') || '<div class="meta">Nothing linked yet.</div>'}</div></details>`;
+  }).join('');
+  const groups = state.graph.nodes.filter(n => n.type === 'structure' && !GRAVEYARD.has(n.status)).sort((a, b) => b.degree - a.degree);
+  const groupHtml = groups.map(g => {
+    const reelsOf = linked(g.id, ['reel']), ideas = linked(g.id, ['idea', 'script']);
+    return `<details><summary>${esc(g.title)} <span class="cnt">${reelsOf.length} reels${ideas.length ? ` · ${ideas.length} ideas/scripts` : ''}</span></summary>
+      <div class="sec">${section('Reference reels', reelsOf)}${section('Ideas and scripts', ideas)}</div></details>`;
+  }).join('');
+  box.innerHTML = `<div class="wrap">
+    <p class="intro">Each angle with who it's for, why it works and what it's against, then everything built on it. Tap any line to see it on the map.${picks.length ? ' Filters from the bar above apply.' : ''}</p>
+    <h2>Angles</h2>${angleHtml || '<div class="meta">No angles.</div>'}
+    <h2>How reference reels are built</h2>${groupHtml || '<div class="meta">No structure groups yet.</div>'}</div>`;
+  box.querySelectorAll('[data-id]').forEach(el => el.addEventListener('click', e => {
+    e.preventDefault();
+    const id = Number(el.dataset.id);
+    const n = byId.get(id);
+    if (n && state.hidden.has(n.type)) { state.hidden.delete(n.type); renderChips(); render(); }
+    setOutline(false);
+    setTimeout(() => { const d = nodeSel.data().find(x => x.id === id); if (d) focusOn(d); select(id).catch(showError); }, 300);
+  }));
+}
+
+const outlineBtn = document.getElementById('outlineToggle');
+function setOutline(on) {
+  document.getElementById('outline').hidden = !on;
+  outlineBtn.classList.toggle('on', on);
+  outlineBtn.setAttribute('aria-checked', String(on));
+  if (on) renderOutline();
+}
+outlineBtn.addEventListener('click', () => setOutline(document.getElementById('outline').hidden));
+outlineBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); outlineBtn.click(); } });
+
+// ── What's what: every type with its one-line definition ──
+function renderLegend() {
+  const counts = d3.rollup(state.graph.nodes.filter(n => !GRAVEYARD.has(n.status)), v => v.length, d => d.type);
+  const panel = document.getElementById('panel');
+  panel.innerHTML = `<button class="close" aria-label="Close" onclick="closePanel()">&times;</button>
+    <h2>What's what</h2>
+    <p class="meta" style="margin-bottom:8px">Faded chips are hidden on the map. Pillars, emotions and enemies work best as filters (the bar under the chips).</p>
+    ${Object.keys(TYPE_COLORS).filter(t => counts.has(t)).map(t => `<div class="legend-row"><span class="dot" style="background:${color(t)}"></span>
+      <div><b>${esc(state.types[t]?.label || t)}</b> <span class="n">${counts.get(t)}</span><br>${esc(state.types[t]?.definition || '')}</div></div>`).join('')}`;
+  panel.classList.add('open');
+  panel.scrollTop = 0;
+}
+const legendBtn = document.getElementById('legendBtn');
+legendBtn.addEventListener('click', renderLegend);
+legendBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); renderLegend(); } });
 
 function closePanel() {
   state.selected = null;

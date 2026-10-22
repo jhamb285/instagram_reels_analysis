@@ -371,7 +371,7 @@ def _parse_keep_kill(text: str, res: ParseResult, angle_text: dict[str, str]) ->
     if keep is None:
         res.warnings.append("KEEP table not found")
         return
-    for line, cells in keep.rows:
+    for _line, cells in keep.rows:
         item, slots = clean(cells[0]), clean(cells[1]) if len(cells) > 1 else ""
         codes = re.findall(r"\bA(\d{1,2})\b", slots)
         if item.lower().startswith("research threads"):
@@ -380,13 +380,7 @@ def _parse_keep_kill(text: str, res: ParseResult, angle_text: dict[str, str]) ->
                 res.edges.append(EdgeRec(Ref("story_thread", meta=("thread_no", thread_no)),
                                          _angle_ref(f"A{num}"), "exemplifies", evidence=f"KEEP: {item} → {slots}"))
             continue
-        node_type = _kill_type(item)
-        res.nodes.append(NodeRec(node_type, item, body=f"Slots into: {slots}", status="active",
-                                 anchor=f"#keep-survives-slots-into-an-angle-above:row-{line}",
-                                 meta={"keep_list": True}))
-        for num in codes:
-            res.edges.append(EdgeRec(Ref(node_type, item), _angle_ref(f"A{num}"), "derived_from",
-                                     evidence=f"KEEP → {slots}"))
+        # Other KEEP rows are work items (docs, specs, tooling), not formats or ideas: no node for them.
 
 
 # ── 3. REF_01 personas ──

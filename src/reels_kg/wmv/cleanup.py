@@ -6,6 +6,7 @@ re-import from the markdown sources or the reels DB cannot bring a removed node 
 """
 from __future__ import annotations
 
+import json
 from collections import defaultdict
 
 from .db import GRAVEYARD_STATUSES, NODE_TYPES, REMOVED_STATUS, WMVDB
@@ -18,15 +19,15 @@ TYPE_INFO: dict[str, tuple[str, str]] = {
     "emotion": ("Emotion", "The feeling a video should leave the viewer with, e.g. relief, FOMO."),
     "enemy": ("Enemy", "What WMV is against, e.g. pay-to-play ticket platforms, the Instagram algorithm."),
     "hook": ("Hook", "An opening line: the first 1–3 seconds of a video."),
-    "format": ("Format", "A repeatable video template or series, e.g. the 3-daily automated video."),
-    "structure": ("Structure", "The beat-by-beat order of a reference reel, e.g. bold claim + demo + benefit."),
+    "format": ("Format", "What the video looks like on screen: talking head, carousel, split screen, or a WMV series."),
+    "structure": ("Structure", "How a reel is built, grouped into story shapes, hooks, attention beats and CTAs."),
     "story_thread": ("Story thread", "A founder-episode or series concept still being developed."),
     "creator_ref": ("Creator ref", "A brand or creator whose voice is a reference (or an example of what not to sound like)."),
     "reel": ("Reel", "A reference reel you sent to Kronus that has been analysed."),
     "script": ("Script", "A written WMV video script (produced, drafted or generated here)."),
     "style": ("Style", "A visual motion style a script can be rendered in."),
     "live_hook": ("Live hook", "A live number from the WMV app a hook can quote, e.g. venues posting today."),
-    "idea": ("Idea", "A video idea, generated here (angle × persona × emotion × format) or from the docs."),
+    "idea": ("Idea", "A video idea generated on the Ideas page (angle × persona × emotion × format)."),
 }
 
 SAMPLE_LINKS = 4
@@ -47,15 +48,23 @@ def list_type(db: WMVDB, node_type: str) -> dict:
     if node_type not in TYPE_INFO:
         raise ValueError(f"Unknown node type {node_type!r}; expected one of {list(TYPE_INFO)}")
     rows = db.conn.execute(
-        "SELECT n.id, n.title, n.body, n.status, n.source_file, c.created_at AS removed_at "
+        "SELECT n.id, n.title, n.body, n.status, n.source_file, n.meta_json, c.created_at AS removed_at, c.note "
         "FROM nodes n LEFT JOIN curation c ON c.type=n.type AND c.norm_title=n.norm_title "
         "WHERE n.type=? ORDER BY n.title COLLATE NOCASE", (node_type,)).fetchall()
     links = _links(db, [r["id"] for r in rows])
     items = [{"id": r["id"], "title": r["title"], "body": r["body"], "status": r["status"],
-              "removed": r["removed_at"] is not None, "source": r["source_file"] or "",
-              "links": len(links[r["id"]]), "linked": links[r["id"]][:SAMPLE_LINKS]} for r in rows]
+              "removed": r["removed_at"] is not None, "note": r["note"] or "", "source": r["source_file"] or "",
+              "links": len(links[r["id"]]), "linked": links[r["id"]][:SAMPLE_LINKS], **_group_info(r["meta_json"])}
+             for r in rows]
     label, definition = TYPE_INFO[node_type]
     return {"type": node_type, "label": label, "definition": definition, "items": items}
+
+
+def _group_info(meta_json: str | None) -> dict:
+    """Taxonomy groups: their kind and the names merged into them; reel entities no rule placed: unsorted."""
+    meta = json.loads(meta_json or "{}")
+    return {"kind": meta.get("kind_label", ""), "aliases": meta.get("aliases", []) if meta.get("group") else [],
+            "unsorted": bool(meta.get("unsorted"))}
 
 
 def _links(db: WMVDB, ids: list[int]) -> dict[int, list[dict]]:

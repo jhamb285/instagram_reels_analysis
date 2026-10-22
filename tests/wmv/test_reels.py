@@ -268,7 +268,7 @@ def test_reel_detail_has_analysis_entities_and_mind_map_links(client, imported):
     assert data["hook_description"] == "tutorial hook" and data["target_audience"] == "founders"
     assert [a["name"] for a in data["analysis"]] == ["transcript", "audit", "content_dna"]
     assert [e["name"] for e in data["entities"]] == ["Claude", "question hook"]
-    assert [(n["type"], n["title"]) for n in data["related"]] == [("structure", "question hook")]
+    assert [(n["type"], n["title"]) for n in data["related"]] == [("structure", "Question or direct address")]
     assert data["related"][0]["href"] == f"./#node={data['related'][0]['id']}"
     assert data["node_href"] == f"./#node={node['id']}"
 
@@ -276,7 +276,7 @@ def test_reel_detail_has_analysis_entities_and_mind_map_links(client, imported):
 def test_reel_detail_404_for_unknown_or_non_reel_nodes(client, imported):
     assert client.get("/wmv/api/reels/99999", headers=BEARER).status_code == 404
     db = WMVDB(config.WMV_DB_PATH)
-    structure_id = db.find_node("structure", "question hook")["id"]
+    structure_id = db.find_node("structure", "Question or direct address")["id"]
     db.close()
     assert client.get(f"/wmv/api/reels/{structure_id}", headers=BEARER).status_code == 404
 

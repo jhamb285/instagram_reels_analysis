@@ -58,6 +58,9 @@ select:focus, input:focus { outline: none; border-color: var(--accent); }
 .t { font-size: 14px; font-weight: 600; line-height: 1.35; word-break: break-word; }
 .chip { display: inline-block; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: 2px 6px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-dim); margin-left: 6px; vertical-align: 2px; }
 .chip.removed { color: var(--bad); border-color: #f8717155; }
+.chip.unsorted { color: var(--accent); border-color: #f4c43055; }
+.al { font-size: 12px; color: var(--text-dim); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.al.open { white-space: normal; }
 .b { font-size: 13px; color: var(--text-dim); line-height: 1.45; margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
 .b.open { -webkit-line-clamp: unset; display: block; white-space: pre-wrap; }
 .meta { font-size: 12px; color: var(--text-dim); margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
@@ -183,16 +186,21 @@ function render() {
       const gone = it.removed || GRAVEYARD.has(it.status);
       const chip = it.removed ? '<span class="chip removed">removed</span>'
         : GRAVEYARD.has(it.status) ? `<span class="chip">${esc(it.status)} in docs</span>`
+        : it.unsorted ? '<span class="chip unsorted">unsorted</span>'
         : it.status !== 'active' ? `<span class="chip">${esc(it.status)}</span>` : '';
-      const body = it.body ? `<div class="b${state.open.has(it.id) ? ' open' : ''}">${esc(it.body)}</div>` : '';
+      const kind = it.kind ? `<span class="chip">${esc(it.kind)}</span>` : '';
+      const open = state.open.has(it.id);
+      const body = it.body ? `<div class="b${open ? ' open' : ''}">${esc(it.body)}</div>` : '';
+      const merged = it.aliases.length ? `<div class="al${open ? ' open' : ''}">Merged from ${it.aliases.length}: ${esc(it.aliases.join(' · '))}</div>` : '';
+      const note = it.removed && it.note ? `<div class="al">Removed: ${esc(it.note)}</div>` : '';
       const links = it.linked.map(l => `<span class="link" title="${esc(l.edge)}: ${esc(l.title)}"><i style="color:${TYPE_COLORS[l.type] || '#888'}">${esc(l.type.replace('_', ' '))}</i> ${esc(l.title)}</span>`).join('');
       const extra = it.links > it.linked.length ? `<span>+${it.links - it.linked.length} more</span>` : '';
-      const more = it.body && it.body.length > 140 ? `<button class="more" data-more="${it.id}">${state.open.has(it.id) ? 'less' : 'more'}</button>` : '';
+      const more = (it.body && it.body.length > 140) || it.aliases.length > 3 ? `<button class="more" data-more="${it.id}">${state.open.has(it.id) ? 'less' : 'more'}</button>` : '';
       const btn = it.removed ? `<button class="act restore" data-restore="${it.id}">Restore</button>`
         : `<button class="act" data-remove="${it.id}">Remove</button>`;
       return `<div class="row${gone ? ' gone' : ''}${state.selected.has(it.id) ? ' sel' : ''}">
         <input type="checkbox" data-pick="${it.id}" ${state.selected.has(it.id) ? 'checked' : ''} aria-label="Select ${esc(it.title)}">
-        <div><div class="t">${esc(it.title)}${chip}</div>${body}
+        <div><div class="t">${esc(it.title)}${kind}${chip}</div>${body}${merged}${note}
           <div class="meta"><span>${it.links ? `${it.links} link${it.links === 1 ? '' : 's'}:` : 'No links'}</span>${links}${extra}${more}</div></div>
         ${btn}</div>`;
     }).join('');

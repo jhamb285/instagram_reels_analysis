@@ -478,6 +478,25 @@ def wmv_import_reels(
                   f"{result['pending']} new pending links")
 
 
+@wmv_app.command("regroup")
+def wmv_regroup(db_path: Optional[Path] = typer.Option(None, "--db", help="WMV DB path (default: WMV_DB_PATH)")) -> None:
+    """Fold reel-derived structures/formats into the taxonomy groups and hide doc work items (safe to re-run)."""
+    from .wmv.db import WMVDB
+    from .wmv.regroup import regroup
+
+    db = WMVDB(db_path)
+    db.migrate()
+    try:
+        result = regroup(db)
+    finally:
+        db.close()
+    for node_type in result["before"]:
+        console.print(f"{node_type}: {result['before'][node_type]} → {result['after'][node_type]} in the mind map")
+    console.print(f"hidden {result.get('hidden', 0)} merged/tagged/dropped · {result.get('edges_copied', 0)} edges "
+                  f"copied · {result.get('became_group', 0)} renamed into groups · {result.get('unsorted', 0)} "
+                  f"unsorted · {result['work_items_hidden']} work items hidden")
+
+
 @wmv_app.command("reel-thumbs")
 def wmv_reel_thumbs(
     videos: list[Path] = typer.Option(..., "--videos", help="Folder of <shortcode>.mp4 / <shortcode>/ images (repeatable)"),
