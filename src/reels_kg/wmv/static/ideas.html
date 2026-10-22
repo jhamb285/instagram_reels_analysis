@@ -114,11 +114,14 @@ header h1 em { color: var(--accent); font-style: normal; }
 
 <script src="nav.js"></script>
 <script>
-const TYPE_COLORS = {
-  pillar: '#a78bfa', angle: '#f4c430', persona: '#60a5fa', emotion: '#f472b6', enemy: '#f87171',
-  hook: '#4ade80', format: '#22d3ee', story_thread: '#fb923c', creator_ref: '#c084fc', reel: '#94a3b8',
-  structure: '#2dd4bf', script: '#facc15', style: '#e879f9', live_hook: '#86efac', idea: '#fda4af',
-};
+// Same 7 categories as the mind map (categories.py): colour and label by category, not stored type.
+const CAT_OF_TYPE = { pillar: 'pillar', emotion: 'emotion', angle: 'angle', hook: 'hook', live_hook: 'hook', reel: 'reel',
+  format: 'format', structure: 'format', idea: 'content', story_thread: 'content', script: 'content' };
+const TAG_LABELS = { persona: ["Who it's for", '#60a5fa'], enemy: ['Against', '#f87171'], style: ['Styled as', '#e879f9'] };
+let CATS = {};
+const provLabel = p => CAT_OF_TYPE[p.type] && CATS[CAT_OF_TYPE[p.type]]
+  ? [CATS[CAT_OF_TYPE[p.type]].label, CATS[CAT_OF_TYPE[p.type]].colour]
+  : TAG_LABELS[p.type] || [p.type.replace('_', ' '), '#888'];
 const HOOK_LABELS = { A: 'question', B: 'behaviour', C: 'in medias res / UI' };
 const state = { status: 'new', ideas: [], focus: 0, reasons: [] };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -131,6 +134,10 @@ async function api(path, opts = {}) {
   return res.json();
 }
 function say(text, err = false) { const m = $('msg'); m.textContent = text; m.classList.toggle('err', err); }
+
+async function loadCategories() {
+  try { CATS = Object.fromEntries((await api('api/categories')).categories.map(c => [c.key, c])); } catch (e) { /* labels fall back to types */ }
+}
 
 async function loadOptions() {
   const opts = await api('api/ideas/options');
@@ -162,7 +169,7 @@ function chip(label, value, signed = false) {
 function card(idea, i) {
   const s = idea.score || {};
   const hooks = ['A', 'B', 'C'].map(k => idea.hooks[k] ? `<div class="hook"><b>${k}</b><div><small>${HOOK_LABELS[k]}</small>${esc(idea.hooks[k])}</div></div>` : '').join('');
-  const prov = idea.provenance.map(p => `<a href="./#node=${p.id}" title="Open in the mind map"><span class="dot" style="background:${TYPE_COLORS[p.type] || '#888'}"></span><span>${esc(p.type.replace('_', ' '))} · ${esc(p.title)}</span></a>`).join('');
+  const prov = idea.provenance.map(p => { const [label, colour] = provLabel(p); return `<a href="./#node=${p.id}" title="Open in the mind map"><span class="dot" style="background:${colour}"></span><span>${esc(label)} · ${esc(p.title)}</span></a>`; }).join('');
   const beats = (idea.beats || []).length ? `<ol class="beats">${idea.beats.map(b => `<li><b>${esc(b.placeholder)}:</b> ${esc(b.line)}</li>`).join('')}</ol>` : '';
   const flags = (idea.brand_flags || []).map(f => `<span class="chip flag">⚠ ${esc(f)}</span>`).join('');
   const reasons = state.reasons.map((r, j) => `<button data-reason="${esc(r)}">${j + 1} · ${esc(r)}</button>`).join('');
@@ -260,6 +267,7 @@ document.addEventListener('keydown', e => {
 
 (async () => {
   try {
+    await loadCategories();
     const auto = await loadOptions();
     await loadIdeas();
     if (auto) discover();

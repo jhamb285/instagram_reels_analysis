@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 from collections import defaultdict
 
+from .categories import category_of_type
 from .db import GRAVEYARD_STATUSES, NODE_TYPES, REMOVED_STATUS, WMVDB
 
 # (label, what this type means in one line) — shown above the list so each item can be judged against it
@@ -40,7 +41,7 @@ def type_counts(db: WMVDB) -> list[dict]:
         counts[r["type"]]["hidden" if r["status"] in GRAVEYARD_STATUSES else "shown"] += r["n"]
     removed = dict(db.conn.execute("SELECT type, COUNT(*) FROM curation GROUP BY type").fetchall())
     return [{"type": t, "label": TYPE_INFO[t][0], "definition": TYPE_INFO[t][1], **counts[t],
-             "removed": removed.get(t, 0)} for t in NODE_TYPES if t in TYPE_INFO]
+             "removed": removed.get(t, 0), "category": category_of_type(t)} for t in NODE_TYPES if t in TYPE_INFO]
 
 
 def list_type(db: WMVDB, node_type: str) -> dict:

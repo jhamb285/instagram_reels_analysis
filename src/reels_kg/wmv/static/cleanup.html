@@ -143,8 +143,13 @@ function say(html, err = false) { const m = $('msg'); m.innerHTML = html; m.clas
 async function loadTypes(keep) {
   state.types = await api('cleanup/types');
   const sel = $('type');
-  sel.innerHTML = state.types.map(t =>
-    `<option value="${t.type}">${esc(t.label)} — ${t.shown} in map${t.removed ? ` · ${t.removed} removed` : ''}</option>`).join('');
+  // Grouped like the mind map's 7 categories; persona/enemy/style sit under "Filters and tags".
+  const groups = [];
+  state.types.forEach(t => { let g = groups.find(x => x.name === t.category); if (!g) groups.push(g = { name: t.category, items: [] }); g.items.push(t); });
+  const order = ['Content', 'Angle', 'Pillar', 'Emotion', 'Hook', 'Format', 'Reel', 'Filters and tags'];
+  groups.sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
+  sel.innerHTML = groups.map(g => `<optgroup label="${esc(g.name || 'Other')}">${g.items.map(t =>
+    `<option value="${t.type}">${esc(t.label)} — ${t.shown} in map${t.removed ? ` · ${t.removed} removed` : ''}</option>`).join('')}</optgroup>`).join('');
   const fromHash = new URLSearchParams(location.hash.slice(1)).get('type');
   const want = keep || fromHash || store('wmv-cleanup-type') || 'pillar';
   sel.value = state.types.some(t => t.type === want) ? want : state.types[0].type;

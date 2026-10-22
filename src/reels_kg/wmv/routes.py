@@ -7,7 +7,7 @@ from typing import Iterator
 from fastapi import APIRouter, Depends, Form, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 
-from . import auth, config
+from . import auth, categories, config
 from .db import NODE_TYPES, WMVDB
 
 router = APIRouter(prefix="/wmv", tags=["wmv"])
@@ -123,7 +123,9 @@ def api_graph(
         unknown = [t for t in wanted if t not in NODE_TYPES]
         if unknown:
             raise HTTPException(400, f"Unknown node types {unknown}; expected any of {list(NODE_TYPES)}")
-    return db.graph(types=wanted, include_killed=include_killed)
+    graph = db.graph(types=wanted, include_killed=include_killed)
+    categories.annotate(db, graph["nodes"])
+    return graph
 
 
 @api.get("/nodes/{node_id}")
@@ -131,7 +133,13 @@ def api_node(node_id: int, db: WMVDB = Depends(get_db)) -> dict:
     hood = db.neighbourhood(node_id, hops=2)
     if hood is None:
         raise HTTPException(404, f"Node {node_id} not found")
+    categories.annotate(db, [hood["node"], *hood["neighbours"]])
     return hood
+
+
+@api.get("/categories")
+def api_categories(db: WMVDB = Depends(get_db)) -> dict:
+    return categories.summary(db)
 
 
 @api.get("/stats")

@@ -95,6 +95,7 @@ svg { width: 100%; height: 100%; display: block; touch-action: none; }
 .node.dim { opacity: 0.12; }
 .node.match circle { stroke: var(--accent); stroke-width: 3px; }
 .node.sel circle { stroke: #fff; stroke-width: 3px; }
+.lanehead { font-size: 13px; font-weight: 600; fill: var(--text-dim); letter-spacing: 0.5px; text-transform: uppercase; }
 .node text { font-size: 10px; fill: var(--text); pointer-events: none; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
 .empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text-dim); font-size: 14px; text-align: center; padding: 16px; }
 
@@ -161,6 +162,7 @@ svg { width: 100%; height: 100%; display: block; touch-action: none; }
     <h1>WMV <em>Galaxy</em></h1>
     <input id="search" class="search" type="search" placeholder="Search nodes…" autocomplete="off">
     <div class="toggle" id="graveyard" role="switch" aria-checked="false" tabindex="0">&#9760; Graveyard</div>
+    <div class="toggle on" id="layoutToggle" role="switch" aria-checked="true" tabindex="0" title="Columns left to right: Content, Angle, Why it works, Hook, Format, Reel">&#9638; Lanes</div>
     <div class="toggle" id="lensToggle" role="switch" aria-checked="false" tabindex="0" title="2-hop radial view around the selected node">&#9678; Lens</div>
     <div class="toggle" id="outlineToggle" role="switch" aria-checked="false" tabindex="0" title="Angles as a list with their hooks, ideas and scripts">&#9776; Outline</div>
     <div class="toggle" id="legendBtn" role="button" tabindex="0" title="What each colour means">&#9432; What's what</div><nav id="wmv-nav"></nav>
@@ -180,24 +182,14 @@ svg { width: 100%; height: 100%; display: block; touch-action: none; }
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script>
-const TYPE_COLORS = {
-  pillar: '#a78bfa', angle: '#f4c430', persona: '#60a5fa', emotion: '#f472b6', enemy: '#f87171',
-  hook: '#4ade80', format: '#22d3ee', story_thread: '#fb923c', creator_ref: '#c084fc', reel: '#94a3b8',
-  structure: '#2dd4bf', script: '#facc15', style: '#e879f9', live_hook: '#86efac', idea: '#fda4af',
-};
+// The 7 categories, facets and tag groups come from api/categories (categories.py); these are the fallbacks.
+// Persona, enemy and style are filters/tags, never dots (their nodes have cat == null).
+const TAG_COLORS = { persona: '#60a5fa', enemy: '#f87171', style: '#e879f9', structure: '#2dd4bf', creator_ref: '#c084fc' };
 const GRAVEYARD = new Set(['killed', 'rejected']);
-// Pillar/emotion/enemy work as filters (the facet bar) rather than dots; reels and styles are reference material.
-const DEFAULT_HIDDEN = ['pillar', 'emotion', 'enemy', 'style', 'story_thread', 'live_hook', 'creator_ref', 'reel'];
-const HIDDEN_KEY = 'wmv-galaxy-hidden-v2';
-const state = { includeKilled: false, hidden: new Set(DEFAULT_HIDDEN), graph: null, selected: null, query: '',
-  facets: {}, adj: new Map(), types: {}, showLoose: false, loose: 0 };
-// facet → the node types its values come from
-const FACETS = [
-  { key: 'why', label: 'Why it works', types: ['pillar', 'emotion'] },
-  { key: 'against', label: 'Against', types: ['enemy'] },
-  { key: 'format', label: 'Format', types: ['format'] },
-  { key: 'structure', label: 'Structure', types: ['structure'] },
-];
+const HIDDEN_KEY = 'wmv-galaxy-hidden-v3', LAYOUT_KEY = 'wmv-galaxy-layout';
+const state = { includeKilled: false, hidden: new Set(), graph: null, selected: null, query: '',
+  facets: {}, adj: new Map(), types: {}, showLoose: false, loose: 0, cats: [], catBy: {}, lanes: [], tagGroups: [],
+  facetDefs: [], layout: 'lanes' };
 // edge type → plain words, for the side panel
 const EDGE_WORDS = {
   uses_psychology: 'why it works', evokes_emotion: 'why it works', targets_persona: 'for', fights_enemy: 'against',
@@ -205,7 +197,9 @@ const EDGE_WORDS = {
   kills: 'rules out', similar_to: 'similar to', references: 'refers to',
 };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const color = t => TYPE_COLORS[t] || '#888';
+// A node's colour: its category's, or (tag-only nodes) its type's.
+const color = n => state.catBy[n.cat]?.colour || TAG_COLORS[n.type] || '#888';
+const catLabel = n => n.cat ? state.catBy[n.cat]?.label + (n.sub ? ` · ${n.sub}` : '') : (state.types[n.type]?.label || n.type.replace('_', ' '));
 
 async function api(path) {
   const res = await fetch(path, { credentials: 'same-origin' });
@@ -214,10 +208,14 @@ async function api(path) {
   return res.json();
 }
 
-try { const saved = JSON.parse(localStorage.getItem(HIDDEN_KEY) || 'null'); if (Array.isArray(saved)) state.hidden = new Set(saved); } catch (e) { /* storage unavailable */ }
+try {
+  const saved = JSON.parse(localStorage.getItem(HIDDEN_KEY) || 'null'); if (Array.isArray(saved)) state.hidden = new Set(saved);
+  if (localStorage.getItem(LAYOUT_KEY) === 'galaxy') state.layout = 'galaxy';
+} catch (e) { /* storage unavailable */ }
 
 const svg = d3.select('#svg');
 const zoomLayer = svg.append('g');
+const laneLayer = zoomLayer.append('g');  // lane backgrounds sit under the links
 const linkLayer = zoomLayer.append('g');
 const nodeLayer = zoomLayer.append('g');
 let simulation = null, nodeSel = null, linkSel = null, currentZoom = 1;
@@ -235,6 +233,11 @@ async function load() {
     state.adj.get(l.target).add(l.source);
   });
   try { (await api('api/cleanup/types')).forEach(t => { state.types[t.type] = t; }); } catch (e) { /* definitions are optional */ }
+  if (!state.cats.length) {
+    const c = await api('api/categories');
+    state.cats = c.categories; state.lanes = c.lanes; state.tagGroups = c.tag_groups; state.facetDefs = c.facets;
+    state.catBy = Object.fromEntries(c.categories.map(x => [x.key, x]));
+  }
   renderFacets();
   if (!document.getElementById('outline').hidden) renderOutline();
   const stats = await api('api/stats');
@@ -244,11 +247,10 @@ async function load() {
 }
 
 function renderChips() {
-  const counts = d3.rollup(state.graph.nodes, v => v.length, d => d.type);
-  const types = Object.keys(TYPE_COLORS).filter(t => counts.has(t));
+  const counts = d3.rollup(state.graph.nodes.filter(n => n.cat), v => v.length, d => d.cat);
   const chips = document.getElementById('chips');
-  chips.innerHTML = types.map(t => `<div class="chip ${state.hidden.has(t) ? 'off' : ''}" data-type="${t}" role="button" tabindex="0" title="${esc(state.types[t]?.definition || '')}">
-    <span class="dot" style="background:${color(t)}"></span>${t.replace('_', ' ')} <span class="n">${counts.get(t)}</span></div>`).join('');
+  chips.innerHTML = state.cats.filter(c => counts.has(c.key)).map(c => `<div class="chip ${state.hidden.has(c.key) ? 'off' : ''}" data-type="${c.key}" role="button" tabindex="0" title="${esc(c.definition)}">
+    <span class="dot" style="background:${c.colour}"></span>${esc(c.label)} <span class="n">${counts.get(c.key)}</span></div>`).join('');
   chips.querySelectorAll('.chip').forEach(chip => chip.addEventListener('click', () => {
     const t = chip.dataset.type;
     state.hidden.has(t) ? state.hidden.delete(t) : state.hidden.add(t);
@@ -261,7 +263,7 @@ function render() {
   const picks = Object.values(state.facets).filter(Boolean);
   const passes = n => picks.every(id => n.id === id || state.adj.get(id)?.has(n.id));
   // With a filter on, show everything linked to the pick whatever its type (that's the question being asked).
-  let nodes = state.graph.nodes.filter(n => picks.length ? passes(n) : !state.hidden.has(n.type)).map(n => ({ ...n }));
+  let nodes = state.graph.nodes.filter(n => n.cat && (picks.length ? passes(n) : !state.hidden.has(n.cat))).map(n => ({ ...n }));
   let ids = new Set(nodes.map(n => n.id));
   let links = state.graph.links.filter(l => ids.has(l.source) && ids.has(l.target));
   // Dots with no visible link (e.g. hooks whose pillars are hidden) only add noise: hide them unless asked.
@@ -284,13 +286,24 @@ function render() {
 
   const { width, height } = document.getElementById('stage').getBoundingClientRect();
   if (simulation) simulation.stop();
+  const lanes = state.layout === 'lanes';
+  const laneCount = state.lanes.length || 6;
+  const laneX = d => width * ((state.catBy[d.cat]?.lane ?? 0) + 0.5) / laneCount;
   simulation = d3.forceSimulation(nodes)
-    .force('link', d3.forceLink(links).id(d => d.id).distance(l => l.type === 'exemplifies' ? 40 : 70).strength(0.4))
-    .force('charge', d3.forceManyBody().strength(-90).distanceMax(400))
-    .force('center', d3.forceCenter(width / 2, height / 2))
+    .force('link', d3.forceLink(links).id(d => d.id).distance(l => l.type === 'exemplifies' ? 40 : 70).strength(lanes ? 0.05 : 0.4))
+    .force('charge', d3.forceManyBody().strength(lanes ? -30 : -90).distanceMax(lanes ? 120 : 400))
     .force('collide', d3.forceCollide().radius(d => radius(d) + 2))
-    .force('x', d3.forceX(width / 2).strength(0.03))
-    .force('y', d3.forceY(height / 2).strength(0.03));
+    .force('x', lanes ? d3.forceX(laneX).strength(1) : d3.forceX(width / 2).strength(0.03))
+    .force('y', d3.forceY(height / 2).strength(lanes ? 0.06 : 0.03));
+  if (!lanes) simulation.force('center', d3.forceCenter(width / 2, height / 2));
+  laneLayer.selectAll('*').remove();
+  if (lanes) {
+    const heads = laneLayer.selectAll('g').data(state.lanes).join('g').attr('transform', (d, i) => `translate(${width * (i + 0.5) / laneCount},0)`);
+    heads.append('line').attr('y1', -4000).attr('y2', 4000).attr('stroke', '#101018').attr('stroke-width', width / laneCount - 6);
+    const short = { 'Why it works': 'Why' };  // phones: six columns of ~60px
+    heads.append('text').attr('class', 'lanehead').attr('y', 22).attr('text-anchor', 'middle')
+      .style('font-size', width < 720 ? '10px' : null).text(d => width < 720 ? (short[d] || d) : d);
+  }
 
   linkSel = linkLayer.selectAll('line').data(links, d => `${d.source.id ?? d.source}-${d.target.id ?? d.target}-${d.type}`)
     .join('line').attr('class', d => `link ${d.type}`).attr('stroke-width', d => 0.6 + d.weight);
@@ -306,10 +319,10 @@ function render() {
       .on('start', (e, d) => { if (!e.active) simulation.alphaTarget(0.2).restart(); d.fx = d.x; d.fy = d.y; })
       .on('drag', (e, d) => { d.fx = e.x; d.fy = e.y; })
       .on('end', (e, d) => { if (!e.active) simulation.alphaTarget(0); d.fx = null; d.fy = null; }));
-  nodeSel.select('circle').attr('r', radius).attr('fill', d => color(d.type));
+  nodeSel.select('circle').attr('r', radius).attr('fill', d => color(d));
   nodeSel.select('text').text(d => d.title.length > 42 ? d.title.slice(0, 40) + '…' : d.title);
   nodeSel.select('title').remove();
-  nodeSel.append('title').text(d => `${d.type}: ${d.title}${GRAVEYARD.has(d.status) ? ` (${d.status})` : ''}`);
+  nodeSel.append('title').text(d => `${catLabel(d)}: ${d.title}${GRAVEYARD.has(d.status) ? ` (${d.status})` : ''}`);
 
   simulation.on('tick', () => {
     linkSel.attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y);
@@ -324,8 +337,14 @@ function radius(d) { return 4 + Math.min(14, Math.sqrt(d.degree || 0) * 2.2); }
 function updateLabels() {
   if (!nodeSel) return;
   const q = state.query;
+  // Lanes: name the few dots that anchor each column (angles, formats, the busiest pillars/emotions/content);
+  // hooks and reels get names on hover or zoom. Galaxy keeps the old degree rule.
+  const narrow = document.getElementById('stage').getBoundingClientRect().width < 720;
+  const anchor = d => state.layout === 'lanes'
+    ? !narrow && (d.cat === 'angle' || d.cat === 'format' && d.degree >= 8 || ['pillar', 'emotion'].includes(d.cat) && d.degree >= 9 || d.cat === 'content' && d.degree >= 6)
+    : d.degree >= 8 && d.cat !== 'hook' || ['pillar', 'angle', 'emotion'].includes(d.cat) && currentZoom > 0.8;
   nodeSel.select('text').style('display', d =>
-    (d.degree >= 8 || currentZoom > 1.6 || d.id === state.selected || (q && d.title.toLowerCase().includes(q)) || ['pillar', 'angle'].includes(d.type) && currentZoom > 0.8) ? null : 'none');
+    (anchor(d) || currentZoom > 1.6 || d.id === state.selected || (q && d.title.toLowerCase().includes(q))) ? null : 'none');
 }
 
 function applySearch() {
@@ -378,22 +397,22 @@ function renderPanel({ node, neighbours, edges }) {
   const metaRows = Object.entries(node.meta || {})
     .filter(([, v]) => v !== '' && v !== null && !(Array.isArray(v) && !v.length) && typeof v !== 'object' || Array.isArray(v))
     .slice(0, 14)
-    .filter(([k]) => !['group', 'from_reels', 'kind', 'for_ideas', 'canonical'].includes(k))
+    .filter(([k]) => !['group', 'from_reels', 'kind', 'kind_label', 'for_ideas', 'canonical'].includes(k))
     .map(([k, v]) => `<div><b>${esc(k === 'aliases' ? `merged from (${v.length})` : k.replace(/_/g, ' '))}:</b> ${esc(Array.isArray(v) ? (v.length > 10 ? v.slice(0, 10).join(' · ') + ` · +${v.length - 10} more` : v.join(' · ')) : v)}</div>`).join('');
-  const tagGroups = [['For', ['persona']], ['Why it works', ['pillar', 'emotion']], ['Against', ['enemy']],
-    ['How it\'s built', ['structure']], ['Format', ['format']]]
-    .map(([label, types]) => [label, neighbours.filter(n => n.hop === 1 && types.includes(n.type) && !GRAVEYARD.has(n.status))])
+  const inGroup = (g, n) => (g.categories || []).includes(n.cat) || (!n.cat && (g.types || []).includes(n.type));
+  const tagGroups = state.tagGroups
+    .map(g => [g.label, neighbours.filter(n => n.hop === 1 && inGroup(g, n) && !GRAVEYARD.has(n.status))])
     .filter(([, list]) => list.length)
-    .map(([label, list]) => `<div style="margin:4px 0"><span class="meta">${label}:</span> ${list.map(n => `<span class="tag nbtag" data-id="${n.id}"><span class="dot" style="width:7px;height:7px;border-radius:50%;background:${color(n.type)}"></span>${esc(n.title)}</span>`).join(' ')}</div>`).join('');
+    .map(([label, list]) => `<div style="margin:4px 0"><span class="meta">${label}:</span> ${list.map(n => `<span class="tag nbtag" data-id="${n.id}"><span class="dot" style="width:7px;height:7px;border-radius:50%;background:${color(n)}"></span>${esc(n.title)}</span>`).join(' ')}</div>`).join('');
   const hop = h => neighbours.filter(n => n.hop === h).map(n => `
     <div class="nb ${GRAVEYARD.has(n.status) ? 'graveyard' : ''}" data-id="${n.id}">
-      <span class="dot" style="background:${color(n.type)}"></span>
-      <div><div>${esc(n.title)}</div><div class="via">${esc(n.type)}${h === 1 && via.has(n.id) ? ' · ' + esc(via.get(n.id)) : ''}</div></div>
+      <span class="dot" style="background:${color(n)}"></span>
+      <div><div>${esc(n.title)}</div><div class="via">${esc(catLabel(n))}${h === 1 && via.has(n.id) ? ' · ' + esc(via.get(n.id)) : ''}</div></div>
     </div>`).join('') || '<div class="meta">None</div>';
   const panel = document.getElementById('panel');
   panel.innerHTML = `
     <button class="close" aria-label="Close" onclick="closePanel()">&times;</button>
-    <span class="badge" style="background:${color(node.type)}">${esc(node.type.replace('_', ' '))}</span>
+    <span class="badge" style="background:${color(node)}">${esc(catLabel(node))}</span>
     <span class="status ${esc(node.status)}">${esc(node.status)}</span>
     <h2>${esc(node.title)}</h2>
     ${node.body ? `<div class="body">${esc(node.body)}</div>` : ''}
@@ -418,12 +437,12 @@ function renderPanel({ node, neighbours, edges }) {
 function renderFacets() {
   const bar = document.getElementById('facets');
   const live = state.graph.nodes.filter(n => !GRAVEYARD.has(n.status));
-  bar.innerHTML = '<span class="meta">Filter:</span>' + FACETS.map(f => {
-    const opts = live.filter(n => f.types.includes(n.type)).sort((a, b) => b.degree - a.degree || a.title.localeCompare(b.title));
+  bar.innerHTML = '<span class="meta">Filter:</span>' + state.facetDefs.map(f => {
+    const opts = live.filter(n => f.category ? n.cat === f.category : f.types.includes(n.type)).sort((a, b) => b.degree - a.degree || a.title.localeCompare(b.title));
     if (!opts.length) return '';
     const on = state.facets[f.key];
     return `<label>${f.label}<select data-facet="${f.key}" class="${on ? 'on' : ''}"><option value="">Any</option>${opts.map(n =>
-      `<option value="${n.id}" ${n.id === on ? 'selected' : ''}>${esc(n.title.length > 44 ? n.title.slice(0, 42) + '…' : n.title)}${f.types.length > 1 ? ` (${n.type})` : ''}</option>`).join('')}</select></label>`;
+      `<option value="${n.id}" ${n.id === on ? 'selected' : ''}>${esc(n.title.length > 44 ? n.title.slice(0, 42) + '…' : n.title)}${f.category || f.types.length > 1 ? ` (${esc(n.sub || n.type)})` : ''}</option>`).join('')}</select></label>`;
   }).join('') + (Object.values(state.facets).some(Boolean) ? '<button id="facetClear">Clear filters</button>' : '')
     + `<button id="looseToggle" title="Dots with no link to anything shown">${state.showLoose ? 'Hide' : 'Show'} unlinked (${state.loose})</button>`;
   bar.querySelectorAll('select').forEach(sel => sel.addEventListener('change', () => {
@@ -444,24 +463,26 @@ function renderOutline() {
   const passes = n => picks.every(id => n.id === id || state.adj.get(id)?.has(n.id));
   const linked = (id, types) => [...(state.adj.get(id) || [])].map(i => byId.get(i)).filter(n => n && types.includes(n.type))
     .sort((a, b) => b.degree - a.degree || a.title.localeCompare(b.title));
-  const tag = (n, label) => `<span class="tag" data-id="${n.id}" title="${esc(label)}"><span class="dot" style="width:7px;height:7px;border-radius:50%;background:${color(n.type)}"></span>${esc(n.title)}</span>`;
+  const tag = (n, label) => `<span class="tag" data-id="${n.id}" title="${esc(label)}"><span class="dot" style="width:7px;height:7px;border-radius:50%;background:${color(n)}"></span>${esc(n.title)}</span>`;
   const items = list => list.map(n => `<button class="item ${GRAVEYARD.has(n.status) ? 'dead' : ''}" data-id="${n.id}">${esc(n.title)}</button>`).join('');
   const section = (title, list) => { const shown = list.filter(passes); return shown.length ? `<h4>${title} (${shown.length})</h4>${items(shown)}` : ''; };
   const angles = state.graph.nodes.filter(n => n.type === 'angle').sort((a, b) => a.title.localeCompare(b.title, undefined, { numeric: true }));
   const angleHtml = angles.map(a => {
     const tags = [...linked(a.id, ['persona']).map(n => tag(n, 'for')), ...linked(a.id, ['pillar', 'emotion']).map(n => tag(n, 'why it works')),
       ...linked(a.id, ['enemy']).map(n => tag(n, 'against'))].join('');
-    const parts = [['Hooks', ['hook', 'live_hook']], ['Ideas', ['idea']], ['Scripts', ['script']], ['Formats', ['format']], ['Story threads', ['story_thread']]]
-      .map(([t, types]) => [t, linked(a.id, types)]);
+    const stage = { idea: 0, story_thread: 1, script: 2 };
+    const parts = [['Hooks', ['hook', 'live_hook']], ['What to make (idea → thread → script)', ['idea', 'story_thread', 'script']], ['Formats', ['format', 'structure']]]
+      .map(([t, types]) => [t, linked(a.id, types).filter(n => n.cat).sort((x, y) => (stage[x.type] ?? 0) - (stage[y.type] ?? 0))]);
     const total = parts.reduce((sum, [, l]) => sum + l.filter(passes).length, 0);
     return `<details><summary>${esc(a.title)} <span class="cnt">${total} linked</span></summary>
       ${tags ? `<div class="tags">${tags}</div>` : ''}
       <div class="sec">${parts.map(([t, l]) => section(t, l)).join('') || '<div class="meta">Nothing linked yet.</div>'}</div></details>`;
   }).join('');
-  const groups = state.graph.nodes.filter(n => n.type === 'structure' && !GRAVEYARD.has(n.status)).sort((a, b) => b.degree - a.degree);
+  const groups = state.graph.nodes.filter(n => n.cat === 'format' && n.sub !== 'WMV series' && n.sub !== 'blueprint' && !GRAVEYARD.has(n.status))
+    .sort((a, b) => a.sub.localeCompare(b.sub) || b.degree - a.degree);
   const groupHtml = groups.map(g => {
     const reelsOf = linked(g.id, ['reel']), ideas = linked(g.id, ['idea', 'script']);
-    return `<details><summary>${esc(g.title)} <span class="cnt">${reelsOf.length} reels${ideas.length ? ` · ${ideas.length} ideas/scripts` : ''}</span></summary>
+    return `<details><summary>${esc(g.title)} <span class="cnt">${esc(g.sub)} · ${reelsOf.length} reels${ideas.length ? ` · ${ideas.length} ideas/scripts` : ''}</span></summary>
       <div class="sec">${section('Reference reels', reelsOf)}${section('Ideas and scripts', ideas)}</div></details>`;
   }).join('');
   box.innerHTML = `<div class="wrap">
@@ -472,11 +493,24 @@ function renderOutline() {
     e.preventDefault();
     const id = Number(el.dataset.id);
     const n = byId.get(id);
-    if (n && state.hidden.has(n.type)) { state.hidden.delete(n.type); renderChips(); render(); }
+    if (n && n.cat && state.hidden.has(n.cat)) { state.hidden.delete(n.cat); renderChips(); render(); }
     setOutline(false);
     setTimeout(() => { const d = nodeSel.data().find(x => x.id === id); if (d) focusOn(d); select(id).catch(showError); }, 300);
   }));
 }
+
+const layoutBtn = document.getElementById('layoutToggle');
+function setLayout(layout) {
+  state.layout = layout;
+  layoutBtn.classList.toggle('on', layout === 'lanes');
+  layoutBtn.setAttribute('aria-checked', String(layout === 'lanes'));
+  layoutBtn.innerHTML = layout === 'lanes' ? '&#9638; Lanes' : '&#10035; Galaxy';
+  try { localStorage.setItem(LAYOUT_KEY, layout); } catch (e) { /* ignore */ }
+  if (state.graph) render();
+}
+layoutBtn.addEventListener('click', () => setLayout(state.layout === 'lanes' ? 'galaxy' : 'lanes'));
+layoutBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); layoutBtn.click(); } });
+setLayout(state.layout);
 
 const outlineBtn = document.getElementById('outlineToggle');
 function setOutline(on) {
@@ -490,13 +524,14 @@ outlineBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key ===
 
 // ── What's what: every type with its one-line definition ──
 function renderLegend() {
-  const counts = d3.rollup(state.graph.nodes.filter(n => !GRAVEYARD.has(n.status)), v => v.length, d => d.type);
+  const counts = d3.rollup(state.graph.nodes.filter(n => n.cat && !GRAVEYARD.has(n.status)), v => v.length, d => d.cat);
   const panel = document.getElementById('panel');
   panel.innerHTML = `<button class="close" aria-label="Close" onclick="closePanel()">&times;</button>
     <h2>What's what</h2>
-    <p class="meta" style="margin-bottom:8px">Faded chips are hidden on the map. Pillars, emotions and enemies work best as filters (the bar under the chips).</p>
-    ${Object.keys(TYPE_COLORS).filter(t => counts.has(t)).map(t => `<div class="legend-row"><span class="dot" style="background:${color(t)}"></span>
-      <div><b>${esc(state.types[t]?.label || t)}</b> <span class="n">${counts.get(t)}</span><br>${esc(state.types[t]?.definition || '')}</div></div>`).join('')}`;
+    <p class="meta" style="margin-bottom:8px">Seven kinds of dot. Tap a chip to hide or show one.</p>
+    ${state.cats.map(c => `<div class="legend-row"><span class="dot" style="background:${c.colour}"></span>
+      <div><b>${esc(c.label)}</b> <span class="n">${counts.get(c.key) || 0}</span><br>${esc(c.definition)}</div></div>`).join('')}
+    <p class="meta" style="margin-top:10px">Not dots, but filters and tags: <b>who it's for</b> (personas), <b>against</b> (what WMV fights), <b>styled as</b> (visual styles) and reel tricks like "keeps them watching".</p>`;
   panel.classList.add('open');
   panel.scrollTop = 0;
 }
@@ -535,7 +570,7 @@ load().catch(showError);
     toggle.setAttribute('aria-checked', String(on));
     document.getElementById('lens').toggleAttribute('hidden', !on);  // SVG has no .hidden property
     if (!on) return;
-    const start = state.selected ?? lens.focal ?? (state.graph && state.graph.nodes.filter(n => !state.hidden.has(n.type)).sort((a, b) => b.degree - a.degree)[0]?.id);
+    const start = state.selected ?? lens.focal ?? (state.graph && state.graph.nodes.filter(n => n.cat && !state.hidden.has(n.cat)).sort((a, b) => b.degree - a.degree)[0]?.id);
     if (start != null) select(start).catch(showError);
   }
   toggle.addEventListener('click', () => setLens(!lens.on));
@@ -577,10 +612,10 @@ load().catch(showError);
       .attr('class', d => `lnode h${d.hop ?? 0} ${d.id === id ? 'focal' : ''} ${GRAVEYARD.has(d.status) ? 'graveyard' : ''}`)
       .attr('transform', d => `translate(${d.x},${d.y})`)
       .on('click', (e, d) => { e.stopPropagation(); select(d.id).catch(showError); });
-    nodes.append('circle').attr('r', d => d.id === id ? 14 : d.hop === 1 ? 7 : 4).attr('fill', d => color(d.type));
+    nodes.append('circle').attr('r', d => d.id === id ? 14 : d.hop === 1 ? 7 : 4).attr('fill', d => color(d));
     nodes.append('text').attr('dy', d => d.id === id ? -20 : -10).attr('text-anchor', 'middle')
       .text(d => d.title.length > 34 ? d.title.slice(0, 32) + '…' : d.title);
-    nodes.append('title').text(d => `${d.type}: ${d.title}`);
+    nodes.append('title').text(d => `${catLabel(d)}: ${d.title}`);
   }
 
   async function postJSON(path, body) {
