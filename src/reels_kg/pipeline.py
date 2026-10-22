@@ -79,6 +79,11 @@ def ingest_urls(db: ReelsDB, urls: list[str]) -> int:
                 db.update_reel(result, post_type=post_type)
                 added += 1
                 console.print(f"  [green]+[/] {shortcode} ({post_type})")
+            elif (row := db.get_reel_by_shortcode(shortcode)) and row["status"] == ReelStatus.FAILED.value:
+                # re-sending a failed link retries it from the start
+                db.update_reel(row["id"], status=ReelStatus.PENDING.value, error_message=None)
+                added += 1
+                console.print(f"  [yellow]↻[/] {shortcode} (retrying failed)")
             else:
                 console.print(f"  [dim]=[/] {shortcode} (already exists)")
         except ValueError as e:

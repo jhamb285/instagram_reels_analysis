@@ -6,6 +6,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import httpx
+
 from . import config
 
 
@@ -81,19 +83,29 @@ def download_reel(url: str, output_dir: Path | None = None) -> tuple[str, str]:
     if output_path.exists():
         return str(output_path), file_hash(output_path)
 
-    subprocess.run(
-        [
-            sys.executable, "-m", "yt_dlp",
-            "--format", "best[ext=mp4]/best",
-            "--output", str(output_path),
-            "--no-playlist",
-            "--no-warnings",
-            url,
-        ],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
+    try:
+        subprocess.run(
+            [
+                sys.executable, "-m", "yt_dlp",
+                "--format", "best[ext=mp4]/best",
+                "--output", str(output_path),
+                "--no-playlist",
+                "--no-warnings",
+                url,
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+    except subprocess.CalledProcessError:
+        if not is_instagram_url(url):
+            raise
+    # Instagram often refuses anonymous yt-dlp downloads ("empty media response"): use Apify instead
+    if not output_path.exists() and is_instagram_url(url):
+        post = apify_fetch_post(url)
+        if not post.get("videoUrl"):
+            raise FileNotFoundError(f"Apify found no video for {url} (type {post.get('type') or 'unknown'})")
+        _stream_to_file(post["videoUrl"], output_path)
 
     if not output_path.exists():
         raise FileNotFoundError(f"Download failed — file not created: {output_path}")
@@ -130,6 +142,8 @@ def download_carousel(url: str, output_dir: Path | None = None) -> tuple[list[st
     )
 
     images = _find_images(slide_dir)
+    if not images and config.APIFY_TOKEN:
+        images = _apify_download_images(url, slide_dir, shortcode)
 
     if not images:
         raise FileNotFoundError(
@@ -147,6 +161,51 @@ def download_carousel(url: str, output_dir: Path | None = None) -> tuple[list[st
 
     combined_hash = _hash_files(renamed)
     return [str(p) for p in renamed], combined_hash
+
+
+def is_instagram_url(url: str) -> bool:
+    return "instagram.com/" in url.lower()
+
+
+def apify_fetch_post(url: str, client: httpx.Client | None = None) -> dict:
+    """One public Instagram post via Apify's instagram-scraper (no login). Returns the dataset item."""
+    if not config.APIFY_TOKEN:
+        raise RuntimeError(f"Instagram refused the anonymous download of {url}; set APIFY_TOKEN for the Apify fallback")
+    http = client or httpx.Client(timeout=config.APIFY_TIMEOUT_SECONDS + 30)
+    res = http.post(
+        f"{config.APIFY_BASE_URL}/acts/{config.APIFY_SCRAPER_ACTOR}/run-sync-get-dataset-items",
+        headers={"Authorization": f"Bearer {config.APIFY_TOKEN}"},  # header, never the query string
+        params={"timeout": config.APIFY_TIMEOUT_SECONDS},
+        json={"directUrls": [url], "resultsType": "posts", "resultsLimit": 1},
+    )
+    if res.status_code >= 400:
+        raise RuntimeError(f"Apify fallback failed for {url}: HTTP {res.status_code}")
+    items = res.json()
+    item = items[0] if isinstance(items, list) and items else None
+    if not isinstance(item, dict) or item.get("error"):
+        reason = (item or {}).get("errorDescription") or (item or {}).get("error") or "no result"
+        raise FileNotFoundError(f"Apify could not fetch {url}: {reason}")
+    return item
+
+
+def _stream_to_file(media_url: str, path: Path, client: httpx.Client | None = None) -> None:
+    http = client or httpx.Client(timeout=120.0, follow_redirects=True)
+    tmp = path.with_suffix(path.suffix + ".part")
+    with http.stream("GET", media_url) as res:
+        res.raise_for_status()
+        with open(tmp, "wb") as f:
+            for chunk in res.iter_bytes():
+                f.write(chunk)
+    tmp.rename(path)
+
+
+def _apify_download_images(url: str, slide_dir: Path, shortcode: str) -> list[Path]:
+    post = apify_fetch_post(url)
+    image_urls = post.get("images") or [c.get("displayUrl") for c in post.get("childPosts") or []]
+    image_urls = [u for u in image_urls if u] or ([post["displayUrl"]] if post.get("displayUrl") else [])
+    for i, image_url in enumerate(image_urls, 1):
+        _stream_to_file(image_url, slide_dir / f"{shortcode}_{i}.jpg")
+    return _find_images(slide_dir)
 
 
 def _find_images(directory: Path) -> list[Path]:
