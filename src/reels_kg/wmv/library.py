@@ -1,13 +1,19 @@
 """Animation library (P5): the 17 styles with their example videos, plus the scripts that use each style.
 
+The Library page shows one wall of every video (library_catalog.json: concept, script, hooks, opening line)
+with a notes box per video, where Arpit speaks his views before the scripts get refined (library_notes).
+
 Videos live in config.WMV_LIBRARY_DIR (the slim 720p renders) and are served by
 library_routes at /wmv/media/library/<file>. Posters are one JPEG frame per video, made lazily
 with ffmpeg and cached under WMV_MEDIA_DIR/library_posters (skipped when ffmpeg is missing).
 """
 from __future__ import annotations
 
+import functools
+import json
 import re
 import shutil
+import time
 import subprocess
 from pathlib import Path
 
@@ -18,6 +24,16 @@ from .styles import catalogue_json
 VIDEO_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,150}\.mp4$")
 POSTER_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,150}\.jpg$")
 POSTER_SECOND = 1.0
+CATALOG_PATH = Path(__file__).with_name("library_catalog.json")
+NOTE_MAX_CHARS = 20_000
+
+_NOTES_SCHEMA = """
+CREATE TABLE IF NOT EXISTS library_notes (
+    file       TEXT PRIMARY KEY,
+    text       TEXT NOT NULL,
+    updated_at REAL NOT NULL
+);
+"""
 
 
 def _inside(base: Path, name: str) -> Path | None:
@@ -103,3 +119,58 @@ def library(db: WMVDB) -> dict:
                              "poster": f"media/library-posters/{e['file'][:-4]}.jpg" if ok and posters else None})
         styles.append({**s, "examples": examples, "scripts": used.get(s["id"], [])})
     return {"styles": styles, "files": files}
+
+
+# ── Wall + notes ──
+
+@functools.lru_cache(maxsize=1)
+def catalog() -> dict:
+    return json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+
+
+def known_file(name: str) -> bool:
+    return any(item["file"] == name for item in catalog()["items"])
+
+
+def ensure_notes_schema(db: WMVDB) -> None:
+    db.conn.executescript(_NOTES_SCHEMA)
+
+
+def notes(db: WMVDB) -> dict[str, dict]:
+    ensure_notes_schema(db)
+    rows = db.conn.execute("SELECT file, text, updated_at FROM library_notes WHERE text != ''").fetchall()
+    return {r["file"]: {"text": r["text"], "updated_at": r["updated_at"]} for r in rows}
+
+
+def save_note(db: WMVDB, file: str, text: str) -> dict:
+    """Upsert one video's note; empty text clears it. Raises ValueError for an unknown video."""
+    if not known_file(file):
+        raise ValueError(f"Not a library video: {file}")
+    ensure_notes_schema(db)
+    now = time.time()
+    db.conn.execute("INSERT INTO library_notes(file, text, updated_at) VALUES(?,?,?) "
+                    "ON CONFLICT(file) DO UPDATE SET text=excluded.text, updated_at=excluded.updated_at",
+                    (file, text.strip()[:NOTE_MAX_CHARS], now))
+    db.conn.commit()
+    return {"file": file, "updated_at": now}
+
+
+def wall(db: WMVDB) -> dict:
+    """Every video in concept order (full → hooks → tests → studies), with its style name and note."""
+    cat = catalog()
+    present = {p.name for p in config.WMV_LIBRARY_DIR.glob("*.mp4")} if config.WMV_LIBRARY_DIR.is_dir() else set()
+    posters = can_make_posters()
+    styles = {s["id"]: {"name": s["name"], "sub": s["sub"]} for s in catalogue_json()}
+    kind_order = {k: i for i, k in enumerate(cat["kinds"])}
+    concept_order = {c["id"]: i for i, c in enumerate(cat["concepts"])}
+    saved = notes(db)
+    items = sorted(cat["items"], key=lambda i: (concept_order[i["concept"]], kind_order[i["kind"]], i.get("hook", "")))
+    videos = []
+    for item in items:
+        ok = item["file"] in present
+        stem = item["file"][:-4]
+        videos.append({**item, "exists": ok, "url": f"media/library/{item['file']}" if ok else None,
+                       "poster": f"media/library-posters/{stem}.jpg" if ok and posters else None,
+                       "views": saved.get(item["file"], {}).get("text", ""),
+                       "views_updated_at": saved.get(item["file"], {}).get("updated_at")})
+    return {"concepts": cat["concepts"], "kinds": cat["kinds"], "styles": styles, "videos": videos}

@@ -277,6 +277,30 @@ def library_api(db: WMVDB = Depends(get_content_db)) -> dict:
     return library.library(db)
 
 
+@api.get("/library/wall")
+def library_wall(db: WMVDB = Depends(get_content_db)) -> dict:
+    return library.wall(db)
+
+
+class LibraryNoteIn(BaseModel):
+    file: str = Field(..., max_length=160)
+    text: str = Field("", max_length=library.NOTE_MAX_CHARS)
+
+
+@api.put("/library/notes")
+def library_note_save(body: LibraryNoteIn, db: WMVDB = Depends(get_content_db)) -> dict:
+    try:
+        return library.save_note(db, body.file, body.text)
+    except ValueError as e:
+        raise HTTPException(404, str(e)) from e
+
+
+@api.get("/library/notes")
+def library_notes(db: WMVDB = Depends(get_content_db)) -> dict:
+    """Arpit's spoken views per video, for refining the scripts."""
+    return {"notes": library.notes(db)}
+
+
 @api.get("/styles")
 def styles() -> list[dict]:
     return catalogue_json()

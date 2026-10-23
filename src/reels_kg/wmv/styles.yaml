@@ -135,6 +135,18 @@ styles:
   recipe: 'Vox evidence desk: warm graph paper, taped documents, halftone cut-outs, gold highlighter, desk camera
     panning between documents.'
   examples:
+  - file: WMV_Vox2_guess_dubai.mp4
+    concept: cguess
+    kind: full
+  - file: WMV_Vox2_pieces_dubai.mp4
+    concept: cpieces
+    kind: full
+  - file: WMV_Vox2_money_dubai.mp4
+    concept: cmoney
+    kind: full
+  - file: WMV_Vox2_asleep_dubai.mp4
+    concept: casleep
+    kind: full
   - file: WMV_Vox2_guess_dubai_hookB.mp4
     concept: cguess
     kind: hook

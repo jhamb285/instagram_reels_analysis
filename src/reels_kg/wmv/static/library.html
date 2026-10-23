@@ -6,50 +6,119 @@
 <link rel="icon" href="data:,">
 <title>WMV Library</title>
 <style>
-:root { --bg:#0a0a0f; --surface:#12121a; --surface-2:#181824; --border:#1e1e2e; --text:#e0e0e8; --dim:#8888a0; --accent:#f4c430; --ok:#4ade80; --err:#f87171; }
+/* One wall of every video, grouped by concept (full → hooks → tests → studies); details and a "your views" box beside each. */
+:root { --bg:#0b0b0b; --surface:#141412; --surface-2:#1b1b18; --border:rgba(226,227,225,.13); --border-2:rgba(226,227,225,.4);
+  --text:#f2f2ef; --dim:#a9aaa6; --faint:#75766f; --accent:#f4c430; --accent-soft:rgba(244,196,48,.45); --live:#ef4444; --ok:#4ade80;
+  --serif:'Instrument Serif',Georgia,serif; --mono:'Roboto Mono',ui-monospace,Menlo,monospace; --slab:'Roboto','Arial Black','Helvetica Neue',Arial,sans-serif; color-scheme:dark; }
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:'Inter',-apple-system,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
 header { display:flex; align-items:center; gap:12px; padding:10px 16px; background:var(--surface); border-bottom:1px solid var(--border); flex-wrap:wrap; }
 header h1 { font-size:15px; font-weight:600; white-space:nowrap; } header h1 em { color:var(--accent); font-style:normal; }
-.toolbar { max-width:1300px; margin:0 auto; padding:12px 16px 0; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-.toolbar select { background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font:inherit; font-size:13px; padding:7px 10px; min-width:0; max-width:100%; }
-.note { color:var(--dim); font-size:12px; line-height:1.5; }
-.note.warn { color:var(--err); }
-main { max-width:1300px; margin:0 auto; padding:12px 16px 40px; display:flex; flex-direction:column; gap:14px; }
-.card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px; min-width:0; }
-.card h2 { font-size:16px; } .sub { color:var(--dim); font-size:12px; margin:2px 0 8px; }
-.tags { display:flex; gap:4px; flex-wrap:wrap; margin:6px 0; }
-.tag { font-size:11px; padding:2px 8px; border-radius:10px; background:var(--surface-2); color:var(--dim); }
-.tag.beat { color:var(--accent); border:1px solid #5a4a14; background:none; }
-.tags .lbl { font-size:11px; color:var(--dim); margin-right:2px; padding:2px 0; }
-p.desc { font-size:13px; line-height:1.5; margin:6px 0; color:#cfcfdb; }
-.recipe { font-size:12px; color:var(--dim); line-height:1.5; }
-.used { margin:10px 0 4px; font-size:12px; display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
-.used a { color:var(--text); text-decoration:none; border:1px solid var(--border); border-radius:8px; padding:2px 8px; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.used a:hover { border-color:var(--accent); }
-.used .st { font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--dim); margin-left:4px; }
-.vids { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:10px; margin-top:10px; }
-figure { min-width:0; }
-video { width:100%; aspect-ratio:9/16; background:#000; border-radius:8px; display:block; object-fit:cover; }
-figcaption { font-size:11px; color:var(--dim); margin-top:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-figcaption b { color:var(--accent); font-weight:600; }
-.miss { aspect-ratio:9/16; border:1px dashed #5b2a2a; border-radius:8px; display:grid; place-items:center; font-size:11px; color:var(--err); padding:8px; text-align:center; word-break:break-all; }
-.more { margin-top:8px; font:inherit; font-size:12px; background:none; border:1px solid var(--border); color:var(--text); border-radius:8px; padding:6px 10px; cursor:pointer; }
-@media (max-width:520px) { .vids { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
-[hidden] { display: none !important; }
+.page { max-width:1440px; margin:0 auto; padding:24px 16px 72px; display:flex; flex-direction:column; gap:22px; }
+.intro { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px 40px; align-items:end; }
+.intro h2 { font-family:var(--serif); font-weight:400; font-size:clamp(34px,5vw,56px); line-height:1; }
+.intro h2 em { color:#bfc1c3; }
+.dek { color:var(--dim); font-size:14px; line-height:1.6; max-width:70ch; margin-top:10px; }
+.tally { display:flex; gap:22px; font-family:var(--slab); font-weight:900; font-variant-numeric:tabular-nums; }
+.tally div { display:flex; flex-direction:column; gap:2px; }
+.tally b { font-size:32px; color:var(--accent); line-height:1; }
+.tally span { font-family:var(--mono); font-weight:500; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--faint); }
+.bar { position:sticky; top:0; z-index:5; background:var(--bg); border-block:1px solid var(--border); padding:10px 0; display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; }
+.bar select { background:var(--surface); border:1px solid var(--border-2); color:var(--text); font:inherit; font-size:13px; padding:8px 10px; min-width:0; max-width:100%; }
+.bar label.chk { font-size:13px; color:var(--dim); display:flex; gap:6px; align-items:center; cursor:pointer; }
+.bar .count { font-family:var(--mono); font-size:11px; color:var(--faint); letter-spacing:.06em; margin-left:auto; }
+.styledesc { color:var(--dim); font-size:13px; line-height:1.55; max-width:90ch; }
+.styledesc b { color:var(--text); font-weight:600; }
+.group { display:flex; flex-direction:column; gap:14px; scroll-margin-top:70px; }
+.group + .group { border-top:1px solid var(--border); padding-top:26px; }
+.gh { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; }
+.gh .code { font-family:var(--slab); font-weight:900; font-size:14px; color:var(--bg); background:var(--accent); padding:3px 8px 2px; }
+.gh h3 { font-family:var(--serif); font-weight:400; font-size:clamp(26px,3.4vw,38px); line-height:1.02; }
+.gh .sub { font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); }
+.gdesc { color:var(--dim); font-size:14px; line-height:1.6; max-width:76ch; margin-top:-6px; }
+.wall { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap:16px; }
+.card { display:grid; grid-template-columns:168px minmax(0,1fr); gap:14px; align-items:start; padding:12px; background:var(--surface); border:1px solid var(--border); min-width:0; scroll-margin-top:70px; }
+.card.has-views { border-color:var(--accent-soft); }
+.screen { position:relative; aspect-ratio:9/16; background:#000; border:1px solid var(--border); overflow:hidden; }
+.screen video { width:100%; height:100%; display:block; object-fit:cover; }
+.miss { position:absolute; inset:0; display:grid; place-items:center; font-size:11px; color:var(--live); padding:8px; text-align:center; word-break:break-all; }
+.playbtn { position:absolute; inset:0; width:100%; height:100%; border:0; background:rgba(0,0,0,.18); cursor:pointer; display:grid; place-items:center; }
+.playbtn span { width:52px; height:52px; border-radius:50%; background:var(--accent); display:grid; place-items:center; box-shadow:0 4px 14px rgba(0,0,0,.5); }
+.playbtn span::after { content:""; margin-left:5px; border-style:solid; border-width:11px 0 11px 17px; border-color:transparent transparent transparent var(--bg); }
+.side { display:flex; flex-direction:column; gap:7px; min-width:0; }
+.numrow { display:flex; align-items:center; gap:10px; }
+.num { font-family:var(--slab); font-weight:900; font-size:28px; line-height:1; color:var(--accent); font-variant-numeric:tabular-nums; }
+.ccode { font-family:var(--slab); font-weight:900; font-size:12px; color:var(--bg); background:var(--accent); padding:2px 6px 1px; }
+.cname { font-family:var(--serif); font-size:21px; line-height:1.05; font-weight:400; }
+.row { font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); }
+.row b { color:var(--dim); font-weight:500; }
+.tags { display:flex; flex-wrap:wrap; gap:5px; }
+.tag { font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); border:1px solid var(--border); padding:3px 6px 2px; white-space:nowrap; }
+.tag.k-full { color:var(--text); border-color:var(--border-2); }
+.tag.k-hook { color:var(--accent); border-color:var(--accent-soft); }
+.tag.pick { color:var(--bg); background:var(--accent); border-color:var(--accent); }
+.tag.draft { color:var(--live); border-color:rgba(239,68,68,.5); }
+.line { font-family:var(--serif); font-style:italic; font-size:18px; line-height:1.25; }
+.shows { font-size:13px; line-height:1.55; color:var(--dim); }
+details { border-top:1px solid var(--border); padding-top:2px; }
+summary { cursor:pointer; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; min-height:32px; display:flex; align-items:center; }
+details ol { margin:6px 0 0; padding-left:20px; font-size:13px; line-height:1.55; color:var(--dim); }
+details li { margin-bottom:4px; }
+.alt { font-size:13px; line-height:1.6; color:var(--dim); margin-top:8px; }
+.alt b { color:var(--accent); }
+.alt .me { color:var(--text); } .alt .nb { color:var(--faint); }
+.views { grid-column:1 / -1; display:flex; flex-direction:column; gap:6px; border-top:1px solid var(--border); padding-top:10px; }
+.views .vh { display:flex; align-items:center; gap:8px; }
+.views .vh strong { font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+.views .st { font-family:var(--mono); font-size:10.5px; color:var(--faint); margin-left:auto; }
+.views .st.ok { color:var(--ok); } .views .st.err { color:var(--live); }
+.views textarea { width:100%; min-height:84px; resize:vertical; background:var(--bg); color:var(--text); border:1px solid var(--border-2); padding:10px; font:inherit; font-size:14px; line-height:1.5; }
+.views textarea::placeholder { color:var(--faint); }
+.mic { font:inherit; font-size:12px; font-weight:600; background:none; color:var(--text); border:1px solid var(--border-2); padding:5px 10px; cursor:pointer; display:flex; gap:6px; align-items:center; }
+.mic::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--faint); }
+.mic.on { border-color:var(--live); color:var(--live); } .mic.on::before { background:var(--live); }
+button:focus-visible, summary:focus-visible, textarea:focus-visible, select:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.empty { color:var(--dim); font-size:14px; padding:30px 0; }
+footer { border-top:1px solid var(--border); padding-top:18px; color:var(--faint); font-size:12px; line-height:1.7; max-width:84ch; }
+@media (max-width:640px) {
+  .intro { grid-template-columns:1fr; }
+  .card { grid-template-columns:120px minmax(0,1fr); gap:10px; padding:10px; }
+  .cname { font-size:18px; } .line { font-size:16px; }
+  .bar .count { margin-left:0; flex:1 0 100%; }
+}
+[hidden] { display:none !important; }
 </style>
 </head>
 <body>
 <header><h1><em>WMV</em> Library</h1><nav id="wmv-nav"></nav></header>
-<div class="toolbar">
-  <select id="jump" aria-label="Jump to style"><option value="">Jump to a style…</option></select>
-  <span class="note" id="summary">Loading…</span>
+<div class="page">
+  <div class="intro">
+    <div>
+      <h2>Every cut, sorted. <em>Say what you think.</em></h2>
+      <p class="dek">Every video made so far, grouped by concept: the full video first, then its hooks, style tests and design studies. Play one, then put your views in the box under it: speak them with your keyboard's mic, or type. It saves as you go. Once you've been through them, your notes are used to rewrite the scripts so they sound more natural.</p>
+    </div>
+    <div class="tally" id="tally"></div>
+  </div>
+  <div class="bar">
+    <select id="f-concept" aria-label="Concept"><option value="">All concepts</option></select>
+    <select id="f-kind" aria-label="Kind"><option value="">All kinds</option></select>
+    <select id="f-style" aria-label="Style"><option value="">All styles</option></select>
+    <label class="chk"><input type="checkbox" id="f-todo"> Only ones without my views</label>
+    <span class="count" id="count">Loading…</span>
+  </div>
+  <p class="styledesc" id="styledesc" hidden></p>
+  <main id="wall"></main>
+  <footer>720p review copies, 1080 × 1920. The 1080p masters are in the hyperframes renders folder. Your views are stored on the server with each video, and Claude reads them when you ask it to refine the scripts.</footer>
 </div>
-<main id="grid"></main>
 <script src="nav.js"></script>
 <script>
 'use strict';
-const SHOW = 6;  // examples shown before "show all"
+const SAVE_DELAY_MS = 900;
+// Browser speech-to-text needs https; on the plain-http server the keyboard's own dictation mic does the job.
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+const canDictate = Boolean(SpeechRec) && window.isSecureContext;
+let data, styleInfo = {}, activeRec = null;
+
 function el(tag, attrs, ...kids) {
   const node = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {
@@ -59,50 +128,167 @@ function el(tag, attrs, ...kids) {
   for (const kid of kids.flat()) if (kid != null) node.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
   return node;
 }
-function clip(e) {
-  const label = e.kind === 'hook' ? `hook ${e.hook || ''}`.trim() : e.kind;
-  const cap = el('figcaption', { title: e.file }, el('b', { text: label }), ' ', e.file.replace(/^WMV_/, '').replace(/\.mp4$/, ''));
-  if (!e.exists) return el('figure', {}, el('div', { class: 'miss', text: 'missing: ' + e.file }), cap);
-  // preload="none": nothing downloads until play; the poster is a single cached frame.
-  return el('figure', {}, el('video', { src: e.url, poster: e.poster, preload: 'none', controls: '', playsinline: '', muted: null }), cap);
+async function api(path, opts = {}) {
+  const res = await fetch('api/' + path, { credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, ...opts });
+  if (res.status === 401) { location.href = 'login'; throw new Error('login'); }
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
 }
-function card(s) {
-  const tags = el('div', { class: 'tags' }, el('span', { class: 'lbl', text: 'mood' }), s.mood_tags.map((t) => el('span', { class: 'tag', text: t })));
-  const beats = el('div', { class: 'tags' }, el('span', { class: 'lbl', text: 'beats' }), s.beat_affinities.map((b) => el('span', { class: 'tag beat', text: b })));
-  const used = el('div', { class: 'used' }, el('span', { class: 'note', text: s.scripts.length ? `Used by ${s.scripts.length} script${s.scripts.length === 1 ? '' : 's'}:` : 'No scripts use this style yet.' }),
-    s.scripts.slice(0, 12).map((x) => el('a', { href: 'scripts#' + x.id, title: x.conceptTitle }, `#${x.id} ${x.conceptTitle || '(writing…)'}`, el('span', { class: 'st', text: x.status }))));
-  const vids = el('div', { class: 'vids' });
-  const render = (all) => { vids.textContent = ''; (all ? s.examples : s.examples.slice(0, SHOW)).forEach((e) => vids.append(clip(e))); };
-  render(false);
-  const kids = [el('h2', { text: s.name }), el('div', { class: 'sub', text: `${s.id} · ${s.sub} · ${s.examples.length} video${s.examples.length === 1 ? '' : 's'}` }),
-    tags, beats, el('p', { class: 'desc', text: s.description }), s.recipe ? el('div', { class: 'recipe', text: s.recipe }) : null, used, vids];
-  if (s.examples.length > SHOW) {
-    const more = el('button', { class: 'more', type: 'button', text: `Show all ${s.examples.length}` });
-    more.onclick = () => { const all = more.dataset.all !== '1'; render(all); more.dataset.all = all ? '1' : ''; more.textContent = all ? 'Show fewer' : `Show all ${s.examples.length}`; };
-    kids.push(more);
+const unquote = (s) => s.replace(/^[“"‘']|[”"’']$/g, '');
+const clock = (t) => new Date(t * 1000).toLocaleString([], { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+
+function screen(v, concept) {
+  const label = `${concept.name}${v.hook ? ', hook ' + v.hook : ''}`;
+  if (!v.exists) return el('div', { class: 'screen' }, el('div', { class: 'miss', text: 'missing: ' + v.file }));
+  // Nothing downloads until play; the poster is one cached frame.
+  const video = el('video', { 'data-src': v.url, poster: v.poster, preload: 'none', playsinline: '', 'aria-label': label });
+  const btn = el('button', { class: 'playbtn', type: 'button', 'aria-label': 'Play ' + label }, el('span'));
+  btn.onclick = () => { if (!video.src) video.src = video.dataset.src; btn.hidden = true; video.controls = true; video.play().catch(() => {}); };
+  return el('div', { class: 'screen' }, video, btn);
+}
+
+function scriptBlock(v, concept) {
+  if (!concept.script.length) return null;
+  const hooks = concept.hooks.length
+    ? el('p', { class: 'alt' }, el('b', { text: 'Hooks' }), concept.hooks.map((h) => [el('br'), el('b', { text: h.hook }), ` “${unquote(h.line)}”${h.pick ? ' ★' : ''}`,
+        v.kind === 'hook' && v.hook === h.hook ? el('span', { class: 'me', text: ' ← this video' }) : null,
+        h.built ? null : el('span', { class: 'nb', text: ' (not built yet)' })]))
+    : el('p', { class: 'alt', text: 'No separate hooks for this one.' });
+  return el('details', {}, el('summary', { text: 'Script + hooks' }),
+    el('ol', {}, concept.script.map((l) => el('li', {}, l.screen ? el('i', { text: 'On screen: ' + l.screen }) : l.say))), hooks);
+}
+
+function viewsBox(v, card) {
+  const id = 'views-' + v.file.replace(/\W/g, '_');
+  const status = el('span', { class: 'st', 'aria-live': 'polite', text: v.views_updated_at ? 'Saved ' + clock(v.views_updated_at) : '' });
+  const box = el('textarea', { id, placeholder: 'What works, what feels off, what you would say instead…' });
+  box.value = v.views || '';
+  let timer = null, saved = box.value;
+  const save = async () => {
+    clearTimeout(timer);
+    if (box.value === saved) return;
+    const text = box.value;
+    status.className = 'st'; status.textContent = 'Saving…';
+    try {
+      const r = await api('library/notes', { method: 'PUT', body: JSON.stringify({ file: v.file, text }) });
+      saved = text; v.views = text.trim(); v.views_updated_at = r.updated_at;
+      status.className = 'st ok'; status.textContent = 'Saved ' + clock(r.updated_at);
+      card.classList.toggle('has-views', Boolean(v.views));
+      tally();
+    } catch (e) {
+      if (e.message === 'login') return;
+      status.className = 'st err'; status.textContent = 'Not saved, retrying…'; timer = setTimeout(save, 4000);
+    }
+  };
+  box.oninput = () => { clearTimeout(timer); status.className = 'st'; status.textContent = 'Typing…'; timer = setTimeout(save, SAVE_DELAY_MS); };
+  box.onblur = save;
+  const head = el('div', { class: 'vh' }, el('label', { for: id }, el('strong', { text: 'Your views' })));
+  if (canDictate) {
+    const mic = el('button', { class: 'mic', type: 'button', text: 'Speak' });
+    mic.onclick = () => dictate(box, mic, save);
+    head.append(mic);
   }
-  return el('section', { class: 'card', id: 'style-' + s.id }, kids);
+  head.append(status);
+  return el('div', { class: 'views' }, head, box);
 }
-// Only one video plays at a time.
-document.addEventListener('play', (ev) => { document.querySelectorAll('video').forEach((v) => { if (v !== ev.target) v.pause(); }); }, true);
+
+// Appends what you say to the box, then saves. One recogniser at a time.
+function dictate(box, mic, save) {
+  if (activeRec) { const r = activeRec; activeRec = null; r.stop(); return; }
+  const rec = new SpeechRec();
+  rec.continuous = true; rec.interimResults = false; rec.lang = 'en-GB';
+  rec.onresult = (e) => {
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      if (!e.results[i].isFinal) continue;
+      box.value = (box.value.trim() ? box.value.trim() + ' ' : '') + e.results[i][0].transcript.trim();
+      box.dispatchEvent(new Event('input'));
+    }
+  };
+  rec.onend = () => { mic.classList.remove('on'); mic.textContent = 'Speak'; if (activeRec === rec) activeRec = null; save(); };
+  rec.onerror = () => rec.onend();
+  activeRec = rec; rec.start();
+  mic.classList.add('on'); mic.textContent = 'Stop';
+}
+
+function card(v, n, concept) {
+  const style = styleInfo[v.style] || { name: v.style };
+  const tags = [el('span', { class: 'tag k-' + v.kind, text: v.hook ? 'Hook ' + v.hook : data.kinds[v.kind] })];
+  if (v.latest) tags.push(el('span', { class: 'tag pick', text: 'new' }));
+  if (v.pick) tags.push(el('span', { class: 'tag pick', text: '★ your pick' }));
+  if (v.draft) tags.push(el('span', { class: 'tag draft', text: 'draft voice' }));
+  if (v.dur) tags.push(el('span', { class: 'tag', text: v.dur }));
+  const node = el('article', { class: 'card' + (v.views ? ' has-views' : ''), id: 'v-' + v.file.replace(/\.mp4$/, '') });
+  node.append(screen(v, concept), el('div', { class: 'side' },
+    el('div', { class: 'numrow' }, el('span', { class: 'num', text: String(n).padStart(2, '0') }), el('span', { class: 'ccode', text: concept.code })),
+    el('h4', { class: 'cname', text: concept.name }),
+    el('div', { class: 'row' }, 'Style · ', el('b', { text: style.name })),
+    el('div', { class: 'tags' }, tags),
+    v.line ? el('p', { class: 'line', text: `“${unquote(v.line)}”` }) : null,
+    v.shows ? el('p', { class: 'shows', text: v.shows }) : null,
+    scriptBlock(v, concept)), viewsBox(v, node));
+  return node;
+}
+
+function filters() {
+  return { concept: document.getElementById('f-concept').value, kind: document.getElementById('f-kind').value,
+    style: document.getElementById('f-style').value, todo: document.getElementById('f-todo').checked };
+}
+
+function render() {
+  const f = filters();
+  const wall = document.getElementById('wall');
+  wall.textContent = '';
+  let n = 0, shown = 0;
+  for (const concept of data.concepts) {
+    const vids = data.videos.filter((v) => v.concept === concept.id);
+    const cards = [];
+    for (const v of vids) {
+      n += 1;  // numbers stay fixed whatever the filter
+      if ((f.concept && v.concept !== f.concept) || (f.kind && v.kind !== f.kind) || (f.style && v.style !== f.style) || (f.todo && v.views)) continue;
+      cards.push(card(v, n, concept));
+    }
+    if (!cards.length) continue;
+    shown += cards.length;
+    wall.append(el('section', { class: 'group', id: 'c-' + concept.id },
+      el('div', { class: 'gh' }, el('span', { class: 'code', text: concept.code }), el('h3', { text: concept.name }),
+        el('span', { class: 'sub', text: `${vids.length} video${vids.length === 1 ? '' : 's'}` })),
+      el('p', { class: 'gdesc', text: concept.idea }), el('div', { class: 'wall' }, cards)));
+  }
+  if (!shown) wall.append(el('p', { class: 'empty', text: f.todo ? 'You have given your views on every video here.' : 'Nothing matches these filters.' }));
+  document.getElementById('count').textContent = `Showing ${shown} of ${data.videos.length}`;
+  const desc = document.getElementById('styledesc');
+  const s = f.style && styleInfo[f.style];
+  desc.hidden = !s;
+  if (s) desc.replaceChildren(el('b', { text: s.name }), ` · ${s.sub}. ${s.description}`);
+}
+
+function tally() {
+  const v = data.videos;
+  const done = v.filter((x) => x.views).length;
+  document.getElementById('tally').replaceChildren(...[[v.length, 'videos'], [v.filter((x) => x.kind === 'full').length, 'full'],
+    [v.filter((x) => x.kind === 'hook').length, 'hooks'], [`${done}/${v.length}`, 'your views']]
+    .map(([num, label]) => el('div', {}, el('b', { text: num }), el('span', { text: label }))));
+}
+
+// Playing one video pauses the rest.
+document.addEventListener('play', (ev) => { document.querySelectorAll('video').forEach((x) => { if (x !== ev.target) x.pause(); }); }, true);
+// Flush the box being typed in before leaving.
+window.addEventListener('pagehide', () => { if (document.activeElement && document.activeElement.tagName === 'TEXTAREA') document.activeElement.blur(); });
+
 (async () => {
-  const grid = document.getElementById('grid');
-  let data;
   try {
-    const res = await fetch('api/library', { credentials: 'same-origin' });
-    if (res.status === 401) { location.href = 'login'; return; }
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    data = await res.json();
-  } catch (e) { document.getElementById('summary').textContent = 'Could not load the library: ' + e.message; return; }
-  const f = data.files;
-  const vids = data.styles.reduce((n, s) => n + s.examples.length, 0);
-  const summary = document.getElementById('summary');
-  summary.textContent = `${data.styles.length} styles · ${vids} example videos.`;
-  if (!f.dir_ok) { summary.className = 'note warn'; summary.textContent += ` The video folder is not on this server (${f.dir}).`; }
-  else if (f.missing.length) { summary.className = 'note warn'; summary.textContent += ` ${f.missing.length} missing: ${f.missing.join(', ')}`; }
-  const jump = document.getElementById('jump');
-  for (const s of data.styles) { grid.append(card(s)); jump.append(el('option', { value: s.id, text: `${s.name} (${s.examples.length})` })); }
-  jump.onchange = () => { if (jump.value) document.getElementById('style-' + jump.value).scrollIntoView({ behavior: 'smooth' }); };
+    const [wall, styles] = await Promise.all([api('library/wall'), api('styles')]);
+    data = wall;
+    styleInfo = Object.fromEntries(styles.map((s) => [s.id, s]));
+  } catch (e) { if (e.message !== 'login') document.getElementById('count').textContent = 'Could not load the library: ' + e.message; return; }
+  const fc = document.getElementById('f-concept'), fk = document.getElementById('f-kind'), fs = document.getElementById('f-style');
+  for (const c of data.concepts) fc.append(el('option', { value: c.id, text: `${c.code} · ${c.name}` }));
+  for (const [k, label] of Object.entries(data.kinds)) if (data.videos.some((v) => v.kind === k)) fk.append(el('option', { value: k, text: label }));
+  for (const id of [...new Set(data.videos.map((v) => v.style))]) fs.append(el('option', { value: id, text: (styleInfo[id] || { name: id }).name }));
+  for (const sel of [fc, fk, fs, document.getElementById('f-todo')]) sel.onchange = render;
+  tally();
+  render();
+  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 })();
 </script>
 </body>

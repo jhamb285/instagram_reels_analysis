@@ -1,0 +1,1181 @@
+{
+ "_about": "Library wall catalogue: every video with its concept, script and hooks. Source: the vox2 review board (wmv-hyperframes/videos/renders/vox2/web/index.html). Scripts: lines with \"screen\" are on-screen text only.",
+ "kinds": {
+  "full": "Full video",
+  "hook": "Hook + video",
+  "test": "Style test · 11 s",
+  "study": "Design study",
+  "board": "Storyboard"
+ },
+ "concepts": [
+  {
+   "id": "cguess",
+   "code": "V2·1",
+   "name": "Guess the number",
+   "idea": "329 venues post their plans daily. You follow twelve. WMV follows the rest.",
+   "script": [
+    {
+     "say": "Guess how many venues in Dubai post their plans every day."
+    },
+    {
+     "say": "Here's the number. Dubai has 329 bars, clubs, beach bars and restaurants posting their plans. Every single day."
+    },
+    {
+     "say": "You follow twelve. Maybe. And half of those are brunch."
+    },
+    {
+     "say": "So every night, the rest post into a feed you'll never see."
+    },
+    {
+     "say": "Where's My Vibe follows all of them for you. Stories, posts, ticket platforms, social sites. Every day."
+    },
+    {
+     "say": "Then it puts everything on one map, sorted by vibe. You just pick."
+    },
+    {
+     "say": "You follow twelve. We've got the rest. Tonight is allowed."
+    }
+   ],
+   "hooks": [
+    {
+     "hook": "A",
+     "line": "Guess how many venues in Dubai post their plans every day.",
+     "built": true,
+     "pick": true
+    },
+    {
+     "hook": "B",
+     "line": "How many venues do you actually follow? Be honest.",
+     "built": true,
+     "pick": false
+    },
+    {
+     "hook": "C",
+     "line": "A great Dubai venue posted tonight’s plan. You don’t follow them.",
+     "built": true,
+     "pick": false
+    }
+   ]
+  },
+  {
+   "id": "cpieces",
+   "code": "V2·2",
+   "name": "Tonight’s plan, in pieces",
+   "idea": "The plan is torn into five pieces hidden across the internet. WMV tapes it back together.",
+   "script": [
+    {
+     "say": "Tonight's plan exists. It's just been torn into pieces."
+    },
+    {
+     "say": "The time? On a story that vanishes tomorrow. The place? In a post, under forty brunch photos."
+    },
+    {
+     "say": "The price? On a ticket platform, if it pays them. The dress code? On an event page nobody's updated since 2019."
+    },
+    {
+     "say": "And the address is in your cousin's forward. Obviously."
+    },
+    {
+     "say": "You find two pieces. Then you order noodles."
+    },
+    {
+     "say": "Where's My Vibe finds the pieces for you. Stories, posts, ticket platforms, social sites, across 329 venues, every morning."
+    },
+    {
+     "say": "Whole plans, on one map. Your cousin, we can't help with."
+    },
+    {
+     "say": "Tonight is allowed."
+    }
+   ],
+   "hooks": [
+    {
+     "hook": "A",
+     "line": "Tonight’s plan exists. It’s just been torn into pieces.",
+     "built": true,
+     "pick": true
+    },
+    {
+     "hook": "B",
+     "line": "‘What’s on tonight?’ Easy question. Terrible scavenger hunt.",
+     "built": true,
+     "pick": false
+    },
+    {
+     "hook": "C",
+     "line": "Send this to the friend who says ‘nothing’s on’.",
+     "built": true,
+     "pick": false
+    }
+   ]
+  },
+  {
+   "id": "cmoney",
+   "code": "V2·3",
+   "name": "Follow the money",
+   "idea": "Ticket platforms earn a cut. Ladies’ night and happy hour pay zero, so they aren’t listed.",
+   "script": [
+    {
+     "say": "Your best night out. Did it even have a ticket?"
+    },
+    {
+     "say": "Here's how a ticket platform makes money. You buy a ticket, they take a cut. Simple."
+    },
+    {
+     "say": "Now, ladies' night. Happy hour. A free DJ on a rooftop. What's their cut?"
+    },
+    {
+     "say": "Zero. So why would they list it?"
+    },
+    {
+     "say": "Those nights live on the venue's own Instagram story. For about a day."
+    },
+    {
+     "say": "Where's My Vibe reads those stories every day. Plus the posts, the ticket platforms and the social sites. Paid or free, it's on the map."
+    },
+    {
+     "say": "Your best night didn't need a ticket. Just a map. Tonight is allowed."
+    }
+   ],
+   "hooks": [
+    {
+     "hook": "A",
+     "line": "Your best night out. Did it even have a ticket?",
+     "built": true,
+     "pick": true
+    },
+    {
+     "hook": "B",
+     "line": "Free entry pays them nothing. So it’s not listed.",
+     "built": true,
+     "pick": false
+    },
+    {
+     "hook": "C",
+     "line": "Ladies’ night’s not on the ticket platforms. Guess why.",
+     "built": true,
+     "pick": false
+    }
+   ]
+  },
+  {
+   "id": "casleep",
+   "code": "V2·4",
+   "name": "While you were asleep",
+   "idea": "At 6 a.m. WMV reads every venue’s stories, sorts them by vibe and pins them on a map.",
+   "script": [
+    {
+     "say": "While you slept, someone read every venue's Instagram story in Dubai."
+    },
+    {
+     "say": "Relax. It's us. Every morning, before you wake up."
+    },
+    {
+     "say": "Where's My Vibe goes through 329 venues. Their stories, their posts."
+    },
+    {
+     "say": "Then the ticket platforms. Then the social sites. The whole messy internet of plans."
+    },
+    {
+     "say": "It sorts the lot by vibe. Clubs, brunch, live music, happy hour, ladies' night."
+    },
+    {
+     "say": "And pins every night onto one map. By the time you wake up, tonight's sorted."
+    },
+    {
+     "say": "You did nothing. Perfect. Tonight is allowed."
+    }
+   ],
+   "hooks": [
+    {
+     "hook": "A",
+     "line": "While you slept, someone read every venue’s Instagram story in Dubai.",
+     "built": true,
+     "pick": true
+    },
+    {
+     "hook": "B",
+     "line": "Who reads every bar’s Instagram story before breakfast?",
+     "built": true,
+     "pick": false
+    },
+    {
+     "hook": "C",
+     "line": "6 a.m. 374 stories in. Second coffee.",
+     "built": true,
+     "pick": false
+    }
+   ]
+  },
+  {
+   "id": "cmon",
+   "code": "MON",
+   "name": "Myth or fact: Dubai is dead on a Monday",
+   "idea": "An investigation: the nights exist, they’re just not posted where you look. Verdict: myth.",
+   "script": [
+    {
+     "say": "Everyone says Dubai is dead on a Monday. So we checked."
+    },
+    {
+     "say": "Exhibit A: Monday's good nights get posted to Instagram stories. Then they vanish within a day."
+    },
+    {
+     "say": "Exhibit B: ticket platforms. They list the nights that pay them. Free entry pays nothing, so it's not there."
+    },
+    {
+     "say": "So you search, find nothing, and declare the whole city asleep. Bold."
+    },
+    {
+     "say": "Here's what we found. The nights exist. They're scattered across 329 venues' Instagram stories."
+    },
+    {
+     "say": "And this Monday already has 25 nights posted. And counting."
+    },
+    {
+     "say": "Where's My Vibe reads every venue's stories and posts, every single day, and puts them all on one map."
+    },
+    {
+     "say": "Dinners. DJ sets. Proper nights out. On a Monday. Tap one and you know where you're going."
+    },
+    {
+     "say": "Verdict: myth. It's not dead. It's just not posted where you look."
+    },
+    {
+     "say": "Tonight is allowed."
+    }
+   ],
+   "hooks": []
+  },
+  {
+   "id": "c10",
+   "code": "10",
+   "name": "Why are you still in bed?",
+   "idea": "Instagram sells your scroll; tonight’s real plans are on one map. Opens on 9:48 on a Friday.",
+   "script": [
+    {
+     "say": "Why are you still in bed at 9:48 on a Friday?"
+    },
+    {
+     "say": "Five minutes. One more. One more."
+    },
+    {
+     "say": "Instagram gets paid when you scroll."
+    },
+    {
+     "say": "It was all right there."
+    },
+    {
+     "say": "Everything on near you, tonight. Low-key counts too."
+    },
+    {
+     "say": "We only win when you leave the house. Tonight is allowed."
+    }
+   ],
+   "hooks": [
+    {
+     "hook": "A",
+     "line": "Your phone had a big Friday. You?",
+     "built": true,
+     "pick": true
+    },
+    {
+     "hook": "B",
+     "line": "Your thumb’s gone further than you.",
+     "built": true,
+     "pick": true
+    },
+    {
+     "hook": "C",
+     "line": "The delivery guy knows your door.",
+     "built": true,
+     "pick": false
+    }
+   ]
+  },
+  {
+   "id": "c01",
+   "code": "01",
+   "name": "Where did the plan go?",
+   "idea": "You saw the perfect plan at 6pm and can’t find it at 8. Stories expire; WMV keeps them.",
+   "script": [
+    {
+     "say": "You saw the perfect plan at 6pm. Why can't you find it at 8?"
+    },
+    {
+     "screen": "She swiped. She meant to come back."
+    },
+    {
+     "say": "Not on the ticket platforms. Not in her feed."
+    },
+    {
+     "screen": "Most nights never reach a ticket platform."
+    },
+    {
+     "say": "We kept it."
+    },
+    {
+     "say": "We read every venue's stories, every day, before they expire."
+    },
+    {
+     "say": "Stories expire. The map doesn't. Tonight is allowed."
+    }
+   ],
+   "hooks": [
+    {
+     "hook": "A",
+     "line": "That story from six? Gone.",
+     "built": true,
+     "pick": false
+    },
+    {
+     "hook": "B",
+     "line": "You saved the post. Now find it.",
+     "built": true,
+     "pick": false
+    },
+    {
+     "hook": "C",
+     "line": "Where does a story go after 24 hours?",
+     "built": true,
+     "pick": false
+    },
+    {
+     "hook": "D",
+     "line": "Your Friday happened. On someone else’s story.",
+     "built": true,
+     "pick": false
+    },
+    {
+     "hook": "E",
+     "line": "How do you pick a night? Three pins. Four tickets. Everything?",
+     "built": true,
+     "pick": false
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "code": "02",
+   "name": "43 minutes, no plan",
+   "idea": "The group chat spends 43 minutes deciding nothing. One link ends it.",
+   "script": [
+    {
+     "say": "Why does your group chat need 43 minutes to decide nothing?"
+    },
+    {
+     "say": "Idk. Same place? Too far."
+    },
+    {
+     "say": "43 minutes later: no plan."
+    },
+    {
+     "say": "Or: one link."
+    },
+    {
+     "say": "225 things on this weekend. You needed one. Pick. Tap. Go."
+    },
+    {
+     "say": "Finding it was the problem. Tonight is allowed."
+    }
+   ],
+   "hooks": [
+    {
+     "hook": "A",
+     "line": "Why does every plan die at “idk, you pick”?",
+     "built": true,
+     "pick": true
+    },
+    {
+     "hook": "B",
+     "line": "Who in your group chat’s about to say “let’s just stay in”?",
+     "built": true,
+     "pick": true
+    },
+    {
+     "hook": "C",
+     "line": "Seen by six. Replied by nobody.",
+     "built": true,
+     "pick": false
+    },
+    {
+     "hook": "D",
+     "line": "“I’m in if you’re in.” Everyone’s in. Which is nobody.",
+     "built": true,
+     "pick": false
+    },
+    {
+     "hook": "E",
+     "line": "“I’m in if you’re in.” Nobody wants the first yes.",
+     "built": true,
+     "pick": false
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "code": "03",
+   "name": "Who decides what’s on?",
+   "idea": "Ticket platforms list what pays them. Free and unlisted nights still exist.",
+   "script": [
+    {
+     "say": "Why does every event on the ticket platforms cost money?"
+    },
+    {
+     "screen": "Every card paid to be here. Free gig? Can't pay commission."
+    },
+    {
+     "say": "Ticket platforms this weekend: a handful. Dubai: 225."
+    },
+    {
+     "say": "They sell tickets."
+    },
+    {
+     "say": "We find vibes. The stuff a ticket platform never lists."
+    },
+    {
+     "say": "Who decides what's on tonight? Now you do. Tonight is allowed."
+    }
+   ],
+   "hooks": [
+    {
+     "hook": "A",
+     "line": "Your best night out. Did it even have a ticket?",
+     "built": true,
+     "pick": true
+    },
+    {
+     "hook": "B",
+     "line": "Free entry pays them nothing. So it’s not listed.",
+     "built": true,
+     "pick": true
+    },
+    {
+     "hook": "C",
+     "line": "Sold out online. Empty next door. Nobody told you.",
+     "built": true,
+     "pick": false
+    },
+    {
+     "hook": "D",
+     "line": "Top picks this weekend? Read the small print.",
+     "built": true,
+     "pick": false
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "code": "05",
+   "name": "Same three places",
+   "idea": "Every Friday at the same three spots since March. Hundreds of venues you’ve never tried.",
+   "script": [
+    {
+     "say": "Why have you been to the same three places every Friday since March?"
+    },
+    {
+     "screen": "Week 1. Week 2. Week 9. Same table. Same order."
+    },
+    {
+     "say": "111 venues have something on this week."
+    },
+    {
+     "say": "Break the loop."
+    },
+    {
+     "say": "225 things on this weekend. Most at places you've never been."
+    },
+    {
+     "say": "You weren't boring. You just couldn't see the rest. Tonight is allowed."
+    }
+   ],
+   "hooks": [
+    {
+     "hook": "A",
+     "line": "Name the last new place you went to. Exactly.",
+     "built": true,
+     "pick": true
+    },
+    {
+     "hook": "B",
+     "line": "Your last five Fridays. Spot the pattern.",
+     "built": true,
+     "pick": false
+    },
+    {
+     "hook": "C",
+     "line": "The bartender knows your order. That’s the problem.",
+     "built": true,
+     "pick": false
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "code": "06",
+   "name": "Five apps, one question",
+   "idea": "Five apps to answer “what’s on tonight?”. One map answers it.",
+   "script": [
+    {
+     "say": "Why do you need five apps to answer one question: what's on tonight?"
+    },
+    {
+     "screen": "Stories: a date, no venue. Maps: a place, no night. Flyer: last week."
+    },
+    {
+     "say": "Zero plans."
+    },
+    {
+     "say": "One map."
+    },
+    {
+     "say": "Every venue's own stories and posts, read daily. 225 things this weekend. One place."
+    },
+    {
+     "say": "Stop piecing it together. Tonight is allowed."
+    }
+   ],
+   "hooks": [
+    {
+     "hook": "A",
+     "line": "Search “what’s on tonight”. Good luck.",
+     "built": true,
+     "pick": false
+    },
+    {
+     "hook": "B",
+     "line": "If it takes four tabs, it’s not a plan.",
+     "built": true,
+     "pick": false
+    },
+    {
+     "hook": "C",
+     "line": "12% battery. Still deciding.",
+     "built": true,
+     "pick": false
+    }
+   ]
+  },
+  {
+   "id": "chow",
+   "code": "HOW",
+   "name": "How it works",
+   "idea": "The backend explainer: WMV scans every venue daily and lays one map on top of it all.",
+   "script": [
+    {
+     "say": "Where do tonight's plans actually live?"
+    },
+    {
+     "screen": "In venues' Instagram stories. In posts. On ticket platforms. Scattered everywhere."
+    },
+    {
+     "say": "2000+ venues. 100+ community events. 10+ ticketing platforms."
+    },
+    {
+     "screen": "We scan them every day."
+    },
+    {
+     "say": "We scan them every day. One layer on top of it all."
+    },
+    {
+     "say": "Every story. Every post. Every listing."
+    },
+    {
+     "say": "We read the text off every story."
+    },
+    {
+     "say": "Saturday becomes today. 12:30 to 4 becomes a time."
+    },
+    {
+     "say": "Sorted by vibe. Pinned to the map."
+    },
+    {
+     "say": "225 things this weekend in Dubai. The latest events happening around you."
+    },
+    {
+     "say": "Updated every day. Free. No app."
+    },
+    {
+     "say": "Tonight is allowed."
+    }
+   ],
+   "hooks": [
+    {
+     "hook": "A",
+     "line": "Guess how many venues are in Dubai. 329. How many do you follow?",
+     "built": true,
+     "pick": true
+    },
+    {
+     "hook": "B",
+     "line": "A map. That reads every venue’s stories.",
+     "built": true,
+     "pick": false
+    },
+    {
+     "hook": "C",
+     "line": "Your favourite bar posted today. You missed it.",
+     "built": true,
+     "pick": false
+    }
+   ]
+  },
+  {
+   "id": "csr",
+   "code": "SR",
+   "name": "A story becomes the city",
+   "idea": "A 15-second toolkit test: one gold ring travels from a story to the whole map.",
+   "script": [
+    {
+     "say": "Every venue posts its night. Then it disappears."
+    },
+    {
+     "say": "We read every story, every poster, every night."
+    },
+    {
+     "screen": "Pinned to one map."
+    },
+    {
+     "say": "329 venues in Dubai."
+    },
+    {
+     "screen": "The whole city, tonight."
+    },
+    {
+     "say": "Tonight is allowed."
+    }
+   ],
+   "hooks": []
+  }
+ ],
+ "items": [
+  {
+   "file": "WMV_Vox2_guess_dubai.mp4",
+   "concept": "cguess",
+   "style": "voxA",
+   "kind": "full",
+   "line": "Guess how many venues in Dubai post their plans every day.",
+   "shows": "GUESS. → HOW MANY? → 329 → YOU: 12 → THE REST? → ONE MAP. Guesses get scribbled and crossed out; 12 story rings against a wall of padlocked grey ones.",
+   "dur": "38 s",
+   "draft": true,
+   "latest": true
+  },
+  {
+   "file": "WMV_Vox2_pieces_dubai.mp4",
+   "concept": "cpieces",
+   "style": "voxA",
+   "kind": "full",
+   "line": "Tonight’s plan exists. It’s just been torn into pieces.",
+   "shows": "A torn flyer: time on a vanishing story, place under brunch photos, price on a ticket platform, dress code on a dusty event page, address in a cousin’s forward. 2 / 5, then noodles.",
+   "dur": "40.5 s",
+   "draft": true,
+   "latest": true
+  },
+  {
+   "file": "WMV_Vox2_money_dubai.mp4",
+   "concept": "cmoney",
+   "style": "voxA",
+   "kind": "full",
+   "line": "Your best night out. Did it even have a ticket?",
+   "shows": "A coin rides the arrow into a cash register. Ladies’ night, happy hour and a rooftop DJ pay nothing, so a moth flies out of the empty drawer. Paid or free, both on the map.",
+   "dur": "35.5 s",
+   "draft": true,
+   "latest": true
+  },
+  {
+   "file": "WMV_Vox2_asleep_dubai.mp4",
+   "concept": "casleep",
+   "style": "voxA",
+   "kind": "full",
+   "line": "While you slept, someone read every venue’s Instagram story in Dubai.",
+   "shows": "A night desk: real stories ride a conveyor belt past a magnifier, drop into vibe trays, and the paper turns to day as the pins land.",
+   "dur": "34 s",
+   "draft": true,
+   "latest": true
+  },
+  {
+   "file": "WMV_Vox2_guess_dubai_hookB.mp4",
+   "concept": "cguess",
+   "style": "voxA",
+   "kind": "hook",
+   "hook": "B",
+   "line": "How many venues do you actually follow? Be honest.",
+   "shows": "A blurred “Following” count under a magnifier.",
+   "draft": true,
+   "latest": true
+  },
+  {
+   "file": "WMV_Vox2_guess_dubai_hookC.mp4",
+   "concept": "cguess",
+   "style": "voxA",
+   "kind": "hook",
+   "hook": "C",
+   "line": "A great Dubai venue posted tonight’s plan. You don’t follow them.",
+   "shows": "A real venue story locks behind a padlock: YOU MISSED IT.",
+   "draft": true,
+   "latest": true
+  },
+  {
+   "file": "WMV_Vox2_pieces_dubai_hookB.mp4",
+   "concept": "cpieces",
+   "style": "voxA",
+   "kind": "hook",
+   "hook": "B",
+   "line": "‘What’s on tonight?’ Easy question. Terrible scavenger hunt.",
+   "shows": "A chat bubble, EASY?, then a treasure-map trail to a red X.",
+   "draft": true,
+   "latest": true
+  },
+  {
+   "file": "WMV_Vox2_pieces_dubai_hookC.mp4",
+   "concept": "cpieces",
+   "style": "voxA",
+   "kind": "hook",
+   "hook": "C",
+   "line": "Send this to the friend who says ‘nothing’s on’.",
+   "shows": "An empty weekend calendar stamped NOTHING, then SEND THIS.",
+   "draft": true,
+   "latest": true
+  },
+  {
+   "file": "WMV_Vox2_money_dubai_hookB.mp4",
+   "concept": "cmoney",
+   "style": "voxA",
+   "kind": "hook",
+   "hook": "B",
+   "line": "Free entry pays them nothing. So it’s not listed.",
+   "shows": "The “their cut” needle drops to 0%: NOT LISTED.",
+   "draft": true,
+   "latest": true
+  },
+  {
+   "file": "WMV_Vox2_money_dubai_hookC.mp4",
+   "concept": "cmoney",
+   "style": "voxA",
+   "kind": "hook",
+   "hook": "C",
+   "line": "Ladies’ night’s not on the ticket platforms. Guess why.",
+   "shows": "A real ladies’ night poster tagged missing; the listing shows 0 results.",
+   "draft": true,
+   "latest": true
+  },
+  {
+   "file": "WMV_Vox2_asleep_dubai_hookB.mp4",
+   "concept": "casleep",
+   "style": "voxA",
+   "kind": "hook",
+   "hook": "B",
+   "line": "Who reads every bar’s Instagram story before breakfast?",
+   "shows": "A night desk: a stack of real stories grows taller than the coffee cup.",
+   "draft": true,
+   "latest": true
+  },
+  {
+   "file": "WMV_Vox2_asleep_dubai_hookC.mp4",
+   "concept": "casleep",
+   "style": "voxA",
+   "kind": "hook",
+   "hook": "C",
+   "line": "6 a.m. 374 stories in. Second coffee.",
+   "shows": "The stories-read counter (real last-run count) and coffee #2.",
+   "draft": true,
+   "latest": true
+  },
+  {
+   "file": "WMV_Vox_A_dubai.mp4",
+   "concept": "cmon",
+   "style": "voxA",
+   "kind": "full",
+   "shows": "UNVERIFIED stamp, the story peels off the phone, the free-entry tag falls off the listing; 30 real posters, 329 venues, 25 pins, a map push-in, then MYTH.",
+   "dur": "62 s"
+  },
+  {
+   "file": "WMV_Vox_B_dubai.mp4",
+   "concept": "cmon",
+   "style": "voxB",
+   "kind": "full",
+   "shows": "ALLEGED stamp, 0 results, ransom-note “Bold.”; a wall of real posters, this Monday already 25, the real map, MYTH over ALLEGED.",
+   "dur": "62 s"
+  },
+  {
+   "file": "WMV_Vox_C_dubai.mp4",
+   "concept": "cmon",
+   "style": "voxC",
+   "kind": "full",
+   "shows": "District to district: EXPIRED outlines, X marks over what isn’t listed, 25 pins on the legend, a gold route, then MYTH.",
+   "dur": "62 s"
+  },
+  {
+   "file": "WMV_Motion_10_v4-maxtype_dubai.mp4",
+   "concept": "c10",
+   "style": "maxtype",
+   "kind": "full",
+   "shows": "Voice: Lily. 9:48 → ONE MORE. → SCROLL. → THERE. → TONIGHT. → ALLOWED. Ends on Walid Al Massih live at Harbor971.",
+   "dur": "30 s"
+  },
+  {
+   "file": "WMV_Motion_01_dubai.mp4",
+   "concept": "c01",
+   "style": "maxtype",
+   "kind": "full",
+   "shows": "Voice: Jessica. 6PM → SWIPED. → NOT HERE. → FOLLOW. → KEPT. The swiped story reassembles as a map pin.",
+   "dur": "30 s"
+  },
+  {
+   "file": "WMV_Motion_02_dubai.mp4",
+   "concept": "c02",
+   "style": "maxtype",
+   "kind": "full",
+   "shows": "Voice: Laura. 7:02 → IDK. → 43 MIN. → ONE LINK. → GO. The group chat flips into the category flood.",
+   "dur": "30 s"
+  },
+  {
+   "file": "WMV_Motion_03_dubai.mp4",
+   "concept": "c03",
+   "style": "maxtype",
+   "kind": "full",
+   "shows": "Voice: Sarah. COST. → PAID. → A HANDFUL. vs the weekend count → TICKETS. → VIBES. Logos only.",
+   "dur": "30 s"
+  },
+  {
+   "file": "WMV_Motion_05_dubai.mp4",
+   "concept": "c05",
+   "style": "maxtype",
+   "kind": "full",
+   "shows": "Voice: Bella. SAME. → WEEK 9. → venues-live count → BREAK. → NEW. The loop snaps into every real venue.",
+   "dur": "30 s"
+  },
+  {
+   "file": "WMV_Motion_06_dubai.mp4",
+   "concept": "c06",
+   "style": "maxtype",
+   "kind": "full",
+   "shows": "Voice: Matilda. FIVE. → HALF. → ZERO. → ONE. → NOW. Five tiles collapse into one map.",
+   "dur": "30 s"
+  },
+  {
+   "file": "WMV_Explainer_dubai.mp4",
+   "concept": "chow",
+   "style": "maxtype",
+   "kind": "full",
+   "shows": "Voice: Alice. TONIGHT? → EVERYWHERE. → EVERY DAY. → ONE LAYER. → COLLECT · READ · UNDERSTAND · MAP. Runs a real brunch story through the pipeline.",
+   "dur": "50 s"
+  },
+  {
+   "file": "WMV_Showreel.mp4",
+   "concept": "csr",
+   "style": "showreel",
+   "kind": "full",
+   "shows": "Type → a story ring → a card → 48 real posters → a 3D floor → pins with the live venue count → end card, then it loops.",
+   "dur": "15 s"
+  },
+  {
+   "file": "WMV_Motion_10_v4-maxtype_dubai_style.mp4",
+   "concept": "c10",
+   "style": "win95",
+   "kind": "test",
+   "shows": "The 9:48 question builds inside a frozen error dialog; ONE MORE pops up three times; “minutes: sold” fills a progress bar."
+  },
+  {
+   "file": "WMV_Motion_01_dubai_style.mp4",
+   "concept": "c01",
+   "style": "found",
+   "kind": "test",
+   "shows": "6PM → SWIPED. → NOT HERE. → a wall of “Not following” story rings."
+  },
+  {
+   "file": "WMV_Motion_02_dubai_style.mp4",
+   "concept": "c02",
+   "style": "cream",
+   "kind": "test",
+   "shows": "7:02 → IDK / SAME PLACE? / TOO FAR → 43 MINUTES LATER → NO PLAN."
+  },
+  {
+   "file": "WMV_Motion_03_dubai_style.mp4",
+   "concept": "c03",
+   "style": "specimen",
+   "kind": "test",
+   "shows": "COST → PAID / PROMOTED / BUY stamps → “a handful” vs the weekend count filling square by square."
+  },
+  {
+   "file": "WMV_Motion_05_dubai_style.mp4",
+   "concept": "c05",
+   "style": "heat",
+   "kind": "test",
+   "shows": "Only the same three venues glow hot week after week, then the count climbs and the grid lights up."
+  },
+  {
+   "file": "WMV_Motion_06_dubai_style.mp4",
+   "concept": "c06",
+   "style": "particle",
+   "kind": "test",
+   "shows": "Five app swarms orbit and get noisier, then collapse into one core at the drop."
+  },
+  {
+   "file": "WMV_Motion_10_v1-showreel_dubai.mp4",
+   "concept": "c10",
+   "style": "v1",
+   "kind": "study",
+   "shows": "A gold dot is the 9:48 colon, then a swipe marker and a ledger tick; it bursts into the venue map."
+  },
+  {
+   "file": "WMV_Motion_10_v2-precision_dubai.mp4",
+   "concept": "c10",
+   "style": "v2",
+   "kind": "study",
+   "shows": "One warm light throughout, ending at her door."
+  },
+  {
+   "file": "WMV_Motion_10_v3-oneshape_dubai.mp4",
+   "concept": "c10",
+   "style": "v3",
+   "kind": "study",
+   "shows": "Notification, reel, clock, meter, map, event card, venue story: one shape, no cuts."
+  },
+  {
+   "file": "WMV_Motion_10_v5-city3d_dubai.mp4",
+   "concept": "c10",
+   "style": "v5",
+   "kind": "study",
+   "shows": "Every venue with something on tonight lights up on the drop."
+  },
+  {
+   "file": "WMV_Motion_10_v6-glass_dubai.mp4",
+   "concept": "c10",
+   "style": "v6",
+   "kind": "study",
+   "shows": "A refracting glass phone in one continuous take."
+  },
+  {
+   "file": "WMV_Motion_10_v0_dubai.mp4",
+   "concept": "c10",
+   "style": "v0",
+   "kind": "study",
+   "shows": "The first build, kept as a baseline."
+  },
+  {
+   "file": "WMV_Motion_10_v4-maxtype_dubai_hookA.mp4",
+   "concept": "c10",
+   "style": "maxtype",
+   "kind": "hook",
+   "hook": "A",
+   "line": "Your phone had a big Friday. You?",
+   "shows": "Screen-time card peaking on Friday.",
+   "pick": true
+  },
+  {
+   "file": "WMV_Motion_10_v4-maxtype_dubai_hookB.mp4",
+   "concept": "c10",
+   "style": "maxtype",
+   "kind": "hook",
+   "hook": "B",
+   "line": "Your thumb’s gone further than you.",
+   "shows": "Scroll odometer: thumb 2.4 km, you 0 km.",
+   "pick": true
+  },
+  {
+   "file": "WMV_Motion_10_v4-maxtype_dubai_hookC.mp4",
+   "concept": "c10",
+   "style": "win95",
+   "kind": "hook",
+   "hook": "C",
+   "line": "The delivery guy knows your door.",
+   "shows": "friday.exe counts STEPPED OUT to 3 while ORDERED IN races to 31."
+  },
+  {
+   "file": "WMV_Motion_01_dubai_hookA.mp4",
+   "concept": "c01",
+   "style": "maxtype",
+   "kind": "hook",
+   "hook": "A",
+   "line": "That story from six? Gone."
+  },
+  {
+   "file": "WMV_Motion_01_dubai_hookB.mp4",
+   "concept": "c01",
+   "style": "maxtype",
+   "kind": "hook",
+   "hook": "B",
+   "line": "You saved the post. Now find it."
+  },
+  {
+   "file": "WMV_Motion_01_dubai_hookC.mp4",
+   "concept": "c01",
+   "style": "maxtype",
+   "kind": "hook",
+   "hook": "C",
+   "line": "Where does a story go after 24 hours?"
+  },
+  {
+   "file": "WMV_Motion_01_dubai_hookD.mp4",
+   "concept": "c01",
+   "style": "found",
+   "kind": "hook",
+   "hook": "D",
+   "line": "Your Friday happened. On someone else’s story.",
+   "shows": "The bar’s story plays, its Follow button never pressed."
+  },
+  {
+   "file": "WMV_Motion_01_dubai_hookE.mp4",
+   "concept": "c01",
+   "style": "found",
+   "kind": "hook",
+   "hook": "E",
+   "line": "How do you pick a night? Three pins. Four tickets. Everything?",
+   "shows": "An unbranded maps app, then an unbranded ticket app."
+  },
+  {
+   "file": "WMV_Motion_02_dubai_hookA.mp4",
+   "concept": "c02",
+   "style": "maxtype",
+   "kind": "hook",
+   "hook": "A",
+   "line": "Why does every plan die at “idk, you pick”?",
+   "pick": true
+  },
+  {
+   "file": "WMV_Motion_02_dubai_hookB.mp4",
+   "concept": "c02",
+   "style": "maxtype",
+   "kind": "hook",
+   "hook": "B",
+   "line": "Who in your group chat’s about to say “let’s just stay in”?",
+   "pick": true
+  },
+  {
+   "file": "WMV_Motion_02_dubai_hookC.mp4",
+   "concept": "c02",
+   "style": "maxtype",
+   "kind": "hook",
+   "hook": "C",
+   "line": "Seen by six. Replied by nobody."
+  },
+  {
+   "file": "WMV_Motion_02_dubai_hookD.mp4",
+   "concept": "c02",
+   "style": "cream",
+   "kind": "hook",
+   "hook": "D",
+   "line": "“I’m in if you’re in.” Everyone’s in. Which is nobody.",
+   "shows": "A tally counts 4 conditional ins against 0 actual."
+  },
+  {
+   "file": "WMV_Motion_02_dubai_hookE.mp4",
+   "concept": "c02",
+   "style": "cream",
+   "kind": "hook",
+   "hook": "E",
+   "line": "“I’m in if you’re in.” Nobody wants the first yes.",
+   "shows": "A thumb hovers over “Yes”, then backs off."
+  },
+  {
+   "file": "WMV_Motion_03_dubai_hookA.mp4",
+   "concept": "c03",
+   "style": "maxtype",
+   "kind": "hook",
+   "hook": "A",
+   "line": "Your best night out. Did it even have a ticket?",
+   "pick": true
+  },
+  {
+   "file": "WMV_Motion_03_dubai_hookB.mp4",
+   "concept": "c03",
+   "style": "maxtype",
+   "kind": "hook",
+   "hook": "B",
+   "line": "Free entry pays them nothing. So it’s not listed.",
+   "pick": true
+  },
+  {
+   "file": "WMV_Motion_03_dubai_hookC.mp4",
+   "concept": "c03",
+   "style": "specimen",
+   "kind": "hook",
+   "hook": "C",
+   "line": "Sold out online. Empty next door. Nobody told you.",
+   "shows": "Nine SOLD OUT stamps, then a free night next door, unlisted."
+  },
+  {
+   "file": "WMV_Motion_03_dubai_hookD.mp4",
+   "concept": "c03",
+   "style": "specimen",
+   "kind": "hook",
+   "hook": "D",
+   "line": "Top picks this weekend? Read the small print.",
+   "shows": "Every “top pick” is tagged *sponsored."
+  },
+  {
+   "file": "WMV_Motion_05_dubai_hookA.mp4",
+   "concept": "c05",
+   "style": "maxtype",
+   "kind": "hook",
+   "hook": "A",
+   "line": "Name the last new place you went to. Exactly.",
+   "pick": true
+  },
+  {
+   "file": "WMV_Motion_05_dubai_hookB.mp4",
+   "concept": "c05",
+   "style": "maxtype",
+   "kind": "hook",
+   "hook": "B",
+   "line": "Your last five Fridays. Spot the pattern."
+  },
+  {
+   "file": "WMV_Motion_05_dubai_hookC.mp4",
+   "concept": "c05",
+   "style": "maxtype",
+   "kind": "hook",
+   "hook": "C",
+   "line": "The bartender knows your order. That’s the problem."
+  },
+  {
+   "file": "WMV_Motion_06_dubai_hookA.mp4",
+   "concept": "c06",
+   "style": "maxtype",
+   "kind": "hook",
+   "hook": "A",
+   "line": "Search “what’s on tonight”. Good luck."
+  },
+  {
+   "file": "WMV_Motion_06_dubai_hookB.mp4",
+   "concept": "c06",
+   "style": "maxtype",
+   "kind": "hook",
+   "hook": "B",
+   "line": "If it takes four tabs, it’s not a plan."
+  },
+  {
+   "file": "WMV_Motion_06_dubai_hookC.mp4",
+   "concept": "c06",
+   "style": "maxtype",
+   "kind": "hook",
+   "hook": "C",
+   "line": "12% battery. Still deciding."
+  },
+  {
+   "file": "WMV_Explainer_dubai_hookA.mp4",
+   "concept": "chow",
+   "style": "maxtype",
+   "kind": "hook",
+   "hook": "A",
+   "line": "Guess how many venues are in Dubai. 329. How many do you follow?",
+   "pick": true
+  },
+  {
+   "file": "WMV_Explainer_dubai_hookB.mp4",
+   "concept": "chow",
+   "style": "maxtype",
+   "kind": "hook",
+   "hook": "B",
+   "line": "A map. That reads every venue’s stories."
+  },
+  {
+   "file": "WMV_Explainer_dubai_hookC.mp4",
+   "concept": "chow",
+   "style": "maxtype",
+   "kind": "hook",
+   "hook": "C",
+   "line": "Your favourite bar posted today. You missed it."
+  }
+ ]
+}

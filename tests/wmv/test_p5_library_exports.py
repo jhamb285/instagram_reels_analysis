@@ -165,6 +165,41 @@ def test_styles_yaml_files_all_present_in_real_library_dir():
     assert sorted(f for f in listed if not (real / f).is_file()) == []
 
 
+
+# ── library wall + views ──
+
+def test_should_list_every_video_on_the_wall_full_video_first(session):
+    data = session.get("/wmv/api/library/wall").json()
+    first_concept = [v for v in data["videos"] if v["concept"] == data["concepts"][0]["id"]]
+    assert len(data["videos"]) == 61 and first_concept[0]["kind"] == "full"
+
+
+def test_should_save_and_return_my_views_for_a_video(session):
+    file = _first_file()
+    session.put("/wmv/api/library/notes", json={"file": file, "text": "  Hook is too slow  "})
+    views = {v["file"]: v["views"] for v in session.get("/wmv/api/library/wall").json()["videos"]}
+    assert views[file] == "Hook is too slow"
+
+
+def test_should_drop_a_note_cleared_to_empty(session):
+    file = _first_file()
+    session.put("/wmv/api/library/notes", json={"file": file, "text": "first take"})
+    session.put("/wmv/api/library/notes", json={"file": file, "text": ""})
+    assert session.get("/wmv/api/library/notes", headers=BEARER).json()["notes"] == {}
+
+
+def test_should_refuse_a_note_for_an_unknown_video(session):
+    assert session.put("/wmv/api/library/notes", json={"file": "nope.mp4", "text": "x"}).status_code == 404
+
+
+def test_should_require_auth_for_notes(client):
+    assert client.put("/wmv/api/library/notes", json={"file": _first_file(), "text": "x"}).status_code == 401
+
+
+def test_should_keep_wall_catalogue_and_styles_yaml_in_step():
+    listed = {e["file"]: s["id"] for s in catalogue_json() for e in s["examples"]}
+    assert {i["file"]: i["style"] for i in library.catalog()["items"]} == listed
+
 # ── export bundle + mark-exported ──
 
 def test_bundle_returns_only_approved_not_exported(session):
