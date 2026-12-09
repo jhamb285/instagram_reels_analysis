@@ -494,6 +494,37 @@ def register_video(db: WMVDB, idea_id: int, file: str, city: str = "", script_id
     return output, True
 
 
+def register_carousel(db: WMVDB, idea_id: int, cid: str, city: str, design: str = "",
+                      script_id: int | None = None) -> tuple[dict, bool]:
+    """Record a carousel already in the library (carousels/<id>/<city>/meta.json, optionally rendered in `design`)
+    against an existing idea; returns (output, created). Same rules as register_video: posting it again returns the
+    existing output, a carousel city recorded against another idea is a conflict, and the idea moves to made."""
+    store.ensure_schema(db)
+    if not ideas_store.is_feature_idea(db.get_node(idea_id)):
+        raise OutputNotFound(f"Idea {idea_id} not found")
+    if not CAROUSEL_ID_RE.match(cid or ""):
+        raise OutputError(f"Not a valid carousel id: {cid!r}")
+    if city not in ("dubai", "bangalore"):
+        raise OutputError("city must be dubai or bangalore for a carousel")
+    if design and not CAROUSEL_STYLE_RE.match(design):
+        raise OutputError(f"Not a valid carousel style: {design!r}")
+    city_dir = carousels_dir() / cid / city
+    if not (city_dir / "meta.json").is_file():
+        raise OutputNotFound(f"Carousel {cid} ({city}) is not in the library folder yet; copy it there first")
+    if design and not (city_dir / design).is_dir():
+        raise OutputNotFound(f"Carousel {cid} ({city}) has no {design} slides in the library folder")
+    if script_id is not None:
+        _owned_script(db, idea_id, script_id)
+    row = db.conn.execute("SELECT id, idea_id FROM idea_outputs WHERE kind='carousel' AND key=? AND city=? "
+                          "ORDER BY id LIMIT 1", (cid, city)).fetchone()
+    if row is not None and row["idea_id"] != idea_id:
+        raise OutputConflict(f"Carousel {cid} ({city}) is already recorded against idea {row['idea_id']}")
+    created = row is None or not db.conn.execute(
+        "SELECT 1 FROM idea_outputs WHERE kind='carousel' AND key=? AND city=? AND design=?", (cid, city, design)).fetchone()
+    output = ideas_store.add_output(db, idea_id, "carousel", cid, city=city, design=design, script_id=script_id)
+    return output, created
+
+
 def _opening_line(script: dict, idea: dict) -> str:
     """The script's picked hook, else its first hook, else the idea's first hook line."""
     hooks = script["draft"].get("hooks") if script else None
