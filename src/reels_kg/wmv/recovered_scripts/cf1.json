@@ -1,0 +1,149 @@
+{
+  "concept": "cf1",
+  "build_key": "f1",
+  "project_dir": "videos/WMV_F1",
+  "voice": "matilda (ElevenLabs); manifest audio/vo/WMV_F1/dubai/manifest.json lists voice matilda. l06 and l07 use .fit.mp3 files (tempo-fitted).",
+  "music": "audio/music/s01.mp3 (\"Summer Dream\", 128 BPM; flat bed 0.157, fade in 0-0.4 s, out 28.8-30 s)",
+  "duration_s": 30.0,
+  "lines": [
+    {
+      "n": 1,
+      "say": "This is Dubai. Tonight.",
+      "on_screen": "{{label}}. TONIGHT. [city name in capitals] / 6:00 PM",
+      "visual": "A full-bleed venue story clip (sunset crowd band) framed as an Instagram story with progress bars, avatar ring, @handle header and a 6:00 PM timestamp, with a clock sticker.",
+      "voiced": true,
+      "at": 0.35,
+      "dur": 2.48
+    },
+    {
+      "n": 2,
+      "say": "Six o'clock: the sundowners start.",
+      "on_screen": "6 PM · SUNDOWN / 6:04 PM / 6:15 PM / 6:32 PM / 6:48 PM",
+      "visual": "Slow tap-through of four sunset and sundowner venue story clips, a cut every four beats, each with its @handle and a timestamp that advances.",
+      "voiced": true,
+      "at": 3.0,
+      "dur": 3.76
+    },
+    {
+      "n": 3,
+      "say": "Nine: the bands start.",
+      "on_screen": "9 PM · LIVE / 9:00 PM / 9:06 PM / 9:14 PM / 9:23 PM / 9:35 PM / 9:48 PM",
+      "visual": "Six live-band and singer venue story clips, a cut every two beats, timestamps running 9:00 to 9:48 PM.",
+      "voiced": true,
+      "at": 10.45,
+      "dur": 2.96
+    },
+    {
+      "n": 4,
+      "say": "Midnight. Well.",
+      "on_screen": "12:00 AM / 12:01 AM / 12:02 AM / 12:03 AM / 12:04 AM / 12:05 AM / 12:06 AM / 12:07 AM / 12:08 AM / 12:09 AM / 12:10 AM / 12:11 AM",
+      "visual": "Club, DJ and crowd story clips cut on every beat; a large clock steps through twelve minutes from 12:00 AM and a progress bar segment fills per beat.",
+      "voiced": true,
+      "at": 16.05,
+      "dur": 2.72
+    },
+    {
+      "n": 5,
+      "say": "Every clip here was posted by the venue itself.",
+      "on_screen": "POSTED BY / THE VENUE.",
+      "visual": "The clips shrink into a 3 x 2 grid of stories from 21.60 s, each lit with its @handle, with POSTED BY THE VENUE. in gold on top; the clock is still stepping from 12:07 AM until then.",
+      "voiced": true,
+      "at": 18.9,
+      "dur": 3.44
+    },
+    {
+      "n": 6,
+      "say": "We put them all on one map. seventy-nine things on tonight.",
+      "caption": "We put them all on one map. {{city_today}} things on tonight.",
+      "on_screen": "{{today}} / TONIGHT.",
+      "visual": "The grid drops onto the real map as story-ring pins with @handle chips, and the tonight count runs up.",
+      "voiced": true,
+      "at": 22.85,
+      "dur": 4.372
+    },
+    {
+      "n": 7,
+      "say": "Pick an hour. Tonight is allowed.",
+      "on_screen": "Pick an hour. / TONIGHT IS ALLOWED. / wheresmyvibe.com",
+      "visual": "End card on black: the WMV logo ring and header, Pick an hour., gold TONIGHT IS ALLOWED., the URL and a gold rule; the story progress bar completes.",
+      "voiced": true,
+      "at": 27.342,
+      "dur": 2.297
+    }
+  ],
+  "hooks": {
+    "A": {
+      "say": "It's Friday, nine p.m. Where are you right now?",
+      "on_screen": "9:00 PM → AND YOU?",
+      "visual": "A lock-screen clock over a packed club clip",
+      "format": "footage hook pre-roll (frame 0 is real footage with a small UI moment)",
+      "voiced": true,
+      "dur_s": null,
+      "built": false
+    },
+    "B": {
+      "say": "Somebody's having your night. Want it back?",
+      "on_screen": "YOUR NIGHT. → WANT IT BACK?",
+      "visual": "A crowd clip seen through a story frame, \"not following\"",
+      "format": "footage hook pre-roll (frame 0 is real footage with a small UI moment)",
+      "voiced": true,
+      "dur_s": null,
+      "built": false
+    },
+    "C": {
+      "say": "What time does your night usually end? Be honest.",
+      "on_screen": "ENDS AT? → BE HONEST.",
+      "visual": "A time picker stuck on 9:30 PM over a dancefloor",
+      "format": "footage hook pre-roll (frame 0 is real footage with a small UI moment)",
+      "voiced": true,
+      "dur_s": null,
+      "built": false
+    }
+  },
+  "outputs": {
+    "WMV_F1_dubai.mp4": {
+      "cut": "full",
+      "hook": null,
+      "city": "dubai"
+    }
+  },
+  "silent_gaps": [
+    {
+      "from": 6.76,
+      "to": 10.45,
+      "what_is_on_screen": "Still the sundown block: the 6:32 PM and 6:48 PM story clips play under the 6 PM · SUNDOWN sticker, until the 9:00 PM clip starts at 10.35 s."
+    },
+    {
+      "from": 13.41,
+      "to": 16.05,
+      "what_is_on_screen": "Still the live block: story clips 9:23, 9:35 and 9:48 PM cut every two beats under the 9 PM · LIVE sticker, until the 12:00 AM clock starts at 15.98 s."
+    }
+  ],
+  "storyboards": [
+    "videos/WMV_F1/storyboards/B/NOTES.md",
+    "videos/WMV_F1/storyboards/B/frame-1.jpg",
+    "videos/WMV_F1/storyboards/A",
+    "videos/WMV_F1/storyboards/C"
+  ],
+  "sources": [
+    "videos/_series/vo-scripts.json (f1)",
+    "audio/vo/WMV_F1/dubai/manifest.json",
+    "videos/WMV_F1/index.html",
+    "videos/WMV_F1/build.mjs",
+    "videos/WMV_F1/f1-data.js",
+    "videos/WMV_F1/storyboards/B/NOTES.md",
+    "videos/_series/FOOTAGE_SERIES.md"
+  ],
+  "notes": [
+    "on_screen comes from the SCENES block of index.html (generated by build.mjs): st1-st4, wall, map and endc layers. The per-clip story chrome (progress bars, @handle chip, ring avatar) is generated from data, so the exact handles are not listed; build.mjs / f1-data.js map each clip id to a venue handle.",
+    "Timing: at/dur are the VO block in index.html (as built). l05 is voiced at 18.90-22.34 s but its on-screen type (POSTED BY THE VENUE.) only lands at 21.60 s, when the wall layer starts; before that line 5 plays over the stepping 12 AM clock.",
+    "The clock beat (12:00 AM) has no designed words; the visible type is the clock numerals, so line 4 on_screen lists the numerals.",
+    "The three hook pre-rolls (A/B/C) are not built: they exist only as script text in videos/_series/FOOTAGE_SERIES.md (F1 Hooks table). Neither vo-scripts.json nor the catalogue lists hooks for f1, so they are included on the strength of that document. Their wording is copied from the document and has no manifest.",
+    "Spoken line 6: manifest says \"seventy-nine things on tonight\"; vo-scripts text is {{city_today}} things on tonight; on screen the count is {{today}} (from daily-counts, 79 on 2026-11-19).",
+    "Catalogue/vo-scripts text for l01 is \"This is {{city}}. Tonight.\"; on screen it appears in capitals as the label followed by TONIGHT., with a 6:00 PM clock.",
+    "Silent gaps: two stretches of 2.5 s or more with no voice (6.76-10.45 and 13.41-16.05 s); both are filled by clip cutting on the beat grid, no designed type changes except timestamps.",
+    "Check result: every on_screen string was found in build.mjs or index.html except the three hook slabs in hooks (A, B, C), which are unbuilt and come only from FOOTAGE_SERIES.md.",
+    "Venue permission for paid ads is not cleared (catalogue note); not a script field, recorded for context.",
+    "Visual descriptions come from index.html / build.mjs and storyboards/B/NOTES.md; no render was inspected."
+  ]
+}

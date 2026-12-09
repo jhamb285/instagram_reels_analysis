@@ -1,0 +1,176 @@
+{
+ "version": 1,
+ "source": "Built 2026-11-26 by matching reel codes cited inside each Claude skill on Arpit's Mac (~/.claude/skills).",
+ "categories": {
+  "hooks_structure": "Hooks & reel structure",
+  "ai_workflow": "AI workflow & tools",
+  "motion_visual": "Motion & visual style",
+  "carousels": "Carousels",
+  "content_ideas": "Content ideas",
+  "startup_product": "Startup & product"
+ },
+ "skills": [
+  {
+   "name": "hook-and-story-craft",
+   "category": "hooks_structure",
+   "what": "Text-hook formula, word-maxxing, ten hook types and the four-step story loop.",
+   "reels": [
+    "DfVq96XhnDD",
+    "Dfx2dzvuI2V",
+    "DfxLbrVStRL",
+    "DgJ1zMlBKEg"
+   ]
+  },
+  {
+   "name": "wmv-reel-playbook",
+   "category": "hooks_structure",
+   "what": "Reel structure, retention, ad formats and marketing psychology from saved reels.",
+   "reels": [
+    "DVW8U9UCSMK",
+    "DW583vTD9Z_",
+    "DW7vbr3AMmW",
+    "DWDnCHVkrqR",
+    "DWjOvjRDaKy",
+    "DX6crVNsopC",
+    "DXKoMYhAXgI",
+    "DXS4TQcj48W",
+    "DXV1WaNE9QJ",
+    "DXelDGdmJcK",
+    "DXozSRsDGX4",
+    "DYlxcKWOZf5",
+    "DZ4Ra5ivQP0",
+    "DbazykoMNXJ",
+    "DbximNrulzn",
+    "Dc-_MDhotPD",
+    "Dc6QG0Vx-nk",
+    "Dc_fU-IosxT",
+    "DcdBGeqvAJ0",
+    "Dd60El8KAQf",
+    "Ddw6x4jnb9w",
+    "De1rnRrD4Qn",
+    "DeMb4RLEW0f",
+    "DeMxcvEtGWA",
+    "DfSbF3njB1z",
+    "ss_photo_1776809096099"
+   ]
+  },
+  {
+   "name": "ai-workflow-playbook",
+   "category": "ai_workflow",
+   "what": "Claude Code methods: decision stress-tests, memory patterns, token control and tools to try.",
+   "reels": [
+    "DVhBjqykeDQ",
+    "DW1st4HDp9K",
+    "DW7EeMtk-3g",
+    "DWifd94uEe6",
+    "DWu-TEPCbWc",
+    "DWzXLAZFSzp",
+    "DX5m_9LnDA8",
+    "DX8i0U3vTA1",
+    "DXP4ebumJnG",
+    "DXPjubKkyDI",
+    "DXPm40lDH4g",
+    "DXU5popgeSM",
+    "DXaN8YIGQg_",
+    "DXhfJgGkwEY",
+    "DXztbjaGT1V",
+    "DYmm-Ylpo_0",
+    "DfA4xtpDstC",
+    "tw_2039805659525644595",
+    "tw_2052062257450991757"
+   ]
+  },
+  {
+   "name": "claude-video-recipes",
+   "category": "motion_visual",
+   "what": "Higgsfield frame-swap effects, ten Claude animation styles and the build-in-public demo reel.",
+   "reels": [
+    "DfM8Y32IQUY",
+    "DgGaMp_DCp4",
+    "DgKjunKTqHI"
+   ]
+  },
+  {
+   "name": "wmv-motion-styles",
+   "category": "motion_visual",
+   "what": "WMV's visual and motion styles with build recipes, one style per script.",
+   "reels": [
+    "DXZvQUQhQaw",
+    "DblZXM3onks",
+    "DcMR2E3z519",
+    "Dd-6cNINa6c",
+    "Dd2E7NWp198",
+    "Dd4AnXgMcDB",
+    "DdGbaIJPQf4",
+    "DdRkI5hMu64",
+    "De0VADmC1Tl",
+    "De6n0jRA9_o",
+    "DeXNdGXSoVV",
+    "Dewbj1ZFvUj",
+    "DfErDx0RE40"
+   ]
+  },
+  {
+   "name": "wmv-carousels",
+   "category": "carousels",
+   "what": "Playbook for writing sticky WMV carousels: hooks, storyline shapes and visual styles.",
+   "reels": [
+    "DW583vTD9Z_",
+    "DWDnCHVkrqR",
+    "DWu-TEPCbWc",
+    "DWzXLAZFSzp",
+    "DX5m_9LnDA8",
+    "DXP4ebumJnG",
+    "DXSZkWTkTHP",
+    "DXUXTTkAdWv",
+    "DXV1WaNE9QJ",
+    "DXaN8YIGQg_",
+    "DXcaTf-EeMT",
+    "DXztbjaGT1V",
+    "Ddw6x4jnb9w",
+    "DeMb4RLEW0f",
+    "Dewbj1ZFvUj",
+    "DfF8VO_IUGR",
+    "DfkSTkJCGtB"
+   ]
+  },
+  {
+   "name": "wmv-ideas-bank",
+   "category": "content_ideas",
+   "what": "Bank of WMV content ideas drawn from saved reels.",
+   "reels": [
+    "DWDnCHVkrqR",
+    "DYDLmNxsYB7",
+    "DYPcwiRgVk7",
+    "DYh4hnWB7ln",
+    "DYhOwSfBHMJ",
+    "Db3ZzYfxx4y",
+    "Dc1LdVWs8kf",
+    "DeOk8Wyp1VC",
+    "DelngKMqB86"
+   ]
+  },
+  {
+   "name": "startup-ai-notes",
+   "category": "startup_product",
+   "what": "Startup, product and AI-industry notes from saved reels.",
+   "reels": [
+    "DVXjp2xETxG",
+    "DW9A4UKEY8K",
+    "DW_or1fDqiS",
+    "DWoQ60_iU_o",
+    "DXMr-Q3kkkk",
+    "DXPxEYIktA5",
+    "DXSGGgIDhik",
+    "DXSZkWTkTHP",
+    "DXUXTTkAdWv",
+    "DXWxt62E56q",
+    "DXcaTf-EeMT",
+    "DXmKcuAjucE",
+    "DYdfcgCtajP",
+    "DYnNdmBvMp6",
+    "tw_2046876981711769720"
+   ]
+  }
+ ]
+}

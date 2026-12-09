@@ -197,6 +197,7 @@ WORD_RULES = (
      "Don't claim features WMV doesn't have."),
 )
 MIN_LINES, MAX_LINES, MAX_WORDS = 5, 7, 100
+MATCH_MIN_LINES, MATCH_MAX_LINES = 3, 12
 
 
 def _brand_pattern(name: str, case_sensitive: bool) -> re.Pattern:
@@ -257,8 +258,10 @@ def check_wmv_rules(content: dict, allowed_tokens: list[str] | None = None) -> d
                 add("unknown_token", f"{{{{{token}}}}}", where)
 
     lines = content.get("lines") or []
-    if not MIN_LINES <= len(lines) <= MAX_LINES:
-        add("line_count", f"{len(lines)} lines (need {MIN_LINES}–{MAX_LINES})", "lines")
+    matched = bool(content.get("match_reference"))  # keeps its reference reel's shape: one line per beat, maybe silent
+    low, high = (MATCH_MIN_LINES, MATCH_MAX_LINES) if matched else (MIN_LINES, MAX_LINES)
+    if not low <= len(lines) <= high:
+        add("line_count", f"{len(lines)} lines (need {low}–{high})", "lines")
     words = sum(spoken_words(line.get("say", "")) for line in lines)
     if words >= MAX_WORDS:
         add("word_count", f"{words} spoken words (need under {MAX_WORDS})", "lines")
@@ -271,7 +274,8 @@ def check_wmv_rules(content: dict, allowed_tokens: list[str] | None = None) -> d
                         f'end with "{brand.END_CARD_LINE}"', "end_card")
 
     hooks = content.get("hooks") or {}
-    missing = [k for k in ("a", "b", "c") if not ((hooks.get(k) or {}).get("say") or "").strip()]
+    missing = [k for k in ("a", "b", "c")
+               if not ((hooks.get(k) or {}).get("say") or (matched and (hooks.get(k) or {}).get("on_screen")) or "").strip()]
     if missing:
         add("hooks", f"missing hook(s) {', '.join(missing)}", "hooks")
     return {"passed": not violations, "violations": violations}
@@ -287,7 +291,7 @@ _FEEDBACK = {
     "typed_number": "No typed numbers of two or more digits. Use a {{{{token}}}} for real counts or write small joke numbers as words: {items}.",
     "emoji": "No emojis.",
     "unknown_token": "Only use these tokens: {tokens}. Unknown: {items}.",
-    "line_count": "Use 5–7 lines ({items}).",
+    "line_count": "Fix the number of lines ({items}).",
     "word_count": "Cut to under 100 spoken words ({items}).",
     "end_card": 'End with the payoff line, then "Tonight is allowed." as the last words of the last line; end_card = {{payoff, line: "Tonight is allowed.", url: "wheresmyvibe.com"}}.',
     "hooks": "Write all three hooks: a = question, b = behaviour/enemy, c = in-medias-res/UI ({items}).",

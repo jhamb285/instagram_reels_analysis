@@ -1,0 +1,213 @@
+{
+  "concept": "c03",
+  "build_key": "03",
+  "project_dir": "videos/WMV_Motion_03",
+  "voice": "sarah (ElevenLabs)",
+  "music": "Mixkit 'Minimal Techno 01' (Alejandro Magana), fitted to audio/music/WMV_Motion_03.fit.mp3, volume 0.119",
+  "duration_s": 30.0,
+  "lines": [
+    {
+      "n": 1,
+      "script_line": 1,
+      "say": "Why does every event on the ticket platforms cost money?",
+      "on_screen": "COST. / Why does every event on the ticket platforms cost money?",
+      "visual": "A two-column wall of ticket-platform event cards scrolls faster and faster under a giant COST. slab, with the logo header bar fixed at the top, until it hits the bottom and bounces.",
+      "voiced": true,
+      "at": 0.2,
+      "dur": 3.52
+    },
+    {
+      "n": 2,
+      "script_line": 2,
+      "say": "",
+      "on_screen": "PAID. / Every card paid to be here. That's the business. / PROMOTED. / BUY. / commission per ticket → platform / Free gig? Can't pay commission. Open mic? Can't pay.",
+      "visual": "Gold field: the card wall turns into black outlines that grow PROMOTED and BUY chips on every beat, a ledger strip shows commission per ticket going to the platform, and PAID., PROMOTED. and BUY. slabs overlap into a wall.",
+      "voiced": false,
+      "at": 3.0,
+      "dur": 3.904,
+      "unplaced_manifest_audio": "l02.mp3 exists in manifest but is not in the VO block (not heard)"
+    },
+    {
+      "n": 3,
+      "script_line": 3,
+      "say": "Ticket platforms this weekend: a handful. Dubai: two hundred and twenty-five.",
+      "caption": "Ticket platforms this weekend: a handful. Dubai: {{city_weekend_events}}.",
+      "on_screen": "Ticket platforms this weekend: a handful. / Dubai this weekend: 225",
+      "visual": "Black field with faint A HANDFUL. ghost rows; small same-size ticket-platform logos pop in, then the weekend count climbs from 0 to 225 as a giant gold number.",
+      "voiced": true,
+      "at": 4.88,
+      "dur": 6.0
+    },
+    {
+      "n": 4,
+      "script_line": 4,
+      "say": "They sell tickets.",
+      "on_screen": "TICKETS. / They sell tickets.",
+      "visual": "The card wall drops away to reveal grey venue dots that ignite in category colours; a black band carries 'They sell tickets.' and eight category marquee bands flood in before collapsing into the map's pill rows.",
+      "voiced": true,
+      "at": 11.0,
+      "dur": 1.44
+    },
+    {
+      "n": 5,
+      "script_line": 5,
+      "say": "We find vibes. The stuff a ticket platform never lists.",
+      "on_screen": "VIBES. / We find vibes. / Everything here came from the venues' own Instagram. The stuff a ticket platform never lists.",
+      "visual": "The real map opens out of the pill strips; three events' story tiles fly into their map pins, the map steps back and event cards slam in on the beat.",
+      "voiced": true,
+      "at": 13.4,
+      "dur": 4.72
+    },
+    {
+      "n": 6,
+      "script_line": null,
+      "say": "",
+      "on_screen": "When you want the ticket, we send you to them.",
+      "visual": "The carousel stops on a walk-in comedy night; a gold label and an arrow to ticket-platform logos appear, then the card's story grows into the hero panel and the event details set line by line.",
+      "voiced": false,
+      "at": 19.384,
+      "dur": null
+    },
+    {
+      "n": 7,
+      "script_line": 6,
+      "say": "Who decides what's on tonight? Now you do. Tonight is allowed.",
+      "on_screen": "NOW YOU DO. / Who decides what's on tonight? Now you do. / They sell tickets. We find vibes. / ALLOWED. / Tonight is allowed. / wheresmyvibe.com",
+      "visual": "Black beat with the question and a NOW YOU DO. slab, then a gold field of ALLOWED. rows and a black end card with the logo and wheresmyvibe.com.",
+      "voiced": true,
+      "at": 24.67,
+      "dur": 4.96
+    }
+  ],
+  "hooks": {
+    "A": {
+      "plan_say": "Your best night out. Did it even have a ticket?",
+      "format": "test-yourself",
+      "visual": "A real story as a polaroid memory beside an empty dashed ticket-stub slot that stays empty; small ticket-platform logos dim.",
+      "plan_frames": 137,
+      "say": "Your best night out. Did it even have a ticket?",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 3.28,
+      "vo_slug": "WMV_Motion_03-hook-a",
+      "frames": 139,
+      "dur_s": 4.6333,
+      "on_screen": "BEST NIGHT? / TICKET?"
+    },
+    "B": {
+      "plan_say": "Free entry pays them nothing. So it's not listed.",
+      "format": "gatekept-incentive",
+      "visual": "A generic listing card for a real free-entry story; a 'commission' meter drops to 0 and the card stamps NOT LISTED and slides away. Logos small, no platform named.",
+      "plan_frames": 137,
+      "say": "Free entry pays them nothing. So it's not listed.",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 3.76,
+      "vo_slug": "WMV_Motion_03-hook-b",
+      "frames": 139,
+      "dur_s": 4.6333,
+      "on_screen": "FREE ENTRY? / NOT LISTED."
+    },
+    "C": {
+      "plan_say": "Sold out online. Empty next door. Nobody told you.",
+      "format": "shock / quirky",
+      "visual": "Specimen-grid style: a 3×3 sheet of ticket specimens all stamped SOLD OUT; the camera pans to the next cell: a real free-entry venue story, unlisted, wide open.",
+      "plan_frames": 137,
+      "style": "D · Specimen grid",
+      "say": "Sold out online. Empty next door. Nobody told you.",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 4.013,
+      "vo_slug": "WMV_Motion_03-hook-c",
+      "frames": 139,
+      "dur_s": 4.6333,
+      "on_screen": "SOLD OUT. / NEXT DOOR: FREE."
+    },
+    "D": {
+      "plan_say": "Top picks this weekend? Read the small print.",
+      "format": "myth-or-fact / quirky",
+      "visual": "Specimen-grid style: nine 'top pick' cards; each carries a tiny '*sponsored' label; on the swap the asterisk grows until it fills the frame.",
+      "plan_frames": 137,
+      "style": "D · Specimen grid",
+      "say": "Top picks this weekend? Read the small print.",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 3.28,
+      "vo_slug": "WMV_Motion_03-hook-d",
+      "frames": 139,
+      "dur_s": 4.6333,
+      "on_screen": "TOP PICKS THIS WEEKEND. / *SPONSORED"
+    }
+  },
+  "outputs": {
+    "WMV_Motion_03_dubai.mp4": {
+      "cut": "full",
+      "hook": null,
+      "city": "dubai",
+      "style": "maxtype"
+    },
+    "WMV_Motion_03_dubai_style.mp4": {
+      "cut": "test",
+      "hook": null,
+      "city": "dubai",
+      "style": "specimen",
+      "note": "Style test (specimen grid), first 11.07 s only; keeps the VO of lines 1 and 3 (l01, l03; l03 starts at 4.697 rather than 4.88) and the music, ends at the 11 s drop."
+    },
+    "WMV_Motion_03_dubai_hookA.mp4": {
+      "cut": "hook",
+      "hook": "A",
+      "city": "dubai",
+      "style": "maxtype"
+    },
+    "WMV_Motion_03_dubai_hookB.mp4": {
+      "cut": "hook",
+      "hook": "B",
+      "city": "dubai",
+      "style": "maxtype"
+    },
+    "WMV_Motion_03_dubai_hookC.mp4": {
+      "cut": "hook",
+      "hook": "C",
+      "city": "dubai",
+      "style": "specimen"
+    },
+    "WMV_Motion_03_dubai_hookD.mp4": {
+      "cut": "hook",
+      "hook": "D",
+      "city": "dubai",
+      "style": "specimen"
+    }
+  },
+  "silent_gaps": [
+    {
+      "from": 18.12,
+      "to": 24.67,
+      "what_is_on_screen": "Product scene: the gold label 'When you want the ticket, we send you to them.' (19.384) with ticket-platform logos, then the story growing into the hero panel and the event details setting line by line; the voice returns at 24.67, just before the resolve scene at 25.0."
+    }
+  ],
+  "storyboards": [
+    "videos/WMV_Motion_03/STORYBOARD.md"
+  ],
+  "sources": [
+    "videos/_series/vo-scripts.json",
+    "videos/WMV_Motion_03/audio/vo/WMV_Motion_03/dubai/manifest.json",
+    "videos/WMV_Motion_03/index.html (VO block)",
+    "videos/WMV_Motion_03/STORYBOARD.md",
+    "videos/WMV_Motion_03/_shared/counts.json",
+    "videos/WMV_Motion_03/compositions/s03-*.html",
+    "videos/WMV_Motion_03/hooks/{a..d}/index.html and compositions/hook.html",
+    "videos/WMV_Motion_03/style-test/index.html",
+    "videos/WMV_ALL_SCRIPTS.md",
+    "videos/WMV_Motion_01/audio/music/LICENSES.md"
+  ],
+  "notes": [
+    "Spoken text from the Dubai manifest; as-built timing from the VO block (l01 0.2, l03 4.88, l04 11.0, l05 13.4, l06 24.67). vo-scripts.json 'at' differs for l03 (6.85 planned, 4.88 as-built) and l06 (25.2 planned, 24.67 as-built).",
+    "Line 3 is voiced from 4.88 to 10.88 but its on-screen type ('Ticket platforms this weekend: a handful.' from 6.904, 'Dubai this weekend:' from 8.077) arrives later, so the voice leads its text by about two seconds and starts while the PAID. spiral scene is still running.",
+    "Line 2 (on screen only): the composition (s03-spiral.html) types 'Every card paid to be here. That's the business.' and 'Free gig? Can't pay commission. Open mic? Can't pay.'; vo-scripts.json has 'Every card paid to be here. Free gig? Can't pay commission.' The composition wins. at 3.0 and dur 3.904 come from the STORYBOARD.md SPIRAL scene (3 to 6.904); vo-scripts says at 3.5.",
+    "STORYBOARD.md writes 'Dubai this weekend: 297.' but the number is data-driven from counts.json (weekend = 225 in the build and in the manifest's spoken 'two hundred and twenty-five'); the 297 is a stale storyboard value, so 225 is recorded.",
+    "Line 6 (script_line null) is on-screen only; end time is not stated, so dur is null. The final line's voice (24.67) starts about 0.33 s before the resolve scene (25.0).",
+    "Gap 18.12 to 24.67 holds no voice; the gold label 'When you want the ticket, we send you to them.' and the hero panel carry it.",
+    "Music: Mixkit 'Minimal Techno 01' (Alejandro Magana), slot s03 in LICENSES.md; file audio/music/WMV_Motion_03.fit.mp3, volume 0.119 (slot-to-fit mapping inferred from names).",
+    "Hook slabs and visuals from vo-scripts.json; hook compositions checked. Hooks C and D use the specimen-grid style ('SOLD OUT.' / 'NEXT DOOR: FREE.' and 'TOP PICKS THIS WEEKEND.' / '*SPONSORED'). Hook frames are as-built root durations x 30; plan_frames from vo-scripts is 2 shorter."
+  ]
+}

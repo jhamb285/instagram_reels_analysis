@@ -66,7 +66,9 @@ def test_pages_redirect_to_login_without_session(client, page):
 
 @pytest.mark.parametrize("page,marker", [("/wmv/copy", "WMV Copy"), ("/wmv/scripts", "WMV Scripts"),
                                          ("/wmv/library", "WMV Library")])
-def test_pages_render_with_session(session, page, marker):
+def test_pages_render_with_session(session, page, marker, monkeypatch):
+    from reels_kg.wmv import ideas_routes
+    monkeypatch.setattr(ideas_routes, "IDEAS_V2", False)  # with the flag on, copy and scripts redirect into Ideas
     res = session.get(page)
     assert res.status_code == 200 and marker in res.text and 'src="nav.js"' in res.text
     assert res.headers["x-frame-options"] == "DENY"

@@ -13,7 +13,9 @@
   --border: #1e1e2e;
   --text: #e0e0e8;
   --text-dim: #8888a0;
-  --accent: #f4c430;
+  --accent: #f2f2ef;
+  --made: #1fa86e;
+  --scripted: #3bb3c9;
   --killed: #555566;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -93,7 +95,9 @@ svg { width: 100%; height: 100%; display: block; touch-action: none; }
 .node circle { stroke: var(--bg); stroke-width: 1.2px; cursor: pointer; }
 .node.graveyard circle { fill-opacity: 0.35; stroke: var(--killed); stroke-dasharray: 2 2; }
 .node.dim { opacity: 0.12; }
-.node.match circle { stroke: var(--accent); stroke-width: 3px; }
+.node.st-made circle { stroke: var(--made); stroke-width: 2.2px; }
+.node.st-scripted circle { stroke: var(--scripted); stroke-width: 2.2px; }
+.node.match circle { stroke: var(--accent); stroke-width: 2px; stroke-dasharray: 3 2; }
 .node.sel circle { stroke: #fff; stroke-width: 3px; }
 .lanehead { font-size: 13px; font-weight: 600; fill: var(--text-dim); letter-spacing: 0.5px; text-transform: uppercase; }
 .node text { font-size: 10px; fill: var(--text); pointer-events: none; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
@@ -109,7 +113,7 @@ svg { width: 100%; height: 100%; display: block; touch-action: none; }
 .badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; margin-right: 6px; color: #111; font-weight: 600; }
 .status { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; border: 1px solid var(--border); color: var(--text-dim); }
 .status.killed, .status.rejected { color: #f87171; border-color: #5b2a2a; }
-.status.saved, .status.produced { color: var(--accent); border-color: #5a4a14; }
+.status.saved, .status.produced { color: var(--accent); border-color: #55556a; }
 .panel h2 { font-size: 17px; line-height: 1.35; margin: 10px 0 8px; }
 .panel h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); margin: 18px 0 6px; }
 .panel .body { font-size: 13px; line-height: 1.55; white-space: pre-wrap; color: #cfcfdb; }
@@ -138,6 +142,8 @@ svg { width: 100%; height: 100%; display: block; touch-action: none; }
 #lens .ring { fill: none; stroke: var(--border); stroke-dasharray: 2 4; }
 #lens .lnode { cursor: pointer; }
 #lens .lnode circle { stroke: var(--bg); stroke-width: 1.5px; }
+#lens .lnode.st-made circle { stroke: var(--made); stroke-width: 2px; }
+#lens .lnode.st-scripted circle { stroke: var(--scripted); stroke-width: 2px; }
 #lens .lnode.focal circle { stroke: #fff; stroke-width: 3px; }
 #lens .lnode.graveyard circle { fill-opacity: 0.35; stroke: var(--killed); stroke-dasharray: 2 2; }
 #lens .lnode text { font-size: 10px; fill: var(--text); pointer-events: none; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
@@ -153,6 +159,27 @@ svg { width: 100%; height: 100%; display: block; touch-action: none; }
 .gen-msg a { color: var(--accent); }
 .gen-msg.err { color: #f87171; }
 /* ── end Lens (P4) ── */
+/* ── Pages and idea stage ── */
+.openrow { display: flex; flex-wrap: wrap; gap: 6px; }
+.openrow a { font-size: 12px; color: var(--text); text-decoration: none; border: 1px solid var(--border); border-radius: 8px; padding: 4px 9px; background: var(--surface-2); }
+.openrow a:hover { border-color: #55556a; }
+.openrow a .k { color: var(--text-dim); margin-right: 5px; }
+.stagechip { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text); }
+.stagechip i { width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--text-dim); display: inline-block; }
+.stagechip.made i { border-color: var(--made); } .stagechip.scripted i { border-color: var(--scripted); } .stagechip.posted i { border-color: var(--made); background: var(--made); }
+.codechip { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--text-dim); margin-right: 6px; }
+.madelist a { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; color: var(--text); text-decoration: none; border: 1px solid var(--border); border-radius: 8px; padding: 3px 8px; margin: 0 6px 6px 0; }
+.madelist a:hover { border-color: #55556a; }
+.madelist a b { font-family: ui-monospace, Menlo, monospace; font-weight: 500; }
+.madelist a em { font-style: normal; color: var(--text-dim); font-size: 11px; }
+.madelist a.stale em { color: #fc4024; }
+.legend-ring { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 2px solid; margin: 0 6px 0 2px; vertical-align: baseline; }
+#outline .item .code { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: var(--text-dim); margin-right: 6px; }
+#outline .row { display: flex; align-items: baseline; gap: 4px; }
+#outline .row .item { flex: 1 1 auto; width: auto; min-width: 0; }
+#outline .row a.go { flex: 0 0 auto; font-size: 12px; color: var(--text-dim); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 2px 7px; }
+#outline .row a.go:hover { color: var(--text); border-color: #55556a; }
+/* ── end pages and stage ── */
 [hidden] { display: none !important; }
 </style>
 </head>
@@ -325,6 +352,7 @@ function render() {
       .on('end', (e, d) => { if (!e.active) simulation.alphaTarget(0); d.fx = null; d.fy = null; }));
   nodeSel.select('circle').attr('r', radius).attr('fill', d => color(d))
     .attr('stroke', d => d.sub === 'angle' ? '#fff' : null).attr('stroke-width', d => d.sub === 'angle' ? 2 : null);
+  nodeSel.classed('st-made', d => stageColour(d) === '#1fa86e').classed('st-scripted', d => stageColour(d) === '#3bb3c9');
   nodeSel.select('text').text(d => d.title.length > 42 ? d.title.slice(0, 40) + '…' : d.title);
   nodeSel.select('title').remove();
   nodeSel.append('title').text(d => `${catLabel(d)}: ${d.title}${GRAVEYARD.has(d.status) ? ` (${d.status})` : ''}`);
@@ -336,6 +364,9 @@ function render() {
   applySearch();
   updateLabels();
 }
+
+// Idea nodes show how far they got: a thin green ring when made, cyan when scripted (nothing for a bare idea).
+function stageColour(d) { return d.type === 'idea' ? (d.stage === 'made' || d.stage === 'posted' ? '#1fa86e' : d.stage === 'scripted' ? '#3bb3c9' : null) : null; }
 
 // Angles sit inside Content but stay the big ringed dots: everything else hangs off them.
 function radius(d) { return Math.max(d.sub === 'angle' ? 11 : 0, 4 + Math.min(14, Math.sqrt(d.degree || 0) * 2.2)); }
@@ -393,7 +424,7 @@ async function select(id) {
   renderPanel(data);
 }
 
-function renderPanel({ node, neighbours, edges }) {
+function renderPanel({ node, neighbours, edges, outputs, page_links }) {
   const via = new Map();
   edges.forEach(e => {
     const word = EDGE_WORDS[e.type] || e.type.replace(/_/g, ' ');
@@ -413,14 +444,24 @@ function renderPanel({ node, neighbours, edges }) {
   const hop = h => neighbours.filter(n => n.hop === h).map(n => `
     <div class="nb ${GRAVEYARD.has(n.status) ? 'graveyard' : ''}" data-id="${n.id}">
       <span class="dot" style="background:${color(n)}"></span>
-      <div><div>${esc(n.title)}</div><div class="via">${esc(catLabel(n))}${h === 1 && via.has(n.id) ? ' · ' + esc(via.get(n.id)) : ''}</div></div>
+      <div><div>${n.code ? `<span class="codechip">${esc(n.code)}</span>` : ''}${esc(n.title)}</div><div class="via">${esc(catLabel(n))}${h === 1 && via.has(n.id) ? ' · ' + esc(via.get(n.id)) : ''}</div></div>
     </div>`).join('') || '<div class="meta">None</div>';
   const panel = document.getElementById('panel');
+  const links = Object.entries(page_links || {}).filter(([, href]) => href);
+  const LINK_LABEL = { ideas: 'Idea page', reel: 'Reel page', library: 'Library' };
+  const openRow = links.length ? `<h3>Open</h3><div class="openrow">${links.map(([k, href]) =>
+    `<a href="${esc(href)}"><span class="k">→</span>${esc(LINK_LABEL[k] || k)}</a>`).join('')}</div>` : '';
+  const isIdea = node.type === 'idea';
+  const ideaHead = isIdea && (node.code || node.stage) ? `<div style="margin:8px 0 0">${node.code ? `<span class="codechip">${esc(node.code)}</span>` : ''}${node.stage ? `<span class="stagechip ${esc(node.stage)}"><i></i>${esc(node.stage)}</span>` : ''}</div>` : '';
+  const madeList = outputs && outputs.length ? `<h3>${isIdea ? 'Made from this' : 'Made from ideas drawn from this'}</h3><div class="madelist">${outputs.map(o =>
+    `<a class="${o.stale ? 'stale' : ''}" href="library#${esc(o.code || o.legacy_code)}"><b>${esc(o.code || o.legacy_code)}</b><em>${esc([o.legacy_code, o.city, o.design].filter(Boolean).join(' · '))}${o.stale ? ' · script changed' : ''}</em></a>`).join('')}</div>` : '';
   panel.innerHTML = `
     <button class="close" aria-label="Close" onclick="closePanel()">&times;</button>
     <span class="badge" style="background:${color(node)}">${esc(catLabel(node))}</span>
     <span class="status ${esc(node.status)}">${esc(node.status)}</span>
+    ${ideaHead}
     <h2>${esc(node.title)}</h2>
+    ${openRow}${madeList}
     ${node.body ? `<div class="body">${esc(node.body)}</div>` : ''}
     ${tagGroups ? `<h3>Tags</h3>${tagGroups}` : ''}
     <h3>Provenance</h3>
@@ -470,7 +511,10 @@ function renderOutline() {
   const linked = (id, types) => [...(state.adj.get(id) || [])].map(i => byId.get(i)).filter(n => n && types.includes(n.type))
     .sort((a, b) => b.degree - a.degree || a.title.localeCompare(b.title));
   const tag = (n, label) => `<span class="tag" data-id="${n.id}" title="${esc(label)}"><span class="dot" style="width:7px;height:7px;border-radius:50%;background:${color(n)}"></span>${esc(n.title)}</span>`;
-  const items = list => list.map(n => `<button class="item ${GRAVEYARD.has(n.status) ? 'dead' : ''}" data-id="${n.id}">${esc(n.title)}</button>`).join('');
+  const items = list => list.map(n => {
+    const btn = `<button class="item ${GRAVEYARD.has(n.status) ? 'dead' : ''}" data-id="${n.id}">${n.code ? `<span class="code">${esc(n.code)}</span>` : ''}${esc(n.title)}</button>`;
+    return n.code ? `<div class="row">${btn}<a class="go" href="ideas#${esc(n.code)}" title="Open ${esc(n.code)} in Ideas">Idea →</a></div>` : btn;
+  }).join('');
   const section = (title, list) => { const shown = list.filter(passes); return shown.length ? `<h4>${title} (${shown.length})</h4>${items(shown)}` : ''; };
   const angles = state.graph.nodes.filter(n => n.type === 'angle').sort((a, b) => a.title.localeCompare(b.title, undefined, { numeric: true }));
   const angleHtml = angles.map(a => {
@@ -537,6 +581,10 @@ function renderLegend() {
     <p class="meta" style="margin-bottom:8px">Seven kinds of dot. Tap a chip to hide or show one.</p>
     ${state.cats.map(c => `<div class="legend-row"><span class="dot" style="background:${c.colour}"></span>
       <div><b>${esc(c.label)}</b> <span class="n">${counts.get(c.key) || 0}</span><br>${esc(c.definition)}</div></div>`).join('')}
+    <div class="legend-row"><span class="dot" style="background:none;border:2px solid var(--made);width:11px;height:11px;margin-top:4px"></span>
+      <div><b>Green ring</b><br>An idea that has been made into a video or carousel (see Library).</div></div>
+    <div class="legend-row"><span class="dot" style="background:none;border:2px solid var(--scripted);width:11px;height:11px;margin-top:4px"></span>
+      <div><b>Cyan ring</b><br>An idea with a script written, not made yet. No ring: only an idea so far.</div></div>
     <p class="meta" style="margin-top:10px">Not dots, but filters and tags: <b>who it's for</b> (personas), <b>against</b> (what WMV fights), <b>styled as</b> (visual styles) and reel tricks like "keeps them watching".</p>`;
   panel.classList.add('open');
   panel.scrollTop = 0;
@@ -615,7 +663,7 @@ load().catch(showError);
       .attr('x1', e => pos.get(e.source).x).attr('y1', e => pos.get(e.source).y)
       .attr('x2', e => pos.get(e.target).x).attr('y2', e => pos.get(e.target).y);
     const nodes = g.selectAll('g.lnode').data([...pos.values()], d => d.id).join('g')
-      .attr('class', d => `lnode h${d.hop ?? 0} ${d.id === id ? 'focal' : ''} ${GRAVEYARD.has(d.status) ? 'graveyard' : ''}`)
+      .attr('class', d => `lnode h${d.hop ?? 0} ${d.id === id ? 'focal' : ''} ${GRAVEYARD.has(d.status) ? 'graveyard' : ''} ${stageColour(d) === '#1fa86e' ? 'st-made' : stageColour(d) ? 'st-scripted' : ''}`)
       .attr('transform', d => `translate(${d.x},${d.y})`)
       .on('click', (e, d) => { e.stopPropagation(); select(d.id).catch(showError); });
     nodes.append('circle').attr('r', d => d.id === id ? 14 : d.hop === 1 ? 7 : 4).attr('fill', d => color(d));
@@ -631,6 +679,15 @@ load().catch(showError);
     return res.json();
   }
 
+  // The Ideas page reads angle_id, persona_id, emotion_id, structure_id and mode (auto=1 would run it there).
+  function ideasHref(node, auto) {
+    const q = new URLSearchParams();
+    if (['angle', 'persona', 'emotion', 'structure'].includes(node.type)) q.set(node.type + '_id', node.id);
+    q.set('mode', node.type === 'structure' ? 'transfer' : 'gap');
+    if (auto) q.set('auto', '1');
+    return 'ideas?' + q;
+  }
+
   async function generateFrom(node, btn, msg) {
     btn.disabled = true;
     msg.className = 'gen-msg';
@@ -639,7 +696,7 @@ load().catch(showError);
     if (IDEA_SLOTS[node.type]) body[IDEA_SLOTS[node.type]] = node.id; else body.focus_id = node.id;
     try {
       const res = await postJSON('api/ideas/discover', body);
-      msg.innerHTML = `${res.ideas.length} new ideas: ${res.ideas.map(i => esc(i.title)).join(' · ')}. <a href="ideas">Open the idea deck</a>`;
+      msg.innerHTML = `${res.ideas.length} new ideas: ${res.ideas.map(i => esc(i.title)).join(' · ')}. <a href="${esc(ideasHref(node))}">Open them in Ideas</a>`;
     } catch (err) {
       msg.className = 'gen-msg err';
       msg.textContent = `Discover failed: ${err.message}`;
@@ -653,7 +710,13 @@ load().catch(showError);
     const msg = document.createElement('div');
     msg.className = 'gen-msg';
     const anchor = panel.querySelector('h3');
-    panel.insertBefore(msg, anchor);
+    const setup = document.createElement('a');
+    setup.className = 'gen-msg';
+    setup.href = ideasHref(node);
+    setup.textContent = 'Or set it up on the Ideas page →';
+    setup.style.display = 'block';
+    panel.insertBefore(setup, anchor);
+    panel.insertBefore(msg, setup);
     panel.insertBefore(btn, msg);
     btn.addEventListener('click', () => generateFrom(node, btn, msg));
     if (lens.on) drawLens(node.id).catch(showError);

@@ -15,15 +15,151 @@ from .db import WMVDB
 _EXTRA_COLUMNS: dict[str, dict[str, str]] = {
     "refs": {"meta_json": "TEXT NOT NULL DEFAULT '{}'"},
     "jobs": {"stage": "TEXT", "ref_id": "INTEGER", "script_id": "INTEGER"},
-    "scripts": {"hook_pick": "TEXT", "city": "TEXT", "node_id": "INTEGER", "input_json": "TEXT NOT NULL DEFAULT '{}'"},
+    "scripts": {"hook_pick": "TEXT", "city": "TEXT", "node_id": "INTEGER", "input_json": "TEXT NOT NULL DEFAULT '{}'",
+                "kind": "TEXT DEFAULT 'reel'", "label": "TEXT",
+                "build_key": "TEXT"},  # build_key: the video project (vo-scripts key) this script was recovered from
+    "idea_outputs": {
+        "stale": "INTEGER NOT NULL DEFAULT 0",  # 1 = the script changed after this was made
+        "seq": "INTEGER",  # the piece's number under its idea (17.2); shared by every rendition of the piece
+        "cut": "TEXT",  # full | hook | test | study | '' (carousels)
+        "hook_id": "TEXT",  # hook letter or id, '' when none
+        "script_version": "INTEGER",
+        "state": "TEXT DEFAULT 'made'",  # requested | storyboard | building | review | made
+        "supersedes": "INTEGER",  # id of the piece row this is a new version of
+        "project_dir": "TEXT",  # the wmv-hyperframes folder this video renders from (videos/...): what the editor opens
+    },
 }
 
-JOB_KINDS = ("blueprint", "profile", "script")
+# Ideas as the building block: what was made from an idea, and the cached hook scores.
+_EXTRA_TABLES = """
+CREATE TABLE IF NOT EXISTS idea_outputs (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    idea_id    INTEGER NOT NULL REFERENCES nodes(id) ON DELETE CASCADE,
+    script_id  INTEGER REFERENCES scripts(id) ON DELETE SET NULL,
+    kind       TEXT NOT NULL CHECK(kind IN ('video','carousel')),
+    key        TEXT NOT NULL,
+    city       TEXT NOT NULL DEFAULT '',
+    design     TEXT NOT NULL DEFAULT '',
+    motion     TEXT NOT NULL DEFAULT '',
+    number     INTEGER,
+    stale      INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+    UNIQUE(kind, key, city, design)
+);
+CREATE INDEX IF NOT EXISTS idx_idea_outputs_idea ON idea_outputs(idea_id);
+CREATE TABLE IF NOT EXISTS hook_scores (
+    norm_line    TEXT PRIMARY KEY,
+    line         TEXT NOT NULL,
+    score        REAL,
+    verdict      TEXT,
+    checks_json  TEXT NOT NULL DEFAULT '{}',
+    options_json TEXT NOT NULL DEFAULT '{}',
+    updated_at   TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+);
+"""
+
+_BUILD_TABLES = """
+CREATE TABLE IF NOT EXISTS build_requests (
+    id               INTEGER PRIMARY KEY AUTOINCREMENT,
+    idea_id          INTEGER NOT NULL,
+    script_id        INTEGER NOT NULL,
+    script_version   INTEGER NOT NULL,
+    base_version     INTEGER,
+    piece_id         INTEGER,
+    new_piece_seq    INTEGER,
+    new_piece_code   TEXT NOT NULL DEFAULT '',
+    kind             TEXT NOT NULL,
+    step             TEXT NOT NULL DEFAULT 'storyboard',
+    path             TEXT NOT NULL DEFAULT 'ai',  -- ai | voice | direct (render the project as it is, no AI)
+    path_reason      TEXT NOT NULL DEFAULT '',
+    status           TEXT NOT NULL DEFAULT 'queued',
+    city             TEXT NOT NULL DEFAULT 'dubai',
+    options_json     TEXT NOT NULL DEFAULT '{}',
+    changes_json     TEXT NOT NULL DEFAULT '[]',
+    worker           TEXT,
+    attempts         INTEGER NOT NULL DEFAULT 0,
+    rounds           INTEGER NOT NULL DEFAULT 1,
+    cancel_requested INTEGER NOT NULL DEFAULT 0,
+    claimed_at       TEXT,
+    heartbeat_at     TEXT,
+    stage            TEXT NOT NULL DEFAULT '',
+    log_tail         TEXT NOT NULL DEFAULT '',
+    error            TEXT NOT NULL DEFAULT '',
+    created_at       TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+    updated_at       TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+);
+CREATE INDEX IF NOT EXISTS idx_build_requests_idea ON build_requests(idea_id);
+CREATE INDEX IF NOT EXISTS idx_build_requests_status ON build_requests(status);
+CREATE TABLE IF NOT EXISTS storyboards (
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    build_id       INTEGER,
+    idea_id        INTEGER NOT NULL,
+    script_id      INTEGER NOT NULL,
+    script_version INTEGER NOT NULL,
+    kind           TEXT NOT NULL DEFAULT 'reel',
+    option         TEXT NOT NULL DEFAULT 'A',
+    title          TEXT NOT NULL DEFAULT '',
+    note           TEXT NOT NULL DEFAULT '',
+    files_json     TEXT NOT NULL DEFAULT '[]',
+    picked         INTEGER NOT NULL DEFAULT 0,
+    rejected_note  TEXT,
+    created_at     TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+);
+CREATE INDEX IF NOT EXISTS idx_storyboards_idea ON storyboards(idea_id);
+CREATE TABLE IF NOT EXISTS build_events (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    build_id   INTEGER,
+    kind       TEXT NOT NULL,
+    message    TEXT NOT NULL DEFAULT '',
+    notify     INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+);
+"""
+
+_VIRAL_TABLES = """
+CREATE TABLE IF NOT EXISTS viral_watchlist (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    handle          TEXT NOT NULL UNIQUE,
+    added_at        TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+    last_scanned_at TEXT,
+    median_views    REAL,
+    followers       INTEGER,
+    note            TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS viral_finds (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    shortcode     TEXT NOT NULL UNIQUE,
+    handle        TEXT NOT NULL,
+    url           TEXT NOT NULL,
+    caption       TEXT NOT NULL DEFAULT '',
+    hook          TEXT NOT NULL DEFAULT '',
+    views         INTEGER NOT NULL DEFAULT 0,
+    likes         INTEGER,
+    comments      INTEGER,
+    posted_at     TEXT,
+    duration      REAL,
+    median_views  REAL,
+    sample        INTEGER,
+    score         REAL NOT NULL DEFAULT 0,
+    thumbnail_url TEXT,
+    found_at      TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+    status        TEXT NOT NULL DEFAULT 'new' CHECK(status IN ('new','idea','dismissed')),
+    idea_id       INTEGER,
+    idea_job_id   INTEGER
+);
+CREATE INDEX IF NOT EXISTS idx_viral_finds_status ON viral_finds(status, score);
+"""
+
+JOB_KINDS = ("blueprint", "profile", "script", "idea_from_ref", "idea_from_node", "carousel_script", "hooks_more",
+            "idea_breakdown", "viral_scan")
 REVIEW_ACTIONS = ("approve", "reject", "regenerate")
 
 
 def ensure_schema(db: WMVDB) -> None:
     db.migrate()
+    db.conn.executescript(_EXTRA_TABLES)
+    db.conn.executescript(_BUILD_TABLES)
+    db.conn.executescript(_VIRAL_TABLES)
     for table, columns in _EXTRA_COLUMNS.items():
         have = {r[1] for r in db.conn.execute(f"PRAGMA table_info({table})").fetchall()}
         for name, ddl in columns.items():
@@ -191,11 +327,12 @@ def requeue_stale_jobs(db: WMVDB) -> int:
 # ── scripts ──
 
 def create_script(db: WMVDB, origin: str, reference_id: int | None = None, idea_id: int | None = None,
-                  city: str | None = None, created_via: str = "web", inputs: dict | None = None) -> int:
+                  city: str | None = None, created_via: str = "web", inputs: dict | None = None,
+                  kind: str = "reel", label: str | None = None) -> int:
     cur = db.conn.execute(
-        "INSERT INTO scripts(reference_id, idea_id, origin, status, created_via, city, input_json) "
-        "VALUES(?, ?, ?, 'drafted', ?, ?, ?)",
-        (reference_id, idea_id, origin, created_via, city, json.dumps(inputs or {})),
+        "INSERT INTO scripts(reference_id, idea_id, origin, status, created_via, city, input_json, kind, label) "
+        "VALUES(?, ?, ?, 'drafted', ?, ?, ?, ?, ?)",
+        (reference_id, idea_id, origin, created_via, city, json.dumps(inputs or {}), kind, label),
     )
     db.conn.commit()
     return int(cur.lastrowid)  # type: ignore[arg-type]
@@ -219,7 +356,7 @@ def add_script_version(db: WMVDB, script_id: int, draft: dict, report: dict, sty
 
 
 def update_script(db: WMVDB, script_id: int, **fields: Any) -> None:
-    allowed = {"status", "review_notes", "hook_pick", "node_id", "style_id"}
+    allowed = {"status", "review_notes", "hook_pick", "node_id", "style_id", "build_key"}
     sets, vals = [f"updated_at={_now_sql()}"], []
     for key, value in fields.items():
         if key not in allowed:
@@ -251,11 +388,20 @@ def get_script(db: WMVDB, script_id: int, with_versions: bool = True) -> dict | 
     return out
 
 
-def list_scripts(db: WMVDB, status: str | None = None, limit: int = 100) -> list[dict]:
-    sql, params = "SELECT * FROM scripts", []
+def list_scripts(db: WMVDB, status: str | None = None, limit: int = 100, kind: str | None = "reel",
+                 idea_id: int | None = None) -> list[dict]:
+    """Scripts newest first. `kind` 'reel' (default: what the Scripts tab and exports handle), 'carousel', or None for all."""
+    where, params = [], []
+    if idea_id is not None:
+        where.append("idea_id=?")
+        params.append(idea_id)
     if status:
-        sql += " WHERE status=?"
+        where.append("status=?")
         params.append(status)
+    if kind:
+        where.append("COALESCE(kind, 'reel')=?")
+        params.append(kind)
+    sql = "SELECT * FROM scripts" + (" WHERE " + " AND ".join(where) if where else "")
     rows = db.conn.execute(sql + " ORDER BY id DESC LIMIT ?", [*params, limit]).fetchall()
     out = []
     for r in rows:
@@ -263,7 +409,8 @@ def list_scripts(db: WMVDB, status: str | None = None, limit: int = 100) -> list
         out.append({
             "id": r["id"], "status": r["status"], "origin": r["origin"], "reference_id": r["reference_id"],
             "idea_id": r["idea_id"], "style_id": r["style_id"], "city": r["city"], "hook_pick": r["hook_pick"],
-            "conceptTitle": draft.get("conceptTitle", ""), "passed": draft.get("_passed"),
+            "kind": r["kind"] or "reel", "label": r["label"],
+            "conceptTitle": draft.get("conceptTitle") or draft.get("title") or "", "passed": draft.get("_passed"),
             "created_at": r["created_at"], "updated_at": r["updated_at"],
         })
     return out

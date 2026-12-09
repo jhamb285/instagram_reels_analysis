@@ -171,7 +171,7 @@ def test_styles_yaml_files_all_present_in_real_library_dir():
 def test_should_list_every_video_on_the_wall_full_video_first(session):
     data = session.get("/wmv/api/library/wall").json()
     first_concept = [v for v in data["videos"] if v["concept"] == data["concepts"][0]["id"]]
-    assert len(data["videos"]) == 61 and first_concept[0]["kind"] == "full"
+    assert len(data["videos"]) == len(library.catalog()["items"]) and first_concept[0]["kind"] == "full"
 
 
 def test_should_save_and_return_my_views_for_a_video(session):
@@ -196,9 +196,72 @@ def test_should_require_auth_for_notes(client):
     assert client.put("/wmv/api/library/notes", json={"file": _first_file(), "text": "x"}).status_code == 401
 
 
+def _first_hook() -> str:
+    return library.hook_bank()["hooks"][0]["id"]
+
+
+def test_should_list_the_hook_bank_on_the_wall_undecided(session):
+    bank = session.get("/wmv/api/library/wall").json()["hook_bank"]
+    assert len(bank["hooks"]) == len(library.hook_ids()) and all(h["pick"] == "" and h["views"] == "" for h in bank["hooks"])
+    assert "_about" not in bank
+
+
+def test_should_save_and_return_a_pick_for_a_hook(session):
+    hook = _first_hook()
+    assert session.put(f"/wmv/api/library/hooks/{hook}/pick", json={"pick": "pick"}).status_code == 200
+    picks = {h["id"]: h["pick"] for h in session.get("/wmv/api/library/wall").json()["hook_bank"]["hooks"]}
+    assert picks[hook] == "pick"
+
+
+def test_should_clear_a_pick_set_to_empty(session):
+    hook = _first_hook()
+    session.put(f"/wmv/api/library/hooks/{hook}/pick", json={"pick": "maybe"})
+    session.put(f"/wmv/api/library/hooks/{hook}/pick", json={"pick": ""})
+    assert session.get("/wmv/api/library/notes", headers=BEARER).json()["notes"] == {}
+
+
+def test_should_refuse_a_pick_outside_pick_maybe_no(session):
+    assert session.put(f"/wmv/api/library/hooks/{_first_hook()}/pick", json={"pick": "love"}).status_code == 422
+
+
+def test_should_404_a_pick_for_an_unknown_hook(session):
+    assert session.put("/wmv/api/library/hooks/NOPE-1/pick", json={"pick": "pick"}).status_code == 404
+
+
+def test_should_require_auth_for_hook_picks(client):
+    assert client.put(f"/wmv/api/library/hooks/{_first_hook()}/pick", json={"pick": "pick"}).status_code == 401
+
+
+def test_should_save_views_for_a_hook_through_the_notes_box(session):
+    hook = _first_hook()
+    assert session.put("/wmv/api/library/notes", json={"file": f"hook:{hook}", "text": " punchier "}).status_code == 200
+    views = {h["id"]: h["views"] for h in session.get("/wmv/api/library/wall").json()["hook_bank"]["hooks"]}
+    assert views[hook] == "punchier"
+
+
+def test_should_refuse_a_note_for_an_unknown_hook(session):
+    assert session.put("/wmv/api/library/notes", json={"file": "hook:NOPE-1", "text": "x"}).status_code == 404
+
+
+def test_should_give_every_bank_hook_a_unique_id_and_the_fields_the_page_shows():
+    hooks = library.hook_bank()["hooks"]
+    assert len({h["id"] for h in hooks}) == len(hooks)
+    fields = {"id", "city", "len", "when", "type", "emotion", "slab1", "slab2", "vo", "visual", "fact", "data"}
+    assert [h["id"] for h in hooks if not fields <= h.keys()] == []
+
+
+@pytest.mark.parametrize("length,limit", [("H8", 7), ("H10", 10), ("H19", 14)])
+def test_should_keep_every_bank_voice_over_inside_its_word_limit(length, limit):
+    over = [h["id"] for h in library.hook_bank()["hooks"] if h["len"] == length and len(h["vo"].split()) > limit]
+    assert over == []
+
+
 def test_should_keep_wall_catalogue_and_styles_yaml_in_step():
+    # Every styles.yaml example is on the wall under the same style; the wall may also carry newer
+    # videos (reels, footage pieces) that are not style examples.
     listed = {e["file"]: s["id"] for s in catalogue_json() for e in s["examples"]}
-    assert {i["file"]: i["style"] for i in library.catalog()["items"]} == listed
+    on_wall = {i["file"]: i["style"] for i in library.catalog()["items"]}
+    assert {f: on_wall.get(f) for f in listed} == listed
 
 # ── export bundle + mark-exported ──
 
@@ -306,10 +369,13 @@ def test_every_page_includes_shared_nav(session, page, static):
     assert '<nav id="wmv-nav"></nav>' in html and '<script src="nav.js"></script>' in html
 
 
-def test_nav_js_lists_all_pages(client):
+def test_nav_js_lists_the_current_pages(client):
     js = client.get("/wmv/nav.js").text
-    for label in ("Mind map", "Ideas", "Gaps", "Copy", "Scripts", "Library"):
+    for label in ("Mind map", "Reels", "Ideas", "Library", "Clean up"):
         assert f"'{label}'" in js
+    for gone in ("Gaps", "Copy", "Scripts"):
+        assert f"'{gone}'" not in js
+    assert "f4c430" not in js.lower()
 
 
 # ── pull-approved.mjs against the bundle (dry run: marks nothing) ──

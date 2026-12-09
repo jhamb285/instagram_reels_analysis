@@ -1,0 +1,162 @@
+{
+  "concept": "cmoney",
+  "build_key": "vox2-money",
+  "project_dir": "videos/WMV_Vox2/money",
+  "voice": "Kokoro af_heart (local engine). Per videos/WMV_Vox2/README.md the ElevenLabs free quota ran out on 2026-10-18, so the four Vox2 videos were voiced with build-vo.mjs --engine kokoro; the manifests say voice \"af_heart\". vo-scripts.json still lists voice \"matilda\", which is not what was used.",
+  "music": "audio/music/s02.mp3",
+  "duration_s": 35.5,
+  "lines": [
+    {
+      "n": 1,
+      "say": "Your best night out. Did it even have a ticket?",
+      "on_screen": "Best night? / the best night ever / ADMIT ONE / Ticket?",
+      "visual": "A polaroid captioned the best night ever sits beside an empty ADMIT ONE ticket stub, with a drawn flourish under Ticket?.",
+      "voiced": true,
+      "at": 0.3,
+      "dur": 2.43
+    },
+    {
+      "n": 2,
+      "say": "Here's how a ticket platform makes money. You buy a ticket, they take a cut. Simple.",
+      "on_screen": "How a ticket platform makes money / TICKET AED / Cut / Simple.",
+      "visual": "A ticket stub with a coin cut-out follows a dotted arrow into a cash register, a Cut stamp lands, then a Simple. sticker.",
+      "voiced": true,
+      "at": 3.43,
+      "dur": 4.738
+    },
+    {
+      "n": 3,
+      "say": "Now, ladies' night. Happy hour. A free DJ on a rooftop. What's their cut?",
+      "on_screen": "Now. These nights: / ladies' night / happy hour / free DJ / Their cut?",
+      "visual": "Three posters (ladies' night, happy hour, a free DJ cut-out) line up with labels, over the headline Their cut?.",
+      "voiced": true,
+      "at": 8.62,
+      "dur": 4.495
+    },
+    {
+      "n": 4,
+      "say": "Zero. So why would they list it?",
+      "on_screen": "Zero. / So… why list it?",
+      "visual": "A big Zero. above the empty cash register drawer; a moth cut-out flies out of it.",
+      "voiced": true,
+      "at": 13.71,
+      "dur": 1.735
+    },
+    {
+      "n": 5,
+      "say": "Those nights live on the venue's own Instagram story. For about a day.",
+      "on_screen": "Where they live: the venue's own story / one story · one day",
+      "visual": "A phone showing a real Instagram story and an Instagram cut-out, tagged one story · one day.",
+      "voiced": true,
+      "at": 15.95,
+      "dur": 3.972
+    },
+    {
+      "n": 6,
+      "say": "Where's My Vibe reads those stories every day. Plus the posts, the ticket platforms and the social sites. Paid or free, it's on the map.",
+      "on_screen": "Where's My Vibe reads them every day / stories / posts / ticket platforms / social sites / TICKET AED / Paid / Free / Both on the map",
+      "visual": "A vintage map takes pins; a paid ticket stub and a free-poster cut-out are pinned side by side, stamped Paid and Free, with a Both on the map sticker.",
+      "voiced": true,
+      "at": 20.42,
+      "dur": 8.435
+    },
+    {
+      "n": 7,
+      "say": "Your best night didn't need a ticket. Just a map. Tonight is allowed.",
+      "on_screen": "Didn't need a ticket. / Just a map. / Tonight is allowed. / wheresmyvibe.com",
+      "visual": "A slip reading Didn’t need a ticket. Just a map., then the end card with the URL.",
+      "voiced": true,
+      "at": 29.46,
+      "dur": 3.752
+    }
+  ],
+  "hooks": {
+    "A": {
+      "say": "Your best night out. Did it even have a ticket?",
+      "on_screen": "Best night? / the best night ever / ADMIT ONE / Ticket?",
+      "visual": "A polaroid of a night out beside an empty ticket stub.",
+      "format": "question (your kept line), built into the full video as line 1 [question (kept line)]",
+      "voiced": true,
+      "dur_s": null,
+      "built": true,
+      "built_in_full_video": true,
+      "spans_line": 1,
+      "line_at": 0.3,
+      "line_dur": 2.43
+    },
+    "B": {
+      "say": "Free entry pays them nothing. So it's not listed.",
+      "on_screen": "Free entry? / Events / THEIR CUT / 0% / Not listed.",
+      "visual": "A ticket-platform lookalike with a THEIR CUT gauge whose needle drops to 0%, stamped Not listed.",
+      "format": "incentive jab (your kept line)",
+      "voiced": true,
+      "dur_s": 3.0667,
+      "built": true,
+      "vo_at": 0.3,
+      "vo_dur": 2.73,
+      "hook_project_dur_s": 3.6
+    },
+    "C": {
+      "say": "Ladies' night's not on the ticket platforms. Guess why.",
+      "on_screen": "Ladies' night? / missing / ladies' night / 0 results / ? / Not listed.",
+      "visual": "A real ladies' night poster tagged missing beside a ticket-platform search for ladies' night showing 0 results.",
+      "format": "curiosity",
+      "voiced": true,
+      "dur_s": 3.0667,
+      "built": true,
+      "vo_at": 0.3,
+      "vo_dur": 3.049,
+      "hook_project_dur_s": 3.9
+    }
+  },
+  "outputs": {
+    "WMV_Vox2_money_dubai.mp4": {
+      "cut": "full",
+      "hook": "A",
+      "city": "dubai"
+    },
+    "WMV_Vox2_money_dubai_hookB.mp4": {
+      "cut": "hook",
+      "hook": "B",
+      "city": "dubai",
+      "hook_len_s": 3.0667,
+      "joined_at_s": 3.0667
+    },
+    "WMV_Vox2_money_dubai_hookC.mp4": {
+      "cut": "hook",
+      "hook": "C",
+      "city": "dubai",
+      "hook_len_s": 3.0667,
+      "joined_at_s": 3.0667
+    }
+  },
+  "silent_gaps": [],
+  "storyboards": [],
+  "sources": [
+    "videos/_series/vo-scripts.json (vox2-money)",
+    "audio/vo/WMV_Vox2_money/dubai/manifest.json",
+    "audio/vo/WMV_Vox2_money-hook-b/dubai/manifest.json",
+    "audio/vo/WMV_Vox2_money-hook-c/dubai/manifest.json",
+    "videos/WMV_Vox2/money/index.html",
+    "videos/WMV_Vox2/money/compositions/desk.html",
+    "videos/WMV_Vox2/money/hooks/b/compositions/hook.html",
+    "videos/WMV_Vox2/money/hooks/c/compositions/hook.html",
+    "videos/WMV_Vox2/money/hooks/b/index.html",
+    "videos/WMV_Vox2/money/hooks/c/index.html",
+    "videos/WMV_Vox2/README.md",
+    "videos/WMV_Vox/SCRIPTS_v3.md"
+  ],
+  "notes": [
+    "No STORYBOARD.md exists for this concept; visual descriptions come from compositions/desk.html and the hook compositions, cross-checked against README.md and SCRIPTS_v3.md.",
+    "Timing: at/dur are the data-start/data-duration of the <audio id=\"vo-lNN\"> tags in the <!-- VO --> block of index.html (as built); the manifest durations are identical for this video. vo-scripts.json at/by agree with the VO block.",
+    "on_screen lists the designed type only; word-by-word captions are excluded. Counts that the source fills from data keys are written as {{tokens}}.",
+    "No unvoiced beats: every beat is held by a VO line.",
+    "Every stretch between VO lines is shorter than 2.5 s, including the tail after the last line, so silent_gaps is empty.",
+    "Hook A is built into the full video (line 1). Hook B and C are separate hook cuts followed by the body without line 1, joined at _hook_cut seconds (hook_len_s in outputs).",
+    "SCRIPTS_v3.md body beat 4 says the alarm clock rings and the story peels; the composition has a phone with a real story and an Instagram cut-out and tape one story · one day, with no clock. Composition used.",
+    "SCRIPTS_v3.md body beat 6 says a new polaroid develops; the composition has a slip Didn’t need a ticket. Just a map. and the end card. Composition used.",
+    "SCRIPTS_v3.md hook 3C slabs are LADIES' NIGHT? / NOT LISTED.; composition matches (Ladies' night? ... Not listed.).",
+    "In M2 the doc says a coin follows a dotted arrow into a register with Ka-ching; the composition has the coin, dotted arrow, register and a Cut stamp (sound not checked).",
+    "Hook B and C are separate hook projects followed by body without line 1, joined at _hook_cut = 3.0667 s (vo-scripts); hook index.html durations are 3.6 s (B) and 3.9 s (C)."
+  ]
+}

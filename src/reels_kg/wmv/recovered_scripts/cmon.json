@@ -1,0 +1,177 @@
+{
+  "concept": "cmon",
+  "build_key": "vox-myth-monday",
+  "project_dir": "videos/WMV_Vox (cuts A/, B/, C/; slug WMV_Vox)",
+  "voice": "matilda (ElevenLabs eleven_v4, generated 2026-10-15; group atempo about 1.08/1.06/1.01 per vo-scripts _note); manifests audio/vo/WMV_Vox/dubai/manifest.json",
+  "music": "audio/music/WMV_Vox.fit.mp3 (s05 \"Disco Ain’t Old School\", 125 BPM, thin intro, first full section at 25.80 s; flat bed, fade in 0-0.4 s, out 60.8-62 s)",
+  "duration_s": 62.0,
+  "lines": [
+    {
+      "n": 1,
+      "say": "Everyone says Dubai is dead on a Monday. So we checked.",
+      "on_screen": "Myth or fact · case 01 / Dubai is dead on a Monday. / Unverified",
+      "visual": "Desk with a taped Myth or fact note and the headline, an empty-street cut-out, a magnifier sliding over it and an Unverified stamp.",
+      "voiced": true,
+      "at": 0.3,
+      "dur": 3.79,
+      "on_screen_B": "Case file · myth or fact / Dubai / Dead on a Monday? / Fig. 1 · Monday, Dubai (allegedly) / Alleged",
+      "on_screen_C": "Myth or fact / Dubai is dead on a Monday. / Unverified"
+    },
+    {
+      "n": 2,
+      "say": "Exhibit A: Monday's good nights get posted to Instagram stories. Then they vanish within a day.",
+      "on_screen": "Exhibit A · Instagram stories / Posted tonight. Gone by tomorrow. / expires in a day",
+      "visual": "A phone holds a real Monday Instagram story next to an alarm-clock cut-out and a hand-drawn arrow, tagged expires in a day.",
+      "voiced": true,
+      "at": 4.21,
+      "dur": 7.432,
+      "on_screen_B": "Exhibit A / Instagram stories / Posted tonight. / Gone in a day. / Expires in a day",
+      "on_screen_C": "Exhibit A · Instagram stories / Gone in a day. / Expired"
+    },
+    {
+      "n": 3,
+      "say": "Exhibit B: ticket platforms. They list the nights that pay them. Free entry pays nothing, so it's not there.",
+      "on_screen": "Exhibit B · ticket platforms / They list the nights that pay them. / Events in Dubai / MON TUE WED THU FRI / No events on this date / Try the weekend? / Free entry",
+      "visual": "An unbranded ticket-platform listing with MON selected and no events; a megaphone cut-out and a Free entry tag that falls off the listing.",
+      "voiced": true,
+      "at": 11.762,
+      "dur": 8.398,
+      "on_screen_B": "Exhibit B / Ticket platforms / They list the nights that pay them. / Free entry pays nothing. / Monday · all events / Free entry · Monday / MON TUE WED THU FRI / 0 results / Nothing matches your filters / Featured / Not listed",
+      "on_screen_C": "Exhibit B · ticket platforms / They list the nights that pay them. / Free · Monday / Nothing listed / Try another date"
+    },
+    {
+      "n": 4,
+      "say": "So you search, find nothing, and declare the whole city asleep. Bold.",
+      "on_screen": "Exhibit C · your search / what's on monday / 0 results / The evening scroll · late edition / City declared asleep. / Bold.",
+      "visual": "A search pill is typed with what’s on monday over empty results while a magnifier sweeps; a 0 results sticker, a newspaper headline City declared asleep., then Bold. in ransom-note letters as the whole desk jumps one frame.",
+      "voiced": true,
+      "at": 20.28,
+      "dur": 5.425,
+      "on_screen_B": "Exhibit C / The search / what's on monday / 0 results / Whole city, asleep. / Bold.",
+      "on_screen_C": "what's on monday / No results / Asleep / Bold."
+    },
+    {
+      "n": 5,
+      "say": "Here's what we found. The nights exist. They're scattered across three hundred and twenty-nine venues' Instagram stories.",
+      "caption": "Here's what we found. The nights exist. They're scattered across {{city_venues_scanned}} venues' Instagram stories.",
+      "on_screen": "The nights exist. / Across {{venues_scanned}} venues' stories",
+      "visual": "The camera pulls back to a wall of real venue story posters, with arrows pointing down at the venue count as it counts up.",
+      "voiced": true,
+      "at": 25.8,
+      "dur": 7.751,
+      "on_screen_B": "The nights exist. / across {{venues_scanned}} venues' stories",
+      "on_screen_C": "Here's what we found / The nights exist. / Across {{venues_scanned}} venues' stories"
+    },
+    {
+      "n": 6,
+      "say": "And this Monday already has twenty-five nights posted. And counting.",
+      "caption": "And this Monday already has {{city_monday_posted}} nights posted. And counting.",
+      "on_screen": "This {{day}} · already posted / {{monday_posted}} / and counting → / nights, already.",
+      "visual": "A vintage Dubai map takes one pin per Monday night while a legend slip counts up the number, with a starburst and a disco-ball cut-out.",
+      "voiced": true,
+      "at": 33.671,
+      "dur": 5.117,
+      "on_screen_B": "This Monday · already / {{monday_posted}} / nights posted.",
+      "on_screen_C": "Legend · this Monday / {{monday_posted}} / nights already posted / & counting"
+    },
+    {
+      "n": 7,
+      "say": "Where's My Vibe reads every venue's stories and posts, every single day, and puts them all on one map.",
+      "on_screen": "Where's My Vibe · every story, one map / Stories + posts · read every day",
+      "visual": "The camera goes full-bleed on the map with real posters pinned to it and a hand-drawn arrow, under a Where’s My Vibe tape.",
+      "voiced": true,
+      "at": 38.908,
+      "dur": 7.224,
+      "on_screen_B": "Where's My Vibe / One map / Every story, one map.",
+      "on_screen_C": "Where's My Vibe · every story, one map / All on one map."
+    },
+    {
+      "n": 8,
+      "say": "Dinners. DJ sets. Proper nights out. On a Monday. Tap one and you know where you're going.",
+      "on_screen": "On a {{day}}.",
+      "visual": "A real WMV site card slides out of a pinned poster on the map, with a gold loop drawn on the card as the Monday is said.",
+      "voiced": true,
+      "at": 46.252,
+      "dur": 7.45,
+      "on_screen_B": "On a Monday.",
+      "on_screen_C": "{{categories.0.name}} {{categories.0.count}} / {{categories.1.name}} {{categories.1.count}} / {{categories.2.name}} {{categories.2.count}} / On a Monday."
+    },
+    {
+      "n": 9,
+      "say": "Verdict: myth. It's not dead. It's just not posted where you look.",
+      "on_screen": "Myth / Not dead · just not posted where you look. / dead → not dead",
+      "visual": "The desk returns to the hook note: dead is struck through and not is written in, Unverified is struck out, a Myth stamp lands, and a crowd cut-out and disco ball replace the empty street.",
+      "voiced": true,
+      "at": 53.8,
+      "dur": 6.121,
+      "on_screen_B": "Verdict · case closed / Myth / Just not posted where you look.",
+      "on_screen_C": "Myth"
+    },
+    {
+      "n": 10,
+      "say": "Tonight is allowed.",
+      "on_screen": "Tonight is allowed. / wheresmyvibe.com",
+      "visual": "End slip with the URL.",
+      "voiced": true,
+      "at": 60.041,
+      "dur": 1.59,
+      "on_screen_B": "Case closed · Dubai / Tonight is allowed. / wheresmyvibe.com / Myth",
+      "on_screen_C": "Tonight is allowed. / wheresmyvibe.com"
+    }
+  ],
+  "hooks": {},
+  "outputs": {
+    "WMV_Vox_A_dubai.mp4": {
+      "cut": "full",
+      "hook": null,
+      "city": "dubai",
+      "look": "A"
+    },
+    "WMV_Vox_B_dubai.mp4": {
+      "cut": "full",
+      "hook": null,
+      "city": "dubai",
+      "look": "B"
+    },
+    "WMV_Vox_C_dubai.mp4": {
+      "cut": "full",
+      "hook": null,
+      "city": "dubai",
+      "look": "C"
+    }
+  },
+  "silent_gaps": [],
+  "storyboards": [
+    "videos/WMV_Vox/storyboards/A/index.html",
+    "videos/WMV_Vox/storyboards/A/sheet.jpg",
+    "videos/WMV_Vox/storyboards/B/index.html",
+    "videos/WMV_Vox/storyboards/B/sheet.jpg",
+    "videos/WMV_Vox/storyboards/C/index.html",
+    "videos/WMV_Vox/storyboards/C/sheet.jpg"
+  ],
+  "sources": [
+    "videos/_series/vo-scripts.json (vox-myth-monday)",
+    "audio/vo/WMV_Vox/dubai/manifest.json",
+    "videos/WMV_Vox/TIMING.md",
+    "videos/WMV_Vox/README.md",
+    "videos/WMV_Vox/SCRIPT.md",
+    "videos/WMV_Vox/A/index.html",
+    "videos/WMV_Vox/B/index.html",
+    "videos/WMV_Vox/C/index.html",
+    "videos/WMV_Vox/A/compositions/vox-a-desk.html",
+    "videos/WMV_Vox/B/compositions/vox-b-desk.html"
+  ],
+  "notes": [
+    "One script, one voice track, three looks. A is the master look (evidence desk, cream), B is a black card dossier, C is map-first. The three finished files (WMV_Vox_A/B/C_dubai.mp4) are all listed as cut full; the extra look key in outputs says which look each is. They share l01-l10 timing exactly (the VO block of B and C was checked identical to A).",
+    "on_screen and visual describe look A. on_screen_B and on_screen_C give the designed type for the other two looks, per beat. C has no separate desk file: its boards are built inline in C/index.html.",
+    "Look B (vox-b-desk.html): black desk, site type, gold highlights, file-tab labels, stamps Alleged (hook) and Myth (verdict), a wall of real posters for the turn, a gold route and tap rings on the map for the cards beat. Look C (C/index.html): one vintage map as the desk with a travelling camera; EXPIRED outlines on dashed ghosts for Exhibit A, X marks over districts for Exhibit B, 25 pins and a legend, a gold route.",
+    "The word \"Exhibit\" is in the spoken lines and on screen (Exhibit A, B, C). The later Vox2 videos ban it; this earlier video keeps it. Exhibit C appears on screen only (tape in A, file tab in B) for the search beat; the voice does not say it.",
+    "Numbers: spoken forms in the manifest are three hundred and twenty-nine and twenty-five; captions use digits and vo-scripts tokens {{city_venues_scanned}} and {{city_monday_posted}}. On screen the counts are data: venues_scanned and monday_posted (episode.json count); the free-entry count is never used.",
+    "The word Monday on screen in l06 and l08 comes from a data key (day) and is Monday in the Dubai cut.",
+    "Hooks: no hook alternatives exist for this video (vo-scripts and the catalogue list none); the first beat (l01) is its hook.",
+    "Timing: at/dur are the VO block in A/index.html (as built), which matches TIMING.md (l01 0.300-4.090 and so on) and the manifest durations before the group atempo.",
+    "Silent gaps: none of 2.5 s or more; the longest stretch between lines is 0.12 s and the tail after l10 is under 0.4 s.",
+    "Composition vs TIMING.md: the composition adds a third evidence block (Exhibit C, the search) that TIMING.md calls the JAB beat; names match. No factual disagreement found.",
+    "Visual descriptions come from the A composition code; no render was inspected."
+  ]
+}

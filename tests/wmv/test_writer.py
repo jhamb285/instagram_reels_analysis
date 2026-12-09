@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 
 import pytest
 
@@ -236,3 +237,18 @@ def test_normalize_repairs_missing_end_card():
     out = normalize_script(raw)
     assert out["lines"][-1]["say"] == f"Your Friday happens. {brand.END_CARD_LINE}"
     assert out["end_card"] == {"payoff": "Your Friday happens.", "line": brand.END_CARD_LINE, "url": brand.SITE}
+
+
+def test_script_prompt_includes_the_reel_playbook_for_a_brief():
+    prompt = writer.build_script_prompt(writer.WriterInput(brief="going out on a Tuesday"))
+    assert "## Script craft (from WMV's reel playbook)" in prompt
+
+
+def test_script_prompt_playbook_sits_before_the_hard_rules():
+    prompt = writer.build_script_prompt(writer.WriterInput(brief="going out on a Tuesday"))
+    assert prompt.index("## Script craft") < prompt.index("## Hard rules")
+
+
+def test_script_playbook_leaks_no_banned_words_or_source_codes():
+    text = writer.SCRIPT_PLAYBOOK.lower()
+    assert "exhibit" not in text and "shortcode" not in text and not re.search(r"\bD[A-Za-z0-9_-]{10}\b", writer.SCRIPT_PLAYBOOK)

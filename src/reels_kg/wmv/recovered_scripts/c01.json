@@ -1,0 +1,255 @@
+{
+  "concept": "c01",
+  "build_key": "01",
+  "project_dir": "videos/WMV_Motion_01",
+  "voice": "jessica (ElevenLabs)",
+  "music": "Mixkit 'Summer Dream' (Eugenio Mininni), fitted to audio/music/WMV_Motion_01.fit.mp3, volume 0.157",
+  "duration_s": 30.0,
+  "lines": [
+    {
+      "n": 1,
+      "script_line": 1,
+      "say": "You saw the perfect plan at six. Why can't you find it at eight?",
+      "caption": "You saw the perfect plan at 6pm. Why can't you find it at 8?",
+      "on_screen": "6PM / You saw the perfect plan at 6pm. Why can't you find it at 8?",
+      "visual": "A venue's story with a gold-ringed avatar plays in a phone frame; a giant 6PM slab slams over it and the question builds word by word.",
+      "voiced": true,
+      "at": 0.3,
+      "dur": 4.24
+    },
+    {
+      "n": 2,
+      "script_line": 2,
+      "say": "",
+      "on_screen": "SWIPED. / She swiped. She meant to come back. / 6:04 / 7:58",
+      "visual": "The story keeps playing, then she swipes it away; the clock springs from 6:04 to 7:58 while SWIPED. slabs slam in and reel outlines keep stepping up.",
+      "voiced": false,
+      "at": 3.0,
+      "dur": 3.0,
+      "unplaced_manifest_audio": "l02.mp3 exists in manifest but is not in the VO block (not heard)"
+    },
+    {
+      "n": 3,
+      "script_line": 3,
+      "say": "Not on the ticket platforms. Not in her feed.",
+      "on_screen": "Not on the ticket platforms. / NOT HERE. / Not in her feed.",
+      "visual": "Small unaltered ticket-platform logos land one by one under a NOT HERE. slab; she goes back to stories and the reel outlines come up empty.",
+      "voiced": true,
+      "at": 6.1,
+      "dur": 3.36
+    },
+    {
+      "n": 4,
+      "script_line": 4,
+      "say": "",
+      "on_screen": "FOLLOW. / Most nights never reach a ticket platform. / You see them if you follow the venue. Or if the algorithm feels like it.",
+      "visual": "A wall of grey story rings, each labelled Not following; a black TruthCard band wipes in, rings light gold one at a time and everything compresses toward the drop.",
+      "voiced": false,
+      "at": 9.165,
+      "dur": 1.835,
+      "unplaced_manifest_audio": "l04.mp3 exists in manifest but is not in the VO block (not heard)"
+    },
+    {
+      "n": 5,
+      "script_line": 5,
+      "say": "We kept it.",
+      "on_screen": "KEPT. / We kept it.",
+      "visual": "The story comes back full-frame from the hero ring, shatters into tiles, reassembles into a map pin and ignites the field of real venue pins.",
+      "voiced": true,
+      "at": 11.0,
+      "dur": 1.12
+    },
+    {
+      "n": 6,
+      "script_line": 6,
+      "say": "We read every venue's stories, every day, before they expire.",
+      "on_screen": "STORIES. / We read every venue's stories, every day, before they expire.",
+      "visual": "The real map capture opens out of the pin with a gold ring around it; event cards slam in on the beat and the date chip is tapped.",
+      "voiced": true,
+      "at": 14.0,
+      "dur": 4.4
+    },
+    {
+      "n": 7,
+      "script_line": null,
+      "say": "",
+      "on_screen": "Everything here came from the venues' own Instagram.",
+      "visual": "The headline swaps while the hero event card's story grows out of its thumbnail into the event panel and plays.",
+      "voiced": false,
+      "at": 19.384,
+      "dur": null
+    },
+    {
+      "n": 8,
+      "script_line": null,
+      "say": "",
+      "on_screen": "It didn't vanish. It was never on a ticket platform. / EXPIRE.",
+      "visual": "Black end beat with an EXPIRE. ghost slab behind the line; EXPIRE. walks out the left edge at 26.104.",
+      "voiced": false,
+      "at": 25.0,
+      "dur": null
+    },
+    {
+      "n": 9,
+      "script_line": 7,
+      "say": "Stories expire. The map doesn't. Tonight is allowed.",
+      "on_screen": "Stories expire. The map doesn't. / ALLOWED. / Tonight is allowed. / wheresmyvibe.com",
+      "visual": "Gold field with ALLOWED. rows running opposite ways, then a gold end card with the logo, the payoff line and wheresmyvibe.com.",
+      "voiced": true,
+      "at": 25.2,
+      "dur": 4.24
+    }
+  ],
+  "hooks": {
+    "A": {
+      "plan_say": "That story from six? Gone.",
+      "format": "challenge",
+      "visual": "A row of real story rings; a thumb taps through them one per beat and each opens to 'Story no longer available'.",
+      "plan_frames": 110,
+      "say": "That story from six? Gone.",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 2.64,
+      "vo_slug": "WMV_Motion_01-hook-a",
+      "frames": 112,
+      "dur_s": 3.7333,
+      "on_screen": "FROM SIX? / GONE."
+    },
+    "B": {
+      "plan_say": "You saved the post. Now find it.",
+      "format": "self-diagnose",
+      "visual": "An endless 'Saved' grid of real posters scrolls; a search bar types 'rooftop jazz' and spins with no result.",
+      "plan_frames": 110,
+      "say": "You saved the post. Now find it.",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 2.72,
+      "vo_slug": "WMV_Motion_01-hook-b",
+      "frames": 112,
+      "dur_s": 3.7333,
+      "on_screen": "SAVED. / SOMEWHERE."
+    },
+    "C": {
+      "plan_say": "Where does a story go after twenty-four hours?",
+      "format": "investigator",
+      "visual": "A real story's ring timer drains; on the swap the story breaks into pixel squares that drift off-frame.",
+      "plan_frames": 137,
+      "say": "Where does a story go after twenty-four hours?",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 2.96,
+      "vo_slug": "WMV_Motion_01-hook-c",
+      "frames": 139,
+      "dur_s": 4.6333,
+      "on_screen": "24 HOURS. / THEN WHERE?"
+    },
+    "D": {
+      "plan_say": "Your Friday happened. On someone else's story.",
+      "format": "fear / story",
+      "visual": "Found-footage style: a bar's story plays on film strip but you're not following (locked ring); hard cut to an intertitle 'THE NEXT MORNING'; a friend's story shows the wild night (real poster/video); 'You missed it.'",
+      "plan_frames": 137,
+      "style": "B · Found footage on paper",
+      "say": "Your Friday happened. On someone else's story.",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 3.6,
+      "vo_slug": "WMV_Motion_01-hook-d",
+      "frames": 139,
+      "dur_s": 4.6333,
+      "on_screen": "THE BAR POSTED IT. / YOU DON'T FOLLOW IT."
+    },
+    "E": {
+      "plan_say": "How do you pick a night? Three pins. Four tickets. Everything?",
+      "format": "problem vs solution",
+      "visual": "Found-footage style: an unbranded maps app shows 3 'live event' pins; an unbranded ticket app shows 4 paid commercial cards; a fake tagline card \"we've got everything\" with a deadpan question mark. Logos small/unaltered only, nothing named.",
+      "plan_frames": 192,
+      "style": "B · Found footage on paper",
+      "say": "How do you pick a night? Three pins. Four tickets. Everything?",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 4.56,
+      "vo_slug": "WMV_Motion_01-hook-e",
+      "frames": 194,
+      "dur_s": 6.4667,
+      "on_screen": "HOW DO YOU PICK A NIGHT? / 3 PINS. 4 TICKETS. / EVERYTHING?"
+    }
+  },
+  "outputs": {
+    "WMV_Motion_01_dubai.mp4": {
+      "cut": "full",
+      "hook": null,
+      "city": "dubai",
+      "style": "maxtype"
+    },
+    "WMV_Motion_01_dubai_style.mp4": {
+      "cut": "test",
+      "hook": null,
+      "city": "dubai",
+      "style": "found",
+      "note": "Style test (found footage), first 11.07 s only; keeps the VO of lines 1 and 3 (l01, l03) and the music, ends at the 11 s drop."
+    },
+    "WMV_Motion_01_dubai_hookA.mp4": {
+      "cut": "hook",
+      "hook": "A",
+      "city": "dubai",
+      "style": "maxtype"
+    },
+    "WMV_Motion_01_dubai_hookB.mp4": {
+      "cut": "hook",
+      "hook": "B",
+      "city": "dubai",
+      "style": "maxtype"
+    },
+    "WMV_Motion_01_dubai_hookC.mp4": {
+      "cut": "hook",
+      "hook": "C",
+      "city": "dubai",
+      "style": "maxtype"
+    },
+    "WMV_Motion_01_dubai_hookD.mp4": {
+      "cut": "hook",
+      "hook": "D",
+      "city": "dubai",
+      "style": "found"
+    },
+    "WMV_Motion_01_dubai_hookE.mp4": {
+      "cut": "hook",
+      "hook": "E",
+      "city": "dubai",
+      "style": "found"
+    }
+  },
+  "silent_gaps": [
+    {
+      "from": 18.4,
+      "to": 25.2,
+      "what_is_on_screen": "Product scene: headline 'We read every venue's stories...' swaps at 19.384 to 'Everything here came from the venues' own Instagram.'; hero card grows into the event panel with its story playing; from 25.0 the black end beat 'It didn't vanish...' (voice returns at 25.2)."
+    }
+  ],
+  "storyboards": [
+    "videos/WMV_Motion_01/STORYBOARD.md"
+  ],
+  "sources": [
+    "videos/_series/vo-scripts.json",
+    "videos/WMV_Motion_01/audio/vo/WMV_Motion_01/dubai/manifest.json",
+    "videos/WMV_Motion_01/index.html (VO block)",
+    "videos/WMV_Motion_01/STORYBOARD.md",
+    "videos/WMV_Motion_01/_shared/copy.json",
+    "videos/WMV_Motion_01/compositions/s01-*.html",
+    "videos/WMV_Motion_01/hooks/{a..e}/index.html and compositions/hook.html",
+    "videos/WMV_Motion_01/style-test/index.html",
+    "videos/WMV_ALL_SCRIPTS.md",
+    "videos/WMV_Motion_01/audio/music/LICENSES.md"
+  ],
+  "notes": [
+    "Spoken text comes from audio/vo/WMV_Motion_01/dubai/manifest.json; as-built timing (at, dur) from the VO block in index.html (l01 0.3, l03 6.1, l05 11.0, l06 14.0, l07 25.2). vo-scripts.json 'at' values match these for the voiced lines.",
+    "Script lines 2 and 4 are vo:false (on screen only). Their audio files l02.mp3 and l04.mp3 exist in the manifest but are not placed in the VO block, so they are not heard. Their at/dur come from STORYBOARD.md (line 2: SPIRAL scene 3.0 to 6.0; line 4: TruthCard 9.165 held to 11.0), not from vo-scripts.json (3.5 and 8.85).",
+    "Lines 7 and 8 (script_line null) are on-screen beats that are not in vo-scripts.json: 'Everything here came from the venues' own Instagram.' (product headline B, from 19.384) and 'It didn't vanish. It was never on a ticket platform.' (resolve scene from 25.0). Both are in _shared/copy.json and the compositions. Their end times are not stated in the storyboard, so dur is null.",
+    "Line 1 caption keeps the numerals ('6pm', '8'); the voice says 'six' and 'eight'.",
+    "Gap 18.4 to 25.2 has no voice; the product scene (13 to 25) keeps running with the Instagram headline and the hero card panel.",
+    "Music: Mixkit 'Summer Dream' (Eugenio Mininni), slot s01 in audio/music/LICENSES.md; file used is audio/music/WMV_Motion_01.fit.mp3 (the fit of slot s01 is inferred from the name, not stated).",
+    "Hook visuals, formats and slab text come from vo-scripts.json (round 2 / round 3); the hook projects' own compositions were checked for the slab words. Hook durations/frames are the as-built root durations of each hook project (x 30 fps); vo-scripts.json 'frames' (plan_frames) is 2 frames shorter.",
+    "Hooks D and E use the found-footage style. Hook D also shows an intertitle 'The next morning' and Follow/Message buttons; hook E shows unbranded maps and ticket UI ('We've got everything.', BUY cards).",
+    "Finished hook files are the hook followed by the full base video (per task brief); not re-checked against the mp4s (no renders opened)."
+  ]
+}

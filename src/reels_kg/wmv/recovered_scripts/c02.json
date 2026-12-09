@@ -1,0 +1,235 @@
+{
+  "concept": "c02",
+  "build_key": "02",
+  "project_dir": "videos/WMV_Motion_02",
+  "voice": "laura (ElevenLabs)",
+  "music": "Mixkit 'Feast From The East' (Michael Ramir C.), fitted to audio/music/WMV_Motion_02.fit.mp3, volume 0.174",
+  "duration_s": 30.0,
+  "lines": [
+    {
+      "n": 1,
+      "script_line": 1,
+      "say": "Why does your group chat need forty-three minutes, to decide nothing?",
+      "caption": "Why does your group chat need 43 minutes to decide nothing?",
+      "on_screen": "7:02 / Why does your group chat need 43 minutes to decide nothing? / what's the plan tonight?",
+      "visual": "A giant 7:02 slab over black with Zee's bubble 'what's the plan tonight?'; the question builds word by word, with 43 in gold.",
+      "voiced": true,
+      "at": 0.2,
+      "dur": 4.166
+    },
+    {
+      "n": 2,
+      "script_line": 2,
+      "say": "I dunno. Same place? Too far.",
+      "caption": "Idk. Same place? Too far.",
+      "on_screen": "idk / same place? / too far / IDK. / SAME PLACE? / TOO FAR.",
+      "visual": "Gold field with dark chat bubbles from Priya, Rohan and Zee; the clock ticks 7:02 to 7:44 in ever shorter steps while IDK., SAME PLACE? and TOO FAR. slabs pile into a wall and an unopened link and two voice notes arrive.",
+      "voiced": true,
+      "at": 4.486,
+      "dur": 3.257
+    },
+    {
+      "n": 3,
+      "script_line": 3,
+      "say": "Forty-three minutes later. No plan.",
+      "caption": "43 minutes later: no plan.",
+      "on_screen": "43 MIN. / 43 minutes later: no plan. / let's just stay in / 7:45 PM",
+      "visual": "Black cut: the clock reads 7:45 PM and a bubble says 'let's just stay in'; the chat dims and the line '43 minutes later: no plan.' lands.",
+      "voiced": true,
+      "at": 7.863,
+      "dur": 3.03
+    },
+    {
+      "n": 4,
+      "script_line": 4,
+      "say": "Or. One link.",
+      "caption": "Or: one link.",
+      "on_screen": "Or: one link. / ONE LINK. / wheresmyvibe.com",
+      "visual": "The eight chat bubbles flip open into eight full-width category marquee bands; a black band carries 'Or: one link.' and the WMV link card slams in before the bands collapse into the map.",
+      "voiced": true,
+      "at": 11.0,
+      "dur": 2.08
+    },
+    {
+      "n": 5,
+      "script_line": 5,
+      "say": "two hundred and twenty-five things on this weekend. You needed one. Pick. Tap. Go.",
+      "caption": "{{city_weekend_events}} things on this weekend. You needed one. Pick. Tap. Go.",
+      "on_screen": "225 things on this weekend. You needed one. / LIVE. / Pick. / Tap. / Go.",
+      "visual": "The real map opens out of the pill rows; the weekend count rolls up in the headline, the LIVE pill is tapped, three event cards slam in and the last card's story grows into the event panel (Pick. Tap. Go. from 19.384).",
+      "voiced": true,
+      "at": 14.0,
+      "dur": 6.88
+    },
+    {
+      "n": 6,
+      "script_line": null,
+      "say": "",
+      "on_screen": "",
+      "visual": "The event details set themselves one line per beat (title, today and time, venue, rating, area, pill) in the hero panel.",
+      "voiced": false,
+      "at": 21.165,
+      "dur": null
+    },
+    {
+      "n": 7,
+      "script_line": 6,
+      "say": "Finding it was the problem. Tonight is allowed.",
+      "on_screen": "YES. / omg yes. leaving in 10 / Nobody killed the plan. Finding it was the problem. / Tonight is allowed. / wheresmyvibe.com",
+      "visual": "Black beat with typing dots and a reply from Priya 'omg yes. leaving in 10', then a gold field of ALLOWED. rows and a black end card with the logo and wheresmyvibe.com.",
+      "voiced": true,
+      "at": 25.2,
+      "dur": 3.44
+    }
+  ],
+  "hooks": {
+    "A": {
+      "plan_say": "Why does every plan die at, I dunno, you pick?",
+      "format": "question",
+      "visual": "Generic chat bubbles (no messenger brand) 'idk' then 'you pick' land on beats, then a typing indicator pulses on 8ths with nothing arriving.",
+      "plan_frames": 137,
+      "say": "Why does every plan die at, I dunno, you pick?",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 3.68,
+      "vo_slug": "WMV_Motion_02-hook-a",
+      "frames": 139,
+      "dur_s": 4.6333,
+      "on_screen": "IDK. / YOU PICK."
+    },
+    "B": {
+      "plan_say": "Who in your group chat's about to say 'let's just stay in'?",
+      "format": "behaviour",
+      "visual": "A lone typing bubble pulses for five beats; on the swap beat it resolves into the slab text and the chat dims. Affectionate, never contemptuous.",
+      "plan_frames": 137,
+      "say": "Who in your group chat's about to say 'let's just stay in'?",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 3.52,
+      "vo_slug": "WMV_Motion_02-hook-b",
+      "frames": 139,
+      "dur_s": 4.6333,
+      "on_screen": "LET'S JUST… / STAY IN."
+    },
+    "C": {
+      "plan_say": "Seen by six. Replied by nobody.",
+      "format": "self-diagnose",
+      "visual": "A generic chat: the bubble 'anyone out tonight?' collects 'seen' avatars one per 8th; no reply ever arrives.",
+      "plan_frames": 110,
+      "say": "Seen by six. Replied by nobody.",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 3.113,
+      "vo_slug": "WMV_Motion_02-hook-c",
+      "frames": 112,
+      "dur_s": 3.7333,
+      "on_screen": "SEEN BY 6. / REPLIED: 0."
+    },
+    "D": {
+      "plan_say": "'I'm in if you're in.' Everyone's in. Which is nobody.",
+      "format": "relationship / quirky",
+      "visual": "Editorial cream style: four friends' bubbles all say 'I'm in if you're in' (timestamps as terracotta 01–04); a tally card counts 4 conditional ins → 0 actual ins.",
+      "plan_frames": 137,
+      "style": "C · Editorial cream carousel",
+      "say": "'I'm in if you're in.' Everyone's in. Which is nobody.",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 4.0,
+      "vo_slug": "WMV_Motion_02-hook-d",
+      "frames": 139,
+      "dur_s": 4.6333,
+      "on_screen": "I'M IN IF YOU'RE IN. / 4 INS. 0 INS."
+    },
+    "E": {
+      "plan_say": "'I'm in if you're in.' Nobody wants the first yes.",
+      "format": "relationship / quirky",
+      "visual": "Editorial cream style: four 'I'm in if you're in' bubbles circle each other like a standoff; a 'first yes' button hovers between them, nobody taps it.",
+      "plan_frames": 137,
+      "style": "C · Editorial cream carousel",
+      "say": "'I'm in if you're in.' Nobody wants the first yes.",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 3.84,
+      "vo_slug": "WMV_Motion_02-hook-e",
+      "frames": 139,
+      "dur_s": 4.6333,
+      "on_screen": "I'M IN IF YOU'RE IN. / NO FIRST YES."
+    }
+  },
+  "outputs": {
+    "WMV_Motion_02_dubai.mp4": {
+      "cut": "full",
+      "hook": null,
+      "city": "dubai",
+      "style": "maxtype"
+    },
+    "WMV_Motion_02_dubai_style.mp4": {
+      "cut": "test",
+      "hook": null,
+      "city": "dubai",
+      "style": "cream",
+      "note": "Style test (editorial cream carousel), first 11.07 s only; keeps the VO of lines 1 to 3 (l01 to l03) and the music, ends at the 11 s drop."
+    },
+    "WMV_Motion_02_dubai_hookA.mp4": {
+      "cut": "hook",
+      "hook": "A",
+      "city": "dubai",
+      "style": "maxtype"
+    },
+    "WMV_Motion_02_dubai_hookB.mp4": {
+      "cut": "hook",
+      "hook": "B",
+      "city": "dubai",
+      "style": "maxtype"
+    },
+    "WMV_Motion_02_dubai_hookC.mp4": {
+      "cut": "hook",
+      "hook": "C",
+      "city": "dubai",
+      "style": "maxtype"
+    },
+    "WMV_Motion_02_dubai_hookD.mp4": {
+      "cut": "hook",
+      "hook": "D",
+      "city": "dubai",
+      "style": "cream"
+    },
+    "WMV_Motion_02_dubai_hookE.mp4": {
+      "cut": "hook",
+      "hook": "E",
+      "city": "dubai",
+      "style": "cream"
+    }
+  },
+  "silent_gaps": [
+    {
+      "from": 20.88,
+      "to": 25.2,
+      "what_is_on_screen": "Product scene: the hero event panel sets its details line by line (title, time, venue, rating, area, pill), then from 25.0 the black resolve beat with typing dots (voice returns at 25.2)."
+    }
+  ],
+  "storyboards": [
+    "videos/WMV_Motion_02/STORYBOARD.md"
+  ],
+  "sources": [
+    "videos/_series/vo-scripts.json",
+    "videos/WMV_Motion_02/audio/vo/WMV_Motion_02/dubai/manifest.json",
+    "videos/WMV_Motion_02/index.html (VO block)",
+    "videos/WMV_Motion_02/STORYBOARD.md",
+    "videos/WMV_Motion_02/compositions/s02-*.html",
+    "videos/WMV_Motion_02/hooks/{a..e}/index.html and compositions/hook.html",
+    "videos/WMV_Motion_02/style-test/index.html",
+    "videos/WMV_ALL_SCRIPTS.md",
+    "videos/WMV_Motion_01/audio/music/LICENSES.md"
+  ],
+  "notes": [
+    "Spoken text from the Dubai manifest; as-built timing from the VO block. Lines 1 to 3 use the .fit.mp3 files (time-fitted), so dur is the fitted length (4.166, 3.257, 3.03) rather than the manifest durations (4.4, 3.44, 3.2). vo-scripts.json 'at' (0.2, 4, 9) differs from as-built (0.2, 4.486, 7.863).",
+    "Line 3 is voiced from 7.863 and runs to 10.893, so its voice starts before the NO PLAN scene (9.165 to 11) that carries its on-screen type; the chat scene is still running when the voice begins.",
+    "Line 7: the on-screen payoff typed from 25.496 is 'Nobody killed the plan. Finding it was the problem.'; the voice says 'Finding it was the problem. Tonight is allowed.' (no 'Nobody killed the plan').",
+    "Line 6 (script_line null) is an on-screen only beat (event slug typed line by line 21.165 to 24.162). Its content is data from events.json, so on_screen is empty; no end time stated, dur null.",
+    "Line 5 caption resolves {{city_weekend_events}} to 225 (counts.json dubai weekend); the on-screen count rolls up to the counts.json value.",
+    "Music: Mixkit 'Feast From The East' (Michael Ramir C.), slot s02 in LICENSES.md; file audio/music/WMV_Motion_02.fit.mp3, volume 0.174 (slot-to-fit mapping inferred from names).",
+    "Hook slabs and visuals from vo-scripts.json; hook compositions were checked for the slab words. Hook frames are as-built root durations x 30; plan_frames from vo-scripts is 2 shorter. Hooks D and E use the cream style (chat tally / thumb over Yes).",
+    "Hook A VO plan 'say' in vo-scripts reads 'Why does every plan die at, I dunno, you pick?'; the manifest's spoken form is the same. On screen it is typed 'idk, you pick'."
+  ]
+}

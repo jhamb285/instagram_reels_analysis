@@ -1,0 +1,241 @@
+{
+  "concept": "chow",
+  "build_key": "explainer",
+  "project_dir": "videos/WMV_Explainer",
+  "voice": "alice (ElevenLabs)",
+  "music": "Mixkit 'Talent in the Air' (Diego Nava), fitted to audio/music/WMV_Explainer.fit.mp3, volume 0.155",
+  "duration_s": 50.0,
+  "lines": [
+    {
+      "n": 1,
+      "script_line": 1,
+      "say": "Where do tonight's plans actually live?",
+      "on_screen": "TONIGHT? / Where do tonight's plans actually live? / TONIGHT'S PLANS",
+      "visual": "A giant TONIGHT? slab over black with the question built word by word and a gold TONIGHT'S PLANS marquee strip along the top; gold then floods up into the next scene.",
+      "voiced": true,
+      "at": 0.3,
+      "dur": 2.48
+    },
+    {
+      "n": 2,
+      "script_line": 2,
+      "say": "",
+      "on_screen": "EVERYWHERE. / In venues' Instagram stories. / In posts. / On ticket platforms. / Scattered everywhere.",
+      "visual": "Gold field: real story tiles, square Instagram post tiles and ticket-platform logo cards land at different angles across the lower frame while the four lines stack top-left; an EVERYWHERE. slab slams and the tiles shove outward.",
+      "voiced": false,
+      "at": 3.175,
+      "dur": 5.955,
+      "unplaced_manifest_audio": "l02.mp3 exists in manifest but is not in the VO block (not heard)"
+    },
+    {
+      "n": 3,
+      "script_line": 3,
+      "say": "Over two thousand venues. Over a hundred community events. Ten-plus ticketing platforms.",
+      "caption": "2000+ venues. 100+ community events. 10+ ticketing platforms.",
+      "on_screen": "2000+ / 100+ / 10+ / 2000+ venues. / 100+ community events. / 10+ ticketing platforms.",
+      "visual": "A full-scale wall of 64 story rings (real venue posters, ticket-platform logo-rings and community rings in category colours) slams in row by row while the 2000+, 100+ and 10+ slabs hit one after another.",
+      "voiced": true,
+      "at": 8.56,
+      "dur": 7.52
+    },
+    {
+      "n": 4,
+      "script_line": 4,
+      "say": "",
+      "on_screen": "We scan them every day. / EVERY DAY.",
+      "visual": "A gold scan line sweeps the ring wall top to bottom, lighting each ring gold as it passes, then the wall compresses into the drop at 16.0.",
+      "voiced": false,
+      "at": 13.71,
+      "dur": null,
+      "unplaced_manifest_audio": "l04.mp3 exists in manifest but is not in the VO block (not heard)"
+    },
+    {
+      "n": 5,
+      "script_line": 5,
+      "say": "We scan them every day. One layer on top of it all.",
+      "on_screen": "ONE LAYER. / One layer on top of it all. / INSTAGRAM / COMMUNITY / TICKET PLATFORMS / WMV",
+      "visual": "On the drop the ring wall tilts into an isometric plane and splits into three stacked layers (Instagram, community, ticket platforms); the real WMV map drops on top as a gold-edged plane and gold threads draw from the rings up into map pins.",
+      "voiced": true,
+      "at": 16.2,
+      "dur": 4.4
+    },
+    {
+      "n": 6,
+      "script_line": 6,
+      "say": "Every story. Every post. Every listing.",
+      "on_screen": "COLLECT / Every story. Every post. Every listing. / 374 stories read in Dubai on the last run.",
+      "visual": "Numbered pipeline step 01: stories, posts and listings stream into a gold funnel while a stat line gives the story count from the last run.",
+      "voiced": true,
+      "at": 20.72,
+      "dur": 4.0
+    },
+    {
+      "n": 7,
+      "script_line": 7,
+      "say": "We read the text off every story.",
+      "on_screen": "READ / We read the text off every story.",
+      "visual": "Step 02: a real venue story in a 9:16 frame; a gold scan line passes over it while its real text types on beside it line by line and the date, event and price lines highlight gold.",
+      "voiced": true,
+      "at": 24.84,
+      "dur": 2.72
+    },
+    {
+      "n": 8,
+      "script_line": 8,
+      "say": "Saturday becomes today. Twelve-thirty to four becomes a time.",
+      "caption": "Saturday becomes today. 12:30 to 4 becomes a time.",
+      "on_screen": "UNDERSTAND / \"Saturday\" becomes today. \"12:30PM–4PM\" becomes a time. / Saturday → TODAY · 3 OCT / 12:30 PM – 4:00 PM / AED 199 / BRUNCH",
+      "visual": "Step 03 on a brunch-category colour flood: the highlighted fragments fly into labelled chips that turn the raw text into a date, a time, a price and a category.",
+      "voiced": true,
+      "at": 27.68,
+      "dur": 5.44
+    },
+    {
+      "n": 9,
+      "script_line": 9,
+      "say": "Sorted by vibe. Pinned to the map.",
+      "on_screen": "MAP / Sorted by vibe. / Pinned to the map.",
+      "visual": "Step 04: the chips snap into a real event card that shrinks into a brunch pin dropping onto the full-bleed map, and the brunch pill is tapped.",
+      "voiced": true,
+      "at": 33.24,
+      "dur": 3.52
+    },
+    {
+      "n": 10,
+      "script_line": 10,
+      "say": "two hundred and twenty-five things this weekend in Dubai. The latest events happening around you.",
+      "caption": "{{city_weekend_events}} things this weekend in Dubai. The latest events happening around you.",
+      "on_screen": "225 things this weekend in Dubai. / The latest events happening around you. / AROUND YOU.",
+      "visual": "Full-page map proof: a top scrim with the rolling weekend count, event cards slam in over the masked bottom, the carousel stops on a live event whose story grows into a hero panel and the event details set line by line.",
+      "voiced": true,
+      "at": 36.88,
+      "dur": 6.4
+    },
+    {
+      "n": 11,
+      "script_line": 11,
+      "say": "Updated every day. Free. No app.",
+      "on_screen": "Updated every day. Free. No app. / EVERY DAY.",
+      "visual": "Black beat: the line arrives in three whips with an EVERY DAY. ghost that walks out.",
+      "voiced": true,
+      "at": 44.2,
+      "dur": 3.68
+    },
+    {
+      "n": 12,
+      "script_line": 12,
+      "say": "Tonight is allowed.",
+      "on_screen": "ALLOWED. / Tonight is allowed. / wheresmyvibe.com / Updated every day. Free. No app.",
+      "visual": "Gold field of ALLOWED. rows with 'Tonight is allowed.', then a black end card with the logo, the payoff line, wheresmyvibe.com and 'Updated every day. Free. No app.'",
+      "voiced": true,
+      "at": 48.0,
+      "dur": 1.6
+    }
+  ],
+  "hooks": {
+    "A": {
+      "plan_say": "Guess how many venues are in Dubai. 329. How many do you follow?",
+      "format": "question",
+      "visual": "Extends the kept hook (story rings + padlocks). 0.0: GUESS: + 'VENUES IN DUBAI?' while real story rings fill the grid; ~2.27 s the live scanned-venue count slams and counts up (data-value from HKD.venues_scanned); ~4.11 s YOU FOLLOW? and every ring locks with a padlock ('Not following') except a handful; ends pale on black.",
+      "plan_frames": 192,
+      "say": "Guess how many venues are in Dubai. three hundred and twenty-nine. How many do you follow?",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 5.847,
+      "vo_slug": "WMV_Explainer-hook-a",
+      "frames": 194,
+      "dur_s": 6.4667,
+      "on_screen": "GUESS: / 329 / YOU FOLLOW?"
+    },
+    "B": {
+      "plan_say": "A map. That reads every venue's stories.",
+      "format": "familiar-object",
+      "visual": "map.png centred; on the swap beat eight real posters fly in from the edges into pin positions (transforms only, staggered on 8ths).",
+      "plan_frames": 137,
+      "say": "A map. That reads every venue's stories.",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 3.36,
+      "vo_slug": "WMV_Explainer-hook-b",
+      "frames": 139,
+      "dur_s": 4.6333,
+      "on_screen": "A MAP. / THAT READS STORIES."
+    },
+    "C": {
+      "plan_say": "Your favourite bar posted today. You missed it.",
+      "format": "confession-outcome",
+      "visual": "One real venue's stories fast-forward (progress bars racing) under a 'posted today' stamp; on the swap the stories multiply into a wall of real posters, all marked 'missed'. The base then shows WMV reads them all.",
+      "plan_frames": 137,
+      "say": "Your favourite bar posted today. You missed it.",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 3.6,
+      "vo_slug": "WMV_Explainer-hook-c",
+      "frames": 139,
+      "dur_s": 4.6333,
+      "on_screen": "POSTED TODAY. / MISSED IT?"
+    }
+  },
+  "outputs": {
+    "WMV_Explainer_dubai.mp4": {
+      "cut": "full",
+      "hook": null,
+      "city": "dubai",
+      "style": "maxtype"
+    },
+    "WMV_Explainer_dubai_hookA.mp4": {
+      "cut": "hook",
+      "hook": "A",
+      "city": "dubai",
+      "style": "maxtype"
+    },
+    "WMV_Explainer_dubai_hookB.mp4": {
+      "cut": "hook",
+      "hook": "B",
+      "city": "dubai",
+      "style": "maxtype"
+    },
+    "WMV_Explainer_dubai_hookC.mp4": {
+      "cut": "hook",
+      "hook": "C",
+      "city": "dubai",
+      "style": "maxtype"
+    }
+  },
+  "silent_gaps": [
+    {
+      "from": 2.78,
+      "to": 8.56,
+      "what_is_on_screen": "Gold SCATTERED scene: story tiles, post tiles and ticket-platform logo cards landing across the frame; lines 'In venues' Instagram stories.' (3.175), 'In posts.', 'On ticket platforms.' and 'Scattered everywhere.' with an EVERYWHERE. slab (7.755)."
+    }
+  ],
+  "storyboards": [
+    "videos/WMV_Explainer/STORYBOARD.md"
+  ],
+  "sources": [
+    "videos/_series/vo-scripts.json",
+    "videos/WMV_Motion_01/audio/vo/WMV_Explainer/dubai/manifest.json (same shared audio folder)",
+    "videos/WMV_Explainer/index.html (VO block)",
+    "videos/WMV_Explainer/STORYBOARD.md",
+    "videos/WMV_Explainer/_shared/copy.json",
+    "videos/WMV_Explainer/_shared/pipeline-sample.json",
+    "videos/WMV_Explainer/compositions/ex-*.html",
+    "videos/WMV_Explainer/hooks/{a,b,c}/index.html, hook-data.js and compositions/hook.html",
+    "videos/WMV_ALL_SCRIPTS.md",
+    "videos/WMV_Motion_01/audio/music/LICENSES.md"
+  ],
+  "notes": [
+    "Build is videos/WMV_Explainer (key explainer). Spoken text from audio/vo/WMV_Explainer/dubai/manifest.json; timings from the VO block (l01 0.3, l03 8.56, l05 16.2, l06 20.72, l07 24.84, l08 27.68, l09 33.24, l10 36.88, l11 44.2, l12 48.0). They match the 'at' of l01, l03 and l05 in vo-scripts.json; l06 to l12 start later as built than planned (e.g. l06 20.72 vs 19.4, l10 36.88 vs 34.4, l12 48.0 vs 47.2).",
+    "Lines 2 and 4 are vo:false in vo-scripts.json. Line 2 at/dur are the scene bounds 3.175 to 9.130 from STORYBOARD.md; vo-scripts has at 3.4. Line 4 'We scan them every day.' starts at 13.710 (STORYBOARD.md) but its end is not stated, so dur is null; vo-scripts has at 14.25. Their audio (l02, l04) exists in the manifest but is not placed in the VO block.",
+    "The voice repeats 'We scan them every day.' inside line 5 (16.2), after the on-screen line 4 at 13.71; line 5's on-screen type is only 'One layer on top of it all.' (STORYBOARD.md 16.458 on).",
+    "Voice lags its type in the second half: line 10 is typed from 33.863 (b39) but spoken from 36.88, line 11 is typed from 43.939 but spoken from 44.2, and 'Tonight is allowed.' is on screen from 45.771 (gold field) and in the end card from 47.145 but spoken at 48.0.",
+    "Line 8: the caption in vo-scripts.json and the spoken text say 'Twelve-thirty to four'; the composition (ex-run.html / copy.json) types '12:30PM–4PM'. The on-screen chips (Saturday → TODAY · 3 OCT, 12:30 PM – 4:00 PM, AED 199, BRUNCH) come from pipeline-sample.json / STORYBOARD.md.",
+    "Line 6 on-screen stat '374 stories read in Dubai on the last run.' is filled from pipeline-sample.json counts.stories_last_run.dubai (374); line 10 count 225 from counts.json.",
+    "Line 3: the spoken form is 'Over two thousand venues. Over a hundred community events. Ten-plus ticketing platforms.'; on screen it is typed '2000+ venues. 100+ community events. 10+ ticketing platforms.'",
+    "Music: Mixkit 'Talent in the Air' (Diego Nava), slot explainer in LICENSES.md; file audio/music/WMV_Explainer.fit.mp3, volume 0.155. STORYBOARD.md says the track is time-stretched to 131 BPM with the drop at 16.0 (that note was written before audio was added, so treat as intent).",
+    "Hooks A to C are built (hooks/a, b, c). Hook A's spoken text in the manifest reads 'Guess how many venues are in Dubai. three hundred and twenty-nine. How many do you follow?' (verbatim, lowercase 'three'); on screen the number is the data token venues_scanned = 329 (hook-data.js, Dubai). Hook B is 'A MAP. / THAT READS STORIES.'; hook C 'POSTED TODAY. / MISSED IT?'. Hook frames are as-built root durations x 30 (194, 139, 139); plan_frames from vo-scripts is 2 shorter.",
+    "renders/hooks also holds WMV_Explainer_bangalore_hook*.mp4 files; those are not in the catalogue and are Bangalore cuts, so they are not listed in outputs.",
+    "Check result: every on_screen string was found in the compositions/copy.json except text assembled at render time from data, which was matched against its template and STORYBOARD.md: line 6 stat (template '{{stories_last_run}} stories read in {{city}} on the last run.' in ex-run.html, 374 from pipeline-sample.json) and the line 8 chips ('TODAY · ' and 'BRUNCH' built in ex-run.html from the sample card; 'Saturday → TODAY · 3 OCT' wording is from STORYBOARD.md).",
+    "No style-test exists for this concept (not a catalogue item)."
+  ]
+}

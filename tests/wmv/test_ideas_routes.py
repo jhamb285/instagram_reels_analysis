@@ -158,11 +158,27 @@ def test_pages_redirect_without_session(client, page):
     assert res.status_code == 303 and res.headers["location"] == "/wmv/login"
 
 
-@pytest.mark.parametrize("page,marker", [("/wmv/ideas", "WMV Ideas"), ("/wmv/gaps", "WMV Gaps")])
-def test_pages_served_after_login(client, page, marker):
+def test_ideas_page_served_after_login(client):
     client.post("/wmv/login", data={"password": "correct horse"}, follow_redirects=False)
-    res = client.get(page)
-    assert res.status_code == 200 and marker in res.text and res.headers["x-frame-options"] == "DENY"
+    res = client.get("/wmv/ideas")
+    assert res.status_code == 200 and "WMV Ideas" in res.text and res.headers["x-frame-options"] == "DENY"
+
+
+def test_old_gaps_page_still_served_with_the_flag_off(client, monkeypatch):
+    from reels_kg.wmv import ideas_routes
+    monkeypatch.setattr(ideas_routes, "IDEAS_V2", False)
+    client.post("/wmv/login", data={"password": "correct horse"}, follow_redirects=False)
+    res = client.get("/wmv/gaps")
+    assert res.status_code == 200 and "WMV Gaps" in res.text
+
+
+def test_ideas_page_has_the_new_sections_and_no_yellow(client):
+    client.post("/wmv/login", data={"password": "correct horse"}, follow_redirects=False)
+    text = client.get("/wmv/ideas").text
+    for marker in ("Make a new piece", "Edit this piece", "Save as new version", "Rewrite with notes", "Duplicate as a variant",
+                   "api/ideas?", "api/carousel-studio/for-idea/", "api/scripts/generate", "api/ideas/from-reel", "api/gapgrid"):
+        assert marker in text
+    assert "#f4c430" not in text.lower() and "'/wmv/api" not in text and "window.confirm" not in text and "confirm(" not in text
 
 
 def test_pages_use_relative_api_urls(client):

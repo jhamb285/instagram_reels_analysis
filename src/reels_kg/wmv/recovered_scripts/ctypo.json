@@ -1,0 +1,107 @@
+{
+  "concept": "ctypo",
+  "build_key": null,
+  "project_dir": "videos/WMV_SearchTypo",
+  "voice": "matilda (ElevenLabs; vo.mjs), one mp3 per line, loudnorm -16 LUFS; l04 at atempo 1.08, l02 trimmed to 1.3 s.",
+  "music": "Fun Jazz (audio/music/comedy-fun-jazz.mp3) under the typing 0-4.875 s with a dead stop; tap SFX 6.425-7.625 s; alt2 house music from 7.775 s (drop at 10.325 s), fade at the end.",
+  "duration_s": 23.567,
+  "lines": [
+    {
+      "n": 1,
+      "say": "It's late. You know exactly what you're looking for.",
+      "on_screen": "IT’S LATE. / YOU KNOW EXACTLY WHAT YOU’RE LOOKING FOR.",
+      "visual": "A real phone screen recording of the WMV website’s search box, with the hook title in the black band above the phone from frame 0 (it replaces the word captions for this line and is pushed up and out at 3.25-3.5 s); the typing runs at 1.6x.",
+      "voiced": true,
+      "at": 0.3,
+      "dur": 3.52
+    },
+    {
+      "n": 2,
+      "say": "",
+      "on_screen": "",
+      "visual": "Typing overshoots the search into the typo (wheresmyviberator, per videos/_voice/BRIEF.md), the jazz music cuts dead at 4.875 s and there is deliberate silence to 6.375 s; no voice and no caption (the punchline).",
+      "voiced": false,
+      "at": null,
+      "dur": null
+    },
+    {
+      "n": 3,
+      "say": "Wrong vibe.",
+      "on_screen": "",
+      "visual": "Screen recording of the search box; per BRIEF.md the typo sits and is then backspaced (five tap sounds at 6.425-7.625 s per cut_v4.sh). Picture not inspected.",
+      "voiced": true,
+      "at": 6.575,
+      "dur": 1.3
+    },
+    {
+      "n": 4,
+      "say": "That one.",
+      "on_screen": "",
+      "visual": "",
+      "voiced": true,
+      "at": 7.975,
+      "dur": 1.2
+    },
+    {
+      "n": 5,
+      "say": "Where's My Vibe. Every venue's Instagram stories and posts, read every morning.",
+      "on_screen": "",
+      "visual": "Screen recording of the WMV site; profile photo, location and search history are blurred.",
+      "voiced": true,
+      "at": 10.575,
+      "dur": 5.787
+    },
+    {
+      "n": 6,
+      "say": "All on one map, sorted by the kind of night you want.",
+      "on_screen": "",
+      "visual": "Screen recording of the site’s map sorted by vibe; blurred profile photo and location.",
+      "voiced": true,
+      "at": 16.375,
+      "dur": 3.92
+    },
+    {
+      "n": 7,
+      "say": "Tonight is allowed.",
+      "on_screen": "",
+      "visual": "Screen recording of the WMV website.",
+      "voiced": true,
+      "at": 20.475,
+      "dur": 1.6
+    }
+  ],
+  "hooks": {},
+  "outputs": {
+    "WMV_SearchTypo_reel.mp4": {
+      "cut": "full",
+      "hook": null,
+      "city": "dubai"
+    }
+  },
+  "silent_gaps": [
+    {
+      "from": 3.82,
+      "to": 6.575,
+      "what_is_on_screen": "The typing at 1.6x overshoots into a typo (wheresmyviberator), the music cuts dead at 4.875 s, silence to 6.375 s (the punchline), then five tap sounds and the backspace start at 6.425 s; per BRIEF.md and cut_v4.sh. Picture not inspected."
+    }
+  ],
+  "storyboards": [],
+  "sources": [
+    "videos/WMV_SearchTypo/plan_v4.json",
+    "videos/WMV_SearchTypo/captions.py",
+    "videos/WMV_SearchTypo/cut_v4.sh",
+    "videos/WMV_SearchTypo/vo.mjs",
+    "audio/vo/WMV_SearchTypo/manifest.json",
+    "videos/_voice/BRIEF.md",
+    "audio/music/LICENSES.md"
+  ],
+  "notes": [
+    "This is a screen recording (source ScreenRecording_11-21-2026 03-11-46_1.MP4, outside the repo) with a code-built caption band and a hook title. The only designed type is the hook title and the word captions; there is no other on-screen text to recover, and the recording itself is not in the repo, so what the picture shows is taken from BRIEF.md, cut_v4.sh and the catalogue description, not from the footage.",
+    "Output used: the catalogue file WMV_SearchTypo_reel.mp4 (23.6 s) matches v4 (707 frames = 23.567 s); at/dur are plan_v4.json line start/end. plan_v3.json (hook title, 26.5 s-based) and plan.json (v2) are earlier cuts with later timing.",
+    "v4 on-screen timing: hook title shown from frame 0 until pushed out at 3.25-3.5 s; word captions for lines 2-6 (chunks of 2-4 words) show from each chunk’s first word; line 1 has no word captions.",
+    "The typed text is \"wheres my vibe\" overshooting to \"wheres my viberator\" per BRIEF.md (the catalogue name is Wheres my vibe…rator). This is UI inside the recording and is not listed as designed type.",
+    "Visuals for lines 3 to 6 are not recoverable from the repo (the recording is not stored), so line 3 visual is empty and lines 4 to 6 give only that it is the WMV website recording; the catalogue says the house music drops as the site opens (10.325 s in the cut).",
+    "Silent gap: 3.82-6.575 s (2.755 s) is the typing overshoot and punchline silence. Other stretches are shorter than 2.5 s (9.175-10.575 is 1.4 s; the tail 22.075-23.567 is 1.49 s).",
+    "The catalogue script text matches the voice lines; no hook alternatives exist for this video."
+  ]
+}

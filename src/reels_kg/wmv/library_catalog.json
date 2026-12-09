@@ -9,6 +9,162 @@
  },
  "concepts": [
   {
+   "id": "ctypo",
+   "code": "SCR·1",
+   "name": "Wheres my vibe…rator",
+   "idea": "A phone screen recording: the search overshoots vibe into an awkward typo, a caught-out pause, a backspace, then the site.",
+   "script": [
+    {
+     "say": "It's late. You know exactly what you're looking for."
+    },
+    {
+     "say": "Wrong vibe."
+    },
+    {
+     "say": "That one."
+    },
+    {
+     "say": "Where's My Vibe. Every venue's Instagram stories and posts, read every morning."
+    },
+    {
+     "say": "All on one map, sorted by the kind of night you want."
+    },
+    {
+     "say": "Tonight is allowed."
+    }
+   ],
+   "hooks": []
+  },
+  {
+   "id": "cmeet",
+   "code": "MAP·1",
+   "name": "Where do 4 friends go tonight?",
+   "idea": "Four friends across Dubai, a real road search from each, and the fairest area with five different vibes on tonight.",
+   "script": [
+    {
+     "say": "Four friends. Four corners of Dubai."
+    },
+    {
+     "say": "Ask them one by one, and you'll be here all night."
+    },
+    {
+     "say": "Or ask the map. All at once."
+    },
+    {
+     "say": "Business Bay. The fairest ride for everyone."
+    },
+    {
+     "say": "5 events. 5 vibes. All within fifteen minutes."
+    },
+    {
+     "say": "And 68 more on tonight."
+    },
+    {
+     "say": "Meet in the middle. Tonight is allowed."
+    }
+   ],
+   "hooks": []
+  },
+  {
+   "id": "cpm1",
+   "code": "PM·1",
+   "name": "24 hours, then gone",
+   "idea": "One story progress bar drains, becomes a clock hand, a 3D stack of stories, a week of bars, then tonight's count.",
+   "script": [
+    {
+     "say": "Tonight's plan is in a story."
+    },
+    {
+     "say": "Twenty-four hours, then it's gone."
+    },
+    {
+     "say": "Venues post tonight on Instagram."
+    },
+    {
+     "say": "Stories expire. The map keeps them."
+    },
+    {
+     "say": "76 venues. Every story, read."
+    },
+    {
+     "say": "A whole week of them."
+    },
+    {
+     "say": "Tonight in Dubai:"
+    },
+    {
+     "say": "72 things on."
+    },
+    {
+     "say": "Catch it before it's gone. Tonight is allowed."
+    }
+   ],
+   "hooks": []
+  },
+  {
+   "id": "cpm2",
+   "code": "PM·2",
+   "name": "The question becomes the map",
+   "idea": "The strokes of WHERE? unfold into streets, tilt into a 3D city, take pins and a live count, then fold back.",
+   "script": [
+    {
+     "say": "Where's everyone going tonight?"
+    },
+    {
+     "say": "The answer's scattered across the city."
+    },
+    {
+     "say": "Every venue, every Instagram story."
+    },
+    {
+     "say": "So we built the map."
+    },
+    {
+     "say": "76 venues with something on."
+    },
+    {
+     "say": "72 things on tonight in Dubai."
+    },
+    {
+     "say": "So, where? Here."
+    },
+    {
+     "say": "Tonight is allowed."
+    }
+   ],
+   "hooks": []
+  },
+  {
+   "id": "cf1",
+   "code": "F1",
+   "name": "Tonight, hour by hour",
+   "idea": "One night on a clock, a real venue clip per hour.",
+   "script": [
+    {
+     "say": "This is Dubai. Tonight."
+    },
+    {
+     "say": "Six o'clock: the sundowners start."
+    },
+    {
+     "say": "Nine: the bands start."
+    },
+    {
+     "say": "Midnight. Well."
+    },
+    {
+     "say": "Every clip here was posted by the venue itself."
+    },
+    {
+     "say": "We put them all on one map. 79 things on tonight."
+    },
+    {
+     "say": "Pick an hour. Tonight is allowed."
+    }
+   ],
+   "hooks": []
+  },
+  {
    "id": "cguess",
    "code": "V2·1",
    "name": "Guess the number",
@@ -649,6 +805,56 @@
  ],
  "items": [
   {
+   "file": "WMV_SearchTypo_reel.mp4",
+   "concept": "ctypo",
+   "style": "screen-recording",
+   "kind": "full",
+   "line": "It's late. You know exactly what you're looking for.",
+   "shows": "A real phone recording: the typing runs at 1.6x and overshoots into a typo, the sneaky music cuts dead, a backspace, then the house drop as the site opens. Search history, profile photo and location are blurred.",
+   "dur": "23.6 s",
+   "latest": true
+  },
+  {
+   "file": "WMV_MEET_dubai.mp4",
+   "concept": "cmeet",
+   "style": "map-search",
+   "kind": "full",
+   "line": "Four friends. Four corners of Dubai.",
+   "shows": "Each friend's search floods the real Dubai road network one by one, then all at once, and lands on Business Bay with 5 events of 5 vibes within a 15-minute drive. Data for 21 Nov. Map data © OpenStreetMap contributors.",
+   "dur": "20 s",
+   "latest": true
+  },
+  {
+   "file": "WMV_PM1.mp4",
+   "concept": "cpm1",
+   "style": "prompt-motion",
+   "kind": "full",
+   "line": "Tonight's plan is in a story.",
+   "shows": "A story bar drains under 24 HOURS, THEN GONE., turns into a clock hand, a 3D stack, a week of bars and tonight's count, then the end title. Loops.",
+   "dur": "20 s",
+   "latest": true
+  },
+  {
+   "file": "WMV_PM2.mp4",
+   "concept": "cpm2",
+   "style": "prompt-motion",
+   "kind": "full",
+   "line": "Where's everyone going tonight?",
+   "shows": "The gold strokes of WHERE? shoot out as streets, tilt into a 3D Dubai built from real venue positions, take pins and counts, then fold back into HERE. Loops.",
+   "dur": "20 s",
+   "latest": true
+  },
+  {
+   "file": "WMV_F1_dubai.mp4",
+   "concept": "cf1",
+   "style": "story-time",
+   "kind": "full",
+   "line": "This is Dubai. Tonight.",
+   "shows": "Pilot of the footage-led series: 28 real venue clips, each with its @handle, framed as stories by the hour. Venue permission is not yet cleared for paid ads.",
+   "dur": "30 s",
+   "latest": true
+  },
+  {
    "file": "WMV_Vox2_guess_dubai.mp4",
    "concept": "cguess",
    "style": "voxA",
@@ -656,8 +862,7 @@
    "line": "Guess how many venues in Dubai post their plans every day.",
    "shows": "GUESS. → HOW MANY? → 329 → YOU: 12 → THE REST? → ONE MAP. Guesses get scribbled and crossed out; 12 story rings against a wall of padlocked grey ones.",
    "dur": "38 s",
-   "draft": true,
-   "latest": true
+   "draft": true
   },
   {
    "file": "WMV_Vox2_pieces_dubai.mp4",
@@ -667,8 +872,7 @@
    "line": "Tonight’s plan exists. It’s just been torn into pieces.",
    "shows": "A torn flyer: time on a vanishing story, place under brunch photos, price on a ticket platform, dress code on a dusty event page, address in a cousin’s forward. 2 / 5, then noodles.",
    "dur": "40.5 s",
-   "draft": true,
-   "latest": true
+   "draft": true
   },
   {
    "file": "WMV_Vox2_money_dubai.mp4",
@@ -678,8 +882,7 @@
    "line": "Your best night out. Did it even have a ticket?",
    "shows": "A coin rides the arrow into a cash register. Ladies’ night, happy hour and a rooftop DJ pay nothing, so a moth flies out of the empty drawer. Paid or free, both on the map.",
    "dur": "35.5 s",
-   "draft": true,
-   "latest": true
+   "draft": true
   },
   {
    "file": "WMV_Vox2_asleep_dubai.mp4",
@@ -689,8 +892,7 @@
    "line": "While you slept, someone read every venue’s Instagram story in Dubai.",
    "shows": "A night desk: real stories ride a conveyor belt past a magnifier, drop into vibe trays, and the paper turns to day as the pins land.",
    "dur": "34 s",
-   "draft": true,
-   "latest": true
+   "draft": true
   },
   {
    "file": "WMV_Vox2_guess_dubai_hookB.mp4",
@@ -700,8 +902,7 @@
    "hook": "B",
    "line": "How many venues do you actually follow? Be honest.",
    "shows": "A blurred “Following” count under a magnifier.",
-   "draft": true,
-   "latest": true
+   "draft": true
   },
   {
    "file": "WMV_Vox2_guess_dubai_hookC.mp4",
@@ -711,8 +912,7 @@
    "hook": "C",
    "line": "A great Dubai venue posted tonight’s plan. You don’t follow them.",
    "shows": "A real venue story locks behind a padlock: YOU MISSED IT.",
-   "draft": true,
-   "latest": true
+   "draft": true
   },
   {
    "file": "WMV_Vox2_pieces_dubai_hookB.mp4",
@@ -722,8 +922,7 @@
    "hook": "B",
    "line": "‘What’s on tonight?’ Easy question. Terrible scavenger hunt.",
    "shows": "A chat bubble, EASY?, then a treasure-map trail to a red X.",
-   "draft": true,
-   "latest": true
+   "draft": true
   },
   {
    "file": "WMV_Vox2_pieces_dubai_hookC.mp4",
@@ -733,8 +932,7 @@
    "hook": "C",
    "line": "Send this to the friend who says ‘nothing’s on’.",
    "shows": "An empty weekend calendar stamped NOTHING, then SEND THIS.",
-   "draft": true,
-   "latest": true
+   "draft": true
   },
   {
    "file": "WMV_Vox2_money_dubai_hookB.mp4",
@@ -744,8 +942,7 @@
    "hook": "B",
    "line": "Free entry pays them nothing. So it’s not listed.",
    "shows": "The “their cut” needle drops to 0%: NOT LISTED.",
-   "draft": true,
-   "latest": true
+   "draft": true
   },
   {
    "file": "WMV_Vox2_money_dubai_hookC.mp4",
@@ -755,8 +952,7 @@
    "hook": "C",
    "line": "Ladies’ night’s not on the ticket platforms. Guess why.",
    "shows": "A real ladies’ night poster tagged missing; the listing shows 0 results.",
-   "draft": true,
-   "latest": true
+   "draft": true
   },
   {
    "file": "WMV_Vox2_asleep_dubai_hookB.mp4",
@@ -766,8 +962,7 @@
    "hook": "B",
    "line": "Who reads every bar’s Instagram story before breakfast?",
    "shows": "A night desk: a stack of real stories grows taller than the coffee cup.",
-   "draft": true,
-   "latest": true
+   "draft": true
   },
   {
    "file": "WMV_Vox2_asleep_dubai_hookC.mp4",
@@ -777,8 +972,7 @@
    "hook": "C",
    "line": "6 a.m. 374 stories in. Second coffee.",
    "shows": "The stories-read counter (real last-run count) and coffee #2.",
-   "draft": true,
-   "latest": true
+   "draft": true
   },
   {
    "file": "WMV_Vox_A_dubai.mp4",
@@ -1176,6 +1370,14 @@
    "kind": "hook",
    "hook": "C",
    "line": "Your favourite bar posted today. You missed it."
+  },
+  {
+   "file": "WMV_Explainer_bangalore_hookA.mp4",
+   "concept": "chow",
+   "style": "maxtype",
+   "kind": "hook",
+   "hook": "A",
+   "line": "Guess how many venues are in Bangalore. 924. How many do you follow?"
   }
  ]
 }

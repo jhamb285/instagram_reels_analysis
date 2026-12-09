@@ -1,0 +1,109 @@
+{
+  "concept": "csr",
+  "build_key": "showreel",
+  "project_dir": "videos/WMV_Showreel",
+  "voice": "alice (ElevenLabs)",
+  "music": "audio/music/WMV_Showreel.fit.mp3 (volume 0.18, source track not named) plus audio-gen/sfx.wav",
+  "duration_s": 15.0,
+  "lines": [
+    {
+      "n": 1,
+      "script_line": 1,
+      "say": "Every venue posts its night. Then it disappears.",
+      "on_screen": "WHAT'S ON TONIGHT? / EVERY STORY ON THE MAP.",
+      "visual": "One gold ring turns into the O in the type: WHAT'S, ON and TONIGHT? build around it, then EVERY STORY ON THE MAP. replaces them; the film starts on the loop frame (end card: ring, wheresmyvibe.com, Tonight is allowed.) and the ring closes into the first O.",
+      "voiced": true,
+      "at": 0.3,
+      "dur": 3.747
+    },
+    {
+      "n": 2,
+      "script_line": 2,
+      "say": "We read every story, every poster, every night.",
+      "on_screen": "",
+      "visual": "The ring grows into a story ring with a real venue poster, morphs into a 9:16 story card, splits into four real stories, then 48 real venue posters form a wall that tilts into a 3D floor.",
+      "voiced": true,
+      "at": 4.167,
+      "dur": 4.216
+    },
+    {
+      "n": 3,
+      "script_line": 3,
+      "say": "",
+      "on_screen": "",
+      "visual": "Every poster collapses into a gold pin and slides to its spot on the floor (STORYBOARD beat 16, 7.5 s), then the floor tilts top-down and the real map opens under the pins.",
+      "voiced": false,
+      "at": null,
+      "dur": null,
+      "unplaced_manifest_audio": "l03.mp3 exists in manifest but is not in the VO block (not heard)"
+    },
+    {
+      "n": 4,
+      "script_line": 4,
+      "say": "three hundred and twenty-nine venues in Dubai.",
+      "caption": "329 venues in Dubai.",
+      "on_screen": "329 VENUES · DUBAI",
+      "visual": "A black sheet rises over the map and the count runs from 0 to 329 with one pin landing per venue, then a gold rule draws under it.",
+      "voiced": true,
+      "at": 8.5,
+      "dur": 3.36
+    },
+    {
+      "n": 5,
+      "script_line": 5,
+      "say": "",
+      "on_screen": "TONIGHT",
+      "visual": "Pins extrude into gold columns (the city tonight), the camera dives into the hero venue's column and a story card with real footage fills the frame; a gold panel slams up with TONIGHT knocked out of it, filled with the footage.",
+      "voiced": false,
+      "at": 13.0,
+      "dur": null,
+      "unplaced_manifest_audio": "l05.mp3 exists in manifest but is not in the VO block (not heard)"
+    },
+    {
+      "n": 6,
+      "script_line": 6,
+      "say": "Tonight is allowed.",
+      "on_screen": "wheresmyvibe.com / Tonight is allowed.",
+      "visual": "Everything closes into a circle that opens into the gold ring again; wheresmyvibe.com rises at 14.0 and Tonight is allowed. rises word by word at 14.5, and the last frame equals the first frame so it loops.",
+      "voiced": true,
+      "at": 13.1,
+      "dur": 1.52
+    }
+  ],
+  "hooks": {},
+  "outputs": {
+    "WMV_Showreel.mp4": {
+      "cut": "full",
+      "hook": null,
+      "city": "dubai",
+      "style": "showreel",
+      "note": "File name carries no city suffix; the voice, venue count (329) and map are Dubai (audio/vo/WMV_Showreel/dubai)."
+    }
+  },
+  "silent_gaps": [],
+  "storyboards": [
+    "videos/WMV_Showreel/STORYBOARD.md",
+    "videos/WMV_Showreel/snapshots/contact-sheet-1.jpg",
+    "videos/WMV_Showreel/snapshots/contact-sheet-2.jpg"
+  ],
+  "sources": [
+    "videos/_series/vo-scripts.json",
+    "videos/WMV_Motion_01/audio/vo/WMV_Showreel/dubai/manifest.json (same shared audio folder)",
+    "videos/WMV_Showreel/index.html (VO block, mkWord calls, DOM text)",
+    "videos/WMV_Showreel/compositions/vo-captions.html",
+    "videos/WMV_Showreel/STORYBOARD.md",
+    "videos/WMV_Showreel/hook-data.js",
+    "videos/WMV_ALL_SCRIPTS.md"
+  ],
+  "notes": [
+    "Build is videos/WMV_Showreel (key showreel), 15 s, 1080x1920. Spoken text from audio/vo/WMV_Showreel/dubai/manifest.json; timing from the VO block: l01 0.3 (3.747), l02 4.167 (4.216), l04 8.5 (3.36), l06 13.1 (1.52). l01 and l02 use .fit.mp3 so dur differs from the manifest (3.84, 4.32).",
+    "Disagreement (composition wins): vo-scripts.json lists the on-screen-only lines 'Pinned to one map.' (3) and 'The whole city, tonight.' (5). Neither appears in the composition. The designed type in index.html and STORYBOARD.md ('On-screen copy, complete') is only: WHAT'S / ON / TONIGHT? / EVERY / STORY / ON / THE MAP. / [count] VENUES · DUBAI / TONIGHT / wheresmyvibe.com / Tonight is allowed. Lines 3 and 5 are kept as script beats with the visual that carries them; line 3 has on_screen '' and line 5 on_screen 'TONIGHT'.",
+    "Line 3 at/dur are null: vo-scripts.json plans it at 7.3 to 8.5, but no on-screen or storyboard time maps to that beat (the closest visual is beat 16 at 7.5 s, stories to pins). Line 5 at 13.0 is the STORYBOARD time of the TONIGHT panel; no end time is stated, so dur is null; vo-scripts plans it at 11.0 to 13.2.",
+    "Line 1: the typed sentence (WHAT'S ON TONIGHT? then EVERY STORY ON THE MAP.) does not match the spoken line ('Every venue posts its night. Then it disappears.'); it is a separate design beat that runs under the voice. WHAT'S ON TONIGHT? 0.5 to 2.0 and EVERY STORY ON THE MAP. 2.0 to 4.0 are from STORYBOARD.md rows 2 to 8. Line 6's URL and serif line are also on screen at frame 0 (loop frame).",
+    "Line 4 caption: vo-scripts '{{city_venues_scanned}} venues in {{city}}.' resolves to '329 venues in Dubai.' (hook-data.js venues_scanned 329); the on-screen count runs 0 to 329 from data-value, with the label 'VENUES · DUBAI'.",
+    "No silent gap of 2.5 s or more: the longest voice-free stretch is 11.86 to 13.1 (1.24 s). The film has no hooks (vo-scripts.json has none; the catalogue lists none).",
+    "Music: audio/music/WMV_Showreel.fit.mp3 at volume 0.18 (source track not named in LICENSES.md, which has no showreel slot) plus generated SFX audio-gen/sfx.wav (kick on every beat, hit on bar lines, riser 10 to 12 s). STORYBOARD.md says 120 BPM.",
+    "Check result: 'WHAT'S ON TONIGHT?' and 'EVERY STORY ON THE MAP.' exist in index.html only as separate pieces (mkWord calls: WHAT'S, ring-as-O slots in ON / TONIGHT? / STORY / ON, EVERY, THE MAP.), so they were matched by pieces and by STORYBOARD.md; '329' is filled from hook-data.js (venues_scanned 329) into the 'VENUES · DUBAI' label.",
+    "Sources not opened: no mp4 renders."
+  ]
+}

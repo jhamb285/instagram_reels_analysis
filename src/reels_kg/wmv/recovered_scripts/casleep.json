@@ -1,0 +1,163 @@
+{
+  "concept": "casleep",
+  "build_key": "vox2-asleep",
+  "project_dir": "videos/WMV_Vox2/asleep",
+  "voice": "Kokoro af_heart (local engine). Per videos/WMV_Vox2/README.md the ElevenLabs free quota ran out on 2026-10-18, so the four Vox2 videos were voiced with build-vo.mjs --engine kokoro; the manifests say voice \"af_heart\". vo-scripts.json still lists voice \"matilda\", which is not what was used.",
+  "music": "audio/music/alt1.mp3",
+  "duration_s": 34.0,
+  "lines": [
+    {
+      "n": 1,
+      "say": "While you slept, someone read every venue's Instagram story in Dubai.",
+      "on_screen": "While you slept / 6:00 AM / (not a stalker.)",
+      "visual": "A dark paper night desk with a moon cut-out, a sleeper cut-out and a phone showing a real story at 6:00 AM, with a (not a stalker.) note.",
+      "voiced": true,
+      "at": 0.3,
+      "dur": 4.007
+    },
+    {
+      "n": 2,
+      "say": "Relax. It's us. Every morning, before you wake up.",
+      "on_screen": "hi. it’s us. / Every morning, before you wake.",
+      "visual": "A hi. it’s us. note slaps on the desk and a coffee cup slides in beside the headline.",
+      "voiced": true,
+      "at": 4.91,
+      "dur": 2.88
+    },
+    {
+      "n": 3,
+      "say": "Where's My Vibe goes through three hundred and twenty-nine venues. Their stories, their posts.",
+      "caption": "Where's My Vibe goes through {{city_venues_scanned}} venues. Their stories, their posts.",
+      "on_screen": "Where's My Vibe goes through / {{venues_scanned}} / venues / stories / posts",
+      "visual": "Real venue stories ride a paper conveyor belt past a magnifier while the venue count runs up.",
+      "voiced": true,
+      "at": 8.29,
+      "dur": 5.058
+    },
+    {
+      "n": 4,
+      "say": "Then the ticket platforms. Then the social sites. The whole messy internet of plans.",
+      "on_screen": "ticket platforms / social sites / the whole mess",
+      "visual": "Ticket-platform and social-site lookalike scraps join the belt, labelled, with a the whole mess sticker.",
+      "voiced": true,
+      "at": 13.84,
+      "dur": 4.873
+    },
+    {
+      "n": 5,
+      "say": "It sorts the lot by vibe. Clubs, brunch, live music, happy hour, ladies' night.",
+      "on_screen": "Sorted by vibe / Clubs / Brunch / Live music / Happy hour / Ladies' night",
+      "visual": "Real stories drop into five labelled paper trays, one per vibe, as each vibe is said.",
+      "voiced": true,
+      "at": 19.22,
+      "dur": 4.724
+    },
+    {
+      "n": 6,
+      "say": "And pins every night onto one map. By the time you wake up, tonight's sorted.",
+      "on_screen": "Every night · one map / Tonight: sorted.",
+      "visual": "The paper turns to day: a vintage map takes pins, an alarm clock cut-out sits beside it and a Tonight: sorted. stamp lands.",
+      "voiced": true,
+      "at": 24.44,
+      "dur": 4.207
+    },
+    {
+      "n": 7,
+      "say": "You did nothing. Perfect. Tonight is allowed.",
+      "on_screen": "You did nothing. / Perfect. / Tonight is allowed. / wheresmyvibe.com",
+      "visual": "A slip reading You did nothing. Perfect. with a coffee cup, then the end card with the URL.",
+      "voiced": true,
+      "at": 29.25,
+      "dur": 2.471
+    }
+  ],
+  "hooks": {
+    "A": {
+      "say": "While you slept, someone read every venue's Instagram story in Dubai.",
+      "on_screen": "While you slept / 6:00 AM / (not a stalker.)",
+      "visual": "A dark paper bedroom with a moon cut-out, a sleeper and a phone glowing on the desk at 6:00 AM.",
+      "format": "story / shock, built into the full video as line 1 [story / shock]",
+      "voiced": true,
+      "dur_s": null,
+      "built": true,
+      "built_in_full_video": true,
+      "spans_line": 1,
+      "line_at": 0.3,
+      "line_dur": 4.007
+    },
+    "B": {
+      "say": "Who reads every bar's Instagram story before breakfast?",
+      "on_screen": "Who reads / all of them? / before breakfast",
+      "visual": "A stack of real story cards grows taller than a coffee cup.",
+      "format": "question",
+      "voiced": true,
+      "dur_s": 4.4667,
+      "built": true,
+      "vo_at": 0.3,
+      "vo_dur": 3.094,
+      "hook_project_dur_s": 4.4667
+    },
+    "C": {
+      "say": "6 a.m. three hundred and seventy-four stories in. Second coffee.",
+      "on_screen": "6:00 AM / STORIES READ / {{stories_last_run}} / Coffee #2",
+      "visual": "A STORIES READ counter (real last-run count) ticks up between two coffee cups, stickered Coffee #2.",
+      "format": "story, in medias res",
+      "voiced": true,
+      "dur_s": 4.4667,
+      "built": true,
+      "vo_at": 0.3,
+      "vo_dur": 4.321,
+      "hook_project_dur_s": 5.2,
+      "caption": "6 a.m. {{stories_last_run}} stories in. Second coffee."
+    }
+  },
+  "outputs": {
+    "WMV_Vox2_asleep_dubai.mp4": {
+      "cut": "full",
+      "hook": "A",
+      "city": "dubai"
+    },
+    "WMV_Vox2_asleep_dubai_hookB.mp4": {
+      "cut": "hook",
+      "hook": "B",
+      "city": "dubai",
+      "hook_len_s": 4.4667,
+      "joined_at_s": 4.4667
+    },
+    "WMV_Vox2_asleep_dubai_hookC.mp4": {
+      "cut": "hook",
+      "hook": "C",
+      "city": "dubai",
+      "hook_len_s": 4.4667,
+      "joined_at_s": 4.4667
+    }
+  },
+  "silent_gaps": [],
+  "storyboards": [],
+  "sources": [
+    "videos/_series/vo-scripts.json (vox2-asleep)",
+    "audio/vo/WMV_Vox2_asleep/dubai/manifest.json",
+    "audio/vo/WMV_Vox2_asleep-hook-b/dubai/manifest.json",
+    "audio/vo/WMV_Vox2_asleep-hook-c/dubai/manifest.json",
+    "videos/WMV_Vox2/asleep/index.html",
+    "videos/WMV_Vox2/asleep/compositions/desk.html",
+    "videos/WMV_Vox2/asleep/hooks/b/compositions/hook.html",
+    "videos/WMV_Vox2/asleep/hooks/c/compositions/hook.html",
+    "videos/WMV_Vox2/asleep/hooks/b/index.html",
+    "videos/WMV_Vox2/asleep/hooks/c/index.html",
+    "videos/WMV_Vox2/README.md",
+    "videos/WMV_Vox/SCRIPTS_v3.md"
+  ],
+  "notes": [
+    "No STORYBOARD.md exists for this concept; visual descriptions come from compositions/desk.html and the hook compositions, cross-checked against README.md and SCRIPTS_v3.md.",
+    "Timing: at/dur are the data-start/data-duration of the <audio id=\"vo-lNN\"> tags in the <!-- VO --> block of index.html (as built); the manifest durations are identical for this video. vo-scripts.json at/by agree with the VO block.",
+    "on_screen lists the designed type only; word-by-word captions are excluded. Counts that the source fills from data keys are written as {{tokens}}.",
+    "No unvoiced beats: every beat is held by a VO line.",
+    "Every stretch between VO lines is shorter than 2.5 s, including the tail after the last line, so silent_gaps is empty.",
+    "Hook A is built into the full video (line 1). Hook B and C are separate hook cuts followed by the body without line 1, joined at _hook_cut seconds (hook_len_s in outputs).",
+    "SCRIPTS_v3.md hook 4A slabs are 6:00 AM / NOT A STALKER.; the composition shows While you slept / 6:00 AM / (not a stalker.). Composition used.",
+    "SCRIPTS_v3.md hook 4C slabs are STORY {{stories}} / COFFEE #2; the composition shows 6:00 AM / STORIES READ / counter / Coffee #2 (the counter reads storiesLastRun from the Dubai data). Composition used.",
+    "Lines 3 and 4: desk.html has no separate A4 beat; the A3 block carries lines 3 and 4 (the comment says \"l03 + l04\"). The line 3 / line 4 split of the on-screen text above follows the data-t word cues (@where's,@329,@venues,@stories,@posts in line 3; @ticket,@social,@messy in line 4).",
+    "Hook B and C are separate hook projects followed by body without line 1, joined at _hook_cut = 4.4667 s (vo-scripts); hook index.html durations are 4.4667 s (B) and 5.2 s (C)."
+  ]
+}

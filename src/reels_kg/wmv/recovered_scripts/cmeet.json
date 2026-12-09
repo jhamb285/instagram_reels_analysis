@@ -1,0 +1,116 @@
+{
+  "concept": "cmeet",
+  "build_key": null,
+  "project_dir": "videos/WMV_MEET",
+  "voice": "matilda (ElevenLabs, eleven_v4; tools/vo.mjs). No vo-scripts.json entry.",
+  "music": "None licensed: code-generated 120 BPM music-only bed (audio.wav, tools/audio.html) under the voice.",
+  "duration_s": 20.0,
+  "lines": [
+    {
+      "n": 1,
+      "say": "Four friends. Four corners of Dubai.",
+      "caption": "4 friends. 4 corners of Dubai.",
+      "on_screen": "Where do / 4 friends go / tonight? / Maya · Dubai Marina / Zed · Al Barsha / Rhea · Deira / Omar · Mirdif / ONE BY ONE / Search 1 of 4 / Maya, from Dubai Marina",
+      "visual": "Dubai’s real road network on black: the headline Where do 4 friends go tonight? (last line gold) lifts out as four coloured pins land with name labels; from 1.5 s the first friend’s road flood spreads.",
+      "voiced": true,
+      "at": 0.2,
+      "dur": 2.61,
+      "caption_first_word_s": 0.2
+    },
+    {
+      "n": 2,
+      "say": "Ask them one by one, and you'll be here all night.",
+      "on_screen": "ONE BY ONE / Search 2 of 4 / Search 3 of 4 / Search 4 of 4 / Zed, from Al Barsha / Rhea, from Deira / Omar, from Mirdif / ROADS CHECKED / {{one_by_one}}",
+      "visual": "Each friend’s flood overwrites the last in their own colour, one every 1.5 s, lighting tonight’s venue dots; a ROADS CHECKED counter totals the four runs.",
+      "voiced": true,
+      "at": 2.9,
+      "dur": 3.107,
+      "caption_first_word_s": 2.9
+    },
+    {
+      "n": 3,
+      "say": "Or ask the map. All at once.",
+      "on_screen": "ALL AT ONCE / 4 searches, 1 queue / Stop when all 4 reach the same spot / ROADS CHECKED / One by one: {{one_by_one}} / {{ratio}}× / FEWER ROADS THAN ONE BY ONE",
+      "visual": "All four floods run together and collide; each venue dot fills a quarter ring per friend reaching it; the counter restarts, the winning centre turns gold, and a gold ratio counter lands.",
+      "voiced": true,
+      "at": 7.6,
+      "dur": 2.77,
+      "caption_first_word_s": 7.6
+    },
+    {
+      "n": 4,
+      "say": "Business Bay. The fairest ride for everyone.",
+      "on_screen": "FAIREST AREA TONIGHT / {{winner.area}} / LONGEST RIDE: {{winner.longest_km}} KM",
+      "visual": "A gold pin lands on the winning area, four routes draw from the friends’ pins and the friends ride in at equal speed; the area name and longest ride appear.",
+      "voiced": true,
+      "at": 11.2,
+      "dur": 2.098,
+      "caption_first_word_s": 11.222
+    },
+    {
+      "n": 5,
+      "say": "five events. five vibes. All within fifteen minutes.",
+      "caption": "5 events. 5 vibes. All within 15 minutes.",
+      "on_screen": "{{winner.n_events}} events. {{winner.n_vibes}} vibes. All within {{radius_min}} minutes. / {{events[0..4].event}} / {{events[0..4].vibe}} / {{events[0..4].venue}} / {{events[0..4].minutes}} MIN",
+      "visual": "The camera moves into the area; a list panel rises with one venue pin and one row per beat (event name, vibe chip, venue, minutes), five rows.",
+      "voiced": true,
+      "at": 13.4,
+      "dur": 2.993,
+      "caption_first_word_s": 13.423
+    },
+    {
+      "n": 6,
+      "say": "And sixty-eight more on tonight.",
+      "caption": "And 68 more on tonight.",
+      "on_screen": "and {{more_tonight}} more on tonight in Dubai.",
+      "visual": "Camera back to the city; tonight’s venues light gold and the city line rises.",
+      "voiced": true,
+      "at": 16.6,
+      "dur": 1.325,
+      "caption_first_word_s": 16.63
+    },
+    {
+      "n": 7,
+      "say": "Meet in the middle. Tonight is allowed.",
+      "on_screen": "Where’s My Vibe [logo lockup] / Meet in the middle. / Tonight is allowed. / wheresmyvibe.com",
+      "visual": "A black panel wipes up from the bottom with the logo lockup, Meet in the middle., gold Tonight is allowed. and a white wheresmyvibe.com pill.",
+      "voiced": true,
+      "at": 18.2,
+      "dur": 1.616,
+      "caption_first_word_s": 18.223
+    }
+  ],
+  "hooks": {},
+  "outputs": {
+    "WMV_MEET_dubai.mp4": {
+      "cut": "full",
+      "hook": null,
+      "city": "dubai"
+    }
+  },
+  "silent_gaps": [],
+  "storyboards": [
+    "videos/WMV_MEET/STORYBOARD.md"
+  ],
+  "sources": [
+    "videos/WMV_MEET/STORYBOARD.md",
+    "videos/WMV_MEET/vo.js",
+    "audio/vo/WMV_MEET/v4/manifest.json",
+    "audio/vo/WMV_MEET/placed.json",
+    "videos/WMV_MEET/index.html",
+    "videos/WMV_MEET/data.js",
+    "videos/WMV_MEET/tools/vo.mjs",
+    "videos/_voice/BRIEF.md"
+  ],
+  "notes": [
+    "Spoken forms come from audio/vo/WMV_MEET/v4/manifest.json (Four friends. Four corners of Dubai. / five events. five vibes. / sixty-eight); the caption forms come from placed.json/vo.js with digits (4, 5, 15, 68).",
+    "Timing: at/dur are the placed start and dur in audio/vo/WMV_MEET/placed.json (the fitted .fit.wav files). vo.js first-word times differ by up to 0.03 s (l04 11.222 vs 11.2, l05 13.423 vs 13.4, l06 16.63 vs 16.6, l07 18.223 vs 18.2); the vo.js first-word start of each line is in caption_first_word_s. v4/manifest.json durations are the raw, unfitted reads (for example l01 3.04 s vs 2.61 s placed) and are not the as-built timing.",
+    "Counts, area and event rows are generated by tools/build_data.py into data.js (tonight = 2026-11-21 real date, not 2026-11-19). In the finished Dubai video they read: area Business Bay, 5 events, 5 vibes, 15 minutes, longest ride 20.0 km, ratio 2.0x, 68 more of 73 tonight; events: Summer Nights (Live music, NAZCAA), Wild 2000s (Club night), Hush Plus One (Happy hour), Brass Monkey Sharing Plates (Dinner), Shaill Live (Ladies night). These are data values, written as tokens in on_screen; the event rows are not pinned to these five names in the template.",
+    "Beat times from index.html constants: hook 0-2.0, ONE BY ONE from 2.0 (floods at 1.5 s steps), ALL AT ONCE 8.0-10.0, ratio 10.5, payoff PAY 11.0, area scene 13.0, rows from 13.5, wide city 16.5, end title 18.0 (wipe), URL 19.0. They sit under the lines as: l01 hook, l02 one by one, l03 all at once, l04 payoff, l05 area, l06 city, l07 end.",
+    "STORYBOARD.md says \"Meet in the middle.\" appears at 18.0 and \"Tonight is allowed.\" at 18.5; index.html pushY calls END+0.25 (18.25) and END+0.65 (18.65). Composition used for the beat but the storyboard is within 0.2 s.",
+    "Silent gaps: none of 2.5 s or more (longest is 1.6 s, 6.007-7.6 s, with the One-by-one floods still running).",
+    "Check result: the friend labels (Maya · Dubai Marina, Zed · Al Barsha, Rhea · Deira, Omar · Mirdif) are not literal in index.html; they are built from data.js friends[] (name, place) and match it. All other on_screen strings were found in index.html.",
+    "The page carries the credit © OpenStreetMap contributors on screen throughout (credit element); not designed type, not listed.",
+    "Visual descriptions come from STORYBOARD.md and index.html; no render was inspected."
+  ]
+}

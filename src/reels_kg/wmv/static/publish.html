@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>WMV Post &amp; Ads</title>
+<style>
+/* Post to Instagram and manage boosts in one place. The controls themselves live in publish.js (wmvPublish.mountPage). */
+:root { --bg:#0b0b0b; --surface:#141412; --surface-2:#1b1b18; --border:rgba(226,227,225,.13); --border-2:rgba(226,227,225,.4);
+  --text:#f2f2ef; --dim:#a9aaa6; --faint:#75766f; --accent:#f2f2ef; --live:#fc4024; --ok:#1fa86e; --cyan:#3bb3c9;
+  --serif:'Instrument Serif',Georgia,serif; --mono:'Roboto Mono',ui-monospace,Menlo,monospace; --slab:'Roboto','Arial Black','Helvetica Neue',Arial,sans-serif; color-scheme:dark; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Inter',-apple-system,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+header { display:flex; align-items:center; gap:12px; padding:10px 16px; background:var(--surface); border-bottom:1px solid var(--border); flex-wrap:wrap; }
+header h1 { font-size:15px; font-weight:600; white-space:nowrap; } header h1 em { color:var(--accent); font-style:normal; }
+.page { max-width:1240px; margin:0 auto; padding:24px 16px 72px; display:flex; flex-direction:column; gap:22px; }
+.intro h2 { font-family:var(--serif); font-weight:400; font-size:clamp(34px,5vw,56px); line-height:1; }
+.intro h2 em { color:#bfc1c3; }
+.dek { color:var(--dim); font-size:14px; line-height:1.6; max-width:70ch; margin-top:10px; }
+.jump { display:flex; flex-wrap:wrap; gap:8px; }
+.jump a { font-size:13px; color:var(--text); text-decoration:none; border:1px solid var(--border-2); padding:6px 12px; }
+[hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header><h1><em>WMV</em> Post &amp; Ads</h1><nav id="wmv-nav"></nav></header>
+<div class="page" data-pb-page>
+  <div class="intro">
+    <h2>Post it. <em>Then put money behind it.</em></h2>
+    <p class="dek">Post a reel or carousel from the Library to @wheres.my.vibe, as a normal post or a trial reel. Boost any post to a saved audience, starting now or at a set time, and watch what each boost spent and earned. Nothing is posted or switched on without a confirmation.</p>
+  </div>
+  <div class="jump"><a href="#create">Create a post</a><a href="#boosts">Boosts</a><a href="#posts">Posts</a><a href="library">Back to the Library</a></div>
+  <div id="pb-root"></div>
+</div>
+<script src="nav.js"></script>
+<script src="publish.js"></script>
+<script>
+'use strict';
+document.addEventListener('DOMContentLoaded', () => { wmvPublish.mountPage(document.getElementById('pb-root')); });
+</script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+{
+  "concept": "c05",
+  "build_key": "05",
+  "project_dir": "videos/WMV_Motion_05",
+  "voice": "bella (ElevenLabs)",
+  "music": "Mixkit 'Disco Ain't Old School' (Michael Ramir C.), fitted to audio/music/WMV_Motion_05.fit.mp3, volume 0.513",
+  "duration_s": 30.0,
+  "lines": [
+    {
+      "n": 1,
+      "script_line": 1,
+      "say": "Why have you been to the same three places every Friday since March?",
+      "on_screen": "SAME. / Why have you been to the same three places every Friday since March?",
+      "visual": "A drawn loop with three gold pins and an arrowhead running round it under a giant SAME. slab; the question builds word by word with 'same three' in gold.",
+      "voiced": true,
+      "at": 0.2,
+      "dur": 4.16
+    },
+    {
+      "n": 2,
+      "script_line": 2,
+      "say": "",
+      "on_screen": "SAME. / WEEK 1. / WEEK 2. / WEEK 9. / Week 1. Week 2. Week 9. / Same table. / Same order. / Same Uber home.",
+      "visual": "Gold field: a calendar page tears week by week (WEEK 1., WEEK 2., WEEK 9.) while little figures walk the loop faster and faster; Same table., Same order. and Same Uber home. slam in with a SAME. ghost behind.",
+      "voiced": false,
+      "at": 3.0,
+      "dur": 5.0,
+      "unplaced_manifest_audio": "l02.mp3 exists in manifest but is not in the VO block (not heard)"
+    },
+    {
+      "n": 3,
+      "script_line": 3,
+      "say": "one hundred and eleven venues have something on this week.",
+      "caption": "111 venues have something on this week.",
+      "on_screen": "111 venues have something on this week.",
+      "visual": "The figures skid to a stop on the loop and turn to camera; the venue count slams in as a giant gold number counting up from 0 to 111, then compresses.",
+      "voiced": true,
+      "at": 7.36,
+      "dur": 3.52
+    },
+    {
+      "n": 4,
+      "script_line": 4,
+      "say": "Break the loop.",
+      "on_screen": "BREAK. / Break the loop.",
+      "visual": "The loop snaps into flying arc segments, the three pins burst into every real venue pin, and a black band with 'Break the loop.' sits over eight category marquee bands that collapse into the map's pill row.",
+      "voiced": true,
+      "at": 11.0,
+      "dur": 1.28
+    },
+    {
+      "n": 5,
+      "script_line": 5,
+      "say": "two hundred and twenty-five things on this weekend. Most at places you've never been.",
+      "caption": "{{city_weekend_events}} things on this weekend. Most at places you've never been.",
+      "on_screen": "225 things on this weekend. / Most at places you've never been. / NEW.",
+      "visual": "The real map opens zoomed on three gold-ringed pins and zooms out to all of them; three event cards slam in and the headline swaps to the second sentence.",
+      "voiced": true,
+      "at": 14.0,
+      "dur": 5.44
+    },
+    {
+      "n": 6,
+      "script_line": null,
+      "say": "",
+      "on_screen": "",
+      "visual": "A story grows from a card thumbnail into the hero panel and the event details set line by line (title, time, venue, rating, area, pill).",
+      "voiced": false,
+      "at": 21.165,
+      "dur": null
+    },
+    {
+      "n": 7,
+      "script_line": 6,
+      "say": "You weren't boring. You just couldn't see the rest. Tonight is allowed.",
+      "on_screen": "BORING. / You weren't boring. / You just couldn't see the rest. / UNLOCKED. / Main character weekend unlocked. / Tonight is allowed. / wheresmyvibe.com",
+      "visual": "Black beat with a BORING. ghost struck through in gold, then a gold field of UNLOCKED. rows and a black end card with the logo, an outline ALLOWED. and wheresmyvibe.com.",
+      "voiced": true,
+      "at": 24.67,
+      "dur": 4.96
+    }
+  ],
+  "hooks": {
+    "A": {
+      "plan_say": "Name the last new place you went to. Exactly.",
+      "format": "question",
+      "visual": "An empty gold input rule (x 72→1008, y 1180) with a caret blinking on 8ths; nothing gets typed. Slab 2 on a gold flood, black ink.",
+      "plan_frames": 137,
+      "say": "Name the last new place you went to. Exactly.",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 3.52,
+      "vo_slug": "WMV_Motion_05-hook-a",
+      "frames": 139,
+      "dur_s": 4.6333,
+      "on_screen": "NAME IT. / EXACTLY."
+    },
+    "B": {
+      "plan_say": "Your last five Fridays. Spot the pattern.",
+      "format": "self-diagnose",
+      "visual": "A 'check-ins' list of the last five Fridays where the same 3 real venue names repeat; on the swap the repeats light up gold.",
+      "plan_frames": 110,
+      "say": "Your last five Fridays. Spot the pattern.",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 3.113,
+      "vo_slug": "WMV_Motion_05-hook-b",
+      "frames": 112,
+      "dur_s": 3.7333,
+      "on_screen": "SPOT IT? / SAME THREE."
+    },
+    "C": {
+      "plan_say": "The bartender knows your order. That's the problem.",
+      "format": "confession",
+      "visual": "A receipt prints '1× THE USUAL · TABLE 4' again and again on beats, the paper curling longer.",
+      "plan_frames": 137,
+      "say": "The bartender knows your order. That's the problem.",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 3.28,
+      "vo_slug": "WMV_Motion_05-hook-c",
+      "frames": 139,
+      "dur_s": 4.6333,
+      "on_screen": "THE USUAL? / AGAIN."
+    }
+  },
+  "outputs": {
+    "WMV_Motion_05_dubai.mp4": {
+      "cut": "full",
+      "hook": null,
+      "city": "dubai",
+      "style": "maxtype"
+    },
+    "WMV_Motion_05_dubai_style.mp4": {
+      "cut": "test",
+      "hook": null,
+      "city": "dubai",
+      "style": "heat",
+      "note": "Style test (false-colour scan grid), first 11.07 s only; keeps the VO of lines 1 and 3 (l01, l03; l03 starts at 7.177 rather than 7.36) and the music, ends at the 11 s drop."
+    },
+    "WMV_Motion_05_dubai_hookA.mp4": {
+      "cut": "hook",
+      "hook": "A",
+      "city": "dubai",
+      "style": "maxtype"
+    },
+    "WMV_Motion_05_dubai_hookB.mp4": {
+      "cut": "hook",
+      "hook": "B",
+      "city": "dubai",
+      "style": "maxtype"
+    },
+    "WMV_Motion_05_dubai_hookC.mp4": {
+      "cut": "hook",
+      "hook": "C",
+      "city": "dubai",
+      "style": "maxtype"
+    }
+  },
+  "silent_gaps": [
+    {
+      "from": 4.36,
+      "to": 7.36,
+      "what_is_on_screen": "Calendar pages tear (WEEK 1., WEEK 2., WEEK 9. slabs) and 'Same table.', 'Same order.', 'Same Uber home.' slam in while the figures speed up on the loop."
+    },
+    {
+      "from": 19.44,
+      "to": 24.67,
+      "what_is_on_screen": "Product scene: the stopped carousel card's story plays, a story grows into the hero panel and the event details set line by line; the resolve scene starts at 25.0 and the voice returns at 24.67."
+    }
+  ],
+  "storyboards": [
+    "videos/WMV_Motion_05/STORYBOARD.md"
+  ],
+  "sources": [
+    "videos/_series/vo-scripts.json",
+    "videos/WMV_Motion_05/audio/vo/WMV_Motion_05/dubai/manifest.json",
+    "videos/WMV_Motion_05/index.html (VO block)",
+    "videos/WMV_Motion_05/STORYBOARD.md",
+    "videos/WMV_Motion_05/_shared/counts.json",
+    "videos/WMV_Motion_05/compositions/s05-*.html",
+    "videos/WMV_Motion_05/hooks/{a,b,c}/index.html and compositions/hook.html",
+    "videos/WMV_Motion_05/style-test/index.html",
+    "videos/WMV_ALL_SCRIPTS.md",
+    "videos/WMV_Motion_01/audio/music/LICENSES.md"
+  ],
+  "notes": [
+    "Spoken text from the Dubai manifest; as-built timing from the VO block (l01 0.2, l03 7.36, l04 11.0, l05 14.0, l06 24.67). vo-scripts.json 'at' differs for l03 (8.2 planned) and l06 (25.2 planned).",
+    "Line 2 (on screen only): the composition types 'Week 1.' / 'Same table.' / 'Same order.' / 'Same Uber home.'; vo-scripts.json has 'Week 1. Week 2. Week 9. Same table. Same order.' without 'Same Uber home.'. The composition wins. at 3.0, dur 5.0 are from the STORYBOARD.md SPIRAL scene (3 to 8); vo-scripts says at 3.8.",
+    "Line 3 voice starts 7.36, 0.7 s before its on-screen sentence (8.077) and while the calendar spiral is still running.",
+    "Line 7 on-screen 'Main character weekend unlocked.' (gold field, from 26.562) is typed but is not in vo-scripts.json and is not spoken; the voice says 'You weren't boring. You just couldn't see the rest. Tonight is allowed.' from 24.67 (the resolve scene starts at 25.0).",
+    "Line 6 (script_line null) is on-screen only (event slug typed 21.165 to 24.877 per STORYBOARD); event details come from events.json so on_screen is empty. dur null.",
+    "Two silent gaps: 4.36 to 7.36 (calendar tears and Same table./Same order./Same Uber home.) and 19.44 to 24.67 (product scene's story growing into the hero panel; resolve scene starts 25.0).",
+    "Music: Mixkit 'Disco Ain't Old School' (Michael Ramir C.), slot s05 in LICENSES.md; file audio/music/WMV_Motion_05.fit.mp3, volume 0.513 (slot-to-fit mapping inferred from names).",
+    "Hook slabs and visuals from vo-scripts.json; hook compositions checked. Hook B has a 3.73 s root duration (112 frames); A and C 4.63 s (139 frames). plan_frames from vo-scripts is 2 shorter in each case."
+  ]
+}

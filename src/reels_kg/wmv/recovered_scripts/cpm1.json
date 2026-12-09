@@ -1,0 +1,122 @@
+{
+  "concept": "cpm1",
+  "build_key": null,
+  "project_dir": "videos/WMV_PM1",
+  "voice": "matilda (ElevenLabs, eleven_v4 / multilingual_v2 for line 1; build-vo.mjs)",
+  "music": "Code-generated soundtrack (render.mjs audio, 120 BPM) mixed a constant 10 dB under the voice (audio/pm1_mix.wav); kick every beat, riser 14-16 s, big hit at 16 s.",
+  "duration_s": 20.0,
+  "lines": [
+    {
+      "n": 1,
+      "say": "Tonight's plan is in a story.",
+      "on_screen": "Tonight’s plan / is in a story.",
+      "visual": "On black, a gold rule at the bottom of the end-title lockup rises to y 560, splits into three story-progress segments, two of which drain, under the headline.",
+      "voiced": true,
+      "at": 0.9,
+      "dur": 1.137
+    },
+    {
+      "n": 2,
+      "say": "Twenty-four hours, then it's gone.",
+      "caption": "24 hours, then it's gone.",
+      "on_screen": "24 HOURS, / THEN / GONE.",
+      "visual": "The bar drops under 24 HOURS, as an underline and runs out; THEN lands, and GONE. in red falls through the empty bar.",
+      "voiced": true,
+      "at": 2.117,
+      "dur": 2.067
+    },
+    {
+      "n": 3,
+      "say": "Venues post tonight on Instagram.",
+      "on_screen": "VENUES POST / TONIGHT / ON INSTAGRAM.",
+      "visual": "The bar refills under each line of VENUES POST / TONIGHT / ON INSTAGRAM. (INSTAGRAM. in gold), then pivots about its end into a clock hand.",
+      "voiced": true,
+      "at": 4.264,
+      "dur": 1.919
+    },
+    {
+      "n": 4,
+      "say": "Stories expire. The map keeps them.",
+      "on_screen": "STORIES EXPIRE. / THE MAP KEEPS THEM.",
+      "visual": "The hand steps 90 degrees per beat around the centre, dropping silver hour ticks until a 24-tick dial is full.",
+      "voiced": true,
+      "at": 6.263,
+      "dur": 2.318
+    },
+    {
+      "n": 5,
+      "say": "76 venues. Every story, read.",
+      "on_screen": "{{venues_live}} VENUES. / EVERY STORY, READ.",
+      "visual": "The dial and hand morph into a stack of 25 bars that reshuffle each beat while the venue count runs up, then the stack extrudes into 3D slabs and the camera orbits (10.0-12.0 s, during the pause after the line).",
+      "voiced": true,
+      "at": 8.661,
+      "dur": 3.149
+    },
+    {
+      "n": 6,
+      "say": "A whole week of them.",
+      "on_screen": "One week of stories",
+      "visual": "The slabs fold into bricks and pile into seven columns, one per night (heights from by_date), a gold brick topping tonight’s; the camera pushes in.",
+      "voiced": true,
+      "at": 12.3,
+      "dur": 1.403
+    },
+    {
+      "n": 7,
+      "say": "Tonight in Dubai:",
+      "on_screen": "Tonight in Dubai / TONIGHT FRI SAT … [day labels] / {{nights[0..6].count}}",
+      "visual": "The camera returns flat and the bricks fuse into a 2D bar chart; day labels sit under the bars and each night’s count counts up above its bar; tonight’s column turns live red.",
+      "voiced": true,
+      "at": 14.4,
+      "dur": 1.189
+    },
+    {
+      "n": 8,
+      "say": "72 things on.",
+      "on_screen": "{{today}} / THINGS ON TONIGHT / IN DUBAI.",
+      "visual": "On the big hit at 16.0 s the other nights drop into the baseline and tonight’s bar slams open into a red panel with a giant count running to the total; the panel pushes in, then collapses into a bar that goes red to gold.",
+      "voiced": true,
+      "at": 16.2,
+      "dur": 1.651
+    },
+    {
+      "n": 9,
+      "say": "Catch it before it's gone. Tonight is allowed.",
+      "on_screen": "CATCH IT BEFORE IT'S GONE. / Where’s My Vibe [logo lockup] / Tonight / is allowed. / wheresmyvibe.com",
+      "visual": "The rule returns and the end-title lockup settles; the last frame equals the first frame (loop).",
+      "voiced": true,
+      "at": 18,
+      "dur": 1.803
+    }
+  ],
+  "hooks": {},
+  "outputs": {
+    "WMV_PM1.mp4": {
+      "cut": "full",
+      "hook": null,
+      "city": "dubai"
+    }
+  },
+  "silent_gaps": [],
+  "storyboards": [
+    "videos/WMV_PM1/STORYBOARD.md"
+  ],
+  "sources": [
+    "videos/WMV_PM1/STORYBOARD.md",
+    "videos/WMV_PM1/vo-data.js",
+    "audio/vo/WMV_PM1/lines.json",
+    "videos/WMV_PM1/build-vo.mjs",
+    "videos/WMV_PM1/index.html",
+    "videos/WMV_PM1/pm1-data.js",
+    "videos/WMV_PM1/build-data.mjs"
+  ],
+  "notes": [
+    "at is the line start and dur is end minus start from vo-data.js (the as-built word timing mixed by mix-vo.mjs); the lines.json at values (0.9, 2.1, 4.1, 6.1, 8.4, 12.3, 14.4, 16.2, 18.0) are the listed targets and differ by up to 0.16 s (line 3 4.264 vs 4.1).",
+    "Spoken text is the \"say\" string sent to ElevenLabs. Lines 5 and 8 contain numbers (76 and 72) that come from pm1-data.js (venues_live, today); in the manifest they are digits. Line 2 is spoken \"Twenty-four hours\" and captioned 24. On screen those numbers are {{venues_live}} and {{today}}.",
+    "The loop frame is the end title (frame 0 = last frame), so the lockup in line 9 is also what is on screen at 0.0-0.5 s before the hook line starts rising out (storyboard beat 0); the start of the video has no voice for 0.9 s.",
+    "Day labels in the chart are TONIGHT then weekday abbreviations from data (build-data.mjs labels); counts per night are data (nights[].count).",
+    "Silent gaps: none of 2.5 s or more (longest stretch is 0.7 s, 13.703-14.4 s).",
+    "Line 5 is 3.15 s long and line 6 starts at 12.3 s: the stack 3D extrusion (10.0-12.0 s) runs after \"read.\" with only about 0.5 s of silence.",
+    "Visual descriptions come from STORYBOARD.md; the typed strings are checked in index.html. No render was inspected."
+  ]
+}

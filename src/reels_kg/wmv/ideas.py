@@ -27,7 +27,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Protocol
 
-from . import config
+from . import config, ideas_store
 from .db import WMVDB
 from .ideas_prompt import (
     IDEA_SYSTEM, BrandContext, IdeaParseError, MockIdeaClient, TupleText, brand_flags, build_idea_prompt,
@@ -729,6 +729,7 @@ def store_idea(db: WMVDB, snap: Snapshot, cand: Candidate, idea: dict, *, mode: 
                              source_file=IDEA_SOURCE, source_anchor=f"discover:{mode}", meta=meta, commit=False)
     for slot, member in cand.tuple.members().items():
         db.upsert_edge(idea_id, member, "derived_from", weight=1.0, evidence=f"idea tuple: {slot}", commit=False)
+    ideas_store.init_discovered(db, idea_id)
     return idea_id
 
 

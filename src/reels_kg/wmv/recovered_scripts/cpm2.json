@@ -1,0 +1,127 @@
+{
+  "concept": "cpm2",
+  "build_key": null,
+  "project_dir": "videos/WMV_PM2",
+  "voice": "matilda (ElevenLabs; tools/build_vo.mjs)",
+  "music": "Code-generated soundtrack (tools/audio.html, 120 BPM): kick every beat, riser 14-16 s, hits at scene changes; voice mixed in mix.wav (audio.wav is the music bed).",
+  "duration_s": 20.0,
+  "lines": [
+    {
+      "n": 1,
+      "say": "Where's everyone going tonight?",
+      "on_screen": "WHERE? / Tonight, / in Dubai.",
+      "visual": "The word WHERE? in gold Roboto strokes is centred on black with a slow push in; Tonight, then in Dubai. rise under it through line masks and drop away.",
+      "voiced": true,
+      "at": 0.3,
+      "dur": 1.588
+    },
+    {
+      "n": 2,
+      "say": "",
+      "on_screen": "WHERE?",
+      "visual": "Kinetic type with no voice (about 1.9 to 4.1 s): the letters stretch tall one after another like a skyline (W, then H and the question mark, then both Es, then the R tallest).",
+      "voiced": false,
+      "at": null,
+      "dur": null
+    },
+    {
+      "n": 3,
+      "say": "The answer's scattered across the city.",
+      "on_screen": "WHERE?",
+      "visual": "The letters snap back and every stem and diagonal shoots out into a thin gold street; letter arms slide apart into cross streets, the R bowl spins into a roundabout and the question-mark hook unrolls into the coast.",
+      "voiced": true,
+      "at": 4.1,
+      "dur": 2.075
+    },
+    {
+      "n": 4,
+      "say": "Every venue, every Instagram story.",
+      "on_screen": "WHERE?",
+      "visual": "Streets slide to a grid with silver side streets; silver venue footprints stamp onto the plan, the camera pulls back over the whole plan and the question-mark dot becomes the one gold block.",
+      "voiced": true,
+      "at": 6.4,
+      "dur": 2.286
+    },
+    {
+      "n": 5,
+      "say": "So we built the map.",
+      "on_screen": "WHERE?",
+      "visual": "The plan tilts back into 3D and the nearest blocks rise, built from real venue positions (height = venues in the cell), with the gold tower from the dot; the camera dollies in.",
+      "voiced": true,
+      "at": 8.798,
+      "dur": 1.423
+    },
+    {
+      "n": 6,
+      "say": "",
+      "on_screen": "",
+      "visual": "The 3D city keeps building with no voice (about 10.2 to 12.4 s): far bands of blocks rise, the camera swings round, and red pins drop from 12.0 s.",
+      "voiced": false,
+      "at": null,
+      "dur": null
+    },
+    {
+      "n": 7,
+      "say": "76 venues with something on.",
+      "on_screen": "VENUES WITH SOMETHING ON / {{venues_live}} / LIVE",
+      "visual": "Red pins drop onto every block with something on today and a black sheet rises from the bottom with the venue count running up and a LIVE tag.",
+      "voiced": true,
+      "at": 12.4,
+      "dur": 2.194
+    },
+    {
+      "n": 8,
+      "say": "72 things on tonight in Dubai.",
+      "on_screen": "THINGS ON TONIGHT IN DUBAI / {{today}}",
+      "visual": "The count pushes out and tonight’s total runs in on the sheet while the camera climbs towards top-down; the sheet drops away and at 16.0 s every block slams flat.",
+      "voiced": true,
+      "at": 14.707,
+      "dur": 2.18
+    },
+    {
+      "n": 9,
+      "say": "So, where? Here.",
+      "on_screen": "WHERE? / HERE.",
+      "visual": "The streets retract into letter strokes so WHERE? is whole again, then the W drops through the baseline and the hook folds into its dot: HERE.",
+      "voiced": true,
+      "at": 17.0,
+      "dur": 1.529
+    },
+    {
+      "n": 10,
+      "say": "Tonight is allowed.",
+      "on_screen": "Where’s My Vibe [logo lockup] / Tonight is allowed. / wheresmyvibe.com",
+      "visual": "End title rises line by line, a gold street draws under the URL, then the lines drop out and the W and hook regrow into WHERE? (loop to frame 0).",
+      "voiced": true,
+      "at": 18.641,
+      "dur": 1.149
+    }
+  ],
+  "hooks": {},
+  "outputs": {
+    "WMV_PM2.mp4": {
+      "cut": "full",
+      "hook": null,
+      "city": "dubai"
+    }
+  },
+  "silent_gaps": [],
+  "storyboards": [
+    "videos/WMV_PM2/STORYBOARD.md"
+  ],
+  "sources": [
+    "videos/WMV_PM2/STORYBOARD.md",
+    "videos/WMV_PM2/vo.js",
+    "audio/vo/WMV_PM2/lines.json",
+    "videos/WMV_PM2/index.html",
+    "videos/WMV_PM2/tools/build_vo.mjs"
+  ],
+  "notes": [
+    "at is vo.js start (mix_vo.py, as built) and dur is end minus start; lines.json targets are 0.3, 4.1, 6.4, 8.3, 12.4, 14.2, 17.0, 18.1 and differ for lines 4 (8.798 vs 8.3), 6 (14.707 vs 14.2) and 8 (18.641 vs 18.1).",
+    "The spoken text is the text field in vo.js / lines.json. Numbers 76 and 72 are sent as digits; on screen they are the data values venues_live and today (num1 and num2), written {{venues_live}} and {{today}}. The spoken line 5 and 6 say 76 and 72 in the finished video.",
+    "Beats are placed by the STORYBOARD.md bar times: hook 0-2, kinetic type 2-4, shape morph 4-8, 2D to 3D 8-12, data 12-16, WHERE?/HERE. 16-18, end title 18-20. Two beats have no voice (n=2 about 1.9-4.1 s and n=6 about 10.2-12.4 s), so their at/dur are null; their spans come from the gaps between voiced lines and the storyboard.",
+    "Letter and street animations carry no designed text other than WHERE? / HERE. and the labels listed.",
+    "Silent gaps: none of 2.5 s or more (the two unvoiced beats are 2.21 s, 1.888-4.1 s, and 2.18 s, 10.221-12.4 s).",
+    "Visual descriptions come from STORYBOARD.md; strings checked in index.html. No render was inspected."
+  ]
+}

@@ -15,6 +15,7 @@ import json
 import logging
 import re
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Callable
 
 from . import brand, config, store
@@ -102,6 +103,7 @@ def structure_block(bp: dict) -> str:
 
 PRODUCT_BLOCK = (f"## What is being promoted (WMV)\n{brand.PRODUCT}\nLink: {brand.SITE} (shown on the end card and at "
                  "the end of the caption; never voiced as a URL mid-script).")
+SCRIPT_PLAYBOOK = Path(__file__).with_name("script_playbook.md").read_text(encoding="utf-8").strip()
 
 
 @dataclass
@@ -119,13 +121,37 @@ class WriterInput:
     feedback: str | None = None
     regenerate: bool = False
     previous_title: str | None = None
+    match_block: str = ""  # the reference reel in full, when the idea keeps its format (idea.extra.match_reference)
 
     def source_texts(self) -> list[str]:
         hook = (self.blueprint or {}).get("hook", {}).get("verbatim") if self.blueprint else None
         return [t for t in (self.source_transcript, self.source_caption, hook) if t]
 
 
+MATCH_BRIEF = """## Brief (this script keeps its reference reel's format; these rules replace the usual explainer brief)
+Write WMV's version of the reference above as THE SAME VIDEO: same opening device, same beats in the same order and
+number, same on-screen text devices, same visual treatment, same pacing and length. The idea block says what each beat
+becomes for WMV. Do not add narration, explanation, a product walkthrough or extra scenes.
+- lines: one entry per beat of the reference, in order, then ONE last entry for the end card. Each is {say, on_screen,
+  visual}. `on_screen` is the text that beat shows, in the reference's own text device (its labels and captions adapted;
+  as long as the reference's own). `visual` describes the shot in the reference's visual treatment, concretely enough
+  to build: name the borrowed style exactly as the idea's format does, list its fixed elements (for a game look: the
+  HUD, minimap, health bar, subtitle text) and what the character is doing. Give each beat's seconds in `visual`.
+- `say`: when the reference has no voiceover, every beat's `say` is "" (music only). When it has one, keep it as short
+  as the reference's. The last entry (the end card) always has say = the payoff line followed by "Tonight is allowed.";
+  it is shown as text, voiced only if the reference is voiced.
+- hooks: exactly 3 ALTERNATIVES FOR THE OPENING BEAT (each replaces line 1's text; none is a pre-roll before it):
+  a = the idea's first hook, b and c = two more versions of the same device. For each, on_screen = the line plus its
+  follow-up label, say = the line itself, visual = the opening shot.
+- runtime_s: the reference's length plus about three seconds of end card. word_count: spoken words (0 for music only).
+- Tone and jokes: as specific and local as the reference's, about going out in {city}.
+- No face on screen: where the reference opens on a person, open on a real-looking shot of the same kind without one
+  (hands, a phone, a doorway, the street)."""
+
+
 def build_script_prompt(inp: WriterInput, feedback: str | None = None) -> str:
+    if inp.match_block:
+        return _build_match_script_prompt(inp, feedback)
     bp = inp.blueprint
     tokens = brand.tokens()
     city = CITY_LABEL.get(inp.city, "Dubai")
@@ -152,6 +178,7 @@ def build_script_prompt(inp: WriterInput, feedback: str | None = None) -> str:
         source_block, "",
         inp.angle_block, inp.persona_block,
         brand.brand_markdown(), "",
+        SCRIPT_PLAYBOOK, "",
         PRODUCT_BLOCK, "",
         "## Brief",
         "Goal: awareness. The CTA is the end card: payoff → \"Tonight is allowed.\" → wheresmyvibe.com. Never hard-sell.",
@@ -190,6 +217,38 @@ def build_script_prompt(inp: WriterInput, feedback: str | None = None) -> str:
     return "\n".join(p for p in parts if p != "")
 
 
+def _build_match_script_prompt(inp: WriterInput, feedback: str | None = None) -> str:
+    tokens = brand.tokens()
+    city = CITY_LABEL.get(inp.city, "Dubai")
+    feedback = feedback if feedback is not None else inp.feedback
+    parts = [
+        "You are a senior short-form scriptwriter for WMV (Where's My Vibe). The owner saved a reference reel and wants "
+        "WMV's own version of the same video. You keep its format and look; the words, the place and the jokes are new.",
+        "", inp.match_block, "",
+        "## Idea to develop (WMV's version, already agreed)\n" + inp.idea_block, "",
+        brand.brand_markdown(), "", PRODUCT_BLOCK, "",
+        MATCH_BRIEF.replace("{city}", city),
+        f"City: {city}. Write {{{{city}}}} wherever the city is named, so the same script builds the Dubai and the Bangalore cut.",
+        (f"This is a REGENERATION. Keep the format; write different jokes and hooks from the previous version titled "
+         f"\"{inp.previous_title or 'previous'}\".") if inp.regenerate else "",
+        f"Fix from the last attempt: {feedback}" if feedback else "",
+        "",
+        "## Hard rules",
+        "- Never mention, quote or impersonate the reference's creator; never reuse their jokes, names or numbers.",
+        f"- Real counts only through these tokens: {', '.join('{{' + t + '}}' for t in tokens)}. Never type a number of "
+        "two or more digits in say, on_screen or the caption.",
+        "- In say, on_screen and the caption only Instagram may be named; the borrowed visual style is named in `visual` only.",
+        "- Never say \"AI\" or \"download\", never use the word \"exhibit\", no emojis, no invented testimonials, no "
+        "community/chat/booking features.",
+        "- end_card = {payoff: the payoff line, line: \"Tonight is allowed.\", url: \"wheresmyvibe.com\"}.",
+        "- faceless_alternative: one sentence; this cut is already text and music only when the reference is.",
+        "- caption: short, in the reference's register, ending with wheresmyvibe.com. hashtags: 3–8, without #.",
+        "- tokens_used: every {{token}} you used.",
+        "- Return ONLY the JSON object.",
+    ]
+    return "\n".join(p for p in parts if p != "")
+
+
 RETRY_JSON = "RETRY: previous output was invalid JSON for the schema. Keep every string concise and include all required fields."
 
 
@@ -207,14 +266,62 @@ def _num(v: Any) -> float | None:
     return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else None
 
 
-def normalize_script(raw: Any, city: str = "dubai") -> dict:
-    root = raw if isinstance(raw, dict) else {}
-    if not root:
-        raise ScriptParseError("Empty script payload")
-    hooks_raw = root.get("hooks") if isinstance(root.get("hooks"), dict) else {}
-    if not hooks_raw and isinstance(root.get("hookVariants"), list):  # Kashify-shaped answer
-        hooks_raw = {k: {"say": h.get("spokenLine"), "on_screen": h.get("onScreenText")}
-                     for k, h in zip("abc", root["hookVariants"]) if isinstance(h, dict)}
+MANUAL_HOOK_KEYS = ("a", "b", "c", "d", "e")
+MANUAL_MAX_LINES = 40
+
+
+def _opt_float(v: Any) -> float | None:
+    n = _num(v)
+    return round(n, 2) if n is not None else None
+
+
+def _kept_line_keys(item: dict) -> dict:
+    """What a hand edit must not lose from a recovered line: its token caption, its place in vo-scripts.json
+    (`script_line`, None for an on-screen beat that is not there) and the importer's extra keys (line number n)."""
+    kept: dict[str, Any] = {}
+    if _str(item.get("caption")):
+        kept["caption"] = _str(item["caption"])
+    if "script_line" in item and (item["script_line"] is None or (isinstance(item["script_line"], int) and not isinstance(item["script_line"], bool))):
+        kept["script_line"] = item["script_line"]
+    if isinstance(item.get("extra"), dict) and item["extra"]:
+        kept["extra"] = item["extra"]
+    return kept
+
+
+def _line_dict(item: dict, manual: bool) -> dict | None:
+    say = _str(item.get("say") or item.get("spoken"))
+    on_screen = _str(item.get("on_screen") or item.get("onScreenText"))
+    visual = _str(item.get("visual") or item.get("visualDirection"))
+    if not say and not visual and not (manual and on_screen):
+        return None
+    line = {"say": say, "on_screen": on_screen, "visual": visual}
+    if manual:
+        voiced = item.get("voiced")
+        line["voiced"] = voiced if isinstance(voiced, bool) else bool(say)
+        line["at"] = _opt_float(item.get("at"))
+        line["dur"] = _opt_float(item.get("dur"))
+        line.update(_kept_line_keys(item))
+    return line
+
+
+def _manual_hooks(hooks_raw: dict) -> dict[str, dict]:
+    """Zero to five hooks (a-e) from a hand edit: nothing is padded or invented."""
+    hooks: dict[str, dict] = {}
+    for key in MANUAL_HOOK_KEYS:
+        h = hooks_raw.get(key)
+        if not isinstance(h, dict) or not (_str(h.get("say")) or _str(h.get("on_screen"))):
+            continue
+        hook = {"type": _str(h.get("type")) or HOOK_KINDS.get(key, ""), "say": _str(h.get("say")),
+                "on_screen": _str(h.get("on_screen")), "visual": _str(h.get("visual"))}
+        if isinstance(h.get("voiced"), bool):
+            hook["voiced"] = h["voiced"]
+        if _str(h.get("format")):
+            hook["format"] = _str(h.get("format"))
+        hooks[key] = hook
+    return hooks
+
+
+def _ai_hooks(hooks_raw: dict) -> dict[str, dict]:
     hooks: dict[str, dict] = {}
     for key in ("a", "b", "c"):
         h = hooks_raw.get(key) if isinstance(hooks_raw.get(key), dict) else {}
@@ -232,25 +339,41 @@ def normalize_script(raw: Any, city: str = "dubai") -> dict:
     first = next(h for h in hooks.values())
     for key in ("a", "b", "c"):
         hooks.setdefault(key, {**first, "type": HOOK_KINDS[key]})
+    return {k: hooks[k] for k in ("a", "b", "c")}
 
-    lines = []
-    for item in _list(root.get("lines")):
-        if not isinstance(item, dict):
-            continue
-        say = _str(item.get("say") or item.get("spoken"))
-        if not say and not _str(item.get("visual")):
-            continue
-        lines.append({"say": say, "on_screen": _str(item.get("on_screen") or item.get("onScreenText")),
-                      "visual": _str(item.get("visual") or item.get("visualDirection"))})
-    lines = lines[:12]
+
+def normalize_script(raw: Any, city: str = "dubai") -> dict:
+    """The AI-writer path: needs three hooks (padded), caps at 12 lines and repairs the end card."""
+    return _normalize(raw, city, manual=False)
+
+
+def normalize_manual_script(raw: Any, city: str = "dubai") -> dict:
+    """A hand-saved script: 0-5 hooks as given, up to 40 lines, on-screen-only lines kept, no end-card edits."""
+    return _normalize(raw, city, manual=True)
+
+
+def _normalize(raw: Any, city: str, manual: bool) -> dict:
+    root = raw if isinstance(raw, dict) else {}
+    if not root:
+        raise ScriptParseError("Empty script payload")
+    hooks_raw = root.get("hooks") if isinstance(root.get("hooks"), dict) else {}
+    if not hooks_raw and isinstance(root.get("hookVariants"), list):  # Kashify-shaped answer
+        hooks_raw = {k: {"say": h.get("spokenLine"), "on_screen": h.get("onScreenText")}
+                     for k, h in zip("abc", root["hookVariants"]) if isinstance(h, dict)}
+    hooks = _manual_hooks(hooks_raw) if manual else _ai_hooks(hooks_raw)
+
+    lines = [ln for item in _list(root.get("lines")) if isinstance(item, dict) for ln in [_line_dict(item, manual)] if ln]
+    lines = lines[:MANUAL_MAX_LINES if manual else 12]
     if not lines:
         raise ScriptParseError("No lines")
 
     end_raw = root.get("end_card") if isinstance(root.get("end_card"), dict) else {}
-    # The end card is fixed brand copy, so repair it here instead of spending a retry on it.
-    if lines[-1]["say"] and not lines[-1]["say"].rstrip().endswith(brand.END_CARD_LINE):
+    last_say = next((ln["say"] for ln in reversed(lines) if ln["say"]), "")
+    if not manual and lines[-1]["say"] and not lines[-1]["say"].rstrip().endswith(brand.END_CARD_LINE):
+        # The end card is fixed brand copy, so repair it here instead of spending a retry on it.
         lines[-1]["say"] = f'{lines[-1]["say"].rstrip()} {brand.END_CARD_LINE}'
-    end_card = {"payoff": _str(end_raw.get("payoff")) or lines[-1]["say"].replace(brand.END_CARD_LINE, "").strip(),
+        last_say = lines[-1]["say"]
+    end_card = {"payoff": _str(end_raw.get("payoff")) or last_say.replace(brand.END_CARD_LINE, "").strip(),
                 "line": brand.END_CARD_LINE, "url": brand.SITE}
     text_all = " ".join([*(line["say"] for line in lines), *(h["say"] for h in hooks.values()), _str(root.get("caption"))])
     tokens_used = list(dict.fromkeys([*(_str(t).strip("{} ") for t in _list(root.get("tokens_used")) if _str(t)),
@@ -259,7 +382,7 @@ def normalize_script(raw: Any, city: str = "dubai") -> dict:
     runtime = _num(root.get("runtime_s"))
     return {
         "conceptTitle": _str(root.get("conceptTitle")) or "Untitled concept",
-        "hooks": {k: hooks[k] for k in ("a", "b", "c")},
+        "hooks": hooks,
         "lines": lines,
         "caption": _str(root.get("caption")),
         "hashtags": [re.sub(r"\s+", "", _str(h).lstrip("#")) for h in _list(root.get("hashtags")) if _str(h)][:12],
@@ -317,6 +440,8 @@ def generate_script(inp: WriterInput, gemini: GeminiLike | None = None) -> Gener
                                       result.usage.output_tokens or len(result.text) // 4)
             try:
                 content = parse_script_response(result.text, inp.city)
+                if inp.match_block:
+                    content["match_reference"] = True  # the guardrails use the reference's shape, not the house one
             except ScriptParseError as e:
                 parse_failures += 1
                 log.warning("wmv_script parse retry attempt=%s: %s", attempt, e)
@@ -341,6 +466,28 @@ def _node_meta(db: WMVDB, node_id: int | None) -> dict:
     return json.loads(row["meta_json"] or "{}") if row else {}
 
 
+def _reference_block(db: WMVDB, idea_id: int) -> str:
+    """The source reel's full analysis and beat timings, for an idea made with "keep the original's format"."""
+    from . import idea_jobs
+
+    meta = _node_meta(db, idea_id)
+    if not (meta.get("extra") or {}).get("match_reference"):
+        return ""
+    ref = store.get_ref(db, int(meta["ref_id"])) if meta.get("ref_id") else None
+    edge = db.conn.execute("SELECT e.dst FROM edges e JOIN nodes n ON n.id=e.dst WHERE e.src=? AND e.type='derived_from' "
+                           "AND n.type='reel' LIMIT 1", (idea_id,)).fetchone()
+    row = db.get_node(int(edge["dst"])) if edge else None
+    if (row is None or not idea_jobs.has_analysis(idea_jobs.node_meta(row))) and ref:
+        row = idea_jobs._ref_reel_row(db, ref, {})  # noqa: SLF001
+    if row is None or idea_jobs.is_post(idea_jobs.node_meta(row)):
+        return ""  # a kept post is a carousel (carousel_writer), not a video script
+    parts = [idea_jobs.match_source_block(row)]
+    if ref and ref.get("blueprint"):
+        parts.append(structure_block(ref["blueprint"]).replace(
+            "## Structural blueprint to reuse (structure only — never the words)", "## Beat timings of the reference"))
+    return "\n\n".join(parts)
+
+
 def build_input(db: WMVDB, payload: dict) -> tuple[WriterInput, dict]:
     """WriterInput from a ref / idea / brief payload; also returns graph links for the script node."""
     city = (payload.get("city") or "dubai").lower()
@@ -363,6 +510,7 @@ def build_input(db: WMVDB, payload: dict) -> tuple[WriterInput, dict]:
         inp.idea_block = brand.node_block(db, int(payload["idea_id"]), "Idea")
         if not inp.idea_block:
             raise ValueError(f"idea node {payload['idea_id']} not found")
+        inp.match_block = _reference_block(db, int(payload["idea_id"]))
         links["idea"] = int(payload["idea_id"])
     elif (payload.get("brief") or "").strip():
         inp.brief = payload["brief"]

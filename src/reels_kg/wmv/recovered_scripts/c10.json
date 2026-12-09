@@ -1,0 +1,240 @@
+{
+  "concept": "c10",
+  "build_key": "10",
+  "project_dir": "videos/WMV_Motion_10/v4-maxtype",
+  "voice": "lily (ElevenLabs)",
+  "music": "Mixkit 'Karma' (Michael Ramir C.), fitted to audio/music/v4-maxtype.fit.mp3, volume 0.245",
+  "duration_s": 30.0,
+  "lines": [
+    {
+      "n": 1,
+      "script_line": 1,
+      "say": "Why are you still in bed at nine forty-eight, on a Friday?",
+      "caption": "Why are you still in bed at 9:48 on a Friday?",
+      "on_screen": "9:48 / FRIDAY / Why are you still in bed at 9:48 on a Friday?",
+      "visual": "A giant 9:48 slab over black with a gold FRIDAY marquee strip along the top; the question builds word by word with 9:48 in gold.",
+      "voiced": true,
+      "at": 0.3,
+      "dur": 3.987
+    },
+    {
+      "n": 2,
+      "script_line": 2,
+      "say": "Five minutes. One more. One more.",
+      "on_screen": "9:48 / 7:02 / 8:15 / \"Five minutes.\" / ONE MORE. / One more. One more. One more. / minutes: sold",
+      "visual": "Gold field: the clock rewinds to 7:02 and ticks up to 9:48 while three ONE MORE. slabs overlap into a wall over scrolling reel outlines, and a minutes-lost counter rolls up next to the clock.",
+      "voiced": true,
+      "at": 4.407,
+      "dur": 3.833
+    },
+    {
+      "n": 3,
+      "script_line": 3,
+      "say": "Instagram gets paid when you scroll.",
+      "on_screen": "SCROLL. / Instagram gets paid when you scroll. / Every minute you stay in is a good minute for the feed.",
+      "visual": "Black field with a 12 % white SCROLL. ghost and an endless vertical feed that slows down; the headline arrives in word groups and 'scroll.' gets a gold underline.",
+      "voiced": true,
+      "at": 8.36,
+      "dur": 2.53
+    },
+    {
+      "n": 4,
+      "script_line": 4,
+      "say": "It was all right there.",
+      "on_screen": "It was all right there. / THERE.",
+      "visual": "Eight category marquee bands slam in from alternating sides; a black band carries the line and a THERE. slab cuts across the lower bands before they collapse into the pill row.",
+      "voiced": true,
+      "at": 11.0,
+      "dur": 2.08
+    },
+    {
+      "n": 5,
+      "script_line": 5,
+      "say": "Everything on near you, tonight. Low-key counts too.",
+      "on_screen": "TONIGHT. / Everything on near you, tonight. / 5 KM / Low-key counts too.",
+      "visual": "The real map opens in a right-bleeding panel with a TONIGHT. slab up the left edge; a gold 5 km ring draws round the centre cluster, a date chip is tapped and event cards slam in; the carousel stops on a Friday jazz night.",
+      "voiced": true,
+      "at": 14.0,
+      "dur": 4.56
+    },
+    {
+      "n": 6,
+      "script_line": null,
+      "say": "",
+      "on_screen": "",
+      "visual": "The venue's story grows into a large panel and the event slug (title, 9:00 PM, venue) slides on beat by beat with a TONIGHT. marquee band crossing under it.",
+      "voiced": false,
+      "at": 21.165,
+      "dur": null
+    },
+    {
+      "n": 7,
+      "script_line": 6,
+      "say": "We only win when you leave the house. Tonight is allowed.",
+      "on_screen": "LEAVE. / Instagram gets paid when you scroll. / We only win when you leave the house. / ALLOWED. / Tonight is allowed. / wheresmyvibe.com",
+      "visual": "Black beat with the payoff in serif and a LEAVE. ghost that walks out the left edge, then a gold field with a giant ALLOWED. and a black end card with the logo and wheresmyvibe.com.",
+      "voiced": true,
+      "at": 25.2,
+      "dur": 4.24
+    }
+  ],
+  "hooks": {
+    "A": {
+      "plan_say": "Your phone had a big Friday. You?",
+      "format": "challenge",
+      "visual": "A phone screen-time card: the daily bar graph climbs on beats; Friday's bar is the tallest, its 'most used' row shows a real poster thumbnail. A finger hovers toward it and pulls away on the swap; slab 2 on a gold flood.",
+      "plan_frames": 110,
+      "say": "Your phone had a big Friday. You?",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 3.113,
+      "vo_slug": "v4-maxtype-hook-a",
+      "frames": 112,
+      "dur_s": 3.7333,
+      "on_screen": "BIG FRIDAY. / AND YOU?"
+    },
+    "B": {
+      "plan_say": "Your thumb's gone further than you.",
+      "format": "self-diagnose number",
+      "visual": "A 'scroll distance' odometer counting up as a real-poster feed flies by under a thumb; on the swap the odometer freezes and a second meter labelled YOU reads 0 KM.",
+      "plan_frames": 110,
+      "say": "Your thumb's gone further than you.",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 2.32,
+      "vo_slug": "v4-maxtype-hook-b",
+      "frames": 112,
+      "dur_s": 3.7333,
+      "on_screen": "THUMB: 2.4 KM / YOU: 0 KM"
+    },
+    "C": {
+      "plan_say": "The delivery guy knows your door.",
+      "format": "split-screen comparison",
+      "visual": "Two counters side by side in a Win-95 dialog/app style: 'STEPPED OUT' crawls 0→3 while 'ORDERED IN' races to 31; a delivery-tracker route animates to your door; the door counter never moves.",
+      "plan_frames": 110,
+      "style": "A · Win-95 corrupted error",
+      "say": "The delivery guy knows your door.",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 2.24,
+      "vo_slug": "v4-maxtype-hook-c",
+      "frames": 112,
+      "dur_s": 3.7333,
+      "on_screen": "STEPPED OUT: 3 / ORDERED IN: 31"
+    }
+  },
+  "outputs": {
+    "WMV_Motion_10_v4-maxtype_dubai.mp4": {
+      "cut": "full",
+      "hook": null,
+      "city": "dubai",
+      "style": "maxtype"
+    },
+    "WMV_Motion_10_v4-maxtype_dubai_style.mp4": {
+      "cut": "test",
+      "hook": null,
+      "city": "dubai",
+      "style": "win95",
+      "note": "Style test (Win-95 corrupted error window), first 11.07 s only; keeps the VO of lines 1 to 3 (l01 to l03, fitted) and the music, ends at the 11 s drop."
+    },
+    "WMV_Motion_10_v1-showreel_dubai.mp4": {
+      "cut": "study",
+      "hook": null,
+      "city": "dubai",
+      "style": "v1",
+      "note": "Design study of the same concept (source videos/WMV_Motion_10/v1-showreel); 30 s, no voiceover (no vo- audio elements in its index.html), music and SFX only, so it has no spoken lines. Different visual treatment only; see its STORYBOARD.md."
+    },
+    "WMV_Motion_10_v2-precision_dubai.mp4": {
+      "cut": "study",
+      "hook": null,
+      "city": "dubai",
+      "style": "v2",
+      "note": "Design study of the same concept (source videos/WMV_Motion_10/v2-precision); 30 s, no voiceover (no vo- audio elements in its index.html), music and SFX only, so it has no spoken lines. Different visual treatment only; see its STORYBOARD.md."
+    },
+    "WMV_Motion_10_v3-oneshape_dubai.mp4": {
+      "cut": "study",
+      "hook": null,
+      "city": "dubai",
+      "style": "v3",
+      "note": "Design study of the same concept (source videos/WMV_Motion_10/v3-oneshape); 30 s, no voiceover (no vo- audio elements in its index.html), music and SFX only, so it has no spoken lines. Different visual treatment only; see its STORYBOARD.md."
+    },
+    "WMV_Motion_10_v5-city3d_dubai.mp4": {
+      "cut": "study",
+      "hook": null,
+      "city": "dubai",
+      "style": "v5",
+      "note": "Design study of the same concept (source videos/WMV_Motion_10/v5-city3d); 30 s, no voiceover (no vo- audio elements in its index.html), music and SFX only, so it has no spoken lines. Different visual treatment only; see its STORYBOARD.md."
+    },
+    "WMV_Motion_10_v6-glass_dubai.mp4": {
+      "cut": "study",
+      "hook": null,
+      "city": "dubai",
+      "style": "v6",
+      "note": "Design study of the same concept (source videos/WMV_Motion_10/v6-glass); 30 s, no voiceover (no vo- audio elements in its index.html), music and SFX only, so it has no spoken lines. Different visual treatment only; see its STORYBOARD.md."
+    },
+    "WMV_Motion_10_v0_dubai.mp4": {
+      "cut": "study",
+      "hook": null,
+      "city": "dubai",
+      "style": "v0",
+      "note": "Design study of the same concept (source videos/WMV_Motion_10 root index.html); 30 s, no voiceover (no vo- audio elements in its index.html), music and SFX only, so it has no spoken lines. Different visual treatment only; see its STORYBOARD.md."
+    },
+    "WMV_Motion_10_v4-maxtype_dubai_hookA.mp4": {
+      "cut": "hook",
+      "hook": "A",
+      "city": "dubai",
+      "style": "maxtype"
+    },
+    "WMV_Motion_10_v4-maxtype_dubai_hookB.mp4": {
+      "cut": "hook",
+      "hook": "B",
+      "city": "dubai",
+      "style": "maxtype"
+    },
+    "WMV_Motion_10_v4-maxtype_dubai_hookC.mp4": {
+      "cut": "hook",
+      "hook": "C",
+      "city": "dubai",
+      "style": "win95"
+    }
+  },
+  "silent_gaps": [
+    {
+      "from": 18.56,
+      "to": 25.2,
+      "what_is_on_screen": "Product scene: the 'Low-key counts too.' label (19.384), the venue's story growing into a large panel and the event slug sliding on beat by beat with a TONIGHT. marquee band; the black resolve beat starts at 25.0 (voice returns at 25.2)."
+    }
+  ],
+  "storyboards": [
+    "videos/WMV_Motion_10/v4-maxtype/STORYBOARD.md",
+    "videos/WMV_Motion_10/v1-showreel/STORYBOARD.md",
+    "videos/WMV_Motion_10/v2-precision/STORYBOARD.md",
+    "videos/WMV_Motion_10/v3-oneshape/STORYBOARD.md",
+    "videos/WMV_Motion_10/v5-city3d/STORYBOARD.md",
+    "videos/WMV_Motion_10/v6-glass/STORYBOARD.md",
+    "videos/WMV_Motion_10/compare.html"
+  ],
+  "sources": [
+    "videos/_series/vo-scripts.json",
+    "videos/WMV_Motion_01/audio/vo/v4-maxtype/dubai/manifest.json (same shared audio folder)",
+    "videos/WMV_Motion_10/v4-maxtype/index.html (VO block)",
+    "videos/WMV_Motion_10/v4-maxtype/STORYBOARD.md",
+    "videos/WMV_Motion_10/v4-maxtype/compositions/v4-*.html",
+    "videos/WMV_Motion_10/v4-maxtype/hooks/{a,b,c}/index.html and compositions/hook.html",
+    "videos/WMV_Motion_10/v4-maxtype/style-test/index.html",
+    "videos/WMV_Motion_10/{index.html,v1..v6}/index.html (VO check)",
+    "videos/WMV_ALL_SCRIPTS.md",
+    "videos/WMV_Motion_01/audio/music/LICENSES.md"
+  ],
+  "notes": [
+    "Build is videos/WMV_Motion_10/v4-maxtype (V4 Maximalist Type). Spoken text from audio/vo/v4-maxtype/dubai/manifest.json; as-built timing from the VO block in v4-maxtype/index.html. Lines 1 to 3 use .fit.mp3 files (fitted), so dur is 3.987, 3.833 and 2.53 rather than the manifest 4.16, 4.0 and 2.64. vo-scripts.json 'at' differs for l02 (3.6 planned, 4.407 as-built) and l03 (8.2 planned, 8.36 as-built).",
+    "Line 2: the composition shows 'ONE MORE.' three times and the serif slot builds to 'One more. One more. One more.' (STORYBOARD.md); the script and voice say 'Five minutes. One more. One more.' (two). The composition wins for on_screen. The typed '\"Five minutes.\"', '9:48/7:02/8:15' clock values and 'minutes: sold' are in v4-spiral.html and the storyboard.",
+    "Line 3 on-screen sub-line 'Every minute you stay in is a good minute for the feed.' (from 9.165) is typed but is not in vo-scripts.json and is not spoken.",
+    "Line 5: 'Low-key counts too.' is spoken at the end of the voice (14.0 to 18.56) but its on-screen label lands at 19.384, after the voice has ended.",
+    "Line 6 (script_line null) is on screen only (STORYBOARD 21.165 to 24.877); dur null; event title and venue come from events.json, so on_screen is empty.",
+    "Line 7 (script line 6): the payoff typed from 25.0 starts with 'Instagram gets paid when you scroll.', which is not repeated by the voice at 25.2; the voice says 'We only win when you leave the house. Tonight is allowed.'",
+    "Studies v0 to v6: v0 is the first build in the WMV_Motion_10 root index.html (no STORYBOARD.md in the root); v1-showreel, v2-precision, v3-oneshape, v5-city3d and v6-glass each have a STORYBOARD.md. All are 30 s with no voiceover.",
+    "Music: Mixkit 'Karma' (Michael Ramir C.), slot s10 in LICENSES.md; file audio/music/v4-maxtype.fit.mp3, volume 0.245 (slot-to-fit mapping inferred from names).",
+    "Hook slabs and visuals from vo-scripts.json; hook compositions checked. Hook C is in the Win-95 error-window style. Hook frames are as-built root durations x 30 (112); plan_frames from vo-scripts is 110."
+  ]
+}

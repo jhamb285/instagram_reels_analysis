@@ -125,11 +125,12 @@ def push_to_server() -> None:
                        check=True, timeout=300)
         subprocess.run(["ssh", "-o", "BatchMode=yes", SERVER,
                         f"mv {SERVER_DIR}/brain.sqlite.new {SERVER_DIR}/brain.sqlite"], check=True, timeout=60)
-    thumbs = REPO / "reel-thumbs"
-    if thumbs.is_dir():
-        subprocess.run(["rsync", "-a", "-e", "ssh -o BatchMode=yes", f"{thumbs}/", f"{SERVER}:{SERVER_DIR}/reel-thumbs/"],
-                       check=True, timeout=600)
-    log("pushed brain.sqlite and reel-thumbs to the server")
+    for name in ("reel-thumbs", "reel-refs"):  # reel-refs: every slide or frame, for content made from a reference
+        folder = REPO / name
+        if folder.is_dir():
+            subprocess.run(["rsync", "-a", "-e", "ssh -o BatchMode=yes", f"{folder}/", f"{SERVER}:{SERVER_DIR}/{name}/"],
+                           check=True, timeout=600)
+    log("pushed brain.sqlite, reel-thumbs and reel-refs to the server")
 
 
 def main() -> int:

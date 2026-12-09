@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>WMV Viral finder</title>
+<style>
+:root { --bg:#0a0a0f; --surface:#12121a; --surface-2:#181824; --border:#1e1e2e; --text:#e0e0e8; --dim:#8888a0; --accent:#f2f2ef; --ok:#1fa86e; --err:#fc4024; --hot:#ef4782; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Inter',-apple-system,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+header { display:flex; align-items:center; gap:12px; padding:10px 16px; background:var(--surface); border-bottom:1px solid var(--border); flex-wrap:wrap; }
+header h1 { font-size:15px; font-weight:600; white-space:nowrap; }
+main { max-width:1200px; margin:0 auto; padding:16px 16px 48px; display:flex; flex-direction:column; gap:20px; }
+section { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:10px; min-width:0; }
+h2 { font-size:14px; font-weight:600; }
+.note { color:var(--dim); font-size:12px; line-height:1.5; } .note.warn { color:var(--err); } .note.ok { color:var(--ok); }
+.row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+input, select { background:var(--bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font:inherit; font-size:13px; padding:7px 10px; min-width:0; max-width:100%; }
+input:focus, select:focus { outline:none; border-color:var(--accent); }
+input.grow { flex:1 1 260px; }
+button { font:inherit; font-size:13px; padding:7px 12px; border-radius:8px; border:1px solid var(--border); background:var(--surface-2); color:var(--text); cursor:pointer; }
+button:hover:not(:disabled) { border-color:#3a3a52; } button:disabled { opacity:.5; cursor:default; }
+button.primary { background:var(--accent); color:#111; border-color:var(--accent); font-weight:600; }
+.chips { display:flex; gap:6px; flex-wrap:wrap; }
+.chip { display:inline-flex; align-items:center; gap:6px; font-size:12px; padding:4px 6px 4px 10px; border-radius:14px; border:1px solid var(--border); background:var(--bg); }
+.chip button { border:0; background:none; padding:0 4px; color:var(--dim); font-size:14px; line-height:1; }
+.chip small { color:var(--dim); }
+.tablewrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th { text-align:left; font-weight:500; color:var(--dim); font-size:12px; padding:6px 8px; border-bottom:1px solid var(--border); white-space:nowrap; }
+td { padding:8px; border-bottom:1px solid var(--border); vertical-align:middle; }
+td.num { white-space:nowrap; font-variant-numeric:tabular-nums; }
+td.hook { min-width:220px; max-width:380px; overflow-wrap:anywhere; line-height:1.4; }
+.thumb { width:54px; height:72px; border-radius:6px; background:var(--surface-2); overflow:hidden; display:grid; place-items:center; color:#3a3a52; font-size:18px; }
+.thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.times { color:var(--hot); font-weight:600; }
+.acts { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+a { color:var(--accent); }
+.empty { color:var(--dim); font-size:13px; padding:18px 4px; }
+@media (max-width:640px) { main { padding:12px 12px 40px; } }
+</style>
+</head>
+<body>
+<header><h1>Viral finder</h1><nav id="wmv-nav"></nav></header>
+<main>
+  <section aria-labelledby="wl-h">
+    <h2 id="wl-h">Creators to watch</h2>
+    <p class="note">Add Instagram creators. A scan checks their recent reels and picks out the ones that got far more views than that creator usually gets.</p>
+    <form class="row" id="addform">
+      <input class="grow" id="addinput" placeholder="@handle or Instagram profile link (several allowed, separated by spaces or commas)" aria-label="Creator handle" autocomplete="off">
+      <button type="submit">Add</button>
+    </form>
+    <div class="chips" id="watchlist"></div>
+    <p class="note" id="wlmsg" role="status"></p>
+  </section>
+
+  <section aria-labelledby="scan-h">
+    <h2 id="scan-h">Scan</h2>
+    <div class="row">
+      <label class="note" for="per">Reels to check per creator</label>
+      <input id="per" type="number" min="1" max="60" value="30" style="width:80px">
+      <label class="note" for="minscore">Flag at</label>
+      <input id="minscore" type="number" min="1" step="0.5" value="3" style="width:70px"><span class="note">times normal views</span>
+      <button class="primary" id="scan" type="button">Scan now</button>
+    </div>
+    <p class="note" id="estimate"></p>
+    <p class="note" id="progress" role="status"></p>
+    <ul class="note" id="lines" style="padding-left:18px"></ul>
+  </section>
+
+  <section aria-labelledby="f-h">
+    <h2 id="f-h">Reels that beat their creator's normal</h2>
+    <div class="row">
+      <select id="status" aria-label="Show">
+        <option value="new">New</option><option value="idea">Made into ideas</option><option value="dismissed">Dismissed</option><option value="all">All</option>
+      </select>
+      <select id="handle" aria-label="Creator"><option value="">All creators</option></select>
+      <span class="note" id="count"></span>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th></th><th>Creator</th><th>Opening line</th><th>Views</th><th>Creator's normal</th><th>How much more</th><th>Posted</th><th>Reel</th><th></th></tr></thead>
+        <tbody id="finds"></tbody>
+      </table>
+    </div>
+    <p class="empty" id="empty" hidden></p>
+  </section>
+</main>
+<script src="nav.js"></script>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+function el(tag, attrs, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') node.className = v; else if (k === 'text') node.textContent = v; else if (k.startsWith('on')) node[k] = v; else node.setAttribute(k, v);
+  }
+  for (const kid of kids.flat(Infinity)) if (kid != null) node.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  return node;
+}
+async function api(path, opts = {}) {
+  const res = await fetch('api/' + path, { credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, ...opts });
+  if (res.status === 401) { location.href = 'login'; throw new Error('login'); }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.detail ? (typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail)) : res.statusText);
+  return data;
+}
+const post = (path, body) => api(path, { method: 'POST', body: JSON.stringify(body || {}) });
+const state = { watch: [], costs: { cost_per_post_usd: 0.0027, profile_cost_usd: 0.0026, max_handles_per_scan: 20 }, busy: false };
+const fmtNum = (n) => (n == null ? '–' : Math.round(n).toLocaleString());
+function fmtDate(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  return isNaN(d) ? String(iso).slice(0, 10) : d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+}
+const say = (id, text, cls) => { const n = $(id); n.textContent = text; n.className = 'note' + (cls ? ' ' + cls : ''); };
+
+// ── Watchlist ──
+function renderWatch() {
+  const box = $('watchlist'); box.textContent = '';
+  if (!state.watch.length) box.append(el('span', { class: 'note', text: 'No creators yet.' }));
+  for (const w of state.watch) {
+    box.append(el('span', { class: 'chip' }, '@' + w.handle,
+      el('small', { text: w.median_views ? `normal ${fmtNum(w.median_views)} views` : 'not scanned yet' }),
+      el('button', { type: 'button', 'aria-label': 'Remove @' + w.handle, text: '×', onclick: () => removeHandle(w.handle) })));
+  }
+  const sel = $('handle'), keep = sel.value;
+  sel.textContent = ''; sel.append(el('option', { value: '', text: 'All creators' }));
+  for (const w of state.watch) sel.append(el('option', { value: w.handle, text: '@' + w.handle }));
+  sel.value = state.watch.some((w) => w.handle === keep) ? keep : '';
+  updateEstimate();
+}
+async function loadWatch() {
+  const d = await api('viral/watchlist');
+  state.watch = d.items; state.costs = d;
+  renderWatch();
+}
+async function removeHandle(h) {
+  try { await api('viral/watchlist/' + encodeURIComponent(h), { method: 'DELETE' }); await loadWatch(); say('wlmsg', `Removed @${h}. Reels already found stay in the list.`); }
+  catch (err) { say('wlmsg', err.message, 'warn'); }
+}
+$('addform').onsubmit = async (e) => {
+  e.preventDefault();
+  const handles = $('addinput').value.split(/[\s,]+/).filter(Boolean);
+  if (!handles.length) return;
+  try {
+    const d = await post('viral/watchlist', { handles });
+    $('addinput').value = '';
+    state.watch = d.items; renderWatch();
+    say('wlmsg', d.added.length ? `Added ${d.added.map((h) => '@' + h).join(', ')}.` : 'Already on the list.', 'ok');
+  } catch (err) { say('wlmsg', err.message, 'warn'); }
+};
+
+// ── Scan ──
+function scanCount() { return Math.min(state.watch.length, state.costs.max_handles_per_scan || 20); }
+function updateEstimate() {
+  const n = scanCount(), per = Math.max(1, Number($('per').value) || 30);
+  const cost = n * (per * state.costs.cost_per_post_usd + state.costs.profile_cost_usd);
+  $('scan').disabled = state.busy || n === 0;
+  $('estimate').textContent = n
+    ? `This will check ${n} creator${n === 1 ? '' : 's'} (${per} posts each) and costs about $${cost.toFixed(2)} in scraping fees.` + (state.watch.length > n ? ` Only ${n} are scanned at a time; the longest-waiting go first.` : '')
+    : 'Add a creator to start.';
+}
+$('per').oninput = updateEstimate;
+async function poll(jobId) {
+  for (;;) {
+    const job = await api('jobs/' + jobId);
+    if (job.status === 'done' || job.status === 'failed') return job;
+    say('progress', 'Scanning' + (job.stage && job.stage !== 'queued' ? ': ' + job.stage : job.stage === 'queued' ? ': waiting in line' : '') + '…');
+    await new Promise((r) => setTimeout(r, 2500));
+  }
+}
+$('scan').onclick = async () => {
+  state.busy = true; updateEstimate(); $('lines').textContent = '';
+  try {
+    say('progress', 'Starting…');
+    const q = await post('viral/scan', { per_creator: Number($('per').value) || 30, min_score: Number($('minscore').value) || 3 });
+    const job = await poll(q.job_id);
+    if (job.status === 'failed') { say('progress', 'The scan failed: ' + (job.error || 'unknown error'), 'warn'); }
+    else {
+      const r = job.result || {};
+      say('progress', `Done. ${r.new_finds || 0} new reel${r.new_finds === 1 ? '' : 's'} found` + (r.failed ? `, ${r.failed} creator${r.failed === 1 ? '' : 's'} could not be checked` : '') + `. Cost about $${(job.cost_usd || 0).toFixed(3)}.`, r.failed ? 'warn' : 'ok');
+      for (const l of r.lines || []) $('lines').append(el('li', { text: l }));
+    }
+    await Promise.all([loadWatch(), loadFinds()]);
+  } catch (err) { say('progress', err.message, 'warn'); }
+  state.busy = false; updateEstimate();
+};
+
+// ── Finds ──
+function thumb(f) {
+  const box = el('div', { class: 'thumb', 'aria-hidden': 'true' }, '▶');
+  if (f.thumbnail_url && /^https?:/.test(f.thumbnail_url)) {
+    const img = el('img', { src: f.thumbnail_url, alt: '', loading: 'lazy', referrerpolicy: 'no-referrer' });
+    img.onload = () => { box.textContent = ''; box.append(img); };  // only replace the placeholder once it really loaded
+  }
+  return box;
+}
+function actions(f) {
+  if (f.status === 'idea') {
+    return el('span', { class: 'note', text: f.idea_id ? `Idea #${f.idea_id} made` : f.idea_job_status === 'failed' ? 'Idea failed, try again' : 'Making the idea…' });
+  }
+  return el('div', { class: 'acts' },
+    el('button', { type: 'button', class: 'primary', text: 'Make idea', onclick: (e) => makeIdea(f, e.target) }),
+    f.status === 'dismissed' ? null : el('button', { type: 'button', text: 'Dismiss', onclick: (e) => dismiss(f, e.target) }));
+}
+function row(f) {
+  const link = /^https?:/.test(f.url) ? el('a', { href: f.url, target: '_blank', rel: 'noopener noreferrer', text: 'Open reel ↗' }) : null;
+  return el('tr', {}, el('td', {}, thumb(f)), el('td', { class: 'num', text: '@' + f.handle }),
+    el('td', { class: 'hook', text: f.hook || '(no caption)' }), el('td', { class: 'num', text: fmtNum(f.views) }),
+    el('td', { class: 'num', text: fmtNum(f.median_views) }), el('td', { class: 'num' }, el('span', { class: 'times', text: `${(+f.score).toFixed(1)}× normal` })),
+    el('td', { class: 'num', text: fmtDate(f.posted_at) }), el('td', { class: 'num' }, link), el('td', {}, actions(f)));
+}
+async function loadFinds() {
+  const p = new URLSearchParams({ status: $('status').value });
+  if ($('handle').value) p.set('handle', $('handle').value);
+  const body = $('finds'); body.textContent = '';
+  try {
+    const d = await api('viral?' + p);
+    for (const f of d.items) body.append(row(f));
+    say('count', d.count ? `${d.count} reel${d.count === 1 ? '' : 's'}, biggest jump first` : '');
+    $('empty').hidden = d.count > 0;
+    $('empty').textContent = $('status').value === 'new' ? 'Nothing new yet. Add creators and press Scan now.' : 'Nothing here.';
+  } catch (err) { say('count', 'Could not load: ' + err.message, 'warn'); }
+}
+async function makeIdea(f, btn) {
+  btn.disabled = true; btn.textContent = 'Starting…';
+  try { await post(`viral/${encodeURIComponent(f.shortcode)}/idea`); await loadFinds(); }
+  catch (err) { btn.disabled = false; btn.textContent = 'Make idea'; say('count', err.message, 'warn'); }
+}
+async function dismiss(f, btn) {
+  btn.disabled = true;
+  try { await post(`viral/${encodeURIComponent(f.shortcode)}/dismiss`); await loadFinds(); }
+  catch (err) { btn.disabled = false; say('count', err.message, 'warn'); }
+}
+$('status').onchange = loadFinds; $('handle').onchange = loadFinds;
+loadWatch().catch((e) => say('wlmsg', e.message, 'warn'));
+loadFinds();
+setInterval(() => { if (!document.hidden && $('status').value !== 'dismissed') loadFinds(); }, 20000);
+</script>
+</body>
+</html>

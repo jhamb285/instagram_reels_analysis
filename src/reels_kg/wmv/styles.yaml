@@ -119,6 +119,10 @@ styles:
     concept: chow
     kind: hook
     hook: C
+  - file: WMV_Explainer_bangalore_hookA.mp4
+    concept: chow
+    kind: hook
+    hook: A
 - id: voxA
   name: Vox · evidence desk
   sub: chosen Vox look

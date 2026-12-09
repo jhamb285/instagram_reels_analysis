@@ -1,0 +1,190 @@
+{
+ "concept": "idea-864",
+ "build_key": "vox2-friday",
+ "project_dir": "videos/WMV_Vox2/friday",
+ "voice": "matilda (ElevenLabs): the manifests (audio/vo/WMV_Vox2_friday/dubai and /bangalore) say voice \"matilda\". Reads were re-paced on 2026-11-25 with tighten-vo.mjs and a group atempo of about 1.08.",
+ "music": "audio/music/s05.mp3",
+ "duration_s": 39.7,
+ "lines": [
+  {
+   "n": 1,
+   "say": "Give me a few seconds. Your Friday is worth it.",
+   "on_screen": "FRIDAY / tonight / Few seconds. / Your Friday is worth it.",
+   "visual": "A FRIDAY calendar tile drops with an alarm clock cut-out that rings, and the ten-second bar under the captions starts filling on \"seconds\".",
+   "voiced": true,
+   "at": 3.39,
+   "dur": 3.49
+  },
+  {
+   "n": 2,
+   "say": "Somewhere in {{city}}, a free gig starts tonight. Nobody's coming.",
+   "on_screen": "Somewhere in Dubai · tonight / Free gig · starts tonight / Guests / 0 / so far / Nobody's coming.",
+   "visual": "A map scrap with a pin on the city, a generic halftone live-band cut-out tagged Free gig · starts tonight, and a Guests 0 so far slip.",
+   "voiced": true,
+   "at": 7.0,
+   "dur": 4.34,
+   "spoken_dubai": "Somewhere in Dubai, a free gig starts tonight. Nobody's coming."
+  },
+  {
+   "n": 3,
+   "say": "Chairs are out. Band's tuned. One story posted. Eleven views. Mostly the band.",
+   "on_screen": "Chairs out · band tuned / one story posted / views / Eleven views. / mostly the band.",
+   "visual": "Six chairs, one story ring holding the band plate and eleven tally strokes drawn in time with the voice, with an eye icon and a views label.",
+   "voiced": true,
+   "at": 11.46,
+   "dur": 5.92
+  },
+  {
+   "n": 4,
+   "say": "That's not a bad gig. That's a discovery problem.",
+   "on_screen": "the gig, unseen / That's not a bad gig. / discovery / That's a discovery problem. / Discovery problem.",
+   "visual": "The band plate in black and white; on a slip the word gig is struck and discovery is written above it, with an arrow circling down.",
+   "voiced": true,
+   "at": 17.5,
+   "dur": 3.72
+  },
+  {
+   "n": 5,
+   "say": "What if the best night this weekend never reached you?",
+   "on_screen": "Your stories, Friday / Never reached you?",
+   "visual": "A strip of stories flicks right to left past the viewer while an arrow sweeps across; the headline reads Never reached you?.",
+   "voiced": true,
+   "at": 21.34,
+   "dur": 3.56
+  },
+  {
+   "n": 6,
+   "say": "So we read every venue's Instagram stories and posts, every day, and put {{city_weekend_events}} things on one map.",
+   "caption": "So we read every venue's Instagram stories and posts, every day, and put {{city_weekend_events}} things on one map.",
+   "on_screen": "Every venue's stories + posts / {{weekend}} / this weekend · Dubai / One map.",
+   "visual": "The camera pulls back to the whole map; real venue story rings land as pins and the weekend count (from data) counts up on a slip.",
+   "voiced": true,
+   "at": 25.02,
+   "dur": 7.76,
+   "spoken_dubai": "So we read every venue's Instagram stories and posts, every day, and put one hundred and one things on one map."
+  },
+  {
+   "n": 7,
+   "say": "The night isn't missing. You just never saw it. Tonight is allowed.",
+   "on_screen": "Tonight is allowed. / The night isn’t missing. / You just never saw it. / Tonight is / allowed. / wheresmyvibe.com",
+   "visual": "The map dims and one red pin pulses while the real WMV site card slides up; Tonight is allowed. is stamped, and after the last word the camera returns to the opening index card, which now reads The night isn’t missing. You just never saw it. Tonight is allowed. wheresmyvibe.com with the logo (the blank is filled with tonight.).",
+   "voiced": true,
+   "at": 32.9,
+   "dur": 4.797
+  }
+ ],
+ "hooks": {
+  "A": {
+   "say": "Name the last Friday plan you found by yourself.",
+   "on_screen": "Case file · Friday / For the record / The last Friday plan / you found by yourself: / Name it.",
+   "visual": "A cream index card headed Case file · Friday asks for the last Friday plan you found by yourself, with a blank line to fill; a Name it. stamp lands on \"yourself\".",
+   "format": "question",
+   "voiced": true,
+   "built": true,
+   "at": 0.3,
+   "dur": 2.97
+  }
+ },
+ "outputs": {
+  "WMV_Vox2_friday_dubai.mp4": {
+   "cut": "full",
+   "hook": "A",
+   "city": "dubai"
+  },
+  "WMV_Vox2_friday_bangalore.mp4": {
+   "cut": "full",
+   "hook": "A",
+   "city": "bangalore"
+  }
+ },
+ "silent_gaps": [],
+ "city_variants": {
+  "bangalore": {
+   "project_dir": "videos/WMV_Vox2/friday/bangalore",
+   "duration_s": 39.6,
+   "lines": [
+    {
+     "n": 1,
+     "say": "Name the last Friday plan you found by yourself.",
+     "at": 0.3,
+     "dur": 2.97
+    },
+    {
+     "n": 2,
+     "say": "Give me a few seconds. Your Friday is worth it.",
+     "at": 3.39,
+     "dur": 3.44
+    },
+    {
+     "n": 3,
+     "say": "Somewhere in Bangalore, a free gig starts tonight. Nobody's coming.",
+     "at": 6.95,
+     "dur": 4.53
+    },
+    {
+     "n": 4,
+     "say": "Chairs are out. Band's tuned. One story posted. Eleven views. Mostly the band.",
+     "at": 11.6,
+     "dur": 5.91
+    },
+    {
+     "n": 5,
+     "say": "That's not a bad gig. That's a discovery problem.",
+     "at": 17.63,
+     "dur": 3.2
+    },
+    {
+     "n": 6,
+     "say": "What if the best night this weekend never reached you?",
+     "at": 20.95,
+     "dur": 3.64
+    },
+    {
+     "n": 7,
+     "say": "So we read every venue's Instagram stories and posts, every day, and put two hundred and twenty-eight things on one map.",
+     "caption": "So we read every venue's Instagram stories and posts, every day, and put {{city_weekend_events}} things on one map.",
+     "at": 24.71,
+     "dur": 8.05
+    },
+    {
+     "n": 8,
+     "say": "The night isn't missing. You just never saw it. Tonight is allowed.",
+     "at": 32.88,
+     "dur": 4.783
+    }
+   ],
+   "silent_gaps": [],
+   "differences": "Same compositions (friday/compositions/desk.html and friday/bangalore/compositions/desk.html are identical); spoken lines 3 and 7 name Bangalore and a different count; all lines are re-paced."
+  }
+ },
+ "storyboards": [
+  "storyboards/I-108-ten-second-friday/STORYBOARD.md",
+  "storyboards/I-108-ten-second-friday/A.html",
+  "storyboards/I-108-ten-second-friday/A.jpg",
+  "storyboards/I-108-ten-second-friday/B.html",
+  "storyboards/I-108-ten-second-friday/C.html"
+ ],
+ "sources": [
+  "videos/_series/vo-scripts.json (vox2-friday)",
+  "audio/vo/WMV_Vox2_friday/dubai/manifest.json",
+  "audio/vo/WMV_Vox2_friday/bangalore/manifest.json",
+  "videos/WMV_Vox2/friday/index.html",
+  "videos/WMV_Vox2/friday/bangalore/index.html",
+  "videos/WMV_Vox2/friday/compositions/desk.html",
+  "videos/WMV_Vox2/friday/bangalore/compositions/desk.html",
+  "storyboards/I-108-ten-second-friday/STORYBOARD.md"
+ ],
+ "notes": [
+  "Catalogue has no entry for this video; the file name idea-864 was given by the caller. Idea I-108 \"The Ten Second Friday Test\"; the built look is storyboard A (cream evidence desk, one site hue per scene, no gold) per the vo-scripts _note and desk.html.",
+  "There are no hook A/B/C alternatives for this video (vo-scripts has no hooks key); the storyboard letters A/B/C are three looks, and only A was built. Frame 0 is the hook beat (the index card), so hooks is empty.",
+  "Timing: at/dur are the as-built <audio id=\"vo-lNN\"> values in index.html. They differ from the manifest durations because the reads were tightened afterwards (for example Dubai l04 is 5.92 s in the VO block against 6.311 s in the manifest).",
+  "Spoken form: line 7 is spoken \"one hundred and one things\" in Dubai (manifest) and \"two hundred and twenty-eight things\" in Bangalore; the caption form is the data token {{city_weekend_events}}, and on screen the count is {{weekend}} (data-key=\"weekend\", from data/daily-counts.json).",
+  "City names on screen are data spans (data-city, VX label): Dubai in the Dubai cut and Bangalore in the Bangalore cut.",
+  "Line 8 spans two screens: the F7 map-and-card scene during the words, then after allowed.e+0.72 the camera returns to the hook card as the end card. Both are listed in line 8 on_screen; the end card text is the stacked end-slip in F0.",
+  "The blank on the opening card is typed with the word tonight. at allowed.e+0.62 (the end card returns to the hook card); that word appears only in the final moments.",
+  "The ten-second bar under the captions and the six chairs, tally strokes and eye icon are graphics with no meaning-carrying type except the labels listed.",
+  "Silent gaps: none of 2.5 s or more in either city cut (largest stretch between lines is under 0.5 s; the tail after the last line is under 2.5 s).",
+  "Visual descriptions come from desk.html and STORYBOARD.md; no render was inspected.",
+  "Line 1 of the video is the opening hook (hook A); it is stored under hooks, and lines use the script tokens ({{city}}, {{city_weekend_events}}) with the Dubai spoken form in spoken_dubai."
+ ]
+}

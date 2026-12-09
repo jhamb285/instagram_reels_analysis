@@ -1,0 +1,191 @@
+{
+  "concept": "c06",
+  "build_key": "06",
+  "project_dir": "videos/WMV_Motion_06",
+  "voice": "matilda (ElevenLabs)",
+  "music": "Mixkit 'Expressive Courage' (Diego Nava), fitted to audio/music/WMV_Motion_06.fit.mp3, volume 0.2",
+  "duration_s": 30.0,
+  "lines": [
+    {
+      "n": 1,
+      "script_line": 1,
+      "say": "Why do you need five apps to answer one question: what's on tonight?",
+      "on_screen": "FIVE. / Why do you need five apps to answer one question: what's on tonight? / STORIES / GROUP CHAT / MAPS / TICKETS / FLYERS",
+      "visual": "A giant FIVE. slab over five bouncing app tiles (stories, group chat, maps, tickets, flyers) while the question builds word by word with 'five' in gold.",
+      "voiced": true,
+      "at": 0.2,
+      "dur": 4.72
+    },
+    {
+      "n": 2,
+      "script_line": 2,
+      "say": "",
+      "on_screen": "HALF. / TABS / Stories: a date, no venue. / Maps: a place, no night. / Flyer: last week.",
+      "visual": "Gold field: a TABS counter ticks up on every beat while the stories, maps and flyer tiles flip to their backs and the three lines appear together.",
+      "voiced": false,
+      "at": 3.0,
+      "dur": 5.0,
+      "unplaced_manifest_audio": "l02.mp3 exists in manifest but is not in the VO block (not heard)"
+    },
+    {
+      "n": 3,
+      "script_line": 3,
+      "say": "Zero plans.",
+      "on_screen": "ZERO. / Zero plans. / Most nights only live in a venue's story.",
+      "visual": "The tiles drop from the grid into a leaning pile bottom-right that tips over; 'Zero plans.' whips in and a neutral card line about stories appears from 9.165.",
+      "voiced": true,
+      "at": 8.6,
+      "dur": 1.6
+    },
+    {
+      "n": 4,
+      "script_line": 4,
+      "say": "One map.",
+      "on_screen": "ONE. / One map.",
+      "visual": "The pile is sucked into a single gold dot that bursts into eight category marquee bands; a black band carries 'One map.' and the bands collapse into eight story rings up the left edge.",
+      "voiced": true,
+      "at": 11.0,
+      "dur": 1.68
+    },
+    {
+      "n": 5,
+      "script_line": 5,
+      "say": "Every venue's own stories and posts, read daily. two hundred and twenty-five things this weekend. One place.",
+      "caption": "Every venue's own stories and posts, read daily. {{city_weekend_events}} things this weekend. One place.",
+      "on_screen": "Every venue's own stories and posts. Read daily. / 225 things this weekend. One place. / ENTRY / TONIGHT.",
+      "visual": "Eight story rings stream into the full-page home screen, a gold tap opens the map, the weekend count rolls up, a LIVE event card slides up and its story grows into the hero panel with an ENTRY strip.",
+      "voiced": true,
+      "at": 14.0,
+      "dur": 9.12
+    },
+    {
+      "n": 6,
+      "script_line": null,
+      "say": "",
+      "on_screen": "",
+      "visual": "The event details set line by line (title, today, time, venue, rating, area, entry price, pill) while a TONIGHT. marquee band crosses under the panel.",
+      "voiced": false,
+      "at": 21.165,
+      "dur": null
+    },
+    {
+      "n": 7,
+      "script_line": 6,
+      "say": "Stop piecing it together. Tonight is allowed.",
+      "on_screen": "NOW. / The answer was never in one app. / Now it is. / Stop piecing it together. / Tonight is allowed. / wheresmyvibe.com",
+      "visual": "Black beat with a NOW. slab that shoves out the left edge, then a gold field of ALLOWED. rows and a black end card with the logo and wheresmyvibe.com.",
+      "voiced": true,
+      "at": 25.2,
+      "dur": 3.6
+    }
+  ],
+  "hooks": {
+    "A": {
+      "plan_say": "Search 'what's on tonight'. Good luck.",
+      "format": "test-yourself",
+      "visual": "A search bar types 'what's on tonight'; generic results flood in on 8ths (an old listicle, a 'permanently closed' venue, an ad) — nothing named.",
+      "plan_frames": 110,
+      "say": "Search 'what's on tonight'. Good luck.",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 2.88,
+      "vo_slug": "WMV_Motion_06-hook-a",
+      "frames": 112,
+      "dur_s": 3.7333,
+      "on_screen": "SEARCH IT. / GOOD LUCK."
+    },
+    "B": {
+      "plan_say": "If it takes four tabs, it's not a plan.",
+      "format": "contrarian",
+      "visual": "A browser tab strip multiplies; each tab holds half an answer (a date, a venue, a price, a map pin).",
+      "plan_frames": 137,
+      "say": "If it takes four tabs, it's not a plan.",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 3.2,
+      "vo_slug": "WMV_Motion_06-hook-b",
+      "frames": 139,
+      "dur_s": 4.6333,
+      "on_screen": "FOUR TABS? / NOT A PLAN."
+    },
+    "C": {
+      "plan_say": "Twelve percent battery. Still deciding.",
+      "format": "ui-moment",
+      "visual": "A battery icon drains on beats while generic app tiles flick past; on the swap it turns red.",
+      "plan_frames": 110,
+      "say": "Twelve percent battery. Still deciding.",
+      "voiced": true,
+      "vo_at": 0.25,
+      "vo_dur": 3.113,
+      "vo_slug": "WMV_Motion_06-hook-c",
+      "frames": 112,
+      "dur_s": 3.7333,
+      "on_screen": "12%. / STILL DECIDING."
+    }
+  },
+  "outputs": {
+    "WMV_Motion_06_dubai.mp4": {
+      "cut": "full",
+      "hook": null,
+      "city": "dubai",
+      "style": "maxtype"
+    },
+    "WMV_Motion_06_dubai_style.mp4": {
+      "cut": "test",
+      "hook": null,
+      "city": "dubai",
+      "style": "particle",
+      "note": "Style test (particle swarm to disk), first 11.07 s only; keeps the VO of lines 1 and 3 (l01, l03) and the music, ends at the 11 s drop."
+    },
+    "WMV_Motion_06_dubai_hookA.mp4": {
+      "cut": "hook",
+      "hook": "A",
+      "city": "dubai",
+      "style": "maxtype"
+    },
+    "WMV_Motion_06_dubai_hookB.mp4": {
+      "cut": "hook",
+      "hook": "B",
+      "city": "dubai",
+      "style": "maxtype"
+    },
+    "WMV_Motion_06_dubai_hookC.mp4": {
+      "cut": "hook",
+      "hook": "C",
+      "city": "dubai",
+      "style": "maxtype"
+    }
+  },
+  "silent_gaps": [
+    {
+      "from": 4.92,
+      "to": 8.6,
+      "what_is_on_screen": "Gold field: the TABS counter keeps ticking up and the stories, maps and flyer tiles flip to their backs, with the 'Stories: a date, no venue.' / 'Maps: a place, no night.' / 'Flyer: last week.' lines appearing (the HALF. slab shoves at 6.765)."
+    }
+  ],
+  "storyboards": [
+    "videos/WMV_Motion_06/STORYBOARD.md"
+  ],
+  "sources": [
+    "videos/_series/vo-scripts.json",
+    "videos/WMV_Motion_06/audio/vo/WMV_Motion_06/dubai/manifest.json",
+    "videos/WMV_Motion_06/index.html (VO block)",
+    "videos/WMV_Motion_06/STORYBOARD.md",
+    "videos/WMV_Motion_06/_shared/counts.json",
+    "videos/WMV_Motion_06/compositions/s06-*.html",
+    "videos/WMV_Motion_06/hooks/{a,b,c}/index.html and compositions/hook.html",
+    "videos/WMV_Motion_06/style-test/index.html",
+    "videos/WMV_ALL_SCRIPTS.md",
+    "videos/WMV_Motion_01/audio/music/LICENSES.md"
+  ],
+  "notes": [
+    "Spoken text from the Dubai manifest; as-built timing from the VO block (l01 0.2, l03 8.6, l04 11.0, l05 14.0, l06 25.2); these match vo-scripts.json 'at' for every voiced line.",
+    "Line 2 is on screen only: vo-scripts.json 'Stories: a date, no venue. Maps: a place, no night. Flyer: last week.' (at 3.7); STORYBOARD gives the scene as 3 to 8, used for at/dur. The manifest has an audio file for it (8.8 s) that is not placed in the VO block.",
+    "Line 3: the card text 'Most nights only live in a venue's story.' (from 9.165) is typed in s06-incentive.html but is not in vo-scripts.json and is not spoken.",
+    "Line 7: 'The answer was never in one app.' and 'Now it is.' (resolve scene) are typed but not in vo-scripts.json and not spoken; the voice says 'Stop piecing it together. Tonight is allowed.'",
+    "Line 6 (script_line null) on screen only (event slug 21.165 to 24.269); event details come from events.json, on_screen empty; dur null.",
+    "Line 5 caption resolves {{city_weekend_events}} to 225; the voice says 'two hundred and twenty-five'. The ENTRY strip shows the event's entry price from events.json (not recorded here).",
+    "Music: Mixkit 'Expressive Courage' (Diego Nava), slot s06 in LICENSES.md; file audio/music/WMV_Motion_06.fit.mp3, volume 0.2 (slot-to-fit mapping inferred from names).",
+    "Hook slabs and visuals from vo-scripts.json; hook compositions checked. Hook C shows a phone at 12% battery with stacked app UI. Hooks A and C have a 3.73 s root duration (112 frames), B 4.63 s (139 frames); plan_frames is 2 shorter."
+  ]
+}

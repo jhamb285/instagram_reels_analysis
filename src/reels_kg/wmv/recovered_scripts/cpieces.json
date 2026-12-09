@@ -1,0 +1,173 @@
+{
+  "concept": "cpieces",
+  "build_key": "vox2-pieces",
+  "project_dir": "videos/WMV_Vox2/pieces",
+  "voice": "Kokoro af_heart (local engine). Per videos/WMV_Vox2/README.md the ElevenLabs free quota ran out on 2026-10-18, so the four Vox2 videos were voiced with build-vo.mjs --engine kokoro; the manifests say voice \"af_heart\". vo-scripts.json still lists voice \"matilda\", which is not what was used.",
+  "music": "audio/music/explainer.mp3",
+  "duration_s": 40.5,
+  "lines": [
+    {
+      "n": 1,
+      "say": "Tonight's plan exists. It's just been torn into pieces.",
+      "on_screen": "Tonight's plan / Tonight. [flyer header] / Time 8 PM – late / Place the rooftop / Price AED ?? / Dress code smart-ish? / Address ??? / In pieces.",
+      "visual": "A whole flyer (rooftop crowd header reading Tonight., five strips) reads on frame 0, then the five strips rip off and fly away, stamped In pieces.",
+      "voiced": true,
+      "at": 0.3,
+      "dur": 3.122
+    },
+    {
+      "n": 2,
+      "say": "The time? On a story that vanishes tomorrow. The place? In a post, under forty brunch photos.",
+      "on_screen": "The time? / Time 8 PM – late / gone tomorrow / The place? / Place the rooftop / × 40 brunch photos",
+      "visual": "The time strip is taped to a phone story that vanishes; then the place strip is buried under a grid of brunch plate cut-outs.",
+      "voiced": true,
+      "at": 4.12,
+      "dur": 5.76
+    },
+    {
+      "n": 3,
+      "say": "The price? On a ticket platform, if it pays them. The dress code? On an event page nobody's updated since twenty nineteen.",
+      "caption": "The price? On a ticket platform, if it pays them. The dress code? On an event page nobody's updated since 2019.",
+      "on_screen": "The price? / Events in Dubai / THU FRI SAT SUN / Price AED ?? / if it pays them. / The dress code? / Dress code smart-ish? / Last updated 2019",
+      "visual": "The price strip sits on a ticket-platform lookalike and a coin cut-out hovers; then the dress code strip is on a cobwebbed event page stamped Last updated 2019.",
+      "voiced": true,
+      "at": 10.33,
+      "dur": 7.159
+    },
+    {
+      "n": 4,
+      "say": "And the address is in your cousin's forward. Obviously.",
+      "on_screen": "The address? / fwd: fwd: fwd: / the address is / in the pic ↑ / your cousin's forward / Obviously.",
+      "visual": "A blurry screenshot of a screenshot (fwd: fwd: fwd:) is captioned your cousin's forward, and Obviously. is spelled in ransom-note letters.",
+      "voiced": true,
+      "at": 17.94,
+      "dur": 2.927
+    },
+    {
+      "n": 5,
+      "say": "You find two pieces. Then you order noodles.",
+      "on_screen": "2 / 5",
+      "visual": "Camera pulls back to a 0.36 scale; a 2 / 5 sticker and a noodle box cut-out land.",
+      "voiced": true,
+      "at": 21.27,
+      "dur": 2.363
+    },
+    {
+      "n": 6,
+      "say": "Where's My Vibe finds the pieces for you. Stories, posts, ticket platforms, social sites, across three hundred and twenty-nine venues, every morning.",
+      "caption": "Where's My Vibe finds the pieces for you. Stories, posts, ticket platforms, social sites, across {{city_venues_scanned}} venues, every morning.",
+      "on_screen": "Where's My Vibe finds the pieces / Time 8 PM – late / Place the rooftop / Price AED ?? / Dress code smart-ish? / Address ??? / story / post / ticket platform / social site / venue post / across {{venues_scanned}} venues · every morning",
+      "visual": "The flyer rebuilds itself strip by strip, each strip tagged with where it was found, with a tape ring cut-out.",
+      "voiced": true,
+      "at": 24.23,
+      "dur": 9.068
+    },
+    {
+      "n": 7,
+      "say": "Whole plans, on one map. Your cousin, we can't help with.",
+      "on_screen": "Whole plans · one map / fwd: fwd: fwd: / the address is… / Declined",
+      "visual": "A small flyer is pinned onto a vintage map and the cousin's forward gets a Declined stamp.",
+      "voiced": true,
+      "at": 33.8,
+      "dur": 3.086
+    },
+    {
+      "n": 8,
+      "say": "Tonight is allowed.",
+      "on_screen": "Tonight is allowed. / wheresmyvibe.com / (all 5 pieces)",
+      "visual": "End slip with the URL and a scribble (all 5 pieces).",
+      "voiced": true,
+      "at": 37.28,
+      "dur": 1.001
+    }
+  ],
+  "hooks": {
+    "A": {
+      "say": "Tonight's plan exists. It's just been torn into pieces.",
+      "on_screen": "Tonight's plan / Tonight. [flyer header] / Time 8 PM – late / Place the rooftop / Price AED ?? / Dress code smart-ish? / Address ??? / In pieces.",
+      "visual": "A whole flyer on frame 0 whose five strips rip off and scatter.",
+      "format": "curiosity / story, built into the full video as line 1 [curiosity / story]",
+      "voiced": true,
+      "dur_s": null,
+      "built": true,
+      "built_in_full_video": true,
+      "spans_line": 1,
+      "line_at": 0.3,
+      "line_dur": 3.122
+    },
+    "B": {
+      "say": "'What's on tonight?' Easy question. Terrible scavenger hunt.",
+      "on_screen": "Easy question / what's on tonight? / Easy? / Scavenger hunt",
+      "visual": "A chat bubble with typing dots, an Easy? sticker, then a dotted treasure-map trail to a red X, stamped Scavenger hunt.",
+      "format": "question / casual",
+      "voiced": true,
+      "dur_s": 3.8667,
+      "built": true,
+      "vo_at": 0.3,
+      "vo_dur": 3.383,
+      "hook_project_dur_s": 4.2333
+    },
+    "C": {
+      "say": "Send this to the friend who says 'nothing's on'.",
+      "on_screen": "Your friend, every Friday / Nothing's on? / THIS WEEKEND / Nothing / \"nothing's on\" / Send this.",
+      "visual": "An empty weekend calendar stamped Nothing, a chat bubble, then a Send this. sticker.",
+      "format": "send-this",
+      "voiced": true,
+      "dur_s": 3.8667,
+      "built": true,
+      "vo_at": 0.3,
+      "vo_dur": 2.263,
+      "hook_project_dur_s": 3.8667
+    }
+  },
+  "outputs": {
+    "WMV_Vox2_pieces_dubai.mp4": {
+      "cut": "full",
+      "hook": "A",
+      "city": "dubai"
+    },
+    "WMV_Vox2_pieces_dubai_hookB.mp4": {
+      "cut": "hook",
+      "hook": "B",
+      "city": "dubai",
+      "hook_len_s": 3.8667,
+      "joined_at_s": 3.8667
+    },
+    "WMV_Vox2_pieces_dubai_hookC.mp4": {
+      "cut": "hook",
+      "hook": "C",
+      "city": "dubai",
+      "hook_len_s": 3.8667,
+      "joined_at_s": 3.8667
+    }
+  },
+  "silent_gaps": [],
+  "storyboards": [],
+  "sources": [
+    "videos/_series/vo-scripts.json (vox2-pieces)",
+    "audio/vo/WMV_Vox2_pieces/dubai/manifest.json",
+    "audio/vo/WMV_Vox2_pieces-hook-b/dubai/manifest.json",
+    "audio/vo/WMV_Vox2_pieces-hook-c/dubai/manifest.json",
+    "videos/WMV_Vox2/pieces/index.html",
+    "videos/WMV_Vox2/pieces/compositions/desk.html",
+    "videos/WMV_Vox2/pieces/hooks/b/compositions/hook.html",
+    "videos/WMV_Vox2/pieces/hooks/c/compositions/hook.html",
+    "videos/WMV_Vox2/pieces/hooks/b/index.html",
+    "videos/WMV_Vox2/pieces/hooks/c/index.html",
+    "videos/WMV_Vox2/README.md",
+    "videos/WMV_Vox/SCRIPTS_v3.md"
+  ],
+  "notes": [
+    "No STORYBOARD.md exists for this concept; visual descriptions come from compositions/desk.html and the hook compositions, cross-checked against README.md and SCRIPTS_v3.md.",
+    "Timing: at/dur are the data-start/data-duration of the <audio id=\"vo-lNN\"> tags in the <!-- VO --> block of index.html (as built); the manifest durations are identical for this video. vo-scripts.json at/by agree with the VO block.",
+    "on_screen lists the designed type only; word-by-word captions are excluded. Counts that the source fills from data keys are written as {{tokens}}.",
+    "No unvoiced beats: every beat is held by a VO line.",
+    "Every stretch between VO lines is shorter than 2.5 s, including the tail after the last line, so silent_gaps is empty.",
+    "Hook A is built into the full video (line 1). Hook B and C are separate hook cuts followed by the body without line 1, joined at _hook_cut seconds (hook_len_s in outputs).",
+    "SCRIPTS_v3.md hook 2A says a real Friday poster rips into 5 scraps; the composition uses a generic flyer built in code (header plate p03-crowd-rooftop.png, five strips with generic values), not a real poster, as README says (no real venue). Composition used.",
+    "SCRIPTS_v3.md hook 2B slabs are WHAT'S ON / TONIGHT?; the composition shows Easy question / what's on tonight? / Easy? / Scavenger hunt. Composition used.",
+    "SCRIPTS_v3.md hook 2C slabs are NOTHING'S ON? / SEND THIS.; the composition has Your friend, every Friday / Nothing's on? / Nothing / Send this. Composition used.",
+    "Line 3 is spoken \"twenty nineteen\" (vo-scripts say field) and captioned 2019; the Last updated 2019 stamp reads the year from a data-y span.",
+    "Hook B and C are separate hook projects followed by body without line 1, joined at _hook_cut = 3.8667 s (vo-scripts); hook index.html durations are 4.2333 s (B) and 3.8667 s (C)."
+  ]
+}

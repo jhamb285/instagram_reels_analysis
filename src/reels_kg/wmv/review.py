@@ -7,7 +7,7 @@ approved script's picked hook becomes a saved `hook` node.
 """
 from __future__ import annotations
 
-from . import jobs, store
+from . import ideas_store, jobs, store
 from .db import WMVDB
 
 INPUT_EDGE_TYPES = ("derived_from", "exemplifies", "targets_persona", "rendered_in")
@@ -40,9 +40,15 @@ def review_script(db: WMVDB, script_id: int, action: str, notes: str | None = No
         raise ReviewError(f"script {script_id} has no draft yet")
     db.add_feedback(script_id, action, reason_tag=reason_tag or "", notes=notes, source=source, target_kind="script")
     node_id = script.get("node_id")
+    carousel = (script.get("kind") or "reel") == "carousel"
     out: dict = {"script_id": script_id, "action": action}
 
-    if action == "approve":
+    if action == "approve" and carousel:  # a carousel is only marked approved: no hook node, no video export
+        store.update_script(db, script_id, status="approved", review_notes=notes)
+        if script.get("idea_id"):
+            db.add_feedback(int(script["idea_id"]), "picked", "script_approved", notes=notes, source=source)
+        out["status"] = "approved"
+    elif action == "approve":
         pick = hook_pick or script.get("hook_pick") or "a"
         store.update_script(db, script_id, status="approved", review_notes=notes, hook_pick=pick)
         if node_id:
@@ -69,6 +75,12 @@ def review_script(db: WMVDB, script_id: int, action: str, notes: str | None = No
         if script.get("idea_id"):
             db.add_feedback(int(script["idea_id"]), "rejected", reason_tag or "script_rejected", notes=notes, source=source)
         out["status"] = "rejected"
+    elif carousel:
+        payload = {"idea_id": script.get("idea_id"), "city": script.get("city"), "script_id": script_id,
+                   "regenerate": True, "notes": notes, "created_via": source}
+        queued = jobs.enqueue_carousel_script(db, payload)
+        store.update_script(db, script_id, status="drafted", review_notes=notes)
+        out.update(status="drafted", job_id=queued["script_job_id"])
     else:
         inputs = script.get("inputs") or {}
         if not any(inputs.get(k) for k in ("ref_id", "idea_id", "brief")):
@@ -78,4 +90,6 @@ def review_script(db: WMVDB, script_id: int, action: str, notes: str | None = No
         queued = jobs.enqueue_script(db, payload)
         store.update_script(db, script_id, status="drafted", review_notes=notes)
         out.update(status="drafted", job_id=queued["script_job_id"])
+    if script.get("idea_id"):
+        ideas_store.refresh_stage(db, int(script["idea_id"]))
     return out

@@ -1,0 +1,172 @@
+{
+  "concept": "cguess",
+  "build_key": "vox2-guess",
+  "project_dir": "videos/WMV_Vox2/guess",
+  "voice": "Kokoro af_heart (local engine). Per videos/WMV_Vox2/README.md the ElevenLabs free quota ran out on 2026-10-18, so the four Vox2 videos were voiced with build-vo.mjs --engine kokoro; the manifests say voice \"af_heart\". vo-scripts.json still lists voice \"matilda\", which is not what was used.",
+  "music": "audio/music/s05.mp3 (flat 0.513, fade in 0-0.4 s, out 36.8-38 s)",
+  "duration_s": 38.0,
+  "lines": [
+    {
+      "n": 1,
+      "say": "Guess how many venues in Dubai post their plans every day.",
+      "on_screen": "Quick game / Guess. / how many? / ? / bars · clubs · beach bars · restaurants",
+      "visual": "Cream desk paper with a taped Quick game note and the headline Guess. how many?; cut-outs of a palm, a cocktail, a plate and a disco ball pile up beneath it.",
+      "voiced": true,
+      "at": 0.3,
+      "dur": 3.26
+    },
+    {
+      "n": 2,
+      "say": "",
+      "on_screen": "50? / 100?",
+      "visual": "Two guesses are scribbled on the desk, filling the pause after line 1 (about 3.56 to 5.16 s).",
+      "voiced": false,
+      "at": null,
+      "dur": null
+    },
+    {
+      "n": 3,
+      "say": "Here's the number. Dubai has three hundred and twenty-nine bars, clubs, beach bars and restaurants posting their plans. Every single day.",
+      "caption": "Here's the number. Dubai has {{city_venues_scanned}} bars, clubs, beach bars and restaurants posting their plans. Every single day.",
+      "on_screen": "Dubai · the real number / 50? / 100? / {{venues_scanned}} / bars, clubs, beach bars / & restaurants, posting. / Every single day",
+      "visual": "The camera moves to a new spot where the two guesses are crossed out in red and the real venue count counts up and slams in over a starburst, above a slip listing bars, clubs, beach bars and restaurants.",
+      "voiced": true,
+      "at": 5.16,
+      "dur": 8.409
+    },
+    {
+      "n": 4,
+      "say": "You follow twelve. Maybe. And half of those are brunch.",
+      "on_screen": "You · following / You: 12 / (maybe) / Half of them? Brunch.",
+      "visual": "Camera moves to a slip holding twelve real venue story rings, with a sticker reading You: 12, a plate cut-out, and a highlighter on Brunch.",
+      "voiced": true,
+      "at": 14.07,
+      "dur": 3.102
+    },
+    {
+      "n": 5,
+      "say": "So every night, the rest post into a feed you'll never see.",
+      "on_screen": "The rest? / never seen.",
+      "visual": "The camera pulls back to half scale: the twelve rings are lost in a wall of grey ghost story rings, with padlock cut-outs scattered over it.",
+      "voiced": true,
+      "at": 17.67,
+      "dur": 3.227
+    },
+    {
+      "n": 6,
+      "say": "Where's My Vibe follows all of them for you. Stories, posts, ticket platforms, social sites. Every day.",
+      "on_screen": "Where's My Vibe follows all {{venues_scanned}} / stories / posts / ticket platforms / social sites / Every day",
+      "visual": "A phone showing a real story, a post scrap, a ticket-platform lookalike and a social-site lookalike spread out while the padlock pops off, stamped Every day.",
+      "voiced": true,
+      "at": 21.5,
+      "dur": 6.375
+    },
+    {
+      "n": 7,
+      "say": "Then it puts everything on one map, sorted by vibe. You just pick.",
+      "on_screen": "One map · sorted by vibe / Clubs / Brunch / Happy hour",
+      "visual": "A vintage Dubai map takes pins one by one, three real posters pinned to it, with Clubs, Brunch and Happy hour chips and a tape ring for the pick.",
+      "voiced": true,
+      "at": 28.37,
+      "dur": 3.734
+    },
+    {
+      "n": 8,
+      "say": "You follow twelve. We've got the rest. Tonight is allowed.",
+      "on_screen": "You follow 12. / We've got the rest. / Tonight is allowed. / wheresmyvibe.com",
+      "visual": "End slip with the 12 getting a gold tick, then the Tonight is allowed. end card with the URL.",
+      "voiced": true,
+      "at": 32.71,
+      "dur": 3.117
+    }
+  ],
+  "hooks": {
+    "A": {
+      "say": "Guess how many venues in Dubai post their plans every day.",
+      "on_screen": "Quick game / Guess. / how many? / ? / bars · clubs · beach bars · restaurants",
+      "visual": "Venue cut-outs (cocktail, disco ball, palm, plate) pile up under a taped Guess. how many?",
+      "format": "guess-and-reveal (your kept line), built into the full video as line 1 [guess-and-reveal (kept line)]",
+      "voiced": true,
+      "dur_s": null,
+      "built": true,
+      "built_in_full_video": true,
+      "spans_line": 1,
+      "line_at": 0.3,
+      "line_dur": 3.26
+    },
+    "B": {
+      "say": "How many venues do you actually follow? Be honest.",
+      "on_screen": "Be honest / You follow / how many? / FOLLOWING / (be honest)",
+      "visual": "A phone cut-out and a slip labelled FOLLOWING with a blurred count, a magnifier sliding over it.",
+      "format": "question / test",
+      "voiced": true,
+      "dur_s": 4.8,
+      "built": true,
+      "vo_at": 0.3,
+      "vo_dur": 2.708,
+      "hook_project_dur_s": 4.8
+    },
+    "C": {
+      "say": "A great Dubai venue posted tonight's plan. You don't follow them.",
+      "on_screen": "Tonight · Dubai / They posted. / not following / You missed it.",
+      "visual": "A real venue story on a phone with a padlock snapping on, a not-following tape and a You missed it. stamp.",
+      "format": "fear / fame-drop",
+      "voiced": true,
+      "dur_s": 4.8,
+      "built": true,
+      "vo_at": 0.3,
+      "vo_dur": 3.729,
+      "hook_project_dur_s": 4.8
+    }
+  },
+  "outputs": {
+    "WMV_Vox2_guess_dubai.mp4": {
+      "cut": "full",
+      "hook": "A",
+      "city": "dubai"
+    },
+    "WMV_Vox2_guess_dubai_hookB.mp4": {
+      "cut": "hook",
+      "hook": "B",
+      "city": "dubai",
+      "hook_len_s": 4.8,
+      "joined_at_s": 4.8
+    },
+    "WMV_Vox2_guess_dubai_hookC.mp4": {
+      "cut": "hook",
+      "hook": "C",
+      "city": "dubai",
+      "hook_len_s": 4.8,
+      "joined_at_s": 4.8
+    }
+  },
+  "silent_gaps": [],
+  "storyboards": [],
+  "sources": [
+    "videos/_series/vo-scripts.json (vox2-guess)",
+    "audio/vo/WMV_Vox2_guess/dubai/manifest.json",
+    "audio/vo/WMV_Vox2_guess-hook-b/dubai/manifest.json",
+    "audio/vo/WMV_Vox2_guess-hook-c/dubai/manifest.json",
+    "videos/WMV_Vox2/guess/index.html",
+    "videos/WMV_Vox2/guess/compositions/desk.html",
+    "videos/WMV_Vox2/guess/hooks/b/compositions/hook.html",
+    "videos/WMV_Vox2/guess/hooks/c/compositions/hook.html",
+    "videos/WMV_Vox2/guess/hooks/b/index.html",
+    "videos/WMV_Vox2/guess/hooks/c/index.html",
+    "videos/WMV_Vox2/README.md",
+    "videos/WMV_Vox/SCRIPTS_v3.md"
+  ],
+  "notes": [
+    "No STORYBOARD.md exists for this concept; visual descriptions come from compositions/desk.html and the hook compositions, cross-checked against README.md and SCRIPTS_v3.md.",
+    "Timing: at/dur are the data-start/data-duration of the <audio id=\"vo-lNN\"> tags in the <!-- VO --> block of index.html (as built); the manifest durations are identical for this video. vo-scripts.json at/by agree with the VO block.",
+    "on_screen lists the designed type only; word-by-word captions are excluded. Counts that the source fills from data keys are written as {{tokens}}.",
+    "Unvoiced beat n=2 (guess only) has no timing in the source; it is the scribble beat keyed to L01.e+0.35 and L01.e+0.85 (about 3.9 s and 4.4 s), so at/dur are null.",
+    "Every stretch between VO lines is shorter than 2.5 s, including the tail after the last line, so silent_gaps is empty.",
+    "Hook A is built into the full video (line 1). Hook B and C are separate hook cuts followed by the body without line 1, joined at _hook_cut seconds (hook_len_s in outputs).",
+    "Story rings and posters on screen are real venue stories from _assets/vox-data.js (data), not fixed files.",
+    "SCRIPTS_v3.md describes hook 1B frame 0 as a phone cut-out with a Following count under a gold highlighter; the composition (hooks/b/compositions/hook.html) uses a magnifier cut-out and a blurred FOLLOWING slip and has no highlighter. Composition used.",
+    "SCRIPTS_v3.md body beat 4 says four scraps slide into one funnel and the padlocks pop open; the composition shows a phone, a post scrap, a ticket-platform lookalike and a social-site lookalike with one padlock that pops off. Composition used.",
+    "The doc says the final 12 gets a gold tick; the composition draws a yellow (#f4c430) tick at \"twelve\" in the end slip. Consistent.",
+    "Hook B and C are separate 4.8 s hook projects (hooks/b, hooks/c) followed by body/ (the full video without line 1), joined at _hook_cut = 4.8 s. Hook VO line starts at 0.3 s."
+  ]
+}

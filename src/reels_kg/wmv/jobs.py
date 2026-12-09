@@ -1,4 +1,5 @@
-"""One in-process background worker over the SQLite `jobs` table (kinds: blueprint, profile, script).
+"""One in-process background worker over the SQLite `jobs` table (kinds: blueprint, profile, script,
+idea_from_ref, idea_from_node, carousel_script, hooks_more, idea_breakdown).
 
 Jobs run one at a time, oldest first. Each job records status, stage, error and cost_usd (the
 estimated Gemini/Apify spend). New jobs are refused once today's total reaches
@@ -13,7 +14,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable
 
-from . import config, store
+from . import config, ideas_store, store
 from .db import WMVDB
 
 log = logging.getLogger("wmv.jobs")
@@ -40,7 +41,9 @@ def enqueue(db: WMVDB, kind: str, payload: dict, ref_id: int | None = None, scri
 
 
 def enqueue_reel(db: WMVDB, url: str, auto_script: bool = True, city: str = "dubai",
-                 created_via: str = "web") -> dict:
+                 created_via: str = "web", then_idea: dict | None = None) -> dict:
+    """Queue a blueprint for a reel link (none when it is already blueprinted). `then_idea` ({content_type, city, ...})
+    makes the blueprint job queue an `idea_from_ref` job when it finishes (result.next_job_id)."""
     from .blueprint import canonical_url
 
     platform, normalized, shortcode = canonical_url(url)
@@ -53,8 +56,10 @@ def enqueue_reel(db: WMVDB, url: str, auto_script: bool = True, city: str = "dub
         if auto_script:
             out.update(enqueue_script(db, {"ref_id": ref_id, "city": city, "created_via": created_via}))
         return out
-    job_id = enqueue(db, "blueprint", {"ref_id": ref_id, "url": normalized, "auto_script": auto_script,
-                                       "city": city, "created_via": created_via}, ref_id=ref_id)
+    payload = {"ref_id": ref_id, "url": normalized, "auto_script": auto_script, "city": city, "created_via": created_via}
+    if then_idea:
+        payload["idea_from_ref"] = then_idea
+    job_id = enqueue(db, "blueprint", payload, ref_id=ref_id)
     store.update_ref(db, ref_id, status="queued", meta={"job_id": job_id})
     return {"ref_id": ref_id, "job_id": job_id, "cached": False}
 
@@ -67,6 +72,13 @@ def enqueue_profile(db: WMVDB, handle: str, limit: int, city: str = "dubai", cre
         raise ProviderError(value, f"Not an Instagram profile handle or URL ({value})")
     return {"job_id": enqueue(db, "profile", {"handle": value, "limit": limit, "city": city,
                                               "created_via": created_via}), "username": value}
+
+
+def _refresh_stage(db: WMVDB, idea_id: int | None) -> None:
+    """A new script moves its idea from 'idea' to 'scripted' (no-op for a node that is not an idea)."""
+    row = db.get_node(int(idea_id)) if idea_id else None
+    if row is not None and row["type"] == "idea":
+        ideas_store.refresh_stage(db, int(idea_id))
 
 
 def enqueue_script(db: WMVDB, payload: dict) -> dict:
@@ -83,18 +95,75 @@ def enqueue_script(db: WMVDB, payload: dict) -> dict:
         script_id = store.create_script(db, origin, reference_id=payload.get("ref_id"), idea_id=payload.get("idea_id"),
                                         city=payload.get("city"), created_via=payload.get("created_via", "web"),
                                         inputs=inputs)
+        _refresh_stage(db, payload.get("idea_id"))
     job_id = store.create_job(db, "script", {**payload, "script_id": script_id}, ref_id=payload.get("ref_id"),
                               script_id=script_id)
     return {"script_id": script_id, "script_job_id": job_id}
 
 
+def enqueue_carousel_script(db: WMVDB, payload: dict) -> dict:
+    """Queue a carousel_script job for an idea and city. Creates the script row (kind 'carousel') unless the payload
+    already names one (a rewrite). Returns {script_id, script_job_id}."""
+    store.ensure_schema(db)
+    reached, spent = cap_reached(db)
+    if reached:
+        raise CapReached(spent)
+    script_id = payload.get("script_id")
+    if not script_id:
+        inputs = {k: payload.get(k) for k in ("idea_id", "city") if payload.get(k) is not None}
+        script_id = store.create_script(db, "idea", idea_id=payload.get("idea_id"), city=payload.get("city"),
+                                        created_via=payload.get("created_via", "web"), inputs=inputs,
+                                        kind="carousel", label=payload.get("label"))
+        _refresh_stage(db, payload.get("idea_id"))
+    job_id = store.create_job(db, "carousel_script", {**payload, "script_id": script_id}, script_id=script_id)
+    return {"script_id": script_id, "script_job_id": job_id}
+
+
+def enqueue_idea_from_node(db: WMVDB, payload: dict) -> int:
+    """Queue an idea written from a reel node's stored analysis ({reel_node_id, content_type, city})."""
+    return enqueue(db, "idea_from_node", payload)
+
+
+def enqueue_hooks_more(db: WMVDB, idea_id: int, n: int = 5) -> int:
+    return enqueue(db, "hooks_more", {"idea_id": idea_id, "n": n})
+
+
+def enqueue_idea_breakdown(db: WMVDB, idea_id: int) -> int:
+    """Queue the model to fill an idea's empty breakdown fields (pillar, emotion, format, storyline, persona, angle)."""
+    return enqueue(db, "idea_breakdown", {"idea_id": idea_id})
+
+
 # ── Handlers ──
+
+def _stored_analysis_fallback(db: WMVDB, payload: dict, error: Exception) -> dict | None:
+    """When a blueprint for an idea chain fails but the reel has a stored analysis node, queue idea_from_node instead.
+    Returns the blueprint job's result (noting the fallback), or None when there is nothing to fall back on."""
+    then = payload.get("idea_from_ref") or {}
+    node_id = then.get("fallback_node_id")
+    if not node_id:
+        return None
+    idea_job = {k: v for k, v in then.items() if k != "fallback_node_id"}
+    try:
+        next_id = enqueue_idea_from_node(db, {"reel_node_id": int(node_id), **idea_job})
+    except CapReached:
+        return None
+    log.warning("wmv blueprint for ref %s failed (%s); falling back to the stored analysis of node %s",
+                payload.get("ref_id"), error, node_id)
+    return {"ref_id": payload.get("ref_id"), "next_job_id": next_id, "fallback": "stored analysis",
+            "blueprint_error": f"{getattr(error, 'code', type(error).__name__)}: {error}"}
+
 
 def _handle_blueprint(db: WMVDB, job: dict, progress: Callable[[str], None]) -> tuple[dict, float]:
     from .blueprint import run_blueprint
 
     payload = job["payload"]
-    outcome = run_blueprint(db, int(payload["ref_id"]), progress=progress)
+    try:
+        outcome = run_blueprint(db, int(payload["ref_id"]), progress=progress)
+    except Exception as e:  # noqa: BLE001 — a stored analysis can stand in for the blueprint
+        fallback = _stored_analysis_fallback(db, payload, e)
+        if fallback is None:
+            raise
+        return fallback, float(getattr(e, "cost_usd", 0.0) or 0.0)
     result: dict[str, Any] = {"ref_id": outcome.ref_id, "structure_node_id": outcome.structure_node_id,
                               "reel_node_id": outcome.reel_node_id, "warnings": outcome.warnings, "model": outcome.model}
     if payload.get("auto_script"):
@@ -102,6 +171,12 @@ def _handle_blueprint(db: WMVDB, job: dict, progress: Callable[[str], None]) -> 
             nxt = enqueue_script(db, {"ref_id": outcome.ref_id, "city": payload.get("city", "dubai"),
                                       "created_via": payload.get("created_via", "web")})
             result.update(next_job_id=nxt["script_job_id"], script_id=nxt["script_id"])
+        except CapReached as e:
+            result["next_error"] = str(e)
+    if payload.get("idea_from_ref"):
+        try:
+            then = {k: v for k, v in payload["idea_from_ref"].items() if k != "fallback_node_id"}
+            result["next_job_id"] = enqueue(db, "idea_from_ref", {"ref_id": outcome.ref_id, **then}, ref_id=outcome.ref_id)
         except CapReached as e:
             result["next_error"] = str(e)
     return result, outcome.cost_usd
@@ -131,8 +206,52 @@ def _handle_script(db: WMVDB, job: dict, progress: Callable[[str], None]) -> tup
     return result, float(result.pop("cost_usd", 0.0))
 
 
+def _handle_idea_from_ref(db: WMVDB, job: dict, progress: Callable[[str], None]) -> tuple[dict, float]:
+    from .idea_jobs import run_idea_from_ref
+
+    result = run_idea_from_ref(db, job["payload"], progress=progress)
+    return result, float(result.pop("cost_usd", 0.0))
+
+
+def _handle_idea_from_node(db: WMVDB, job: dict, progress: Callable[[str], None]) -> tuple[dict, float]:
+    from .idea_jobs import run_idea_from_node
+
+    result = run_idea_from_node(db, job["payload"], progress=progress)
+    return result, float(result.pop("cost_usd", 0.0))
+
+
+def _handle_carousel_script(db: WMVDB, job: dict, progress: Callable[[str], None]) -> tuple[dict, float]:
+    from .carousel_writer import run_carousel_job
+
+    result = run_carousel_job(db, job["payload"], progress=progress)
+    return result, float(result.pop("cost_usd", 0.0))
+
+
+def _handle_hooks_more(db: WMVDB, job: dict, progress: Callable[[str], None]) -> tuple[dict, float]:
+    from .idea_jobs import run_hooks_more
+
+    result = run_hooks_more(db, job["payload"], progress=progress)
+    return result, float(result.pop("cost_usd", 0.0))
+
+
+def _handle_idea_breakdown(db: WMVDB, job: dict, progress: Callable[[str], None]) -> tuple[dict, float]:
+    from .idea_jobs import run_idea_breakdown
+
+    result = run_idea_breakdown(db, job["payload"], progress=progress)
+    return result, float(result.pop("cost_usd", 0.0))
+
+
+def _handle_viral_scan(db: WMVDB, job: dict, progress: Callable[[str], None]) -> tuple[dict, float]:
+    from .viral_scan import run_viral_scan
+
+    return run_viral_scan(db, job["payload"], progress=progress)
+
+
 HANDLERS: dict[str, Callable[[WMVDB, dict, Callable[[str], None]], tuple[dict, float]]] = {
     "blueprint": _handle_blueprint, "profile": _handle_profile, "script": _handle_script,
+    "idea_from_ref": _handle_idea_from_ref, "idea_from_node": _handle_idea_from_node, "carousel_script": _handle_carousel_script,
+    "hooks_more": _handle_hooks_more, "idea_breakdown": _handle_idea_breakdown,
+    "viral_scan": _handle_viral_scan,
 }
 
 
