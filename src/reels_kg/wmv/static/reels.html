@@ -6,7 +6,7 @@
 <link rel="icon" href="data:,">
 <title>WMV Reels</title>
 <style>
-:root { --bg:#0a0a0f; --surface:#12121a; --surface-2:#181824; --border:#1e1e2e; --text:#e0e0e8; --dim:#8888a0; --accent:#f4c430; --ok:#4ade80; --err:#f87171; }
+:root { --bg:#0a0a0f; --surface:#12121a; --surface-2:#181824; --border:#1e1e2e; --text:#e0e0e8; --dim:#8888a0; --accent:#f2f2ef; --ok:#1fa86e; --err:#fc4024; --pink:#ef4782; --purple:#8552a0; --cyan:#3bb3c9; }
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:'Inter',-apple-system,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
 body.locked { overflow:hidden; }
@@ -21,13 +21,33 @@ header h1 { font-size:15px; font-weight:600; white-space:nowrap; } header h1 em 
 .chip { font:inherit; font-size:12px; padding:4px 10px; border-radius:14px; border:1px solid var(--border); background:none; color:var(--dim); cursor:pointer; white-space:nowrap; flex:0 0 auto; }
 .chip:hover { color:var(--text); } .chip.on { color:#111; background:var(--accent); border-color:var(--accent); }
 .chip .n { opacity:.7; margin-left:4px; }
+.chips .lab { font-size:11px; color:var(--dim); align-self:center; margin-right:2px; flex:0 0 auto; }
+.use { font-size:11px; padding:1px 7px; border-radius:9px; border:1px solid var(--border); color:var(--text); white-space:nowrap; }
+.use.u-recreate { border-color:#3fb950; color:#3fb950; }
+.done { display:inline-flex; gap:6px; align-items:center; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#0d1117; background:#3fb950; border-radius:6px; padding:2px 8px; text-decoration:none; }
+.done + .done-idea { font-family:ui-monospace,Menlo,monospace; font-size:11px; color:var(--dim); text-decoration:none; margin-left:6px; }
+.done:hover, .done + .done-idea:hover { text-decoration:underline; } .use.u-inspiration { border-color:#d2a8ff; color:#d2a8ff; }
+.use.u-skill { border-color:#58a6ff; color:#58a6ff; } .use.u-reference, .use.u-untagged { color:var(--dim); }
+.use.u-viral { border-color:#ff7b72; color:#ff7b72; }
+.use.sk { border-style:dashed; color:var(--dim); cursor:pointer; } .use.sk:hover { color:var(--text); }
+.skillbox { max-width:1300px; margin:8px auto 0; padding:0 16px; }
+.skillbox details { border:1px solid var(--border); border-radius:10px; padding:8px 12px; }
+.skillbox summary { cursor:pointer; font-size:13px; } .skillbox summary span { color:var(--dim); margin-left:6px; }
+.skcat { margin-top:10px; } .skcat h4 { margin:0 0 4px; font-size:11px; font-weight:600; color:var(--dim); text-transform:uppercase; letter-spacing:.04em; }
+.skrow { display:flex; gap:10px; align-items:baseline; padding:3px 0; font-size:12px; flex-wrap:wrap; }
+.skrow button { font:inherit; font-size:12px; font-family:ui-monospace,Menlo,monospace; padding:2px 8px; border-radius:8px; border:1px solid var(--border); background:none; color:var(--accent); cursor:pointer; white-space:nowrap; }
+.skrow button.on { color:#111; background:var(--accent); border-color:var(--accent); } .skrow .w { color:var(--dim); flex:1 1 260px; }
+.sklist { margin:0; padding-left:18px; font-size:13px; } .sklist code { color:var(--accent); } .sklist span { color:var(--dim); }
+.usepick { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin:8px 0; }
+.usepick button { font:inherit; font-size:12px; padding:3px 10px; border-radius:12px; border:1px solid var(--border); background:none; color:var(--dim); cursor:pointer; }
+.usepick button.on { color:#111; background:var(--accent); border-color:var(--accent); }
 .note { color:var(--dim); font-size:12px; line-height:1.5; }
 .note.warn { color:var(--err); }
 main { max-width:1300px; margin:0 auto; padding:12px 16px 40px; display:flex; flex-direction:column; gap:18px; }
 .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:12px; }
 .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden; min-width:0; display:flex; flex-direction:column; cursor:pointer; transition:border-color .15s; }
 .card:hover, .card:focus-visible { border-color:#3a3a52; outline:none; }
-.card.sel { border-color:var(--accent); }
+.card.sel { border-color:var(--text); box-shadow:0 0 0 1px var(--text); }
 .thumb { position:relative; aspect-ratio:4/5; background:var(--surface-2); overflow:hidden; }
 .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
 .ph { width:100%; height:100%; display:grid; place-items:center; text-align:center; color:var(--dim); font-size:12px; padding:12px; }
@@ -43,18 +63,33 @@ main { max-width:1300px; margin:0 auto; padding:12px 16px 40px; display:flex; fl
 a { color:var(--accent); overflow-wrap:anywhere; }
 a.ext { color:var(--dim); text-decoration:none; border:1px solid var(--border); border-radius:8px; padding:4px 8px; white-space:nowrap; }
 a.ext:hover { color:var(--text); border-color:#3a3a52; }
-button.copy { font:inherit; font-size:12px; font-weight:600; border:1px solid var(--accent); background:var(--accent); color:#111; border-radius:8px; padding:4px 10px; cursor:pointer; white-space:nowrap; }
-button.copy:disabled { opacity:.5; cursor:default; }
+.cstate a.make, a.make { font:inherit; font-size:12px; font-weight:600; border:1px solid var(--text); background:var(--text); color:#111; border-radius:8px; padding:4px 10px; cursor:pointer; white-space:nowrap; text-decoration:none; }
+.cstate a.make:hover { background:#fff; color:#111; }
+.ideas { list-style:none; display:flex; flex-direction:column; gap:5px; font-size:12px; line-height:1.35; min-width:0; }
+.ideas li { min-width:0; }
+.ideas .it { display:flex; gap:6px; align-items:baseline; min-width:0; }
+.ideas .it a { color:var(--text); text-decoration:none; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ideas .it a:hover span { text-decoration:underline; }
+.ideas .code { font-family:ui-monospace,Menlo,monospace; font-size:11px; color:var(--dim); flex:0 0 auto; }
+.ideas .dot { width:7px; height:7px; border-radius:50%; background:var(--faint,#555); flex:0 0 auto; align-self:center; }
+.ideas .dot.s-scripted { background:var(--cyan); } .ideas .dot.s-made, .ideas .dot.s-posted { background:var(--ok); }
+.ideas .made { display:flex; gap:4px; flex-wrap:wrap; margin:3px 0 0 13px; }
+.ideas .made a { font-family:ui-monospace,Menlo,monospace; font-size:10.5px; color:var(--dim); text-decoration:none; border:1px solid var(--border); border-radius:6px; padding:1px 6px; }
+.ideas .made a:hover { color:var(--text); border-color:#3a3a52; }
+.ideas .made a i { font-style:normal; margin-right:4px; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--pink); }
+.ideas .made a.c i { background:var(--purple); }
+.ideasbox { display:flex; flex-direction:column; gap:4px; }
+.ideasbox .lab { font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); }
 button.ghost { font:inherit; font-size:12px; border:1px solid var(--border); background:none; color:var(--text); border-radius:8px; padding:4px 10px; cursor:pointer; }
 .cstate { font-size:11px; color:var(--dim); line-height:1.4; overflow-wrap:anywhere; }
-.cstate .err { color:var(--err); } .cstate a { color:var(--accent); }
+.cstate .err { color:var(--err); } .cstate a { color:var(--text); }
 .na { font-size:11px; color:var(--dim); border:1px dashed var(--border); border-radius:8px; padding:3px 8px; }
 section.block { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px; min-width:0; }
 section.block h2 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); margin-bottom:10px; }
 .plist { list-style:none; display:flex; flex-direction:column; gap:8px; }
 .plist li { display:flex; gap:10px; align-items:center; flex-wrap:wrap; padding:8px 10px; background:var(--surface-2); border-radius:8px; min-width:0; }
 .plist .u { flex:1 1 260px; min-width:0; font-size:13px; }
-.plist .u a { color:var(--text); text-decoration:none; } .plist .u a:hover { color:var(--accent); }
+.plist .u a { color:var(--text); text-decoration:none; } .plist .u a:hover { color:#fff; text-decoration:underline; }
 .plist .u .note { display:block; }
 .empty { color:var(--dim); font-size:13px; padding:24px 0; text-align:center; }
 /* side panel */
@@ -77,7 +112,7 @@ dl.facts dt { color:var(--dim); } dl.facts dd { overflow-wrap:anywhere; }
 .tag { font-size:11px; padding:2px 8px; border-radius:10px; background:var(--surface-2); color:var(--text); }
 .tag i { font-style:normal; color:var(--dim); margin-left:4px; }
 .related a { display:inline-flex; gap:6px; align-items:center; font-size:12px; text-decoration:none; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:3px 8px; margin:0 6px 6px 0; max-width:100%; }
-.related a:hover { border-color:var(--accent); }
+.related a:hover { border-color:var(--text); }
 .related a i { flex:0 0 auto; font-style:normal; color:var(--dim); font-size:10px; text-transform:uppercase; letter-spacing:.06em; }
 .related a span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 details.sec { border-top:1px solid var(--border); padding:8px 0; }
@@ -101,12 +136,14 @@ details.sec pre { white-space:pre-wrap; word-break:break-word; font:12px/1.55 ui
   <select id="sort" aria-label="Sort"><option value="newest">Newest saved</option><option value="rating">Best hook</option></select>
 </div>
 <div class="chips" id="chips" role="toolbar" aria-label="Category"></div>
+<div class="chips" id="usechips" role="toolbar" aria-label="What it is for"></div>
+<div class="skillbox"><details id="skilldetails"><summary>Skills made from these reels<span id="skillcount"></span></summary><div id="skillcat"></div></details></div>
 <main>
   <div class="note" id="summary">Loading…</div>
   <div class="grid" id="grid"></div>
   <section class="block" id="pendingBlock" hidden>
     <h2>Pending links</h2>
-    <p class="note" style="margin-bottom:10px">Sent to Kronus but never analysed. Copy one to deconstruct it straight into a WMV script.</p>
+    <p class="note" style="margin-bottom:10px">Sent to Kronus but never analysed. Make an idea from a video link and it is deconstructed for you; a post needs Kronus to analyse it first.</p>
     <ul class="plist" id="pending"></ul>
   </section>
 </main>
@@ -132,13 +169,18 @@ async function api(path, opts = {}) {
   if (!res.ok) throw new Error(data.detail ? (typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail)) : res.statusText);
   return data;
 }
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const TYPE_LABEL = { reel: 'Reel', carousel: 'Carousel', tweet: 'Post on X', screenshot: 'Screenshot' };
 const TYPE_MARK = { reel: '▶', carousel: '▤', tweet: '𝕏', screenshot: '▢' };
 const SECTION_LABEL = { transcript: 'Transcript', temporal: 'Timeline', audit: 'Audit', content_dna: 'Content DNA', carousel_structure: 'Slide structure',
   carousel_visual: 'Slide visuals', quality: 'Production quality', audio_describe: 'What happens', audio_strategy: 'Audio' };
-const state = { q: '', category: '', post_type: '', sort: 'newest', data: null, open: null };
-const copyJobs = new Map();  // url → live status element, so re-renders keep an in-flight copy
+const state = { q: '', group: '', use: '', skill: '', post_type: '', sort: 'newest', done: '', data: null, open: null };
+const times = (n) => (n >= 10 ? Math.round(n) : Math.round(n * 10) / 10) + '× normal';
+function useTags(r) {
+  return [r.done ? el('a', { class: 'done', href: r.done_link, onclick: (e) => e.stopPropagation(), title: 'Something was made from this reel: open it in the Library' }, 'Done') : null,
+    r.done ? el('a', { class: 'done-idea', href: 'ideas#' + r.done_idea, onclick: (e) => e.stopPropagation(), title: 'The idea it was made from', text: r.done_idea }) : null,
+    el('span', { class: 'use u-' + r.use, text: r.use_label, title: r.use_source === 'auto' ? 'Tagged automatically, not checked yet' : '' }),
+    r.viral ? el('span', { class: 'use u-viral', text: 'Viral · ' + times(r.viral.score), title: `${(r.viral.views || 0).toLocaleString()} views, @${r.viral.handle} usually gets ${Math.round(r.viral.median_views || 0).toLocaleString()}` }) : null];
+}
 
 function fmtDate(iso) {
   if (!iso) return '';
@@ -154,59 +196,28 @@ function extLink(url) {
   return el('a', { class: 'ext', href: url, target: '_blank', rel: 'noopener noreferrer', onclick: (e) => e.stopPropagation(), text: 'Original ↗' });
 }
 
-// ── Copy for WMV: link to an existing ref/script, or queue it and follow the jobs inline ──
-function refLink(ref) {
-  if (ref.script_id) return el('a', { href: 'scripts#' + ref.script_id, text: `Script #${ref.script_id} · ${ref.script_status} →` });
-  return el('a', { href: 'copy?ref=' + ref.ref_id, text: `Reference #${ref.ref_id} · ${ref.status} →` });
+// ── Make an idea from this: the Ideas page does the work (blueprint, then the idea) ──
+const ideaHref = (r, kind) => 'ideas?new=reel&' + (kind === 'node' ? 'reel=' + r.id : 'url=' + encodeURIComponent(r.url));
+function ideasList(ideas, bare) {
+  if (!ideas || !ideas.length) return null;
+  return el('div', { class: 'ideasbox' }, bare ? null : el('span', { class: 'lab', text: ideas.length === 1 ? 'Idea from this reel' : 'Ideas from this reel' }),
+    el('ul', { class: 'ideas' }, ideas.map((i) => el('li', {},
+      el('div', { class: 'it' }, el('span', { class: 'dot s-' + i.stage, title: i.stage }),
+        el('a', { href: 'ideas#' + i.code, onclick: (e) => e.stopPropagation(), title: i.title }, el('span', { class: 'code', text: i.code + ' ' }), el('span', { text: i.title }))),
+      i.outputs && i.outputs.length ? el('div', { class: 'made' }, i.outputs.map((o) =>
+        el('a', { class: o.kind === 'carousel' ? 'c' : '', href: 'library#' + o.code, onclick: (e) => e.stopPropagation(), title: 'Made: ' + o.kind + (o.legacy_code ? ' (old number ' + o.legacy_code + ')' : '') }, el('i'), o.code))) : null))));
 }
-// One plain line for the card; the full error stays in the tooltip.
-function friendlyError(message) {
-  const m = String(message || 'failed');
-  if (/RESOURCE_EXHAUSTED|\b429\b|quota/i.test(m)) return 'The free Gemini limit ran out. Copies now run on Claude on your Mac: press Retry copy.';
-  if (/^mac_offline/.test(m)) return "Your Mac didn't pick this up. Make sure it's on, then press Retry copy.";
-  const plain = m.replace(/^[a-z_]+:\s*/, '');
-  return plain.length > 140 ? plain.slice(0, 137) + '…' : plain;
-}
-const errEl = message => el('div', { class: 'err', text: friendlyError(message), title: String(message || '') });
-function copyControl(url, copy) {
+function makeControl(r, kind) {
   const box = el('span', { class: 'cstate', onclick: (e) => e.stopPropagation() });
-  if (copyJobs.has(url)) { box.append(copyJobs.get(url)); return box; }
-  if (copy.ref && copy.ref.status !== 'failed') { box.append(refLink(copy.ref)); return box; }
-  if (!copy.supported) return el('span', { class: 'na', text: copy.reason });
-  const btn = el('button', { class: 'copy', type: 'button', text: copy.ref ? 'Retry copy' : 'Copy for WMV' });
-  btn.onclick = (e) => { e.stopPropagation(); runCopy(url, box); };
-  box.append(btn);
-  if (copy.ref && copy.ref.error) box.append(errEl(copy.ref.error));
+  const copy = r.copy || {};
+  if (!r.can_make_idea) {
+    const post = /instagram\.com\/p\//.test(r.url || '') || r.post_type === 'carousel';
+    box.append(el('span', { class: 'na', text: post && kind === 'url' ? 'Not analysed yet' : copy.reason || 'not supported yet' }));
+    return box;
+  }
+  box.append(el('a', { class: 'make', href: ideaHref(r, kind), text: 'Make an idea from this' }));
+  if (copy.ref && copy.ref.script_id) box.append(' ', el('a', { href: 'ideas#script=' + copy.ref.script_id, text: `Script #${copy.ref.script_id} →` }));
   return box;
-}
-async function follow(jobId, label, live) {
-  for (;;) {
-    const job = await api('jobs/' + jobId);
-    live.textContent = `${label} · ${job.status === 'running' ? (job.stage || 'running') : job.status}`;
-    if (job.status === 'done' || job.status === 'failed') return job;
-    await sleep(1500);
-  }
-}
-async function runCopy(url, box) {
-  const live = el('span', { text: 'Queueing…' });
-  box.textContent = ''; box.append(live); copyJobs.set(url, live);
-  try {
-    const q = await api('ingest/reel', { method: 'POST', body: JSON.stringify({ url, auto_script: true }) });
-    let scriptJob = q.script_job_id, scriptId = q.script_id;
-    if (q.job_id) {
-      const job = await follow(q.job_id, 'Deconstructing', live);
-      if (job.status !== 'done') throw new Error(job.error || 'blueprint failed');
-      scriptJob = job.result.next_job_id; scriptId = job.result.script_id;
-      if (!scriptJob) throw new Error(job.result.next_error || 'no script queued');
-    }
-    const sjob = await follow(scriptJob, 'Writing script', live);
-    live.textContent = '';
-    if (sjob.status !== 'done') live.append(errEl(sjob.error || 'script failed'), ' ');
-    live.append(el('a', { href: 'scripts#' + scriptId, text: `Script #${scriptId} →` }));
-  } catch (err) {
-    live.textContent = ''; live.append(errEl(err.message));
-    copyJobs.delete(url);
-  }
 }
 
 // ── Grid ──
@@ -216,19 +227,53 @@ function card(r) {
     el('div', { class: 'thumb' }, thumbEl(r), el('span', { class: 'badge', text: TYPE_LABEL[r.post_type] || r.post_type }), star),
     el('div', { class: 'body' },
       el('h2', { text: r.title }),
-      el('div', { class: 'sub' }, el('span', { text: fmtDate(r.saved_at) }), r.category ? el('span', { class: 'cat', text: r.category }) : null),
+      el('div', { class: 'sub' }, el('span', { text: fmtDate(r.saved_at) }), el('span', { class: 'cat', text: r.group_label })),
+      el('div', { class: 'tags' }, useTags(r), (r.skills || []).map((s) => el('span', { class: 'use sk', text: '/' + s.name, title: 'In the skill: ' + s.what,
+        onclick: (e) => { e.stopPropagation(); state.skill = s.name; load(); } }))),
       r.hook_text ? el('div', { class: 'hookline', text: '“' + r.hook_text + '”' }) : null,
-      el('div', { class: 'acts' }, extLink(r.url), copyControl(r.url, r.copy))));
+      ideasList(r.ideas),
+      el('div', { class: 'acts' }, extLink(r.url), makeControl(r, 'node'))));
   c.onclick = () => openPanel(r.id);
   c.onkeydown = (e) => { if (e.key === 'Enter') openPanel(r.id); };
   return c;
 }
-function renderChips(cats) {
+function renderChips(groups) {
   const box = $('chips'); box.textContent = '';
-  const chip = (name, label, n) => el('button', { class: 'chip' + (state.category === name ? ' on' : ''), type: 'button',
-    onclick: () => { state.category = state.category === name && name ? '' : name; load(); } }, label, n != null ? el('span', { class: 'n', text: n }) : null);
+  const chip = (name, label, n) => el('button', { class: 'chip' + (state.group === name ? ' on' : ''), type: 'button',
+    onclick: () => { state.group = state.group === name && name ? '' : name; load(); } }, label, n != null ? el('span', { class: 'n', text: n }) : null);
   box.append(chip('', 'All', state.data ? state.data.total : null));
-  for (const c of cats) box.append(chip(c.name, c.name, c.count));
+  for (const g of groups) box.append(chip(g.name, g.label, g.count));
+}
+function renderSkills(groups) {
+  const box = $('skillcat'); box.textContent = '';
+  const all = (groups || []).flatMap((g) => g.skills);
+  $('skillcount').textContent = all.length ? `${all.length} skills in ${groups.length} categories` + (state.skill ? ` · showing /${state.skill}` : '') : '';
+  if (state.skill) $('skilldetails').open = true;
+  for (const g of groups || []) box.append(el('div', { class: 'skcat' }, el('h4', { text: g.label }), g.skills.map((s) => el('div', { class: 'skrow' },
+    el('button', { class: state.skill === s.name ? 'on' : '', type: 'button', title: 'Show the reels this skill was made from', text: '/' + s.name,
+      onclick: () => { state.skill = state.skill === s.name ? '' : s.name; load(); } }),
+    el('span', { class: 'w', text: s.what }), el('span', { class: 'note', text: s.count === 1 ? '1 reel' : s.count + ' reels' })))));
+  if (all.length) box.append(el('p', { class: 'note', text: 'Skills run in Claude Code on the Mac: type the name with a slash, for example /hook-and-story-craft.' }));
+}
+function renderUses(uses) {
+  const box = $('usechips'); box.textContent = '';
+  box.append(el('span', { class: 'lab', text: 'Use for' }));
+  for (const u of uses || []) box.append(el('button', { class: 'chip' + (state.use === u.name ? ' on' : ''), type: 'button', title: u.hint,
+    onclick: () => { state.use = state.use === u.name ? '' : u.name; load(); } }, u.label, el('span', { class: 'n', text: u.count })));
+  const dc = (state.data && state.data.done_counts) || { yes: 0, no: 0 };
+  for (const [key, label] of [['yes', 'Done'], ['no', 'Not done']]) box.append(el('button', { class: 'chip' + (state.done === key ? ' on' : ''), type: 'button',
+    title: key === 'yes' ? 'Reels something was made from (a video or carousel in the Library)' : 'Reels nothing has been made from yet',
+    onclick: () => { state.done = state.done === key ? '' : key; load(); } }, label, el('span', { class: 'n', text: dc[key] })));
+}
+function usePicker(r) {
+  const box = el('div', { class: 'usepick' }, el('span', { class: 'note', text: 'Use for:' }));
+  for (const u of (state.data ? state.data.uses : []).filter((x) => !['viral', 'untagged'].includes(x.name))) {
+    box.append(el('button', { class: r.use === u.name ? 'on' : '', type: 'button', title: u.hint, text: u.label, onclick: async () => {
+      try { await api(`reels/${r.id}/use`, { method: 'POST', body: JSON.stringify({ use: u.name }) }); await load(); openPanel(r.id); }
+      catch (err) { box.append(el('span', { class: 'note warn', text: ' ' + err.message })); }
+    } }));
+  }
+  return box;
 }
 function renderTypes(types) {
   const sel = $('type');
@@ -241,21 +286,21 @@ function renderPending(items) {
   const ul = $('pending'); ul.textContent = '';
   for (const p of items) {
     ul.append(el('li', {}, el('div', { class: 'u' }, el('a', { href: p.url, target: '_blank', rel: 'noopener noreferrer', text: p.url }),
-      el('span', { class: 'note', text: `${TYPE_LABEL[p.post_type] || p.post_type} · ${p.note}` })), copyControl(p.url, p.copy)));
+      el('span', { class: 'note', text: `${TYPE_LABEL[p.post_type] || p.post_type} · ${p.note}` }), ideasList(p.ideas)), makeControl(p, 'url')));
   }
 }
 function render() {
   const d = state.data;
-  renderChips(d.categories); renderTypes(d.post_types); renderPending(d.pending);
+  renderChips(d.groups); renderUses(d.uses); renderSkills(d.skill_catalog); renderTypes(d.post_types); renderPending(d.pending);
   const grid = $('grid'); grid.textContent = '';
-  const filtered = state.q || state.category || state.post_type;
+  const filtered = state.q || state.group || state.use || state.skill || state.post_type || state.done;
   $('summary').textContent = filtered ? `${d.reels.length} of ${d.total} saved reels` : `${d.total} saved reels · ${d.pending.length} pending links`;
   if (!d.reels.length) grid.append(el('div', { class: 'empty', style: 'grid-column:1/-1', text: d.total ? 'Nothing matches these filters.' : 'No reels imported yet. Run: reels-kg wmv import-reels --source <brain.sqlite>' }));
   for (const r of d.reels) grid.append(card(r));
 }
 async function load() {
   const params = new URLSearchParams();
-  for (const k of ['q', 'category', 'post_type', 'sort']) if (state[k]) params.set(k, state[k]);
+  for (const k of ['q', 'group', 'use', 'skill', 'post_type', 'sort', 'done']) if (state[k]) params.set(k, state[k]);
   try {
     state.data = await api('reels?' + params);
     render();
@@ -286,10 +331,14 @@ async function openPanel(id) {
     .filter(([, v]) => v);
   add(
     el('div', { class: 'phead' }, thumbEl(r), el('div', { style: 'min-width:0' }, el('h2', { text: r.title }),
-      el('div', { class: 'pills' }, el('span', { class: 'pill', text: TYPE_LABEL[r.post_type] || r.post_type }), r.category ? el('span', { class: 'pill hot', text: r.category }) : null,
+      el('div', { class: 'pills' }, el('span', { class: 'pill', text: TYPE_LABEL[r.post_type] || r.post_type }), el('span', { class: 'pill hot', text: r.group_label }),
         typeof r.hook_rating === 'number' ? el('span', { class: 'pill hot', text: `★ ${r.hook_rating}/5 hook` }) : null, el('span', { class: 'pill', text: 'saved ' + fmtDate(r.saved_at) }))),
       el('button', { class: 'close', type: 'button', 'aria-label': 'Close', text: '×', onclick: closePanel })),
-    el('div', { class: 'pacts' }, extLink(r.url), copyControl(r.url, r.copy), el('a', { class: 'ext', href: r.node_href, text: 'Mind map node' })),
+    el('div', { class: 'tags' }, useTags(r)), usePicker(r),
+    el('div', { class: 'pacts' }, extLink(r.url), makeControl(r, 'node'), el('a', { class: 'ext', href: r.node_href, text: 'Mind map node' })),
+    r.ideas && r.ideas.length ? [el('h3', { text: r.ideas.length === 1 ? 'Idea from this reel' : 'Ideas from this reel' }), ideasList(r.ideas, true)] : null,
+    r.skills && r.skills.length ? [el('h3', { text: r.skills.length === 1 ? 'Skill made from this reel' : 'Skills made from this reel' }),
+      el('ul', { class: 'sklist' }, r.skills.map((s) => el('li', {}, el('code', { text: '/' + s.name }), el('span', { text: ` · ${s.category_label} · ${s.what}` }))))] : null,
     r.hook_text ? el('p', { text: '“' + r.hook_text + '”' }) : null,
     r.summary ? [el('h3', { text: 'Summary' }), el('p', { text: r.summary })] : null,
     facts.length ? [el('h3', { text: 'Breakdown' }), el('dl', { class: 'facts' }, facts.map(([k, v]) => [el('dt', { text: k }), el('dd', { text: v })]))] : null,
@@ -308,9 +357,9 @@ $('type').onchange = () => { state.post_type = $('type').value; load(); };
 $('sort').onchange = () => { state.sort = $('sort').value; load(); };
 (async () => {
   const p = new URLSearchParams(location.search);
-  for (const k of ['q', 'category', 'post_type', 'sort']) if (p.get(k)) state[k] = p.get(k);
+  for (const k of ['q', 'group', 'use', 'skill', 'post_type', 'sort', 'done']) if (p.get(k)) state[k] = p.get(k);
   $('q').value = state.q; $('sort').value = state.sort;
-  const m = location.hash.match(/reel=(\d+)/);
+  const m = location.hash.match(/^#(?:reel=)?(\d+)/);
   await load();
   if (m) openPanel(Number(m[1]));
 })();

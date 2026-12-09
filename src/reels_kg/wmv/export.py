@@ -73,7 +73,7 @@ def build_entry(script: dict) -> tuple[str, dict]:
     key = export_key(script["id"], title)
     style = draft.get("style_id") or script.get("style_id")
     hooks = {}
-    for letter in ("a", "b", "c"):
+    for letter in ("a", "b", "c", "d", "e"):
         hook = (draft.get("hooks") or {}).get(letter)
         if not hook or not hook.get("say"):
             continue
@@ -94,7 +94,8 @@ def build_entry(script: dict) -> tuple[str, dict]:
         "music": DEFAULT_MUSIC,
         "_note": (f"Exported from wmv-content script #{script['id']} ({script.get('origin', '')}); style {style or '?'}; "
                   f"hook pick {script.get('hook_pick') or '-'}; city {draft.get('city') or script.get('city') or 'dubai'}."),
-        "lines": timed_lines([line.get("say", "") for line in draft.get("lines", []) if line.get("say")]),
+        "lines": timed_lines([line.get("say", "") for line in draft.get("lines", [])
+                              if line.get("say") and line.get("voiced", True)]),
         "hooks": hooks,
     }
     if script.get("hook_pick"):
@@ -119,7 +120,9 @@ def validate_entry(entry: dict) -> list[str]:
             problems.append(f"lines[{i}] timing is not increasing")
         prev_by = line["by"]
     for letter, hook in (entry.get("hooks") or {}).items():
-        if letter not in "abcde" or not isinstance(hook.get("lines"), list) or not hook["lines"]:
+        if not (len(letter) == 1 and "a" <= letter <= "z"):
+            problems.append(f"hooks.{letter} must be one lowercase letter")
+        elif not isinstance(hook.get("lines"), list) or not hook["lines"]:
             problems.append(f"hooks.{letter} needs lines")
     return problems
 
@@ -146,7 +149,7 @@ def export_all(db: WMVDB, statuses: tuple[str, ...] | None = None) -> dict:
         raise ExportError(f"statuses must be within {EXPORTABLE}")
     marks = ",".join("?" * len(statuses))
     out = {}
-    for row in db.conn.execute(f"SELECT id FROM scripts WHERE status IN ({marks}) ORDER BY id", statuses).fetchall():
+    for row in db.conn.execute(f"SELECT id FROM scripts WHERE status IN ({marks}) AND COALESCE(kind, 'reel')='reel' ORDER BY id", statuses).fetchall():
         exported = export_script(db, int(row["id"]))
         out[exported["key"]] = exported["entry"]
     return out

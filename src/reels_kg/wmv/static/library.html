@@ -8,7 +8,7 @@
 <style>
 /* One wall of every video, grouped by concept (full → hooks → tests → studies); details and a "your views" box beside each. */
 :root { --bg:#0b0b0b; --surface:#141412; --surface-2:#1b1b18; --border:rgba(226,227,225,.13); --border-2:rgba(226,227,225,.4);
-  --text:#f2f2ef; --dim:#a9aaa6; --faint:#75766f; --accent:#f4c430; --accent-soft:rgba(244,196,48,.45); --live:#ef4444; --ok:#4ade80;
+  --text:#f2f2ef; --dim:#a9aaa6; --faint:#75766f; --accent:#f2f2ef; --accent-soft:rgba(242,242,239,.38); --live:#fc4024; --ok:#1fa86e; --pink:#ef4782; --purple:#8552a0; --cyan:#3bb3c9;
   --serif:'Instrument Serif',Georgia,serif; --mono:'Roboto Mono',ui-monospace,Menlo,monospace; --slab:'Roboto','Arial Black','Helvetica Neue',Arial,sans-serif; color-scheme:dark; }
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:'Inter',-apple-system,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
@@ -23,25 +23,26 @@ header h1 { font-size:15px; font-weight:600; white-space:nowrap; } header h1 em 
 .tally div { display:flex; flex-direction:column; gap:2px; }
 .tally b { font-size:32px; color:var(--accent); line-height:1; }
 .tally span { font-family:var(--mono); font-weight:500; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--faint); }
-.bar { position:sticky; top:0; z-index:5; background:var(--bg); border-block:1px solid var(--border); padding:10px 0; display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; }
+.bar { position:sticky; top:0; z-index:20; background:var(--bg); border-block:1px solid var(--border); padding:10px 0; display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; }
 .bar select { background:var(--surface); border:1px solid var(--border-2); color:var(--text); font:inherit; font-size:13px; padding:8px 10px; min-width:0; max-width:100%; }
 .bar label.chk { font-size:13px; color:var(--dim); display:flex; gap:6px; align-items:center; cursor:pointer; }
 .bar .count { font-family:var(--mono); font-size:11px; color:var(--faint); letter-spacing:.06em; margin-left:auto; }
 .styledesc { color:var(--dim); font-size:13px; line-height:1.55; max-width:90ch; }
 .styledesc b { color:var(--text); font-weight:600; }
-.group { display:flex; flex-direction:column; gap:14px; scroll-margin-top:70px; }
+.group { display:flex; flex-direction:column; gap:14px; scroll-margin-top:90px; }
 .group + .group { border-top:1px solid var(--border); padding-top:26px; }
 .gh { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; }
 .gh .code { font-family:var(--slab); font-weight:900; font-size:14px; color:var(--bg); background:var(--accent); padding:3px 8px 2px; }
 .gh h3 { font-family:var(--serif); font-weight:400; font-size:clamp(26px,3.4vw,38px); line-height:1.02; }
 .gh .sub { font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); }
 .gdesc { color:var(--dim); font-size:14px; line-height:1.6; max-width:76ch; margin-top:-6px; }
-.wall { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap:16px; }
-.card { display:grid; grid-template-columns:168px minmax(0,1fr); gap:14px; align-items:start; padding:12px; background:var(--surface); border:1px solid var(--border); min-width:0; scroll-margin-top:70px; }
+.wall { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 600px), 1fr)); gap:16px; }
+.card { display:grid; grid-template-columns:minmax(200px, 42%) minmax(0,1fr); gap:18px; align-items:start; padding:12px; background:var(--surface); border:1px solid var(--border); min-width:0; scroll-margin-top:90px; }
 .card.has-views { border-color:var(--accent-soft); }
-.screen { position:relative; aspect-ratio:9/16; background:#000; border:1px solid var(--border); overflow:hidden; }
+.screen { position:sticky; top:84px; aspect-ratio:9/16; background:#000; border:1px solid var(--border); overflow:hidden; }
 .screen video { width:100%; height:100%; display:block; object-fit:cover; }
 .miss { position:absolute; inset:0; display:grid; place-items:center; font-size:11px; color:var(--live); padding:8px; text-align:center; word-break:break-all; }
+.clock { position:absolute; top:8px; left:8px; padding:4px 9px; background:rgba(0,0,0,.78); color:#fff; font-family:var(--mono, ui-monospace, monospace); font-size:17px; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:.02em; pointer-events:none; }
 .playbtn { position:absolute; inset:0; width:100%; height:100%; border:0; background:rgba(0,0,0,.18); cursor:pointer; display:grid; place-items:center; }
 .playbtn span { width:52px; height:52px; border-radius:50%; background:var(--accent); display:grid; place-items:center; box-shadow:0 4px 14px rgba(0,0,0,.5); }
 .playbtn span::after { content:""; margin-left:5px; border-style:solid; border-width:11px 0 11px 17px; border-color:transparent transparent transparent var(--bg); }
@@ -53,13 +54,29 @@ header h1 { font-size:15px; font-weight:600; white-space:nowrap; } header h1 em 
 .row { font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); }
 .row b { color:var(--dim); font-weight:500; }
 .tags { display:flex; flex-wrap:wrap; gap:5px; }
+.dl { align-self:flex-start; font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--bg); background:var(--accent); padding:6px 10px; text-decoration:none; }
+.dl:hover, .dl:focus-visible { filter:brightness(1.1); }
 .tag { font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--dim); border:1px solid var(--border); padding:3px 6px 2px; white-space:nowrap; }
 .tag.k-full { color:var(--text); border-color:var(--border-2); }
 .tag.k-hook { color:var(--accent); border-color:var(--accent-soft); }
 .tag.pick { color:var(--bg); background:var(--accent); border-color:var(--accent); }
-.tag.draft { color:var(--live); border-color:rgba(239,68,68,.5); }
+.tag.draft { color:var(--live); border-color:rgba(252,64,36,.5); }
 .line { font-family:var(--serif); font-style:italic; font-size:18px; line-height:1.25; }
 .shows { font-size:13px; line-height:1.55; color:var(--dim); }
+.hs { border:1px solid var(--border); border-left:3px solid var(--faint); padding:8px 10px 2px; display:flex; flex-direction:column; gap:6px; }
+.hs.v-strong, .hs.v-good { border-left-color:var(--ok); } .hs.v-ok { border-left-color:var(--dim); } .hs.v-weak { border-left-color:var(--live); }
+.hs-top { display:flex; align-items:baseline; gap:8px; } .hs-top b { font-family:var(--mono); font-size:20px; font-weight:500; color:var(--text); line-height:1; }
+.hs-top .vd { font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; color:var(--dim); }
+.hs .oh { font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:500; }
+.hs ul { list-style:none; margin:0 0 4px; padding:0; display:flex; flex-direction:column; gap:7px; }
+.hs li { display:grid; grid-template-columns:30px 1fr; gap:8px; font-size:13.5px; line-height:1.4; color:var(--text); }
+.hs li .n { font-family:var(--mono); font-size:12px; color:var(--ok); font-variant-numeric:tabular-nums; padding-top:1px; } .hs li .w1 { font-size:12px; color:var(--dim); }
+.hs details { border-top:1px solid var(--border); } .hs summary { font-weight:500; color:var(--dim); letter-spacing:.1em; }
+.hs table { border-collapse:collapse; width:100%; font-size:12px; color:var(--dim); margin:2px 0 8px; }
+.hs td { padding:3px 8px 3px 0; vertical-align:top; line-height:1.4; } .hs td:first-child { font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; }
+.hs td.n { font-family:var(--mono); color:var(--text); text-align:right; font-variant-numeric:tabular-nums; } .hs tr.low td { color:var(--text); } .hs tr.low td.n { color:var(--live); }
+.hs .fix { font-size:13px; line-height:1.5; color:var(--text); margin:0 0 8px; } .hs .fix b { font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:500; }
+.hs .cav { font-size:11.5px; line-height:1.5; color:var(--faint); margin:0 0 10px; }
 details { border-top:1px solid var(--border); padding-top:2px; }
 summary { cursor:pointer; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; min-height:32px; display:flex; align-items:center; }
 details ol { margin:6px 0 0; padding-left:20px; font-size:13px; line-height:1.55; color:var(--dim); }
@@ -67,6 +84,9 @@ details li { margin-bottom:4px; }
 .alt { font-size:13px; line-height:1.6; color:var(--dim); margin-top:8px; }
 .alt b { color:var(--accent); }
 .alt .me { color:var(--text); } .alt .nb { color:var(--faint); }
+.sl-only { color:var(--dim); font-style:italic; } .sl-only .tag { font-style:normal; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--accent); }
+.sl-os { display:block; font-size:12px; color:var(--faint); } .alt .sl-os { display:inline; }
+.sl-warn { font-size:12px; color:var(--accent); margin:6px 0 0; }
 .views { grid-column:1 / -1; display:flex; flex-direction:column; gap:6px; border-top:1px solid var(--border); padding-top:10px; }
 .views .vh { display:flex; align-items:center; gap:8px; }
 .views .vh strong { font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
@@ -80,12 +100,131 @@ details li { margin-bottom:4px; }
 button:focus-visible, summary:focus-visible, textarea:focus-visible, select:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 .empty { color:var(--dim); font-size:14px; padding:30px 0; }
 footer { border-top:1px solid var(--border); padding-top:18px; color:var(--faint); font-size:12px; line-height:1.7; max-width:84ch; }
+/* Data hooks: text-only hooks from WMV's own event data, waiting for a pick. */
+.hb { display:flex; flex-direction:column; gap:14px; padding-bottom:8px; }
+.hb .gh .code { background:var(--text); }
+.hb-bar { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; }
+.hb-bar select { background:var(--surface); border:1px solid var(--border-2); color:var(--text); font:inherit; font-size:13px; padding:8px 10px; min-width:0; max-width:100%; }
+.hb-bar .count { font-family:var(--mono); font-size:11px; color:var(--faint); letter-spacing:.06em; margin-left:auto; }
+.hb-note { color:var(--faint); font-size:12px; line-height:1.6; max-width:90ch; }
+.hb-wall { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap:16px; }
+.hcard { display:flex; flex-direction:column; gap:8px; padding:14px; background:var(--surface); border:1px solid var(--border); min-width:0; scroll-margin-top:90px; }
+.hcard.p-pick { border-color:var(--text); } .hcard.p-maybe { border-color:var(--border-2); } .hcard.p-no { opacity:.55; }
+.slabs { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; font-family:var(--slab); font-weight:900; font-size:clamp(20px,2.4vw,26px); line-height:1.05; text-transform:uppercase; }
+.slabs .s2 { color:var(--accent); } .slabs .arrow { color:var(--faint); font-size:.7em; }
+.hfield { font-size:13px; line-height:1.55; color:var(--dim); }
+.hfield b { color:var(--text); font-weight:600; }
+.picks { display:flex; gap:6px; flex-wrap:wrap; }
+.picks button { font:inherit; font-size:12px; font-weight:700; letter-spacing:.06em; background:none; color:var(--text); border:1px solid var(--border-2); padding:7px 14px; min-height:36px; cursor:pointer; }
+.picks button[aria-pressed="true"] { background:var(--accent); color:var(--bg); border-color:var(--accent); }
+.picks button.no[aria-pressed="true"] { background:var(--text); border-color:var(--text); }
+.picks .st { font-family:var(--mono); font-size:10.5px; color:var(--faint); align-self:center; }
+.picks .st.err { color:var(--live); }
+.hcard .views { border-top:1px solid var(--border); padding-top:10px; }
+.hcard .views textarea { min-height:64px; }
+/* Carousels: rendered slide sets (4:5), one card each; strips load only near the viewport. */
+.cs { display:flex; flex-direction:column; gap:14px; padding-bottom:8px; }
+.cs label.chk { font-size:13px; color:var(--dim); display:flex; gap:6px; align-items:center; cursor:pointer; }
+.cs-series { display:flex; flex-direction:column; gap:12px; scroll-margin-top:90px; }
+.cs-series + .cs-series { border-top:1px solid var(--border); padding-top:20px; }
+.cs-series .gh h3 { font-size:clamp(22px,2.8vw,30px); }
+.cs-wall { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap:16px; }
+.kcard { display:flex; flex-direction:column; gap:10px; padding:14px; background:var(--surface); border:1px solid var(--border); min-width:0; scroll-margin-top:90px; }
+.kcard.has-views { border-color:var(--accent-soft); }
+.kcard.p-pick { border-color:var(--accent); } .kcard.p-maybe { border-color:var(--border-2); } .kcard.p-no { opacity:.55; }
+.khead { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+.khead .num { font-size:24px; }
+.legacy { font-size:11px; color:var(--muted, #888); border:1px solid currentColor; border-radius:4px; padding:1px 5px; opacity:.7; }
+.khead .kid { font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; color:var(--faint); margin-left:auto; }
+.tag.warn { color:var(--live); border-color:rgba(252,64,36,.5); }
+.stripwrap { position:relative; }
+.strip { display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:thin; padding-bottom:6px; }
+.strip:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.slide { flex:0 0 calc((100% - 16px) / 2.35); aspect-ratio:4/5; background:var(--surface-2); border:1px solid var(--border); scroll-snap-align:start; position:relative; overflow:hidden; }
+.slide img, .slide video { width:100%; height:100%; display:block; object-fit:cover; }
+.slide .mo { position:absolute; right:6px; top:6px; font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--bg); background:var(--accent); padding:2px 5px; }
+.slide .sn { position:absolute; left:6px; top:6px; font-family:var(--mono); font-size:10px; color:var(--text); background:rgba(11,11,11,.7); padding:2px 5px; }
+.slide.is-cover { border-color:var(--accent-soft); }
+.stripbar { display:flex; align-items:center; gap:8px; }
+.stripbar .cnt { font-family:var(--mono); font-size:11px; color:var(--dim); font-variant-numeric:tabular-nums; min-width:5ch; }
+.nav2 { font:inherit; font-size:14px; line-height:1; background:none; color:var(--text); border:1px solid var(--border-2); width:34px; height:30px; cursor:pointer; }
+.nav2:disabled { opacity:.35; cursor:default; }
+.seg { display:inline-flex; flex-wrap:wrap; gap:1px; max-width:100%; background:var(--border-2); border:1px solid var(--border-2); }
+.seg button { font:inherit; font-size:12px; font-weight:600; background:var(--surface); color:var(--dim); border:0; padding:6px 11px; min-height:32px; cursor:pointer; white-space:nowrap; }
+.seg button[aria-pressed="true"] { background:var(--text); color:var(--bg); }
+.switches { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; }
+.switches .lbl { font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); }
+.covers { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:8px; }
+.cover { font:inherit; text-align:left; color:var(--text); background:var(--bg); border:1px solid var(--border); padding:6px; cursor:pointer; display:grid; grid-template-columns:52px minmax(0,1fr); gap:4px 8px; align-content:start; min-width:0; }
+.cover > * { grid-column:2; }
+.cover > .ct { grid-column:1; grid-row:1 / span 4; }
+.cover[aria-pressed="true"] { border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
+.cover .ct { aspect-ratio:4/5; background:var(--surface-2); overflow:hidden; }
+.cover .ct img { width:100%; height:100%; display:block; object-fit:cover; }
+.cover .ch { display:flex; flex-wrap:wrap; gap:2px 6px; align-items:center; font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); }
+.cover[aria-pressed="true"] .ch b { color:var(--accent); }
+.cover .cl { font-size:12.5px; line-height:1.35; }
+.cover .cs2 { font-size:11.5px; line-height:1.35; color:var(--dim); }
+.hsmini { justify-self:start; display:inline-flex; gap:5px; align-items:baseline; border-left:3px solid var(--faint); padding-left:6px; font-family:var(--mono); font-size:10px; letter-spacing:.08em; color:var(--dim); }
+.hsmini b { font-size:13px; color:var(--text); font-weight:500; }
+.hsmini.v-strong, .hsmini.v-good { border-left-color:var(--ok); } .hsmini.v-ok { border-left-color:var(--dim); } .hsmini.v-weak { border-left-color:var(--live); }
+.capbox { white-space:pre-wrap; font-size:13px; line-height:1.55; color:var(--dim); margin:6px 0 8px; }
+.capbox .ht { color:var(--cyan); }
+.kact { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; }
+.kact .dl { align-self:center; }
+.copy { font:inherit; font-size:12px; font-weight:600; background:none; color:var(--text); border:1px solid var(--border-2); padding:5px 10px; cursor:pointer; margin-bottom:8px; }
+.facts { margin:6px 0 8px; padding-left:18px; font-size:12px; line-height:1.5; color:var(--dim); }
+.facts code { font-family:var(--mono); font-size:11px; color:var(--text); }
+.seg button:disabled { opacity:.35; cursor:default; }
 @media (max-width:640px) {
+  .slide { flex-basis:calc((100% - 8px) / 1.6); }
+  .covers { grid-template-columns:1fr; }
+  .tally { flex-wrap:wrap; gap:12px 20px; }
   .intro { grid-template-columns:1fr; }
-  .card { grid-template-columns:120px minmax(0,1fr); gap:10px; padding:10px; }
+  .hb-bar .count { margin-left:0; flex:1 0 100%; }
+  .card { grid-template-columns:minmax(120px, 40%) minmax(0,1fr); gap:10px; padding:10px; }
+  .screen { position:relative; top:auto; }
   .cname { font-size:18px; } .line { font-size:16px; }
   .bar .count { margin-left:0; flex:1 0 100%; }
 }
+/* Numbers, idea links, edit. */
+.mk { color:var(--dim); font-size:14px; line-height:1.5; margin-top:-8px; }
+.mk a, .hb-note a, .fromidea a { color:var(--text); text-decoration:none; border-bottom:1px solid var(--border-2); }
+.mk a:hover, .hb-note a:hover, .fromidea a:hover { border-bottom-color:var(--text); }
+.sec-h { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; }
+.tdot { display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--faint); flex:none; }
+.tdot.t-video { background:var(--pink); } .tdot.t-carousel { background:var(--purple); } .tdot.t-stale { background:var(--live); }
+.bar .seg button { min-height:34px; }
+.bar details.more { flex:0 0 auto; border:0; padding:0; } .bar details.more[open] { flex:1 1 100%; order:5; }
+.bar details.more summary { min-height:28px; font-size:11px; color:var(--dim); width:max-content; }
+.morebox { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; padding:6px 0 2px; }
+.morebox select { background:var(--surface); border:1px solid var(--border-2); color:var(--text); font:inherit; font-size:13px; padding:8px 10px; min-width:0; max-width:100%; }
+.morebox label.chk { font-size:13px; color:var(--dim); display:flex; gap:6px; align-items:center; cursor:pointer; }
+.morebox .mlab { font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); }
+.flash { animation:flash 2.6s ease-out; }
+@keyframes flash { 0%, 45% { box-shadow:0 0 0 2px var(--text); background:var(--surface-2); } 100% { box-shadow:0 0 0 2px rgba(242,242,239,0); } }
+.fromidea { font-size:12.5px; line-height:1.4; color:var(--dim); }
+.fromidea.none { color:var(--faint); }
+.story { font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); line-height:1.5; }
+.stale { display:inline-flex; align-self:flex-start; gap:7px; align-items:center; font-size:12px; line-height:1.3; color:var(--text); text-decoration:none; border:1px solid rgba(252,64,36,.55); padding:4px 8px; }
+.stale::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--live); flex:none; }
+.stale:hover { background:rgba(252,64,36,.1); }
+.acts { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; }
+.acts a.wording { font-size:12px; color:var(--dim); text-decoration:none; border-bottom:1px solid var(--border); }
+.acts a.wording:hover { color:var(--text); border-bottom-color:var(--text); }
+.tg { font:inherit; font-size:12px; font-weight:600; background:none; color:var(--text); border:1px solid var(--border-2); padding:4px 11px; min-height:30px; cursor:pointer; }
+.tg[aria-expanded="true"] { background:var(--text); color:var(--bg); }
+.editor { display:flex; flex-direction:column; gap:8px; border:1px solid var(--border-2); background:var(--bg); padding:10px; }
+.editor label { font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); display:flex; flex-direction:column; gap:4px; }
+.editor input, .editor textarea { background:var(--surface); color:var(--text); border:1px solid var(--border-2); padding:8px 10px; font:inherit; font-size:14px; line-height:1.45; letter-spacing:0; text-transform:none; width:100%; min-width:0; }
+.editor textarea { min-height:96px; resize:vertical; }
+.editor .eb { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.editor .eb .st { font-family:var(--mono); font-size:10.5px; color:var(--faint); }
+.editor .eb .st.err { color:var(--live); } .editor .eb .st.ok { color:var(--ok); }
+.btn2 { font:inherit; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--bg); background:var(--text); border:0; padding:8px 14px; min-height:34px; cursor:pointer; }
+.btn2.ghost { background:none; color:var(--text); border:1px solid var(--border-2); }
+.btn2:disabled { opacity:.45; cursor:default; }
+@media (max-width:640px) { .bar { position:static; } }
 [hidden] { display:none !important; }
 </style>
 </head>
@@ -95,22 +234,59 @@ footer { border-top:1px solid var(--border); padding-top:18px; color:var(--faint
   <div class="intro">
     <div>
       <h2>Every cut, sorted. <em>Say what you think.</em></h2>
-      <p class="dek">Every video made so far, grouped by concept: the full video first, then its hooks, style tests and design studies. Play one, then put your views in the box under it: speak them with your keyboard's mic, or type. It saves as you go. Once you've been through them, your notes are used to rewrite the scripts so they sound more natural.</p>
+      <p class="dek">Every video and carousel made so far, each with its number, its hook score and the idea it came from. Videos are grouped by concept: the full video first, then its hooks, style tests and design studies. Play one, then put your views in the box under it: speak them with your keyboard's mic, or type. It saves as you go. Once you've been through them, your notes are used to rewrite the scripts so they sound more natural.</p>
     </div>
     <div class="tally" id="tally"></div>
   </div>
-  <div class="bar">
-    <select id="f-concept" aria-label="Concept"><option value="">All concepts</option></select>
-    <select id="f-kind" aria-label="Kind"><option value="">All kinds</option></select>
-    <select id="f-style" aria-label="Style"><option value="">All styles</option></select>
-    <label class="chk"><input type="checkbox" id="f-todo"> Only ones without my views</label>
+  <p class="mk">To make a new carousel or try another design, <a href="ideas">open the idea</a>.</p>
+  <div class="bar" id="bar">
+    <div class="seg" id="f-type" role="group" aria-label="Type"></div>
+    <select id="f-pillar" aria-label="Pillar"><option value="">All pillars</option></select>
+    <select id="f-story" aria-label="Storyline"><option value="">All storylines</option></select>
+    <details class="more"><summary>More filters</summary>
+      <div class="morebox">
+        <span class="mlab">Carousels</span>
+        <select id="k-series" aria-label="Series"><option value="">All series</option></select>
+        <select id="k-shape" aria-label="Shape"><option value="">All shapes</option></select>
+        <select id="k-style" aria-label="Carousel style"><option value="">All carousel styles</option></select>
+        <select id="k-city" aria-label="City"><option value="">Both cities</option></select>
+        <label class="chk"><input type="checkbox" id="k-todo"> Not picked yet</label>
+        <span class="mlab">Videos</span>
+        <select id="f-concept" aria-label="Concept"><option value="">All concepts</option></select>
+        <select id="f-kind" aria-label="Kind"><option value="">All kinds</option></select>
+        <select id="f-style" aria-label="Video style"><option value="">All video styles</option></select>
+        <label class="chk"><input type="checkbox" id="f-todo"> Only ones without my views</label>
+      </div>
+    </details>
     <span class="count" id="count">Loading…</span>
   </div>
-  <p class="styledesc" id="styledesc" hidden></p>
-  <main id="wall"></main>
+  <section class="cs" id="carousels" hidden>
+    <div class="gh"><span class="code">CAR</span><h3>Carousels</h3><span class="sub" id="cs-sub"></span></div>
+    <p class="gdesc">Rendered carousels, grouped by series. Swipe the slides, switch city and style, and click a cover to make it slide 1. Pick the ones to post; “Download slides” gives the slides in order with your cover first, plus the caption.</p>
+    <div id="cs-wall"></div>
+  </section>
+  <section class="cs" id="videos">
+    <div class="gh"><span class="code">VID</span><h3>Videos</h3><span class="sub" id="vid-sub"></span></div>
+    <p class="styledesc" id="styledesc" hidden></p>
+    <main id="wall"></main>
+  </section>
+  <section class="hb" id="hooks" hidden>
+    <div class="gh"><span class="code">DATA</span><h3 id="hb-title">Data hooks</h3><span class="sub" id="hb-sub"></span></div>
+    <p class="gdesc">Hooks written from WMV's own event data. Nothing here is built or voiced yet. Mark the ones you like with Pick, add your views if you want a change, and the picks get built next.</p>
+    <p class="hb-note">These are ideas too: <a href="ideas?format=data%20hook">see them in Ideas (format: data hook)</a>.</p>
+    <div class="hb-bar">
+      <select id="h-city" aria-label="City"><option value="">All cities</option></select>
+      <select id="h-pick" aria-label="Your pick"><option value="">All hooks</option><option value="pick">My picks</option><option value="maybe">Maybe</option><option value="none">Not decided yet</option><option value="no">Said no</option></select>
+      <span class="count" id="h-count"></span>
+    </div>
+    <div class="hb-wall" id="hb-wall"></div>
+    <p class="hb-note" id="hb-note"></p>
+  </section>
   <footer>720p review copies, 1080 × 1920. The 1080p masters are in the hyperframes renders folder. Your views are stored on the server with each video, and Claude reads them when you ask it to refine the scripts.</footer>
 </div>
 <script src="nav.js"></script>
+<script src="publish.js"></script>
+<!-- HOOK-SCORES:START --><script type="application/json" id="hook-scores">{"i'm in if you're in.\" nobody wants the first yes.":{"score":81.4,"verdict":"STRONG","weakest":"FRONTLOAD","checks":{"LENGTH":{"score":100.0,"detail":"10 words, 49 chars, ~3.6s spoken (want 5-12 words)"},"SPECIFICITY":{"score":75,"detail":"1 concrete marker(s): Nobody"},"STAKES":{"score":100.0,"detail":"2 tension marker(s): first, nobody"},"FRONTLOAD":{"score":70.0,"detail":"payload at word 6, could move forward"},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"Already strong; it only needs a number up front and a line aimed at you.","options":[{"hook":"No one goes first. You're in if they're in. 43 minutes.","score":100.0,"why":"Opens on the stall, adds 43 minutes"},{"hook":"Nobody wants the first yes. Not even you. 43 minutes.","score":100.0,"why":"Aims the joke at you, adds the count"},{"hook":"Everyone's in if you're in. Nobody goes first. 43 minutes.","score":84.4,"why":"Keeps the quote loop, adds 43 minutes"}]},"you saved the post. now find it.":{"score":77.8,"verdict":"STRONG","weakest":"STAKES","checks":{"LENGTH":{"score":100.0,"detail":"7 words, 32 chars, ~2.5s spoken (want 5-12 words)"},"SPECIFICITY":{"score":75,"detail":"1 concrete marker(s): Now"},"STAKES":{"score":70.0,"detail":"1 tension marker(s): saved"},"FRONTLOAD":{"score":70.0,"detail":"payload at word 2; weak opener \"yo\""},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"The stakes are mild: add the 6pm and 8 from the script and the loss.","options":[{"hook":"Still can't find the post you saved at 6pm? Nobody can.","score":100.0,"why":"Adds 6pm and a shared failure"},{"hook":"Saved at 6pm. Gone by 8. You'll never find it.","score":100.0,"why":"Staccato timeline with a stake"},{"hook":"You saved the post. Nobody can find it now. Not even you.","score":84.4,"why":"Keeps your line, adds the stake"}]},"send this to the friend who 'doesn't do garba'. 140 navratri nights, one sunday.":{"score":73.9,"verdict":"STRONG","weakest":"LENGTH","checks":{"LENGTH":{"score":66,"detail":"14 words, 80 chars, ~5.1s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"3 concrete marker(s): 140, Navratri, Sunday"},"STAKES":{"score":70.0,"detail":"1 tension marker(s): doesn't"},"FRONTLOAD":{"score":70.0,"detail":"payload at word 7, could move forward"},"ADDRESS":{"score":90.0,"detail":"imperative opener (\"send\")"}},"flags":[],"fix":"Too long to say in two seconds: cut it under 60 characters and keep 140.","options":[{"hook":"Never doing garba? Bangalore had 140 nights. Send this on.","score":83.2,"why":"Question first, send ask last"},{"hook":"Your friend 'doesn't do garba'. Bangalore had 140 nights.","score":80.8,"why":"Names the friend, then the number"},{"hook":"Send this to the friend who 'doesn't do garba': 140 nights.","score":76.6,"why":"Cut to one line, 140 kept"}]},"i'm in if you're in.\" everyone's in. which is nobody.":{"score":65.2,"verdict":"OK","weakest":"FRONTLOAD","checks":{"LENGTH":{"score":100.0,"detail":"10 words, 53 chars, ~3.6s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"2 concrete marker(s): Everyone, Which"},"STAKES":{"score":70.0,"detail":"1 tension marker(s): nobody"},"FRONTLOAD":{"score":40.0,"detail":"payload at word 10, too late"},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"The payload sits in the last words: put nobody and the 43 first.","options":[{"hook":"Nobody wants to say yes first. Everyone's in if you're in.","score":87.0,"why":"Leads with the real tension"},{"hook":"Nobody is in. Everyone's in if you're in. 43 minutes.","score":84.4,"why":"Payoff first, 43 minutes added"},{"hook":"Nobody is in. 'I'm in if you're in.' 43 minutes, still no plan.","score":79.3,"why":"Payoff first, quote kept, stakes added"}]},"sold out online. empty next door. nobody told you.":{"score":65.2,"verdict":"OK","weakest":"FRONTLOAD","checks":{"LENGTH":{"score":100.0,"detail":"9 words, 50 chars, ~3.3s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"2 concrete marker(s): Empty, Nobody"},"STAKES":{"score":70.0,"detail":"1 tension marker(s): nobody"},"FRONTLOAD":{"score":40.0,"detail":"payload at word 7, could move forward; weak opener \"so\""},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"It opens on 'sold', which the scorer treats as a weak opener: lead with nobody.","options":[{"hook":"Sold out online? Not next door. Nobody told you.","score":84.4,"why":"Turns it into a question to you"},{"hook":"Nobody told you. Sold out online, empty next door.","score":81.4,"why":"Moves the sting to the front"},{"hook":"Online: sold out. Next door: empty. Nobody told you.","score":80.8,"why":"Two-beat contrast, same sting"}]},"still texting 'diwali plans?' 102 bangalore venues already had one.":{"score":64.8,"verdict":"OK","weakest":"ADDRESS","checks":{"LENGTH":{"score":88.0,"detail":"11 words, 67 chars, ~4.0s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"3 concrete marker(s): 102, Bangalore, Diwali"},"STAKES":{"score":100.0,"detail":"2 tension marker(s): already, still"},"FRONTLOAD":{"score":100.0,"detail":"payload at word 1"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"Nothing speaks to you: add you or your and keep the 102.","options":[{"hook":"Still texting 'Diwali plans?' Bangalore had 102 for you.","score":84.4,"why":"Aims the 102 at you"},{"hook":"102 Bangalore venues had Diwali plans. You're still texting?","score":84.4,"why":"Leads with 102, ends on you"},{"hook":"No reply to 'Diwali plans?' 102 Bangalore venues answered you.","score":83.0,"why":"Reframes the unanswered text"}]},"still texting 'diwali plans?' 96 mumbai venues already had one.":{"score":64.8,"verdict":"OK","weakest":"ADDRESS","checks":{"LENGTH":{"score":88.0,"detail":"11 words, 63 chars, ~4.0s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"3 concrete marker(s): 96, Diwali, Mumbai"},"STAKES":{"score":100.0,"detail":"2 tension marker(s): already, still"},"FRONTLOAD":{"score":100.0,"detail":"payload at word 1"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"Nothing speaks to you: add you or your and keep the 96.","options":[{"hook":"Still texting 'Diwali plans?' Mumbai had 96 for you.","score":84.4,"why":"Aims the 96 at you"},{"hook":"96 Mumbai venues had Diwali plans. You're still texting?","score":84.4,"why":"Leads with 96, ends on you"},{"hook":"No reply to 'Diwali plans?' 96 Mumbai venues answered you.","score":84.4,"why":"Reframes the unanswered text"}]},"a great dubai venue posted tonight's plan. you don't follow them.":{"score":63.8,"verdict":"OK","weakest":"FRONTLOAD","checks":{"LENGTH":{"score":88.0,"detail":"11 words, 65 chars, ~4.0s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"2 concrete marker(s): Dubai, You"},"STAKES":{"score":70.0,"detail":"1 tension marker(s): don't"},"FRONTLOAD":{"score":40.0,"detail":"payload at word 9, too late"},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"The payload comes late: open on the miss and the number, aim it at you.","options":[{"hook":"Never saw it: a Dubai venue posted tonight. You don't follow.","score":93.8,"why":"Stake first, same picture"},{"hook":"Not following them? A great Dubai venue posted. You missed it.","score":83.0,"why":"Opens on the miss, ends on you"},{"hook":"You only follow twelve. 329 Dubai venues posted tonight.","score":80.8,"why":"Swaps in twelve and 329 from the script"}]},"seen by six. replied by nobody.":{"score":62.6,"verdict":"OK","weakest":"ADDRESS","checks":{"LENGTH":{"score":100.0,"detail":"6 words, 31 chars, ~2.2s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"2 concrete marker(s): Replied, six"},"STAKES":{"score":70.0,"detail":"1 tension marker(s): nobody"},"FRONTLOAD":{"score":100.0,"detail":"payload at word 3"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"It never addresses you: say whose plan it was and keep six.","options":[{"hook":"Nobody replied to your plan. Six saw it. Still nothing.","score":100.0,"why":"Adds your plan and a stake"},{"hook":"Six read your message. Nobody replied. Still no plan.","score":100.0,"why":"Keeps six, aims at you"},{"hook":"Your plan reached six. Nobody replied. Not one.","score":84.4,"why":"Shorter, deadpan, aimed at you"}]},"slept through august 15th? 107 venues didn't.":{"score":62.6,"verdict":"OK","weakest":"ADDRESS","checks":{"LENGTH":{"score":100.0,"detail":"7 words, 45 chars, ~2.5s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"3 concrete marker(s): 15, 107, August"},"STAKES":{"score":70.0,"detail":"1 tension marker(s): didn't"},"FRONTLOAD":{"score":100.0,"detail":"payload at word 4"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"It never speaks to you: put 107 first and aim it at the sleeper.","options":[{"hook":"107 venues didn't sleep on August 15th. You did.","score":84.4,"why":"Leads with 107, ends on you"},{"hook":"No nap on August 15th. 107 venues stayed up. You?","score":84.4,"why":"Dry opener, 107, a jab at you"},{"hook":"Nobody told you: 107 venues were up on August 15th. You slept.","score":83.0,"why":"Adds a stake, keeps the joke"}]},"the bartender knows your order. that's the problem.":{"score":62.2,"verdict":"OK","weakest":"FRONTLOAD","checks":{"LENGTH":{"score":100.0,"detail":"8 words, 51 chars, ~2.9s spoken (want 5-12 words)"},"SPECIFICITY":{"score":75,"detail":"1 concrete marker(s): That"},"STAKES":{"score":70.0,"detail":"1 tension marker(s): problem"},"FRONTLOAD":{"score":40.0,"detail":"payload at word 8, too late"},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"The sting arrives last: lead with 'still' or 'already' and keep your.","options":[{"hook":"Not new: your bartender already knows your order. Since March.","score":93.8,"why":"Adds March from the script"},{"hook":"Still the same order? Your bartender already knows it.","score":87.0,"why":"Stake first, bartender second"},{"hook":"Your bartender already knows your order. Still no new places?","score":80.0,"why":"Keeps the line, adds the stake"}]},"12% battery. still deciding.":{"score":60.2,"verdict":"OK","weakest":"ADDRESS","checks":{"LENGTH":{"score":80,"detail":"4 words, 28 chars, ~1.5s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"2 concrete marker(s): 12%, Still"},"STAKES":{"score":70.0,"detail":"1 tension marker(s): still"},"FRONTLOAD":{"score":100.0,"detail":"payload at word 1"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"It talks to nobody: put you in the line and make the stakes plain.","options":[{"hook":"12% battery. Still no plan. You're deciding.","score":100.0,"why":"Aims it at you, adds no plan"},{"hook":"12% battery. Five apps open. You still can't decide.","score":100.0,"why":"Adds five apps from the script"},{"hook":"Still deciding at 12%? Your phone isn't.","score":84.4,"why":"Question with a dry twist"}]},"ladies' night's not on the ticket platforms. guess why.":{"score":59.6,"verdict":"OK","weakest":"ADDRESS","checks":{"LENGTH":{"score":100.0,"detail":"9 words, 55 chars, ~3.3s spoken (want 5-12 words)"},"SPECIFICITY":{"score":75,"detail":"1 concrete marker(s): Guess"},"STAKES":{"score":70.0,"detail":"1 tension marker(s): not"},"FRONTLOAD":{"score":100.0,"detail":"payload at word 3"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"No number and no you: use the zero from the script and aim it at you.","options":[{"hook":"Zero cut on ladies' night. So you'll never see it listed.","score":87.0,"why":"Adds zero, names the reason"},{"hook":"Ladies' night isn't listed. You'll never guess why.","score":77.8,"why":"Aims the guess at you"},{"hook":"Ladies' night pays them zero. So you won't see it listed.","score":77.8,"why":"Reason first, then your loss"}]},"if it takes four tabs, it's not a plan.":{"score":59.6,"verdict":"OK","weakest":"ADDRESS","checks":{"LENGTH":{"score":100.0,"detail":"9 words, 39 chars, ~3.3s spoken (want 5-12 words)"},"SPECIFICITY":{"score":75,"detail":"1 concrete marker(s): four"},"STAKES":{"score":70.0,"detail":"1 tension marker(s): not"},"FRONTLOAD":{"score":100.0,"detail":"payload at word 4"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"It talks to nobody: say four tabs open and aim the verdict at you.","options":[{"hook":"Not a plan: four tabs. You know it. Still scrolling?","score":100.0,"why":"Verdict first, then you"},{"hook":"Four tabs, still no plan? Your evening is homework now.","score":100.0,"why":"Adds still no plan"},{"hook":"Four tabs open? You don't have a plan. You have homework.","score":84.4,"why":"Aims the verdict at you"}]},"who reads every bar's instagram story before breakfast?":{"score":56.0,"verdict":"OK","weakest":"ADDRESS","checks":{"LENGTH":{"score":100.0,"detail":"8 words, 55 chars, ~2.9s spoken (want 5-12 words)"},"SPECIFICITY":{"score":75,"detail":"1 concrete marker(s): Instagram"},"STAKES":{"score":70.0,"detail":"1 tension marker(s): before"},"FRONTLOAD":{"score":70.0,"detail":"payload at word 7, could move forward"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"It addresses nobody and has no number: add 329 and put you in it.","options":[{"hook":"Before your coffee, someone read 329 venues' stories. Not you.","score":93.8,"why":"Adds 329 and the coffee beat"},{"hook":"Before you wake, someone reads 329 Dubai venues' stories.","score":84.4,"why":"Adds 329 and a time frame"},{"hook":"Who reads every Instagram story before you wake? Not you.","score":84.4,"why":"Keeps the question, adds you"}]},"your last five fridays. spot the pattern.":{"score":54.8,"verdict":"OK","weakest":"STAKES","checks":{"LENGTH":{"score":100.0,"detail":"7 words, 41 chars, ~2.5s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"3 concrete marker(s): Fridays, Spot, five"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":70.0,"detail":"payload at word 3; weak opener \"yo\""},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"It has no concrete number: use five Fridays and three places, aimed at you.","options":[{"hook":"Five Fridays. Same three places. You still see no pattern?","score":100.0,"why":"Adds three places, aims at you"},{"hook":"Five Fridays, no new places. Don't you see the pattern?","score":100.0,"why":"Plainer, stake in the middle"},{"hook":"Five Fridays, same three places. No pattern? You tell me.","score":84.4,"why":"Dry challenge to you"}]},"guess mumbai's halloween nights. 185. which one were you at?":{"score":54.8,"verdict":"OK","weakest":"STAKES","checks":{"LENGTH":{"score":100.0,"detail":"10 words, 60 chars, ~3.6s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"4 concrete marker(s): 185, Halloween, Mumbai"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":70.0,"detail":"payload at word 5, could move forward"},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"Nothing is at stake: lead with the 185 and ask what you did.","options":[{"hook":"185 Halloween nights in Mumbai. You didn't pick one?","score":84.4,"why":"Leads with 185, ends on you"},{"hook":"Not one of 185 Mumbai Halloween nights? Where were you?","score":84.4,"why":"Keeps the where-were-you question"},{"hook":"Mumbai had 185 Halloween nights. You still stayed in?","score":84.4,"why":"Adds the stay-in jab"}]},"how do you pick a night? three pins. four tickets. everything?":{"score":53.4,"verdict":"OK","weakest":"STAKES","checks":{"LENGTH":{"score":88.0,"detail":"11 words, 62 chars, ~4.0s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"5 concrete marker(s): Everything, Four, three, four"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":70.0,"detail":"payload at word 7, could move forward"},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"Nothing is at stake: keep three pins and four tickets, aim it at you.","options":[{"hook":"Still no night picked? That's three pins and four tickets, you.","score":93.8,"why":"Stakes first, numbers after"},{"hook":"Three pins. Four tickets. Not one night you'd pick?","score":84.4,"why":"Numbers first, ends on a miss"},{"hook":"Three pins, four tickets. Nobody picks a night like this. You?","score":83.0,"why":"Adds nobody and you"}]},"guess bangalore's halloween nights. 315. which one were you at?":{"score":53.4,"verdict":"OK","weakest":"STAKES","checks":{"LENGTH":{"score":88.0,"detail":"10 words, 63 chars, ~3.6s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"4 concrete marker(s): 315, Bangalore, Halloween"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":70.0,"detail":"payload at word 5, could move forward"},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"Nothing is at stake: lead with the 315 and ask what you did.","options":[{"hook":"315 Halloween nights in Bangalore. You didn't pick one?","score":84.4,"why":"Leads with 315, ends on you"},{"hook":"Not one of 315 Bangalore Halloween nights? Where were you?","score":84.4,"why":"Keeps the where-were-you question"},{"hook":"Bangalore had 315 Halloween nights. You still stayed in?","score":84.4,"why":"Adds the stay-in jab"}]},"watching the match on your phone? dubai had 519 screenings.":{"score":51.2,"verdict":"OK","weakest":"STAKES","checks":{"LENGTH":{"score":100.0,"detail":"10 words, 59 chars, ~3.6s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"2 concrete marker(s): 519, Dubai"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":40.0,"detail":"payload at word 9, too late"},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"Nothing is at stake: add still and open on your phone, keep 519.","options":[{"hook":"Not on your phone: 519 Dubai match screenings. Still?","score":100.0,"why":"Number early, one-word jab"},{"hook":"Still watching on your phone? Dubai had 519 screenings.","score":84.4,"why":"Opens on still, shorter"},{"hook":"519 Dubai screenings, and you still watched on your phone?","score":84.4,"why":"Leads with 519, ends on you"}]},"four friends. four corners of dubai.":{"score":50.6,"verdict":"OK","weakest":"STAKES","checks":{"LENGTH":{"score":100.0,"detail":"6 words, 36 chars, ~2.2s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"4 concrete marker(s): Dubai, Four, four, four"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":100.0,"detail":"payload at word 1"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"Nothing is at stake and nothing aims at you: add the plan that is missing.","options":[{"hook":"Four friends. Four corners. Still no plan for you.","score":100.0,"why":"Shorter, adds the missing plan"},{"hook":"Four friends. Four corners of Dubai. No one's coming to you.","score":84.4,"why":"Adds the sting for you"},{"hook":"Four friends. Four corners of Dubai. Not one agrees with you.","score":83.0,"why":"Adds the disagreement"}]},"6 a.m. 374 stories in. second coffee.":{"score":50.6,"verdict":"OK","weakest":"STAKES","checks":{"LENGTH":{"score":100.0,"detail":"8 words, 37 chars, ~2.9s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"3 concrete marker(s): 6, 374, Second"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":100.0,"detail":"payload at word 1"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"Nothing is at stake: put you in it and make the sleeping the joke.","options":[{"hook":"6 a.m. 374 stories read before your first coffee. Still asleep?","score":93.8,"why":"Coffee kept, aimed at you"},{"hook":"6 a.m. 374 stories read. You're still asleep.","score":84.4,"why":"Swaps coffee for the sleeper jab"},{"hook":"Second coffee. 374 stories in. You're still asleep at 6 a.m.","score":84.4,"why":"Keeps the coffee, adds you"}]},"that story from six? gone.":{"score":50.6,"verdict":"OK","weakest":"STAKES","checks":{"LENGTH":{"score":100.0,"detail":"5 words, 26 chars, ~1.8s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"2 concrete marker(s): Gone, six"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":100.0,"detail":"payload at word 4"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"Nothing is at stake: use the 6pm from the script and what you never saved.","options":[{"hook":"Gone: the 6pm story you never saved.","score":87.0,"why":"Leads with gone, adds 6pm"},{"hook":"That 6pm story? Gone. You didn't screenshot it.","score":84.4,"why":"Adds the screenshot you skipped"},{"hook":"You saw it at 6pm. Gone by 8. Never saved.","score":68.8,"why":"Timeline with a loss"}]},"while you slept, someone read every venue's instagram story in dubai.":{"score":48.6,"verdict":"WEAK","weakest":"STAKES","checks":{"LENGTH":{"score":88.0,"detail":"11 words, 69 chars, ~4.0s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"2 concrete marker(s): Dubai, Instagram"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":30.0,"detail":"no payload word anywhere in the line"},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"Too long and nothing at stake: use 329 and a shorter line.","options":[{"hook":"Nobody asked, but someone read 329 Dubai stories while you slept.","score":93.8,"why":"Dry opener, keeps while you slept"},{"hook":"Before you woke, someone read 329 Dubai venues' stories.","score":84.4,"why":"Shorter, adds 329"},{"hook":"While you slept, someone read 329 Dubai stories. Not you.","score":80.8,"why":"Keeps your opener, adds 329"}]},"how many venues do you actually follow? be honest.":{"score":48.6,"verdict":"WEAK","weakest":"SPECIFICITY","checks":{"LENGTH":{"score":100.0,"detail":"9 words, 50 chars, ~3.3s spoken (want 5-12 words)"},"SPECIFICITY":{"score":15.0,"detail":"0 concrete marker(s) - no number, no name, nothing checkable"},"STAKES":{"score":70.0,"detail":"1 tension marker(s): actually"},"FRONTLOAD":{"score":70.0,"detail":"payload at word 6, could move forward"},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"It has no number: add Dubai's 329 and the twelve you follow.","options":[{"hook":"Dubai has 329 venues. Actually, how many do you follow?","score":84.4,"why":"Adds 329 up front"},{"hook":"Be honest. Dubai's 329 venues post daily. You follow only twelve.","score":83.0,"why":"Number then the honest jab"},{"hook":"You follow only twelve? Dubai has 329 venues. Be honest.","score":80.8,"why":"Adds twelve and 329"}]},"guess how many venues are in dubai. 329. how many do you follow?":{"score":48.4,"verdict":"WEAK","weakest":"STAKES","checks":{"LENGTH":{"score":77,"detail":"13 words, 64 chars, ~4.7s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"3 concrete marker(s): 329, Dubai, How"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":40.0,"detail":"payload at word 8, too late"},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"Too long with nothing at stake: cut it and keep 329 near the front.","options":[{"hook":"Dubai has 329 venues. How many do you actually follow?","score":84.4,"why":"Shorter, 329 earlier"},{"hook":"Dubai: 329 venues. You follow how many? Don't guess.","score":84.4,"why":"Staccato, keeps the guess game"},{"hook":"Still guessing? Dubai has 329 venues. You follow how many?","score":84.4,"why":"Opens on the guess, ends on you"}]},"free entry pays them nothing. so it's not listed.":{"score":48.0,"verdict":"WEAK","weakest":"SPECIFICITY","checks":{"LENGTH":{"score":100.0,"detail":"9 words, 49 chars, ~3.3s spoken (want 5-12 words)"},"SPECIFICITY":{"score":15.0,"detail":"0 concrete marker(s) - no number, no name, nothing checkable"},"STAKES":{"score":100.0,"detail":"2 tension marker(s): free, not"},"FRONTLOAD":{"score":100.0,"detail":"payload at word 1"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"It only says free: lead with zero and aim the loss at you.","options":[{"hook":"Free entry: zero cut. So it's not listed. Not for you.","score":100.0,"why":"Keeps the logic, aims at you"},{"hook":"Zero cut on free entry. So you'll never see it listed.","score":87.0,"why":"Opens on zero, adds you"},{"hook":"Free entry pays zero, so you won't find it listed.","score":87.0,"why":"Plain zero, your loss"}]},"tag the friend who forgot friendship day. bangalore had 47 plans for you two.":{"score":47.1,"verdict":"WEAK","weakest":"STAKES","checks":{"LENGTH":{"score":66,"detail":"14 words, 77 chars, ~5.1s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"5 concrete marker(s): 47, Bangalore, Day, two"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":40.0,"detail":"payload at word 10, too late"},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"Too long and nothing at stake: cut to 47 and aim it at you.","options":[{"hook":"Never forget Friendship Day: Bangalore had 47 plans for you two.","score":83.0,"why":"Opens on never, keeps 47"},{"hook":"Friendship Day, forgotten? Not by Bangalore: 47 plans for you.","score":83.0,"why":"Keeps the forgotten friend"},{"hook":"Forgot Friendship Day? Bangalore never did. 47 plans, for you.","score":79.4,"why":"Dry roast, 47 as the punchline"}]},"it's late. you know exactly what you're looking for.":{"score":47.0,"verdict":"WEAK","weakest":"STAKES","checks":{"LENGTH":{"score":100.0,"detail":"9 words, 52 chars, ~3.3s spoken (want 5-12 words)"},"SPECIFICITY":{"score":75,"detail":"1 concrete marker(s): You"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":30.0,"detail":"no payload word anywhere in the line"},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"Nothing is at stake: say what you know and what you don't, and cut the filler.","options":[{"hook":"Late already. You know the vibe, not the venue.","score":87.0,"why":"Stake in the second word"},{"hook":"Still no venue. You know the vibe. It's late.","score":87.0,"why":"Stake first, same picture"},{"hook":"It's late. You know the vibe. Not the venue.","score":80.8,"why":"Keeps the opener, adds the gap"}]},"name the last new place you went to. exactly.":{"score":47.0,"verdict":"WEAK","weakest":"STAKES","checks":{"LENGTH":{"score":100.0,"detail":"9 words, 45 chars, ~3.3s spoken (want 5-12 words)"},"SPECIFICITY":{"score":75,"detail":"1 concrete marker(s): Exactly"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":30.0,"detail":"no payload word anywhere in the line"},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"Nothing is at stake: name the three places and the loop, then ask you.","options":[{"hook":"Not the same three. Name the last new place you tried.","score":84.4,"why":"Stake first, keeps the challenge"},{"hook":"Since March: same three places. You can't name a new one.","score":84.4,"why":"Adds March and a stake"},{"hook":"Name the last new place you went to. Not the same three.","score":65.2,"why":"Keeps your pick, adds three"}]},"stayed in on halloween? bangalore had 706 things on.":{"score":47.0,"verdict":"WEAK","weakest":"STAKES","checks":{"LENGTH":{"score":100.0,"detail":"9 words, 52 chars, ~3.3s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"3 concrete marker(s): 706, Bangalore, Halloween"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":70.0,"detail":"payload at word 7, could move forward"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"Nothing is at stake: put the 706 first and aim it at you.","options":[{"hook":"No plans? You skipped 706 things on in Bangalore.","score":84.4,"why":"Adds 706 as what you skipped"},{"hook":"Stayed in? Bangalore never did: 706 things on, for you.","score":84.4,"why":"Dry roast, 706 as the punchline"},{"hook":"706 things on in Bangalore. You still stayed in on Halloween?","score":83.0,"why":"Leads with 706, ends on you"}]},"onam at home again? bangalore had 113 onam specials.":{"score":47.0,"verdict":"WEAK","weakest":"STAKES","checks":{"LENGTH":{"score":100.0,"detail":"9 words, 52 chars, ~3.3s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"3 concrete marker(s): 113, Bangalore, Onam"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":70.0,"detail":"payload at word 7, could move forward"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"Nothing is at stake: aim the 113 at you and lead with the miss.","options":[{"hook":"No Onam plans? You missed 113 specials in Bangalore.","score":84.4,"why":"Opens on no, adds you"},{"hook":"113 Onam specials in Bangalore. You still stayed home?","score":84.4,"why":"Leads with 113, ends on you"},{"hook":"Not at home: 113 Onam specials in Bangalore. You in?","score":84.4,"why":"Flips it to an invitation"}]},"guess when dubai's christmas starts. june 21st. booked yet?":{"score":47.0,"verdict":"WEAK","weakest":"STAKES","checks":{"LENGTH":{"score":100.0,"detail":"9 words, 59 chars, ~3.3s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"5 concrete marker(s): 21, Booked, Christmas"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":70.0,"detail":"payload at word 7, could move forward"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"It never says what you lose: use already and aim the booking at you.","options":[{"hook":"June 21st. Dubai's Christmas already started. You booked?","score":84.4,"why":"Date first, adds already"},{"hook":"Christmas in Dubai started June 21st. You've still not booked?","score":83.0,"why":"Plain statement, then the jab"},{"hook":"Dubai's Christmas began June 21st. You still haven't booked?","score":80.8,"why":"Adds still, aims at you"}]},"costume or brunch? dubai did 72 brunches on halloween.":{"score":47.0,"verdict":"WEAK","weakest":"STAKES","checks":{"LENGTH":{"score":100.0,"detail":"9 words, 54 chars, ~3.3s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"3 concrete marker(s): 72, Dubai, Halloween"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":70.0,"detail":"payload at word 6, could move forward"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"Nothing is at stake and nothing aims at you: add you and a no.","options":[{"hook":"No costume, no problem: 72 Dubai brunches on Halloween. You?","score":100.0,"why":"Two nos, 72 as the answer"},{"hook":"Not into costumes? Dubai had 72 Halloween brunches for you.","score":84.4,"why":"Opens on not, aims 72 at you"},{"hook":"Costume or brunch? Dubai did 72 brunches. You still choose?","score":80.8,"why":"Keeps the this-or-that, adds you"}]},"stayed in on halloween? dubai had 422 things on.":{"score":47.0,"verdict":"WEAK","weakest":"STAKES","checks":{"LENGTH":{"score":100.0,"detail":"9 words, 48 chars, ~3.3s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"3 concrete marker(s): 422, Dubai, Halloween"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":70.0,"detail":"payload at word 7, could move forward"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"Nothing is at stake: put the 422 first and aim it at you.","options":[{"hook":"No plans? You skipped 422 things on in Dubai.","score":84.4,"why":"Adds 422 as what you skipped"},{"hook":"Stayed in? Dubai never did: 422 things on, for you.","score":84.4,"why":"Dry roast, 422 as the punchline"},{"hook":"422 things on in Dubai. You still stayed in on Halloween?","score":84.4,"why":"Leads with 422, ends on you"}]},"where does a story go after 24 hours?":{"score":44.0,"verdict":"WEAK","weakest":"STAKES","checks":{"LENGTH":{"score":100.0,"detail":"8 words, 37 chars, ~2.9s spoken (want 5-12 words)"},"SPECIFICITY":{"score":75,"detail":"1 concrete marker(s): 24 hours"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":70.0,"detail":"payload at word 7, could move forward"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"It has no number a viewer can check and nothing aimed at you: use 24 hours.","options":[{"hook":"Never asked where a story goes after 24 hours? You should.","score":100.0,"why":"Keeps the question, aims at you"},{"hook":"Gone after 24 hours. Where did your plan go? Nobody knows.","score":84.4,"why":"Adds your plan and nobody"},{"hook":"24 hours, then your story is gone. Where? Nobody knows.","score":84.4,"why":"Plain, with a stake"}]},"'what's on tonight?' easy question. terrible scavenger hunt.":{"score":42.2,"verdict":"WEAK","weakest":"STAKES","checks":{"LENGTH":{"score":100.0,"detail":"9 words, 60 chars, ~3.3s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"3 concrete marker(s): Easy, Terrible"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":30.0,"detail":"no payload word anywhere in the line"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"Nothing speaks to you: say you can't find tonight and keep the scavenger hunt.","options":[{"hook":"Easy question, terrible hunt. You still can't find tonight.","score":81.4,"why":"Same joke, aimed at you"},{"hook":"'What's on tonight?' Never easy. You know the scavenger hunt.","score":79.4,"why":"Keeps the quote, adds never"},{"hook":"No answer to 'what's on tonight?' Just a scavenger hunt for you.","score":78.6,"why":"Adds no answer and you"}]},"who does halloween harder, dubai or bangalore? bangalore. 315 to 156.":{"score":42.0,"verdict":"WEAK","weakest":"STAKES","checks":{"LENGTH":{"score":88.0,"detail":"11 words, 69 chars, ~4.0s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"5 concrete marker(s): 315, 156, Bangalore, Dubai"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":40.0,"detail":"payload at word 9, too late"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"Too long: cut it to the 315 and 156 and ask which side you were on.","options":[{"hook":"Bangalore beat Dubai on Halloween, 315 to 156. You in?","score":84.4,"why":"Verdict first, ends on you"},{"hook":"Not even close: Bangalore 315, Dubai 156. Where were you?","score":84.4,"why":"Opens on the margin"},{"hook":"Bangalore beat Dubai. 315 to 156. Which side were you on?","score":84.4,"why":"Staccato, asks you to pick a side"}]},"guess how many venues in dubai post their plans every day.":{"score":39.2,"verdict":"WEAK","weakest":"STAKES","checks":{"LENGTH":{"score":100.0,"detail":"11 words, 58 chars, ~4.0s spoken (want 5-12 words)"},"SPECIFICITY":{"score":75,"detail":"1 concrete marker(s): Dubai"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":30.0,"detail":"no payload word anywhere in the line"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"It has no number and nothing at stake: use 329 and the twelve you follow.","options":[{"hook":"329 Dubai venues post daily. You follow only twelve.","score":84.4,"why":"Number first, adds twelve"},{"hook":"Only twelve of Dubai's 329 venues? That's all you follow.","score":84.4,"why":"Opens on only, ends on you"},{"hook":"You only see twelve venues. 329 in Dubai post every day.","score":80.8,"why":"Aims the gap at you"}]},"top picks this weekend? read the small print.":{"score":39.2,"verdict":"WEAK","weakest":"STAKES","checks":{"LENGTH":{"score":100.0,"detail":"8 words, 45 chars, ~2.9s spoken (want 5-12 words)"},"SPECIFICITY":{"score":75,"detail":"1 concrete marker(s): Read"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":30.0,"detail":"no payload word anywhere in the line"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"Nothing concrete and nothing at stake: say who paid and why it's not your fault.","options":[{"hook":"Every top pick paid to be there. You didn't know that?","score":87.0,"why":"Plain claim, then the jab"},{"hook":"Top picks this weekend? They all paid. Not your fault.","score":84.4,"why":"Keeps the question, adds paid"},{"hook":"Paid to be top picks: every one. Did you know?","score":81.4,"why":"Opens on paid, asks you"}]},"search \"what's on tonight\". good luck.":{"score":39.2,"verdict":"WEAK","weakest":"STAKES","checks":{"LENGTH":{"score":100.0,"detail":"6 words, 38 chars, ~2.2s spoken (want 5-12 words)"},"SPECIFICITY":{"score":75,"detail":"1 concrete marker(s): Good"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":30.0,"detail":"no payload word anywhere in the line"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"Nothing at stake: swap the search line for five apps and no plans.","options":[{"hook":"Five apps. No plans. You search 'what's on tonight' anyway.","score":84.4,"why":"Five apps, no plans up front"},{"hook":"You've got five apps. Still no plans for tonight.","score":84.4,"why":"Flatter, stakes in plain words"},{"hook":"Search 'what's on tonight'. Five apps, no plans. You tried.","score":80.8,"why":"Keeps the search, adds the cost"}]},"a map. that reads every venue's stories.":{"score":39.2,"verdict":"WEAK","weakest":"STAKES","checks":{"LENGTH":{"score":100.0,"detail":"7 words, 40 chars, ~2.5s spoken (want 5-12 words)"},"SPECIFICITY":{"score":75,"detail":"1 concrete marker(s): That"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":30.0,"detail":"no payload word anywhere in the line"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"It has no number and no you: use 329 and say who it spares.","options":[{"hook":"Nobody reads 329 venues' stories. This map does, for you.","score":84.4,"why":"Nobody then the map"},{"hook":"329 venues' stories, read daily, so you don't have to.","score":81.4,"why":"Opens on 329, ends on you"},{"hook":"You don't read 329 venues' stories. A map does, daily.","score":77.8,"why":"Aims the gap at you"}]},"your phone had a big friday. you?":{"score":38.4,"verdict":"WEAK","weakest":"FRONTLOAD","checks":{"LENGTH":{"score":100.0,"detail":"7 words, 33 chars, ~2.5s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"2 concrete marker(s): Friday, You"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":0.0,"detail":"no payload word anywhere in the line; weak opener \"yo\""},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"The payload sits behind 'your': open on still or not, keep the phone joke.","options":[{"hook":"Still in bed? Your phone had a big Friday. You didn't.","score":100.0,"why":"Opens on still, ends on you"},{"hook":"Not you. Your phone had a big Friday. Still in bed?","score":100.0,"why":"Opens on not, same joke"},{"hook":"Nobody had a bigger Friday than your phone. You?","score":84.4,"why":"Opens on nobody, keeps the question"}]},"the delivery guy knows your door.":{"score":37.8,"verdict":"WEAK","weakest":"SPECIFICITY","checks":{"LENGTH":{"score":100.0,"detail":"6 words, 33 chars, ~2.2s spoken (want 5-12 words)"},"SPECIFICITY":{"score":15.0,"detail":"0 concrete marker(s) - no number, no name, nothing checkable"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":30.0,"detail":"no payload word anywhere in the line"},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"Nothing is at stake: add a no or a never and keep your door.","options":[{"hook":"No venue knows your door. The delivery guy does.","score":81.4,"why":"Opens on no, adds the contrast"},{"hook":"Never left bed? The delivery guy knows your door.","score":81.4,"why":"Adds never, keeps the door"},{"hook":"The delivery guy knows your door. Not a venue does.","score":77.8,"why":"Same line plus the contrast"}]},"why does every plan die at \"idk, you pick\"?":{"score":37.8,"verdict":"WEAK","weakest":"SPECIFICITY","checks":{"LENGTH":{"score":100.0,"detail":"9 words, 43 chars, ~3.3s spoken (want 5-12 words)"},"SPECIFICITY":{"score":15.0,"detail":"0 concrete marker(s) - no number, no name, nothing checkable"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":30.0,"detail":"no payload word anywhere in the line"},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"Nothing concrete: use the 43 minutes and keep the quote.","options":[{"hook":"43 minutes of 'idk, you pick'. Still no plan.","score":100.0,"why":"Opens on 43, adds still no plan"},{"hook":"No plan survives 'idk, you pick'. 43 minutes, still nothing.","score":87.0,"why":"Opens on no, adds 43"},{"hook":"'Idk, you pick.' Nobody picks. 43 minutes, no plan.","score":84.4,"why":"Quote then the stall"}]},"who in your group chat's about to say \"let's just stay in\"?":{"score":37.8,"verdict":"WEAK","weakest":"SPECIFICITY","checks":{"LENGTH":{"score":100.0,"detail":"12 words, 59 chars, ~4.4s spoken (want 5-12 words)"},"SPECIFICITY":{"score":15.0,"detail":"0 concrete marker(s) - no number, no name, nothing checkable"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":30.0,"detail":"no payload word anywhere in the line"},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"Nothing concrete and long: use a nobody and the 43 minutes.","options":[{"hook":"Nobody wants to be first. Who says 'let's just stay in'? You?","score":93.8,"why":"Opens on nobody, ends on you"},{"hook":"Still no plan? Your group chat says 'let's just stay in'.","score":87.0,"why":"Opens on still, keeps the quote"},{"hook":"43 minutes in, someone says 'let's just stay in'. Not you?","score":84.4,"why":"Adds 43, keeps the quote"}]},"send this to the friend who says 'nothing's on'.":{"score":36.6,"verdict":"WEAK","weakest":"SPECIFICITY","checks":{"LENGTH":{"score":100.0,"detail":"9 words, 48 chars, ~3.3s spoken (want 5-12 words)"},"SPECIFICITY":{"score":15.0,"detail":"0 concrete marker(s) - no number, no name, nothing checkable"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":30.0,"detail":"no payload word anywhere in the line"},"ADDRESS":{"score":90.0,"detail":"imperative opener (\"send\")"}},"flags":[],"fix":"Nothing at stake and no number: use never and the 329 venues, aimed at your friend.","options":[{"hook":"'Nothing's on'? Never in Dubai. Send this to your friend.","score":84.4,"why":"Opens on the quote, adds never"},{"hook":"'Nothing's on?' Not in Dubai. Tell your friend: 329 venues.","score":84.4,"why":"Adds 329, aims at your friend"},{"hook":"Never 'nothing on' in Dubai. Send this to your friend who says so.","score":81.6,"why":"Opens on never, keeps send this"}]},"your best night out. did it even have a ticket?":{"score":35.4,"verdict":"WEAK","weakest":"FRONTLOAD","checks":{"LENGTH":{"score":100.0,"detail":"10 words, 47 chars, ~3.6s spoken (want 5-12 words)"},"SPECIFICITY":{"score":75,"detail":"1 concrete marker(s): Did"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":0.0,"detail":"no payload word anywhere in the line; weak opener \"yo\""},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"Nothing at stake: say no ticket and zero, and keep your best night.","options":[{"hook":"No ticket for your best night out. Zero cut, nobody listed it.","score":93.8,"why":"Answers the question, adds zero"},{"hook":"Not one ticket for your best night out. Zero cut, never listed.","score":93.8,"why":"Stronger answer, never listed"},{"hook":"No ticket, no listing: your best night out paid them zero.","score":87.0,"why":"Opens on no, adds zero"}]},"your friday happened. on someone else's story.":{"score":35.4,"verdict":"WEAK","weakest":"FRONTLOAD","checks":{"LENGTH":{"score":100.0,"detail":"7 words, 46 chars, ~2.5s spoken (want 5-12 words)"},"SPECIFICITY":{"score":75,"detail":"1 concrete marker(s): Friday"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":0.0,"detail":"no payload word anywhere in the line; weak opener \"yo\""},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"The payload sits behind 'your': open on never or still, keep the story joke.","options":[{"hook":"Never invited? Your Friday happened on someone else's story.","score":84.4,"why":"Opens on never, same joke"},{"hook":"Still missing your Friday? It's on someone else's story.","score":81.4,"why":"Opens on still, shorter"},{"hook":"Nobody told you: your Friday happened on someone else's story.","score":80.0,"why":"Opens on nobody, same joke"}]},"your favourite bar posted today. you missed it.":{"score":35.4,"verdict":"WEAK","weakest":"FRONTLOAD","checks":{"LENGTH":{"score":100.0,"detail":"8 words, 47 chars, ~2.9s spoken (want 5-12 words)"},"SPECIFICITY":{"score":75,"detail":"1 concrete marker(s): You"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":0.0,"detail":"no payload word anywhere in the line; weak opener \"yo\""},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"The payload sits behind 'your': open on never or nobody, add Instagram.","options":[{"hook":"Not on your feed: your favourite bar posted today. Still missed.","score":85.6,"why":"Adds your feed and still"},{"hook":"Never saw it: your favourite bar posted on Instagram today.","score":81.4,"why":"Opens on never, names Instagram"},{"hook":"Nobody told you: your favourite bar posted today. Again.","score":81.4,"why":"Opens on nobody, adds again"}]},"oktoberfest is one weekend, right? bangalore made it 46 days.":{"score":34.4,"verdict":"WEAK","weakest":"FRONTLOAD","checks":{"LENGTH":{"score":88.0,"detail":"10 words, 61 chars, ~3.6s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"2 concrete marker(s): 46 days, Bangalore"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":10.0,"detail":"payload at word 9, too late; weak opener \"ok\""},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"Nothing at stake and no you: use the 46 days and ask what you knew.","options":[{"hook":"Not one weekend. Bangalore's Oktoberfest ran 46 days. You knew?","score":83.0,"why":"Opens on not, ends on you"},{"hook":"46 days of Oktoberfest in Bangalore. Still one weekend, you think?","score":83.0,"why":"Leads with 46, ends on you"},{"hook":"Oktoberfest, one weekend? Not in Bangalore: 46 days. You knew?","score":79.4,"why":"Keeps the question, adds not"}]},"tonight's plan is in a story.":{"score":30.0,"verdict":"WEAK","weakest":"SPECIFICITY","checks":{"LENGTH":{"score":100.0,"detail":"6 words, 29 chars, ~2.2s spoken (want 5-12 words)"},"SPECIFICITY":{"score":15.0,"detail":"0 concrete marker(s) - no number, no name, nothing checkable"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":30.0,"detail":"no payload word anywhere in the line"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"No number and nothing at stake: use 24 hours or 76 venues and aim it at you.","options":[{"hook":"24 hours, then tonight's plan is gone. You didn't see it.","score":84.4,"why":"Adds 24 hours and a miss"},{"hook":"Never in your feed: tonight's plan, posted by 76 venues.","score":81.4,"why":"Adds 76, aims at your feed"},{"hook":"Never miss it: tonight's plan is in a story. 24 hours.","score":80.2,"why":"Keeps the line, adds 24 hours"}]},"tonight's plan exists. it's just been torn into pieces.":{"score":30.0,"verdict":"WEAK","weakest":"SPECIFICITY","checks":{"LENGTH":{"score":100.0,"detail":"9 words, 55 chars, ~3.3s spoken (want 5-12 words)"},"SPECIFICITY":{"score":15.0,"detail":"0 concrete marker(s) - no number, no name, nothing checkable"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":30.0,"detail":"no payload word anywhere in the line"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"Nothing at stake and no number: use five pieces and the two you find.","options":[{"hook":"Five pieces of tonight's plan. You'll find two. Still no plan.","score":93.8,"why":"Adds five, two and a stake"},{"hook":"Five pieces, one plan. You find two. Still nothing.","score":84.4,"why":"Shorter, same count"},{"hook":"Tonight's plan exists in five pieces. You'll find two. Not enough.","score":79.4,"why":"Keeps your line, adds the count"}]},"this is dubai. tonight.":{"score":28.2,"verdict":"WEAK","weakest":"FRONTLOAD","checks":{"LENGTH":{"score":80,"detail":"4 words, 23 chars, ~1.5s spoken (want 5-12 words)"},"SPECIFICITY":{"score":100.0,"detail":"2 concrete marker(s): Dubai, Tonight"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":0.0,"detail":"no payload word anywhere in the line; weak opener \"this is\""},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"It is a label with no tension: use six, nine, midnight and ask you.","options":[{"hook":"Six, nine, midnight. Dubai tonight. You're not in yet?","score":84.4,"why":"Adds the three hours and you"},{"hook":"Six. Nine. Midnight. You're still deciding on Dubai tonight.","score":84.4,"why":"Staccato hours, ends on you"},{"hook":"Don't stay in. Six, nine, midnight: this is Dubai tonight.","score":83.2,"why":"Imperative opener, hours kept"}]},"your thumb's gone further than you.":{"score":28.2,"verdict":"WEAK","weakest":"FRONTLOAD","checks":{"LENGTH":{"score":100.0,"detail":"6 words, 35 chars, ~2.2s spoken (want 5-12 words)"},"SPECIFICITY":{"score":15.0,"detail":"0 concrete marker(s) - no number, no name, nothing checkable"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":0.0,"detail":"no payload word anywhere in the line; weak opener \"yo\""},"ADDRESS":{"score":100.0,"detail":"speaks to the viewer"}},"flags":[],"fix":"The payload is last: open on still or nobody, keep the thumb joke.","options":[{"hook":"Nobody scrolls further than you. Still in bed at 9:48?","score":100.0,"why":"Adds 9:48 from the script"},{"hook":"Still in bed? Your thumb's gone further than you have.","score":81.4,"why":"Opens on still, same joke"},{"hook":"Your thumb never left bed. Still, it went further than you.","score":81.4,"why":"Adds never and still"}]},"where's everyone going tonight?":{"score":27.6,"verdict":"WEAK","weakest":"SPECIFICITY","checks":{"LENGTH":{"score":80,"detail":"4 words, 31 chars, ~1.5s spoken (want 5-12 words)"},"SPECIFICITY":{"score":15.0,"detail":"0 concrete marker(s) - no number, no name, nothing checkable"},"STAKES":{"score":20.0,"detail":"0 tension marker(s) - nothing is at stake in this line"},"FRONTLOAD":{"score":30.0,"detail":"no payload word anywhere in the line"},"ADDRESS":{"score":35.0,"detail":"third person, nobody in the room"}},"flags":[],"fix":"It is a bare question with no number: add 72 things on and a still.","options":[{"hook":"Don't ask where everyone's going. 76 venues already posted.","score":85.8,"why":"Imperative opener, adds 76"},{"hook":"Still asking where everyone's going? You've got 72 things on.","score":83.0,"why":"Adds still, 72 and you"},{"hook":"72 things on tonight. You're still asking where everyone's going.","score":83.0,"why":"Leads with 72"}]}}</script><!-- HOOK-SCORES:END -->
 <script>
 'use strict';
 const SAVE_DELAY_MS = 900;
@@ -131,7 +307,11 @@ function el(tag, attrs, ...kids) {
 async function api(path, opts = {}) {
   const res = await fetch('api/' + path, { credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, ...opts });
   if (res.status === 401) { location.href = 'login'; throw new Error('login'); }
-  if (!res.ok) throw new Error('HTTP ' + res.status);
+  if (!res.ok) {
+    const err = new Error('HTTP ' + res.status);
+    try { err.detail = (await res.json()).detail; } catch (e) { /* no JSON body */ }
+    throw err;
+  }
   return res.json();
 }
 const unquote = (s) => s.replace(/^[“"‘']|[”"’']$/g, '');
@@ -143,19 +323,77 @@ function screen(v, concept) {
   // Nothing downloads until play; the poster is one cached frame.
   const video = el('video', { 'data-src': v.url, poster: v.poster, preload: 'none', playsinline: '', 'aria-label': label });
   const btn = el('button', { class: 'playbtn', type: 'button', 'aria-label': 'Play ' + label }, el('span'));
+  // Running time in seconds, so a moment in the video can be named ("at 12.4 s") when giving notes or editing the script.
+  const clock = el('div', { class: 'clock', hidden: '', 'aria-hidden': 'true' });
+  const showTime = () => {
+    const total = Number.isFinite(video.duration) ? ' / ' + video.duration.toFixed(1) + ' s' : ' s';
+    clock.textContent = video.currentTime.toFixed(1) + total;
+  };
+  let raf = 0;
+  const tick = () => { showTime(); raf = video.paused || video.ended ? 0 : requestAnimationFrame(tick); };
+  video.addEventListener('play', () => { clock.hidden = false; if (!raf) tick(); });
+  for (const name of ['pause', 'seeked', 'timeupdate', 'loadedmetadata', 'ended']) video.addEventListener(name, showTime);
   btn.onclick = () => { if (!video.src) video.src = video.dataset.src; btn.hidden = true; video.controls = true; video.play().catch(() => {}); };
-  return el('div', { class: 'screen' }, video, btn);
+  return el('div', { class: 'screen' }, video, btn, clock);
+}
+
+const HS = (() => { try { return JSON.parse(document.getElementById('hook-scores').textContent); } catch (e) { return {}; } })();
+const hsKey = (line) => String(line || '').trim().replace(/^[“”"]+|[“”"]+$/g, '').replace(/[’‘]/g, "'").replace(/[“”]/g, '"').trim().toLowerCase();
+const HS_NAMES = { LENGTH: 'Length', SPECIFICITY: 'Concrete', STAKES: 'Stakes', FRONTLOAD: 'Front-loaded', ADDRESS: 'Speaks to you' };
+
+// `given` is the score object the wall payload carries (from the database); the embedded blob only fills in when it has none.
+function hookScore(line, compact, given) {
+  const s = given || HS[hsKey(line)];
+  if (!s) return null;
+  s.verdict = s.verdict || 'ok'; s.checks = s.checks || {};
+  // Compact: just the number and verdict (carousel covers), no options or analysis.
+  if (compact) return el('span', { class: 'hsmini v-' + s.verdict.toLowerCase(), title: 'Hook score (words only)' },
+    el('b', { text: Math.round(s.score) }), s.verdict.toLowerCase());
+  const box = el('div', { class: 'hs v-' + s.verdict.toLowerCase() },
+    el('div', { class: 'hs-top' }, el('span', { class: 'oh', text: 'Hook score' }), el('b', { text: Math.round(s.score) }), el('span', { class: 'vd', text: s.verdict.toUpperCase() })));
+  if (s.options && s.options.length) box.append(el('div', { class: 'oh', text: 'Other hook options' }),
+    el('ul', {}, s.options.map((o) => el('li', {}, el('span', { class: 'n', text: Math.round(o.score) }), el('span', { text: `“${o.hook}”` })))));
+  const rows = Object.entries(s.checks).map(([k, c]) => el('tr', { class: k === s.weakest ? 'low' : null },
+    el('td', { text: HS_NAMES[k] || k }), el('td', { class: 'n', text: Math.round(c.score) }), el('td', { text: c.detail })));
+  const more = [el('summary', { text: 'See the analysis' }), el('table', {}, rows)];
+  for (const f of s.flags || []) more.push(el('p', { class: 'fix' }, el('b', { text: 'Dealbreaker ' }), f));
+  if (s.fix) more.push(el('p', { class: 'fix' }, el('b', { text: 'Fix ' }), s.fix));
+  const whys = (s.options || []).filter((o) => o.why);
+  if (whys.length) more.push(el('ul', {}, whys.map((o) => el('li', {}, el('span', { class: 'n', text: Math.round(o.score) }), el('span', { class: 'w1', text: o.why })))));
+  more.push(el('p', { class: 'cav', text: 'Scored on the words alone: length, a number or name, tension, how early the point lands, and whether it talks to you. It cannot see the joke or the picture, so treat it as a check for empty openers, not a prediction.' }));
+  box.append(el('details', {}, more));
+  return box;
+}
+
+function scriptLine(l) {
+  // A catalogue line has { say } or { screen }; a database line has { say, on_screen, visual, voiced }.
+  const only = l.screen || (l.voiced === false ? l.on_screen : '');
+  if (only) return el('li', { class: 'sl-only', title: l.visual || null },
+    el('span', { class: 'tag', text: 'on screen only' }), el('span', { text: ' ' + only }));
+  const shown = l.say && l.on_screen && l.on_screen !== l.say ? el('span', { class: 'sl-os', text: 'on screen: ' + l.on_screen }) : null;
+  return el('li', { title: l.visual || null }, l.say, shown);
+}
+
+function silenceNote(concept) {
+  if (!concept.silences || !concept.silences.length) return null;
+  return el('p', { class: 'sl-warn', text: 'No voice: ' + concept.silences.map((g) => g.from.toFixed(1) + '–' + g.to.toFixed(1) + ' s').join(', ') });
+}
+
+function hookLine(h, v) {
+  return [el('br'), el('b', { text: h.hook }), ` “${unquote(h.line)}”${h.pick ? ' ★' : ''}`,
+    h.on_screen ? el('span', { class: 'sl-os', text: ' · on screen: ' + h.on_screen }) : null,
+    v.kind === 'hook' && v.hook === h.hook ? el('span', { class: 'me', text: ' ← this video' }) : null,
+    h.built ? null : el('span', { class: 'nb', text: ' (not built yet)' })];
 }
 
 function scriptBlock(v, concept) {
   if (!concept.script.length) return null;
   const hooks = concept.hooks.length
-    ? el('p', { class: 'alt' }, el('b', { text: 'Hooks' }), concept.hooks.map((h) => [el('br'), el('b', { text: h.hook }), ` “${unquote(h.line)}”${h.pick ? ' ★' : ''}`,
-        v.kind === 'hook' && v.hook === h.hook ? el('span', { class: 'me', text: ' ← this video' }) : null,
-        h.built ? null : el('span', { class: 'nb', text: ' (not built yet)' })]))
+    ? el('p', { class: 'alt' }, el('b', { text: 'Hooks' }), concept.hooks.map((h) => hookLine(h, v)))
     : el('p', { class: 'alt', text: 'No separate hooks for this one.' });
-  return el('details', {}, el('summary', { text: 'Script + hooks' }),
-    el('ol', {}, concept.script.map((l) => el('li', {}, l.screen ? el('i', { text: 'On screen: ' + l.screen }) : l.say))), hooks);
+  const note = concept.script_source === 'database' && concept.recovered ? el('span', { class: 'nb', text: ' · recovered from the finished video' }) : null;
+  return el('details', {}, el('summary', { text: 'Script + hooks' }, note),
+    el('ol', {}, concept.script.map(scriptLine)), silenceNote(concept), hooks);
 }
 
 function viewsBox(v, card) {
@@ -210,6 +448,69 @@ function dictate(box, mic, save) {
   mic.classList.add('on'); mic.textContent = 'Stop';
 }
 
+const pad2 = (n) => String(n).padStart(2, '0');
+const sameWord = (a, b) => String(a).toLowerCase().replace(/[-_\s]+/g, ' ').trim() === String(b).toLowerCase().replace(/[-_\s]+/g, ' ').trim();
+
+// "From idea I-012 · title →" linking to the idea; nothing is invented when the piece has no idea.
+function ideaLink(item) {
+  const i = item.idea;
+  if (!i) return el('p', { class: 'fromidea none', text: 'Not linked to an idea yet' });
+  return el('p', { class: 'fromidea' }, 'From idea ', el('a', { href: 'ideas#' + i.code, text: `${i.code} · ${i.title} →` }),
+    i.reel ? el('span', {}, ' · ', el('a', { href: i.reel, text: 'from reel →', title: 'The saved reel this was recreated from' })) : null);
+}
+// pillar · emotion · format · storyline, skipping missing parts and anything said twice (carousel shape and mechanic fold in here).
+function storyLine(item, extra = []) {
+  const i = item.idea || {}, parts = [];
+  for (const p of [i.pillar, i.emotion, i.format, i.storyline, ...extra]) {
+    const t = String(p || '').replace(/-/g, ' ').trim();
+    if (t && !parts.some((x) => sameWord(x, t))) parts.push(t);
+  }
+  return parts.length ? el('p', { class: 'story', text: parts.join(' · ') }) : null;
+}
+const staleLink = (item) => (item.stale
+  ? el('a', { class: 'stale', href: item.idea ? 'ideas#' + item.idea.code : 'ideas', text: 'Script changed since this render' }) : null);
+
+// The Edit toggle: title and caption, saved with PATCH library/items. onSaved() redraws whatever shows them.
+function editor(item, key, defaultTitle, defaultCaption, onSaved) {
+  const toggle = el('button', { class: 'tg', type: 'button', 'aria-expanded': 'false', text: 'Edit' });
+  const title = el('input', { type: 'text', maxlength: '200' });
+  const caption = el('textarea', { maxlength: '4000' });
+  const status = el('span', { class: 'st', 'aria-live': 'polite' });
+  const save = el('button', { class: 'btn2', type: 'button', text: 'Save' });
+  const cancel = el('button', { class: 'btn2 ghost', type: 'button', text: 'Cancel' });
+  const panel = el('div', { class: 'editor', hidden: '' },
+    el('label', {}, 'Title', title), el('label', {}, 'Caption', caption), el('div', { class: 'eb' }, save, cancel, status));
+  const fill = () => { title.value = item.title || defaultTitle; caption.value = item.caption || defaultCaption(); status.textContent = ''; status.className = 'st'; };
+  const open = (on) => { panel.hidden = !on; toggle.setAttribute('aria-expanded', String(on)); if (on) { fill(); title.focus(); } };
+  toggle.onclick = () => open(panel.hidden);
+  cancel.onclick = () => open(false);
+  save.onclick = async () => {
+    const body = { key };
+    const t = title.value.trim(), c = caption.value.trim();
+    if (t !== (item.title || defaultTitle)) body.title = t === defaultTitle ? '' : t;
+    if (c !== (item.caption || defaultCaption())) body.caption = c === defaultCaption().trim() ? '' : c;
+    if (Object.keys(body).length === 1) { open(false); return; }
+    save.disabled = true; status.className = 'st'; status.textContent = 'Saving…';
+    try {
+      await api('library/items', { method: 'PATCH', body: JSON.stringify(body) });
+      if ('title' in body) item.title = body.title || defaultTitle;
+      if ('caption' in body) item.caption = body.caption;
+      onSaved(); open(false);
+    } catch (e) {
+      if (e.message === 'login') return;
+      status.className = 'st err'; status.textContent = 'Not saved' + (e.detail ? ': ' + (typeof e.detail === 'string' ? e.detail : 'check the text') : ', try again');
+    } finally { save.disabled = false; }
+  };
+  // Opens the idea at this piece: ideas#I-017/17.2 (carousel: the piece of the city on show)
+  const carousel = !!item.cities;
+  const wording = item.idea ? el('a', { class: 'wording', text: carousel ? 'Edit this carousel\'s script →' : 'Edit this video\'s script →' }) : null;
+  if (wording) {
+    const piece = item.code;
+    wording.href = 'ideas#' + item.idea.code + (piece && /^\d+\.\d+$/.test(piece) ? '/' + piece : '');
+  }
+  return { toggle, wording, panel };
+}
+
 function card(v, n, concept) {
   const style = styleInfo[v.style] || { name: v.style };
   const tags = [el('span', { class: 'tag k-' + v.kind, text: v.hook ? 'Hook ' + v.hook : data.kinds[v.kind] })];
@@ -217,34 +518,136 @@ function card(v, n, concept) {
   if (v.pick) tags.push(el('span', { class: 'tag pick', text: '★ your pick' }));
   if (v.draft) tags.push(el('span', { class: 'tag draft', text: 'draft voice' }));
   if (v.dur) tags.push(el('span', { class: 'tag', text: v.dur }));
-  const node = el('article', { class: 'card' + (v.views ? ' has-views' : ''), id: 'v-' + v.file.replace(/\.mp4$/, '') });
+  const old = v.legacy_code || 'V-' + pad2(v.number || n);
+  const code = v.code || old;  // 17.2 when the video belongs to an idea; the old V-nn otherwise
+  const legacy = [old, 'v-' + v.file.replace(/\.mp4$/, '')].filter((x) => x !== code).join(' ');
+  const node = el('article', { class: 'card' + (v.views ? ' has-views' : ''), id: code, 'data-legacy': legacy });
+  const name = el('h4', { class: 'cname' });
+  const cap = el('p', { class: 'capbox' });
+  const ed = editor(v, v.file, concept.name, () => '', () => { draw(); });
+  function draw() { name.textContent = v.title || concept.name; cap.textContent = v.caption || ''; cap.hidden = !v.caption; }
+  draw();
   node.append(screen(v, concept), el('div', { class: 'side' },
-    el('div', { class: 'numrow' }, el('span', { class: 'num', text: String(n).padStart(2, '0') }), el('span', { class: 'ccode', text: concept.code })),
-    el('h4', { class: 'cname', text: concept.name }),
+    el('div', { class: 'numrow' }, el('span', { class: 'tdot t-video', title: 'Video' }), el('span', { class: 'num', text: code }), v.code ? el('span', { class: 'legacy', title: 'Old number', text: old }) : null,
+      el('span', { class: 'ccode', text: concept.code })),
+    name, ideaLink(v), storyLine(v), staleLink(v),
     el('div', { class: 'row' }, 'Style · ', el('b', { text: style.name })),
     el('div', { class: 'tags' }, tags),
+    v.url ? el('a', { class: 'dl', href: v.url, download: v.file, text: 'Download to post' }) : null,
     v.line ? el('p', { class: 'line', text: `“${unquote(v.line)}”` }) : null,
+    v.line ? hookScore(v.line, false, v.hook_score) : null,
     v.shows ? el('p', { class: 'shows', text: v.shows }) : null,
+    cap, el('div', { class: 'acts' }, ed.toggle, ed.wording,
+      v.url && window.wmvPublish ? wmvPublish.button({ kind: 'video', key: v.file, title: v.title || concept.name, caption: () => v.caption || '' }) : null), ed.panel,
     scriptBlock(v, concept)), viewsBox(v, node));
   return node;
 }
+
+const CITY_NAMES = { bangalore: 'Bangalore', dubai: 'Dubai', mumbai: 'Mumbai', both: 'Dubai + Bangalore' };
+const PICKS = [['pick', 'Pick'], ['maybe', 'Maybe'], ['no', 'No']];
+
+// opts.save(next) stores the pick (default: the data-hook pick endpoint); opts.after runs once it is saved.
+function pickRow(h, node, opts = {}) {
+  const status = el('span', { class: 'st', 'aria-live': 'polite' });
+  const buttons = PICKS.map(([value, label]) => {
+    const b = el('button', { type: 'button', class: value, 'aria-pressed': String(h.pick === value), text: label });
+    b.onclick = async () => {
+      const next = h.pick === value ? '' : value;  // pressing it again clears it
+      status.className = 'st'; status.textContent = 'Saving…';
+      try {
+        await (opts.save ? opts.save(next)
+          : api(`library/hooks/${encodeURIComponent(h.id)}/pick`, { method: 'PUT', body: JSON.stringify({ pick: next }) }));
+        h.pick = next;
+        buttons.forEach((x) => x.setAttribute('aria-pressed', String(x.classList.contains(h.pick) && h.pick !== '')));
+        node.classList.remove('p-pick', 'p-maybe', 'p-no');
+        if (h.pick) node.classList.add('p-' + h.pick);
+        if (opts.after) opts.after();
+        status.textContent = h.pick ? 'Saved' : 'Cleared';
+        tally();
+      } catch (e) {
+        if (e.message !== 'login') { status.className = 'st err'; status.textContent = 'Not saved, try again'; }
+      }
+    };
+    return b;
+  });
+  return el('div', { class: 'picks', role: 'group', 'aria-label': 'Your pick for ' + h.id }, buttons, status);
+}
+
+const HOOK_IDEAS = {};  // data hook id -> {code, title}, filled from the ideas list
+function hookCard(h) {
+  const tags = [el('span', { class: 'tag k-hook', text: h.id }), el('span', { class: 'tag', text: CITY_NAMES[h.city] || h.city }),
+    el('span', { class: 'tag', text: h.len })];
+  if (h.top) tags.push(el('span', { class: 'tag pick', text: 'top pick' }));
+  if (h.parked) tags.push(el('span', { class: 'tag draft', text: 'parked' }));
+  const node = el('article', { class: 'hcard' + (h.pick ? ' p-' + h.pick : ''), id: 'h-' + h.id });
+  const idea = HOOK_IDEAS[h.id];
+  node.append(el('div', { class: 'tags' }, tags),
+    idea ? ideaLink({ idea }) : null,
+    el('div', { class: 'slabs' }, el('span', { text: h.slab1 }), el('span', { class: 'arrow', text: '→' }), el('span', { class: 's2', text: h.slab2 })),
+    el('p', { class: 'line', text: `“${unquote(h.vo)}”` }),
+    hookScore(h.vo),
+    el('p', { class: 'hfield' }, el('b', { text: 'On screen: ' }), h.visual),
+    el('p', { class: 'hfield' }, el('b', { text: 'The fact: ' }), h.fact),
+    el('p', { class: 'hfield' }, el('b', { text: 'Type: ' }), `${h.type} · ${h.emotion}`),
+    el('p', { class: 'hfield' }, el('b', { text: 'When: ' }), h.when),
+    pickRow(h, node), viewsBox(h, node));
+  return node;
+}
+
+function renderHooks() {
+  const bank = data.hook_bank;
+  if (!bank || !bank.hooks.length) return;
+  const city = document.getElementById('h-city').value, want = document.getElementById('h-pick').value;
+  const shown = bank.hooks.filter((h) => (!city || h.city === city) && (!want || (want === 'none' ? !h.pick : h.pick === want)));
+  document.getElementById('hb-wall').replaceChildren(...shown.map(hookCard));
+  if (!shown.length) document.getElementById('hb-wall').append(el('p', { class: 'empty', text: 'No hooks match these filters.' }));
+  document.getElementById('h-count').textContent = `Showing ${shown.length} of ${bank.hooks.length}`;
+}
+
+function setupHooks() {
+  const bank = data.hook_bank;
+  if (!bank || !bank.hooks.length) return;
+  document.getElementById('hooks').hidden = false;
+  document.getElementById('hb-title').textContent = bank.title;
+  document.getElementById('hb-sub').textContent = `${bank.hooks.length} hooks · data from ${bank.generated}`;
+  document.getElementById('hb-note').textContent = `${bank.vo_limits}. ${bank.caveats.join(' ')}`;
+  const hc = document.getElementById('h-city');
+  for (const c of [...new Set(bank.hooks.map((h) => h.city))]) hc.append(el('option', { value: c, text: CITY_NAMES[c] || c }));
+  for (const sel of [hc, document.getElementById('h-pick')]) sel.onchange = renderHooks;
+  renderHooks();
+}
+
+const common = { type: '', pillar: '', story: '' };
+const ideaOf = (x) => x.idea || {};
+const commonMatch = (x) => (!common.pillar || ideaOf(x).pillar === common.pillar) && (!common.story || ideaOf(x).storyline === common.story);
 
 function filters() {
   return { concept: document.getElementById('f-concept').value, kind: document.getElementById('f-kind').value,
     style: document.getElementById('f-style').value, todo: document.getElementById('f-todo').checked };
 }
 
+// Newest render first: groups by their newest piece, then the pieces inside each group.
+const newest = (list) => list.reduce((m, x) => Math.max(m, x.rendered_at || 0), 0);
+const byNewest = (a, b) => (b.rendered_at || 0) - (a.rendered_at || 0);
+function groupsByNewest(groups) {  // [{ items, ... }] -> newest group first; equal times keep their order
+  return groups.map((g, i) => ({ g, i, at: newest(g.items) })).sort((a, b) => b.at - a.at || a.i - b.i).map((x) => x.g);
+}
+
 function render() {
   const f = filters();
   const wall = document.getElementById('wall');
   wall.textContent = '';
-  let n = 0, shown = 0;
-  for (const concept of data.concepts) {
-    const vids = data.videos.filter((v) => v.concept === concept.id);
+  const section = document.getElementById('videos');
+  section.hidden = common.type === 'carousel';
+  let shown = 0;
+  const order = new Map(data.videos.map((v, i) => [v, i + 1]));  // catalogue position: the fallback number
+  const groups = groupsByNewest(data.concepts.map((concept) => ({ concept, items: data.videos.filter((v) => v.concept === concept.id) })));
+  for (const { concept, items } of groups) {
+    const vids = [...items].sort(byNewest);
     const cards = [];
     for (const v of vids) {
-      n += 1;  // numbers stay fixed whatever the filter
-      if ((f.concept && v.concept !== f.concept) || (f.kind && v.kind !== f.kind) || (f.style && v.style !== f.style) || (f.todo && v.views)) continue;
+      const n = order.get(v);
+      if ((f.concept && v.concept !== f.concept) || (f.kind && v.kind !== f.kind) || (f.style && v.style !== f.style) || (f.todo && v.views) || !commonMatch(v)) continue;
       cards.push(card(v, n, concept));
     }
     if (!cards.length) continue;
@@ -255,20 +658,347 @@ function render() {
       el('p', { class: 'gdesc', text: concept.idea }), el('div', { class: 'wall' }, cards)));
   }
   if (!shown) wall.append(el('p', { class: 'empty', text: f.todo ? 'You have given your views on every video here.' : 'Nothing matches these filters.' }));
-  document.getElementById('count').textContent = `Showing ${shown} of ${data.videos.length}`;
+  shownVideos = shown;
+  document.getElementById('vid-sub').textContent = `${shown} of ${data.videos.length}`;
+  updateCount();
   const desc = document.getElementById('styledesc');
   const s = f.style && styleInfo[f.style];
   desc.hidden = !s;
   if (s) desc.replaceChildren(el('b', { text: s.name }), ` · ${s.sub}. ${s.description}`);
 }
 
+let shownVideos = 0, shownCarousels = 0;
+function updateCount() {
+  const total = data.videos.length + (data.carousels || []).length;
+  const shown = (common.type === 'carousel' ? 0 : shownVideos) + (common.type === 'video' ? 0 : shownCarousels);
+  document.getElementById('count').textContent = `Showing ${shown} of ${total}`;
+  document.getElementById('hooks').hidden = Boolean(common.type) || !(data.hook_bank && data.hook_bank.hooks.length);
+}
+function renderAll() {
+  render(); renderCarousels();
+  // The kind with the newest render goes first on the page.
+  const cs = document.getElementById('carousels'), vs = document.getElementById('videos');
+  if (newest(data.videos) > newest(data.carousels || [])) cs.before(vs); else vs.before(cs);
+}
+
+function setupCommon() {
+  const typeBox = document.getElementById('f-type');
+  const TYPES = [['', 'All'], ['video', 'Videos'], ['carousel', 'Carousels']];
+  const draw = () => typeBox.replaceChildren(...TYPES.map(([value, label]) => {
+    const b = el('button', { type: 'button', 'aria-pressed': String(common.type === value), text: label });
+    b.onclick = () => { common.type = value; draw(); renderAll(); };
+    return b;
+  }));
+  draw();
+  const all = [...data.videos, ...(data.carousels || [])];
+  const fill = (id, key) => {
+    const sel = document.getElementById(id);
+    const values = [...new Set(all.map((x) => ideaOf(x)[key]).filter(Boolean))].sort();
+    if (!values.length) { sel.hidden = true; return; }
+    for (const x of values) sel.append(el('option', { value: x, text: titleCase(x.replace(/-/g, ' ')) }));
+    sel.onchange = () => { common[key === 'pillar' ? 'pillar' : 'story'] = sel.value; renderAll(); };
+  };
+  fill('f-pillar', 'pillar'); fill('f-story', 'storyline');
+}
+
+// ── Carousels ──
+const saveKey = (file, text) => api('library/notes', { method: 'PUT', body: JSON.stringify({ file, text }) });
+const STYLE_NAMES = { 'type-led': 'Type-led', 'big-number': 'Big number', 'story-frame': 'Story frame', map: 'Map', chat: 'Chat',
+  'event-cards': 'Event cards', cream: 'Cream', marker: 'Marker', 'glass-night': 'Glass Night', 'lock-screen': 'Lock Screen',
+  'lock-screen-motion': 'Lock Screen · motion', 'marker-notes': 'Marker Notes', 'venue-bleed': 'Venue Bleed', 'polaroid-wall': 'Polaroid Wall',
+  specimen: 'Specimen', 'cream-editorial': 'Cream Editorial', 'night-flyer': 'Night Flyer', 'neon-radar': 'Neon Radar' };
+const styleName = (s) => STYLE_NAMES[s] || s;
+const titleCase = (s) => String(s || '').replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase());
+
+// Slide images load only when a card comes within ~1.5 screens of the viewport.
+const lazyCards = new WeakMap();
+const nearView = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+  for (const e of entries) if (e.isIntersecting) { nearView.unobserve(e.target); const fill = lazyCards.get(e.target); if (fill) fill(); }
+}, { rootMargin: '1200px 0px' }) : null;
+
+// Motion slides (MP4) play only while at least half visible, and load on first play.
+const playView = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause();
+  }
+}, { threshold: 0.5 }) : null;
+function motionVideo(poster, clip, alt) {
+  const v = el('video', { poster, 'data-poster': clip.poster, 'data-src': clip.src, loop: '', playsinline: '', preload: 'none', 'aria-label': alt, width: '432', height: '540' });
+  v.muted = true;
+  if (playView) playView.observe(v); else { v.src = clip.src; v.controls = true; }
+  return v;
+}
+const stemOf = (u) => u.split('?')[0].split('/').pop().replace(/\.\w+$/, '');
+
+function seg(label, options, current, onPick, disabled = []) {
+  const buttons = options.map(([value, text]) => {
+    const b = el('button', { type: 'button', 'aria-pressed': String(value === current), text, disabled: disabled.includes(value) ? '' : null });
+    b.onclick = () => { buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); onPick(value); };
+    return b;
+  });
+  return el('div', { class: 'seg', role: 'group', 'aria-label': label }, buttons);
+}
+
+function copyText(text, btn) {
+  const done = () => { btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = 'Copy caption'; }, 1600); };
+  // The server is plain http, where navigator.clipboard is missing: fall back to a hidden textarea.
+  if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done, () => {}); return; }
+  const t = el('textarea', { 'aria-hidden': 'true', style: 'position:fixed;left:-9999px;top:0' });
+  t.value = text; document.body.append(t); t.select();
+  try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = 'Select and copy'; }
+  t.remove();
+}
+
+// ── Shared by the carousel cards: slide strip, cover picker, caption box ──
+
+// A swipeable strip of slides with prev / next and a counter. draw({ urls, coverUrl, clips, alts, coverLabel, load })
+// puts the chosen cover first and plays an MP4 where `clips` (stem → url) has one; load=false leaves images for fill().
+function slideStrip(label) {
+  const strip = el('div', { class: 'strip', tabindex: '0', role: 'region', 'aria-label': label });
+  const cnt = el('span', { class: 'cnt' });
+  const prev = el('button', { class: 'nav2', type: 'button', 'aria-label': 'Previous slide', text: '‹' });
+  const next = el('button', { class: 'nav2', type: 'button', 'aria-label': 'Next slide', text: '›' });
+  const step = () => { const s = strip.firstElementChild; return s ? s.getBoundingClientRect().width + 8 : strip.clientWidth; };
+  const count = () => {
+    const n = strip.children.length;
+    const atEnd = strip.scrollLeft >= strip.scrollWidth - strip.clientWidth - 2;
+    const i = atEnd ? n : Math.min(n, Math.round(strip.scrollLeft / step()) + 1);
+    cnt.textContent = n ? `${i} / ${n}` : '';
+    prev.disabled = strip.scrollLeft <= 1; next.disabled = atEnd;
+  };
+  strip.addEventListener('scroll', () => requestAnimationFrame(count), { passive: true });
+  prev.onclick = () => strip.scrollBy({ left: -step(), behavior: 'smooth' });
+  next.onclick = () => strip.scrollBy({ left: step(), behavior: 'smooth' });
+  function draw(o) {
+    const urls = o.urls.slice();
+    if (o.coverUrl && urls.length) urls[0] = o.coverUrl;  // the chosen cover is slide 1
+    const clips = o.clips || {}, src = (u) => (o.load ? u : null);
+    strip.replaceChildren(...urls.map((u, i) => {
+      const alt = (o.alts || [])[i] || `Slide ${i + 1}`, clip = clips[stemOf(u)];
+      return el('div', { class: 'slide' + (i === 0 ? ' is-cover' : '') },
+        clip ? motionVideo(src(u), { poster: u, src: clip }, alt)
+          : el('img', { src: src(u), 'data-src': u, loading: 'lazy', decoding: 'async', alt, width: '432', height: '540' }),
+        el('span', { class: 'sn', text: i === 0 && o.coverUrl ? `1 · ${o.coverLabel}` : String(i + 1) }),
+        clip ? el('span', { class: 'mo', text: 'motion' }) : null);
+    }));
+    strip.scrollLeft = 0;
+    count();
+  }
+  return { strip, bar: el('div', { class: 'stripbar' }, prev, next, cnt), draw, count };
+}
+
+const COVER_ORDER = ['m', 'a', 'b', 'c'];  // the animated cover first
+const coverName = (h) => (h === 'm' ? 'Animated cover' : 'Cover ' + h.toUpperCase());
+const coverChoices = (covers) => COVER_ORDER.filter((h) => covers && covers[h]);
+
+// Buttons for the covers a style has. o: covers {h: url}, hooks [{id,type,cover,sub}], motionHook {cover,sub}, current, load, onPick(h).
+function coverButtons(o) {
+  const have = coverChoices(o.covers);
+  return (have.length ? have : ['a', 'b', 'c']).map((h) => {
+    const info = h === 'm' ? { type: 'animated', ...(o.motionHook || {}) } : (o.hooks || []).find((x) => x.id === h) || {};
+    const url = (o.covers || {})[h];
+    const b = el('button', { type: 'button', class: 'cover', 'aria-pressed': String(h === o.current), 'aria-label': `Use ${coverName(h).toLowerCase()} as slide 1` },
+      el('div', { class: 'ct' }, url ? el('img', { src: o.load ? url : null, 'data-src': url, loading: 'lazy', alt: '' }) : null),
+      el('div', { class: 'ch' }, el('b', { text: coverName(h) }), info.type && h !== 'm' ? el('span', { text: info.type }) : null),
+      info.cover ? el('div', { class: 'cl', text: info.cover }) : null,
+      info.sub ? el('div', { class: 'cs2', text: info.sub }) : null,
+      info.cover ? hookScore(info.cover, true, info.score) : null);
+    b.onclick = () => { if (h !== o.current) o.onPick(h); };
+    return b;
+  });
+}
+
+// The caption (with its copy button) and, when given, the facts the slides used. d: { caption, hashtags, facts_used }.
+function captionBlocks(d, open) {
+  const tagLine = (d.hashtags || []).map((t) => '#' + String(t).replace(/^#/, '')).join(' ');
+  const full = [d.caption || '', tagLine].filter(Boolean).join('\n\n');
+  const btn = el('button', { class: 'copy', type: 'button', text: 'Copy caption' });
+  btn.onclick = () => copyText(full, btn);
+  const kids = [el('details', { open: open ? '' : null }, el('summary', { text: 'Caption' }),
+    el('p', { class: 'capbox' }, d.caption || '(no caption)', tagLine ? ['\n\n', el('span', { class: 'ht', text: tagLine })] : null), btn)];
+  const facts = d.facts_used || [];
+  if (facts.length) kids.push(el('details', {}, el('summary', { text: `Facts used (${facts.length})` }),
+    el('ul', { class: 'facts' }, facts.map((f) => el('li', {}, typeof f === 'string' ? el('code', { text: f })
+      : [el('code', { text: f.key || f.token || f.id || '' }), f.value != null ? ` = ${f.value}` : '', f.as_of ? ` · as of ${f.as_of}` : '', f.source ? ` · ${f.source}` : ''])))));
+  return kids;
+}
+
+function carouselCard(c, cityFilter, styleFilter) {
+  const cities = Object.keys(c.cities);
+  const st = { city: cities.includes(cityFilter) ? cityFilter : cities[0], loaded: false };
+  const cityData = () => c.cities[st.city];
+  const styleNow = () => {
+    const have = cityData().styles;
+    if (styleFilter && have.includes(styleFilter)) return styleFilter;
+    return have.includes(c.style) ? c.style : have[0];
+  };
+  // Covers this style has, the animated one first. A saved choice wins when the style has it.
+  const hooksHere = () => coverChoices(cityData().covers[styleNow()]);
+  const hookNow = () => { const have = hooksHere(); return have.includes(c.hook) ? c.hook : (have[0] || 'a'); };
+
+  const tags = [];
+  if (c.angle) tags.push(el('span', { class: 'tag', text: c.angle }));
+  if (c.date_bound) tags.push(el('span', { class: 'tag warn', title: 'Names dates or events: refresh before posting', text: '⚠ date-bound' }));
+  const node = el('article', { class: 'kcard' + (c.views ? ' has-views' : '') + (c.pick ? ' p-' + c.pick : ''), id: c.code || c.number_label || 'k-' + c.id,
+    'data-legacy': [c.legacy_code || c.number_label, 'k-' + c.id, ...Object.values(c.city_codes || {}).filter((x) => x !== c.code)].filter((x) => x && x !== (c.code || c.number_label)).join(' ') });
+  const heading = el('h4', { class: 'cname' });
+  const ed = editor(c, c.id, c.title_default || c.id, () => cityData().caption || '', () => { heading.textContent = c.title || c.id; drawCaption(); });
+  const strip = slideStrip('Slides of ' + (c.title || c.id));
+  const switches = el('div', { class: 'switches' });
+  const covers = el('div', { class: 'covers', role: 'group', 'aria-label': 'Cover options' });
+  const dl = el('a', { class: 'dl', text: 'Download slides' });
+  const capWrap = el('div');
+
+  function drawStrip() {
+    const d = cityData(), style = styleNow(), hook = hookNow();
+    const coverUrl = (d.covers[style] || {})[hook];
+    strip.draw({ urls: d.slides[style] || [], coverUrl, clips: (d.motion || {})[style], alts: d.alt, coverLabel: coverName(hook).toLowerCase(), load: st.loaded });
+    dl.href = `media/library-carousels/${encodeURIComponent(c.id)}/${encodeURIComponent(st.city)}/${encodeURIComponent(style)}.zip?hook=${hook}`;
+    dl.setAttribute('download', `${c.id}-${st.city}-${style}-${hook}.zip`);
+    dl.hidden = !style || !coverUrl;
+  }
+
+  function drawCovers() {
+    const d = cityData(), style = styleNow();
+    covers.replaceChildren(...coverButtons({ covers: d.covers[style], hooks: d.hooks, motionHook: (d.motion_hooks || {})[style], current: hookNow(), load: st.loaded,
+      onPick: (h) => { c.hook = h; drawCovers(); drawStrip(); saveKey('carouselhook:' + c.id, h).catch(() => {}); } }));
+  }
+
+  const drawCaption = () => capWrap.replaceChildren(...captionBlocks({ ...cityData(), caption: c.caption || cityData().caption }));
+
+  function drawSwitches() {
+    const d = cityData();
+    const parts = [];
+    if (cities.length > 1) parts.push(el('span', { class: 'lbl', text: 'City' }),
+      seg('City', cities.map((x) => [x, CITY_NAMES[x] || titleCase(x)]), st.city, (x) => { st.city = x; drawAll(); }));
+    else parts.push(el('span', { class: 'tag', text: CITY_NAMES[st.city] || st.city }));
+    if (d.styles.length > 1) parts.push(el('span', { class: 'lbl', text: 'Style' }),
+      seg('Style', d.styles.map((x) => [x, styleName(x)]), styleNow(), (x) => {
+        c.style = x; styleFilter = ''; drawStrip(); drawCovers();
+        saveKey('carouselstyle:' + c.id, x).catch(() => {});
+      }));
+    else if (d.styles.length) parts.push(el('span', { class: 'tag', text: styleName(d.styles[0]) }));
+    else parts.push(el('span', { class: 'tag draft', text: 'no slides rendered' }));
+    switches.replaceChildren(...parts);
+  }
+
+  function drawAll() { drawSwitches(); drawStrip(); drawCovers(); drawCaption(); }
+
+  node.append(...[
+    el('div', { class: 'khead' }, el('span', { class: 'tdot t-carousel', title: 'Carousel' }),
+      (c.code || c.number_label) ? el('span', { class: 'num', text: Object.values(c.city_codes || {}).join(' · ') || c.code || c.number_label }) : null,
+      c.code && c.legacy_code ? el('span', { class: 'legacy', title: 'Old number', text: c.legacy_code }) : null,
+      el('span', { class: 'ccode', text: c.series }), heading, el('span', { class: 'kid', text: c.id })),
+    ideaLink(c), storyLine(c, [c.shape, c.mechanic]), staleLink(c),
+    tags.length ? el('div', { class: 'tags' }, tags) : null,
+    switches,
+    el('div', { class: 'stripwrap' }, strip.strip),
+    strip.bar,
+    covers, capWrap,
+    el('div', { class: 'kact' }, dl, pickRow(c, node, { save: (v) => saveKey('carouselpick:' + c.id, v), after: renderCarouselCount }),
+      window.wmvPublish ? wmvPublish.button({ kind: 'carousel', key: c.id, title: c.title || c.id,
+        selection: () => ({ city: st.city, style: styleNow(), hook: hookNow() }),
+        caption: () => [c.caption || cityData().caption || '', (cityData().hashtags || []).map((t) => '#' + String(t).replace(/^#/, '')).join(' ')].filter(Boolean).join('\n\n') }) : null),
+    el('div', { class: 'acts' }, ed.toggle, ed.wording), ed.panel,
+    viewsBox(c, node)].filter(Boolean));
+  heading.textContent = c.title || c.id;
+  drawAll();
+  const fill = () => {
+    if (st.loaded) return;
+    st.loaded = true;
+    node.querySelectorAll('img[data-src]').forEach((img) => { if (!img.getAttribute('src')) img.src = img.dataset.src; });
+    node.querySelectorAll('video[data-poster]').forEach((v) => { if (!v.getAttribute('poster')) v.poster = v.dataset.poster; });
+    strip.count();
+  };
+  if (nearView) { lazyCards.set(node, fill); nearView.observe(node); } else fill();
+  return node;
+}
+
+function carouselFilters() {
+  const v = (id) => document.getElementById(id).value;
+  return { series: v('k-series'), shape: v('k-shape'), style: v('k-style'), city: v('k-city'), todo: document.getElementById('k-todo').checked };
+}
+
+function carouselMatches(c, f) {
+  const styles = f.city ? ((c.cities[f.city] || {}).styles || []) : Object.values(c.cities).flatMap((x) => x.styles);
+  return commonMatch(c) && common.type !== 'video' && (!f.series || c.series === f.series) && (!f.shape || c.shape === f.shape)
+    && (!f.city || f.city in c.cities) && (!f.style || styles.includes(f.style)) && (!f.todo || !c.pick);
+}
+
+function renderCarouselCount() {
+  const list = data.carousels || [];
+  shownCarousels = list.filter((c) => carouselMatches(c, carouselFilters())).length;
+  document.getElementById('cs-sub').textContent = `${shownCarousels} of ${list.length} carousel${list.length === 1 ? '' : 's'}`;
+  updateCount();
+  tally();
+}
+
+function renderCarousels() {
+  const list = data.carousels || [];
+  if (!list.length) return;
+  const f = carouselFilters();
+  const wall = document.getElementById('cs-wall');
+  wall.textContent = '';
+  document.getElementById('carousels').hidden = common.type === 'video';
+  const series = groupsByNewest((data.carousel_series || []).map((s) => ({ s, items: list.filter((c) => c.series === s.code) })));
+  for (const { s, items } of series) {
+    const all = [...items].sort(byNewest);
+    const cards = all.filter((c) => carouselMatches(c, f)).map((c) => carouselCard(c, f.city, f.style));
+    if (!cards.length) continue;
+    wall.append(el('section', { class: 'cs-series', id: 'ks-' + s.code },
+      el('div', { class: 'gh' }, el('span', { class: 'code', text: s.code }), el('h3', { text: s.name || 'Series ' + s.code }),
+        el('span', { class: 'sub', text: `${all.length} carousel${all.length === 1 ? '' : 's'}` })),
+      s.desc || s.description ? el('p', { class: 'gdesc', text: s.desc || s.description }) : null,
+      el('div', { class: 'cs-wall' }, cards)));
+  }
+  if (!wall.children.length) wall.append(el('p', { class: 'empty', text: f.todo ? 'Every carousel here has a pick.' : 'No carousels match these filters.' }));
+  renderCarouselCount();
+}
+
+function setupCarousels() {
+  const list = data.carousels || [];
+  if (!list.length) return;
+  document.getElementById('carousels').hidden = false;
+  const fill = (id, values, label) => { const sel = document.getElementById(id); for (const x of values) sel.append(el('option', { value: x, text: label(x) })); };
+  const named = Object.fromEntries((data.carousel_series || []).map((s) => [s.code, s.name]));
+  fill('k-series', (data.carousel_series || []).map((s) => s.code).filter((code) => list.some((c) => c.series === code)),
+    (x) => (named[x] ? `${x} · ${named[x]}` : 'Series ' + x));
+  fill('k-shape', [...new Set(list.map((c) => c.shape).filter(Boolean))].sort(), titleCase);
+  fill('k-style', [...new Set(list.flatMap((c) => Object.values(c.cities).flatMap((x) => x.styles)))].sort(), styleName);
+  fill('k-city', [...new Set(list.flatMap((c) => Object.keys(c.cities)))], (x) => CITY_NAMES[x] || titleCase(x));
+  for (const id of ['k-series', 'k-shape', 'k-style', 'k-city', 'k-todo']) document.getElementById(id).onchange = renderCarousels;
+}
+
 function tally() {
   const v = data.videos;
   const done = v.filter((x) => x.views).length;
-  document.getElementById('tally').replaceChildren(...[[v.length, 'videos'], [v.filter((x) => x.kind === 'full').length, 'full'],
-    [v.filter((x) => x.kind === 'hook').length, 'hooks'], [`${done}/${v.length}`, 'your views']]
+  const bank = (data.hook_bank && data.hook_bank.hooks) || [];
+  const cars = data.carousels || [];
+  const cells = [[v.length + cars.length, 'made'], [v.length, 'videos'], [cars.length, 'carousels'], [`${done}/${v.length}`, 'video views given']];
+  if (cars.length) cells.push([`${cars.filter((c) => c.pick === 'pick').length}/${cars.length}`, 'carousels picked']);
+  if (bank.length) cells.push([`${bank.filter((h) => h.pick === 'pick').length}/${bank.length}`, 'data hooks picked']);
+  document.getElementById('tally').replaceChildren(...cells
     .map(([num, label]) => el('div', {}, el('b', { text: num }), el('span', { text: label }))));
 }
+
+// A link like library#17.2 (or the old V-63 / C-03) scrolls to that card and marks it for a moment. Old v-/k-/h- anchors still work.
+function jumpToHash() {
+  const raw = decodeURIComponent(location.hash.slice(1));
+  if (!raw) return;
+  const find = () => document.getElementById(raw) || document.querySelector(`[data-legacy~="${raw.replace(/"/g, '')}"]`);
+  let node = find();
+  if (!node && (common.type || common.pillar || common.story)) {  // filtered out: show everything and look again
+    common.type = common.pillar = common.story = '';
+    for (const id of ['f-pillar', 'f-story']) document.getElementById(id).value = '';
+    document.getElementById('f-type').firstElementChild?.click();
+    node = find();
+  }
+  if (!node) return;
+  node.scrollIntoView({ block: 'start' });
+  node.classList.remove('flash'); void node.offsetWidth; node.classList.add('flash');
+}
+window.addEventListener('hashchange', jumpToHash);
 
 // Playing one video pauses the rest.
 document.addEventListener('play', (ev) => { document.querySelectorAll('video').forEach((x) => { if (x !== ev.target) x.pause(); }); }, true);
@@ -287,8 +1017,17 @@ window.addEventListener('pagehide', () => { if (document.activeElement && docume
   for (const id of [...new Set(data.videos.map((v) => v.style))]) fs.append(el('option', { value: id, text: (styleInfo[id] || { name: id }).name }));
   for (const sel of [fc, fk, fs, document.getElementById('f-todo')]) sel.onchange = render;
   tally();
-  render();
-  if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  setupCommon();
+  setupCarousels();
+  setupHooks();
+  renderAll();
+  jumpToHash();
+  // Data hooks are ideas now: link each to its idea once the ideas list is in.
+  try {
+    const ideas = await api('ideas?view=v2&limit=1000');
+    for (const i of ideas) if ((i.external_key || '').startsWith('datahook:')) HOOK_IDEAS[i.external_key.slice(9)] = { code: i.code, title: i.title };
+    if (Object.keys(HOOK_IDEAS).length) renderHooks();
+  } catch (e) { /* the links just stay off */ }
 })();
 </script>
 </body>
