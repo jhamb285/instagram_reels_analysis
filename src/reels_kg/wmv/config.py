@@ -91,6 +91,9 @@ WMV_LIBRARY_DIR = _path("WMV_LIBRARY_DIR",
 # Saved reels page: one <shortcode>.jpg per imported reel (made by `reels-kg wmv reel-thumbs`),
 # served at /wmv/media/reel-thumbs/<file>.
 WMV_REEL_THUMBS_DIR = _path("WMV_REEL_THUMBS_DIR", "./reel-thumbs")
+# Reference packs: every slide of a saved post (or eight frames of a reel) as <shortcode>/<NN>.jpg, made on the Mac by
+# `reels-kg run` and rsynced here; served at /wmv/media/reel-refs/. The look sheet (look.py) is written from them.
+WMV_REEL_REFS_DIR = _path("WMV_REEL_REFS_DIR", "./reel-refs")
 WMV_MEDIA_MAX_BYTES = int(os.environ.get("WMV_MEDIA_MAX_BYTES", str(512 * 1024 * 1024)))
 WMV_INLINE_MAX_BYTES = int(os.environ.get("WMV_INLINE_MAX_BYTES", str(20 * 1024 * 1024)))
 REEL_HARD_MAX_SECONDS = 600  # Kashify: analyse in full up to 10 min, clip beyond
@@ -123,3 +126,31 @@ FIXTURES_DIR = Path(__file__).parent / "fixtures"
 # ── Providers / idea discovery (P4) ──
 MOCK_PROVIDERS = WMV_MOCK_PROVIDERS  # deterministic fake LLM; no network, no cost
 IDEAS_CONCURRENCY = int(os.environ.get("WMV_IDEAS_CONCURRENCY", "4"))
+
+# ── Publishing: post library items to Instagram and manage their ad budgets (publish.py) ──
+IG_ACCESS_TOKEN = os.environ.get("IG_ACCESS_TOKEN", "")  # Page token; empty = publishing switched off
+IG_USER_ID = os.environ.get("IG_USER_ID", "")
+FB_PAGE_ID = os.environ.get("FB_PAGE_ID", "")
+FB_AD_ACCOUNT_ID = os.environ.get("FB_AD_ACCOUNT_ID", "").removeprefix("act_")
+META_GRAPH_VERSION = os.environ.get("META_GRAPH_VERSION", "v25.0")
+# The address Meta's servers fetch carousel slides from, e.g. http://91.99.102.124:6360/wmv
+WMV_PUBLIC_BASE_URL = os.environ.get("WMV_PUBLIC_BASE_URL", "").rstrip("/")
+# Full-quality (1080p) renders, same file names as the library; a missing file falls back to the library copy.
+WMV_MASTERS_DIR = _path("WMV_MASTERS_DIR", "./library-masters")
+# Posting and budget changes ask for the WMV password even when WMV_AUTH_DISABLED opens the rest of the site.
+# Set to true only if anyone who can reach the server may post and spend.
+WMV_PUBLISH_OPEN = _bool("WMV_PUBLISH_OPEN", False)
+WMV_BOOST_MIN_DAILY_INR = int(os.environ.get("WMV_BOOST_MIN_DAILY_INR", "100"))
+WMV_BOOST_MAX_DAILY_INR = int(os.environ.get("WMV_BOOST_MAX_DAILY_INR", "500"))
+WMV_BOOST_MAX_DAYS = int(os.environ.get("WMV_BOOST_MAX_DAYS", "14"))
+
+# ── Video builder (Mac worker, docs/builder-api.md) ──
+WMV_BUILD_DAILY_CAP = int(os.environ.get("WMV_BUILD_DAILY_CAP", "6"))  # renders per UTC day
+WMV_BUILD_STALE_MINUTES = int(os.environ.get("WMV_BUILD_STALE_MINUTES", "20"))  # no heartbeat for this long: requeue
+WMV_BUILD_MAX_ATTEMPTS = 2  # stale claims before a build fails
+WMV_BUILD_MAX_ROUNDS = 3  # storyboard rounds for a new reel
+# Pictures generated for content made from a reference (scripts/gen-image.py on the Mac): the service and the most
+# pictures one piece may use. Sent to the Mac builder with each match build.
+WMV_IMAGE_PROVIDER = os.environ.get("WMV_IMAGE_PROVIDER", "higgsfield").strip().lower()
+WMV_IMAGE_CAP = int(os.environ.get("WMV_IMAGE_CAP", "24"))
+WMV_IMAGE_LOW_CREDITS = int(os.environ.get("WMV_IMAGE_LOW_CREDITS", "60"))  # warn on the Ideas page below this balance

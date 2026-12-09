@@ -7,272 +7,2099 @@
 <title>WMV Ideas</title>
 <style>
 :root {
-  --bg: #0a0a0f;
-  --surface: #12121a;
-  --surface-2: #181824;
-  --border: #1e1e2e;
-  --text: #e0e0e8;
-  --text-dim: #8888a0;
-  --accent: #f4c430;
-  --bad: #f87171;
-  --good: #4ade80;
+  --bg: #0a0a0a; --panel: #121212; --panel2: #171717; --line: rgba(255,255,255,.1); --line2: rgba(255,255,255,.18);
+  --text: #f2f2f2; --dim: #a3a3a3; --faint: #737373;
+  --surface: #121212; --surface-2: #171717; --border: rgba(255,255,255,.1); --border-2: rgba(255,255,255,.3); --ok: #1fa86e;
+  --pb-btn: #fff; --pb-btn-text: #000;
+  --pink: #ef4782; --green: #1fa86e; --purple: #8552a0; --red: #fc4024; --cyan: #3bb3c9; --grey: #8a8a8a;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Inter', -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-button, select, input { font: inherit; color: inherit; }
+html { color-scheme: dark; }
+body { font: 400 14px/1.5 Inter, -apple-system, system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+button, select, input, textarea { font: inherit; color: inherit; }
 a { color: inherit; }
-
-header {
-  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 10px 16px;
-  background: var(--surface); border-bottom: 1px solid var(--border); flex-wrap: wrap;
-}
-header h1 { font-size: 15px; font-weight: 600; white-space: nowrap; }
-header h1 em { color: var(--accent); font-style: normal; }
-.spacer { flex: 1; }
-.logout { background: none; border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 12px; color: var(--text-dim); cursor: pointer; }
-
-.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--border); }
-.bar select, .bar input { padding: 7px 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; font-size: 13px; max-width: 100%; min-width: 0; }
-.bar select { flex: 1 1 140px; }
-.bar input[type=number] { width: 64px; flex: 0 0 auto; }
-.go { padding: 7px 14px; border: 0; border-radius: 8px; background: var(--accent); color: #111; font-weight: 600; font-size: 13px; cursor: pointer; }
-.go:disabled { opacity: 0.5; cursor: progress; }
-.tabs { display: flex; gap: 6px; padding: 10px 16px 0; flex-wrap: wrap; align-items: center; }
-.tab { font-size: 12px; padding: 4px 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg); cursor: pointer; }
-.tab.on { border-color: var(--accent); color: var(--accent); }
-.hint { font-size: 11px; color: var(--text-dim); margin-left: auto; }
-.msg { padding: 8px 16px; font-size: 13px; color: var(--text-dim); min-height: 18px; }
-.msg.err { color: var(--bad); }
-
-.deck { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; padding: 4px 16px 40px; }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; outline: none; min-width: 0; }
-.card.focus { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.card.saved { border-left: 3px solid var(--accent); }
-.card.rejected { opacity: 0.55; }
-.card h2 { font-size: 16px; line-height: 1.3; }
-.pitch { font-size: 13px; line-height: 1.5; color: #cfcfdb; }
-.hooks { display: flex; flex-direction: column; gap: 6px; }
-.hook { display: flex; gap: 8px; font-size: 13px; line-height: 1.45; }
-.hook b { flex: 0 0 22px; height: 22px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); display: grid; place-items: center; font-size: 11px; color: var(--accent); }
-.hook small { display: block; color: var(--text-dim); font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { font-size: 11px; padding: 2px 8px; border-radius: 10px; border: 1px solid var(--border); color: var(--text-dim); white-space: nowrap; }
-.chip.total { color: #111; background: var(--accent); border-color: var(--accent); font-weight: 600; }
-.chip.neg { color: var(--bad); border-color: #5b2a2a; }
-.chip.pos { color: var(--good); border-color: #1f4a2c; }
-.chip.flag { color: var(--bad); border-color: #5b2a2a; }
-.prov { display: flex; flex-direction: column; gap: 2px; border-top: 1px solid var(--border); padding-top: 8px; }
-.prov a { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-dim); text-decoration: none; padding: 2px 0; min-width: 0; }
-.prov a span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.prov a:hover { color: var(--text); }
-.dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
-.actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.actions button { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); cursor: pointer; font-size: 13px; }
-.actions .save { border-color: #5a4a14; color: var(--accent); }
-.actions .reject { border-color: #5b2a2a; color: var(--bad); }
-.reasons { display: none; flex-wrap: wrap; gap: 6px; }
-.reasons.open { display: flex; }
-.reasons button { font-size: 12px; padding: 4px 10px; border-radius: 14px; border: 1px solid #5b2a2a; background: var(--bg); color: var(--bad); cursor: pointer; }
-.status { font-size: 11px; padding: 2px 8px; border-radius: 10px; border: 1px solid var(--border); color: var(--text-dim); }
-.status.saved { color: var(--accent); border-color: #5a4a14; }
-.status.rejected { color: var(--bad); border-color: #5b2a2a; }
-.beats { font-size: 12px; color: var(--text-dim); padding-left: 16px; }
-.empty { padding: 40px 16px; text-align: center; color: var(--text-dim); font-size: 14px; }
-
-@media (max-width: 720px) {
-  header { padding: 8px 12px; gap: 8px; }
-  .bar, .tabs, .msg { padding-left: 16px; padding-right: 16px; }
-  .deck { grid-template-columns: 1fr; padding: 4px 16px 40px; }
-  .hint { display: none; }
-}
 [hidden] { display: none !important; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 16px; padding: 10px 20px; background: var(--bg); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+header h1 { font-size: 16px; font-weight: 600; letter-spacing: .2px; }
+header h1 span { color: var(--dim); font-weight: 500; }
+.spacer { flex: 1; }
+.logout { background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; color: var(--dim); cursor: pointer; }
+.logout:hover { color: #fff; border-color: var(--line2); }
+
+/* buttons and fields */
+.btn { background: transparent; border: 1px solid var(--line2); border-radius: 8px; padding: 8px 14px; cursor: pointer; font-weight: 500; color: var(--text); white-space: nowrap; }
+.btn:hover:not(:disabled) { border-color: #fff; }
+.btn.primary { background: #fff; color: #000; border-color: #fff; font-weight: 600; }
+.btn.primary:hover:not(:disabled) { background: #e6e6e6; }
+.a-btn, a.btn { text-decoration: none; display: inline-block; }
+.btn.small { padding: 4px 10px; font-size: 13px; }
+.btn.danger { color: var(--red); border-color: rgba(252,64,36,.5); }
+.btn.link { border: 0; padding: 4px 6px; color: var(--dim); text-decoration: underline; text-underline-offset: 3px; }
+.btn.link:hover { color: #fff; }
+.btn:disabled { opacity: .4; cursor: default; }
+.field, select.field, textarea.field { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+.field:focus { border-color: var(--line2); outline: none; }
+textarea.field { resize: vertical; min-height: 40px; line-height: 1.45; field-sizing: content; max-height: 40vh; }
+label.lbl { display: block; color: var(--dim); font-size: 13px; margin-bottom: 4px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.dim { color: var(--dim); } .faint { color: var(--faint); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; background: var(--grey); }
+.dot.idea { background: var(--grey); } .dot.scripted { background: var(--cyan); } .dot.storyboarded { background: var(--pink); } .dot.building { background: #e8b339; } .dot.made { background: var(--green); } .dot.posted { background: var(--purple); }
+.dot.bad { background: var(--red); } .dot.good { background: var(--green); } .dot.mid { background: var(--cyan); } .dot.pink { background: var(--pink); }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 1px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim); white-space: nowrap; }
+.chip.new { color: #fff; border-color: var(--line2); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+.seg button { background: none; border: 0; padding: 7px 14px; cursor: pointer; color: var(--dim); }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed=true] { background: rgba(255,255,255,.1); color: #fff; }
+.seg button:disabled { opacity: .35; cursor: default; }
+.err { color: var(--red); } .ok { color: var(--green); }
+.msg { font-size: 14px; min-height: 20px; }
+
+/* layout */
+.app { display: grid; grid-template-columns: 400px minmax(0, 1fr); height: calc(100vh - 57px); height: calc(100dvh - 57px); }
+#left { border-right: 1px solid var(--line); overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+#right { overflow-y: auto; padding: 20px 24px 80px; min-width: 0; }
+.app.wide { grid-template-columns: minmax(0, 1fr); }
+.app.wide #right, .app.wide #filters { display: none; }
+.app.wide #left { border-right: 0; padding: 16px 24px; }
+.back { display: none; margin-bottom: 12px; }
+
+/* left column */
+.toolbar { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.newpanel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.newtabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.newtabs button { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; color: var(--dim); }
+.newtabs button[aria-pressed=true] { color: #fff; border-color: #fff; background: rgba(255,255,255,.08); }
+.form { display: grid; gap: 10px; }
+.form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#filters { display: flex; flex-direction: column; gap: 10px; }
+#filters summary { cursor: pointer; color: var(--dim); padding: 4px 0 8px; }
+#filters .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.listcount { display: flex; justify-content: space-between; align-items: center; color: var(--dim); }
+.items { display: flex; flex-direction: column; gap: 6px; }
+.item { background: var(--panel); border: 1px solid transparent; border-radius: 10px; padding: 10px 12px; cursor: pointer; display: grid; gap: 4px; }
+.item:hover { border-color: var(--line); }
+.item[aria-selected=true] { background: var(--panel2); border-color: var(--line2); }
+.item .t { display: flex; gap: 8px; align-items: baseline; }
+.item .code { color: var(--faint); font-size: 13px; flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+.item .title { font-weight: 500; line-height: 1.35; }
+.item .meta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; color: var(--dim); font-size: 13px; }
+.item .meta .st { display: inline-flex; align-items: center; gap: 6px; }
+.item .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.empty { color: var(--dim); padding: 24px 4px; text-align: center; }
+
+/* gaps + matrix */
+.gridwrap { overflow: auto; border: 1px solid var(--line); border-radius: 12px; max-height: calc(100dvh - 260px); background: var(--panel); }
+table.g { border-collapse: separate; border-spacing: 0; font-size: 13px; }
+table.g th, table.g td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
+table.g thead th { position: sticky; top: 0; z-index: 2; background: var(--panel); height: 130px; vertical-align: bottom; padding: 6px 4px; min-width: 48px; }
+table.g thead th span { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-weight: 500; color: var(--dim); max-height: 120px; overflow: hidden; text-overflow: ellipsis; }
+table.g th.corner { left: 0; z-index: 3; min-width: 200px; text-align: left; color: var(--dim); font-weight: 500; padding: 8px 10px; }
+table.g tbody th { position: sticky; left: 0; z-index: 1; background: var(--panel); text-align: left; padding: 6px 10px; font-weight: 500; min-width: 200px; max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+table.g td { padding: 0; }
+table.g td button { width: 100%; min-width: 48px; height: 44px; border: 0; background: transparent; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; position: relative; font-size: 13px; }
+table.g td button:hover, table.g td button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+table.g td button.busy { opacity: .4; cursor: progress; }
+table.g td button .s { color: var(--cyan); font-size: 12px; }
+table.g td button.linked::after { content: ''; position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--purple); }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; color: var(--dim); font-size: 13px; align-items: center; }
+.sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--line); vertical-align: -2px; margin-right: 6px; }
+.rdot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); display: inline-block; }
+.rdot.cover { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--green); }
+.rdot.all { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--green); background: var(--cyan); }
+.rdot.none { width: 8px; height: 8px; }
+.rdot.stale { background: var(--red); }
+
+/* idea cards */
+.empty-right { color: var(--dim); display: grid; place-items: center; height: 60%; text-align: center; padding: 20px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+.card > h3 { font-size: 16px; font-weight: 600; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.card > h3 .sub { font-weight: 400; color: var(--dim); font-size: 14px; }
+.head h2 { font-size: 22px; line-height: 1.3; font-weight: 600; cursor: text; border-radius: 6px; padding: 2px 4px; margin: -2px -4px; }
+.head h2:hover { background: rgba(255,255,255,.05); }
+.head .code { color: var(--dim); font-size: 14px; font-variant-numeric: tabular-nums; }
+.head .meta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-top: 10px; color: var(--dim); }
+.head .meta select { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px; }
+.head .meta a { color: var(--dim); }
+.head .meta a:hover { color: #fff; }
+.reasons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.confirm { margin-top: 12px; padding: 12px; border: 1px solid rgba(252,64,36,.4); border-radius: 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
+.fgrid .full { grid-column: 1 / -1; }
+.fgrid .tick { color: var(--green); font-size: 13px; margin-left: 8px; opacity: 0; transition: opacity .2s; }
+.fgrid .tick.on { opacity: 1; }
+.fgrid .tick.bad { color: var(--red); opacity: 1; }
+.source { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr; gap: 16px; }
+.source.thumb { grid-template-columns: 110px 1fr; }
+.source img { width: 110px; height: 150px; object-fit: cover; border-radius: 10px; background: var(--panel2); }
+.source h4 { font-size: 14px; margin-bottom: 4px; }
+.source ul { padding-left: 18px; color: var(--dim); }
+.hook { display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); align-items: start; }
+.hook:first-of-type { border-top: 0; }
+.hook .ltr { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--line); display: grid; place-items: center; color: var(--dim); font-size: 13px; text-transform: uppercase; }
+.hook .line { font-size: 15px; line-height: 1.4; }
+.hook .sub { color: var(--dim); }
+.hook .tools { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+.hook .edit { grid-column: 2 / -1; display: grid; gap: 8px; }
+.star { background: none; border: 1px solid var(--line); border-radius: 8px; padding: 3px 9px; cursor: pointer; color: var(--dim); }
+.star[aria-pressed=true] { color: #fff; border-color: #fff; background: rgba(255,255,255,.1); }
+.stabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.stabs button { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; color: var(--dim); }
+.stabs button[aria-pressed=true] { color: #fff; border-color: #fff; background: rgba(255,255,255,.08); }
+.sect { margin: 18px 0 8px; font-weight: 600; font-size: 14px; color: var(--dim); text-transform: uppercase; letter-spacing: .6px; }
+.hookcard { border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: grid; gap: 8px; background: var(--panel2); }
+.cols3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.linerow { display: grid; grid-template-columns: 28px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: 8px; align-items: start; padding: 8px 0; border-top: 1px solid var(--line); }
+.linerow .n { color: var(--faint); padding-top: 9px; text-align: center; }
+.mv { display: flex; gap: 4px; }
+.slide-ed { border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 10px; background: var(--panel2); }
+.slide-ed .sh { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+.slide-ed .sh b { font-weight: 600; }
+.sfields { display: grid; gap: 10px; }
+.obj { border-left: 2px solid var(--line); padding-left: 12px; display: grid; gap: 10px; }
+.arrrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; }
+.arrrow .obj { border-left-color: var(--line2); }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.actions .note { flex: 1 1 200px; min-width: 160px; }
+.report { margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; }
+.report ul { padding-left: 20px; margin-top: 6px; }
+.panelbox { margin-top: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; display: grid; gap: 10px; background: var(--panel2); }
+.ver { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+.ver:first-child { border-top: 0; }
+.ver .vn { font-weight: 600; min-width: 28px; }
+.dirty { color: #fff; border-color: #fff; }
+.metrics { color: var(--dim); }
+.designs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.dcard { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 8px; cursor: pointer; text-align: left; position: relative; display: grid; gap: 4px; align-content: start; }
+.dcard[aria-pressed=true] { border-color: #fff; }
+.dcard:disabled { opacity: .4; cursor: default; }
+.dcard .th { aspect-ratio: 4 / 5; background: var(--bg); border-radius: 6px; overflow: hidden; display: grid; place-items: center; color: var(--faint); font-size: 13px; }
+.dcard .th img { width: 100%; height: 100%; object-fit: cover; }
+.dcard .dn { font-weight: 500; }
+.dcard .dd { color: var(--dim); font-size: 13px; }
+.dcard .rd { position: absolute; top: 14px; right: 14px; display: flex; gap: 4px; }
+.strip { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; -webkit-overflow-scrolling: touch; }
+.slide { position: relative; flex: 0 0 min(240px, 70vw); aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; background: var(--panel2); scroll-snap-align: start; }
+.slide img, .slide video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slide .sn { position: absolute; left: 8px; bottom: 8px; background: rgba(0,0,0,.65); border-radius: 6px; padding: 1px 8px; font-size: 13px; }
+.slide .mo { position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,.65); border-radius: 6px; padding: 1px 8px; font-size: 13px; color: var(--cyan); }
+.covers { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.cover { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 8px; cursor: pointer; text-align: left; display: grid; gap: 4px; align-content: start; }
+.cover[aria-pressed=true] { border-color: #fff; }
+.cover .ct { aspect-ratio: 4 / 5; border-radius: 6px; overflow: hidden; background: var(--bg); }
+.cover .ct img { width: 100%; height: 100%; object-fit: cover; }
+.cover .cl { font-size: 13px; color: var(--dim); }
+.stylegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.stylecard { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 12px; text-align: left; cursor: pointer; display: grid; gap: 6px; align-content: start; }
+.stylecard[aria-pressed=true] { border-color: #fff; }
+.stylecard .d { color: var(--dim); font-size: 13px; }
+.outputs { display: grid; gap: 8px; }
+.out { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); }
+.out b { min-width: 48px; }
+.rstat { margin-top: 8px; }
+.leave { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 40; background: var(--panel2); border: 1px solid #fff; border-radius: 12px; padding: 12px 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; width: min(680px, calc(100vw - 24px)); box-shadow: 0 10px 40px rgba(0,0,0,.6); }
+.pill-mini { font-size: 13px; color: var(--faint); }
+
+/* pipeline detail */
+.rail { display: flex; margin-top: 14px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.rail .st { flex: 1 1 0; text-align: center; padding: 7px 4px; font-size: 13px; color: var(--faint); border-left: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rail .st:first-child { border-left: 0; }
+.rail .st.done { color: var(--dim); }
+.rail .st.now { background: #fff; color: #000; font-weight: 600; }
+.pnl { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 14px; }
+.pnl > .ph { width: 100%; display: flex; gap: 12px; align-items: baseline; background: none; border: 0; padding: 14px 20px; cursor: pointer; text-align: left; border-radius: 14px; }
+.pnl > .ph .pn { color: var(--faint); font-variant-numeric: tabular-nums; flex: 0 0 auto; }
+.pnl > .ph .pt { font-size: 16px; font-weight: 600; flex: 0 0 auto; }
+.pnl > .ph .ps { color: var(--dim); font-size: 13px; min-width: 0; flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pnl > .ph .pc { color: var(--faint); flex: 0 0 auto; }
+.pnl > .ph:hover .pt { text-decoration: underline; text-underline-offset: 3px; }
+.pnl > .pb { padding: 0 20px 20px; }
+.pnl.closed > .pb { display: none; }
+.pnl.closed > .ph .ps { color: var(--dim); }
+.pnl:not(.closed) > .ph .ps { visibility: hidden; }
+.pnl.flash { border-color: #fff; }
+.sub2 { color: var(--dim); font-size: 13px; margin: 0 0 10px; }
+.item .counts { color: var(--dim); font-size: 13px; }
+.item .counts .posted { color: #fff; }
+.item .chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.hook .meta2 { color: var(--dim); font-size: 13px; margin-top: 4px; display: grid; gap: 2px; }
+.hook .meta2 b { color: var(--faint); font-weight: 500; }
+.hook .line { word-break: break-word; }
+.opening { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); margin-bottom: 12px; }
+.opening .ol { flex: 1 1 260px; min-width: 0; }
+.silence { color: var(--red); font-size: 14px; margin: 2px 0; }
+.runtime { color: var(--dim); }
+.banner { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 8px 12px; border: 1px solid #fff; border-radius: 10px; margin-bottom: 12px; }
+.beats { margin-top: 6px; }
+.beats .bh, .beats .br { display: grid; grid-template-columns: 26px minmax(0, 2fr) minmax(0, 1.4fr) minmax(0, 1.6fr) 76px 34px; gap: 8px; align-items: start; }
+.beats .bh { color: var(--faint); font-size: 13px; padding: 4px 0; position: sticky; top: 0; background: var(--panel); z-index: 1; }
+.beats .br { padding: 8px 0; border-top: 1px solid var(--line); }
+.beats .br .n { color: var(--faint); padding-top: 9px; text-align: center; }
+.beats .br.silent { background: rgba(255,255,255,.03); }
+.beats .br.silent .tag { display: block; color: var(--faint); font-size: 12px; margin-top: 2px; }
+.beats .vc { display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 9px; }
+.beats .tm { color: var(--dim); font-size: 12px; text-align: center; font-variant-numeric: tabular-nums; }
+.beats .mv { flex-direction: column; }
+.beats textarea.field:disabled { opacity: .45; }
+.beats .mobile-l { display: none; }
+.pieces { display: grid; gap: 8px; }
+.piece { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); }
+.piece.hl { border-color: #fff; box-shadow: 0 0 0 1px #fff; }
+.piece .pcode { font-size: 22px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.piece .pleg { color: var(--faint); font-size: 12px; }
+.piece .pbody { display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: center; min-width: 0; }
+.piece .pact { grid-column: 2; display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: center; }
+.builder-line { color: var(--dim); font-size: 13px; margin-bottom: 12px; }
+.piece .pextra { grid-column: 2; display: grid; gap: 8px; }
+.piece .pextra:empty { display: none; }
+.rebuildbox ul { padding-left: 20px; margin: 4px 0; }
+.bld { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.bld .brow { display: flex; gap: 8px 12px; flex-wrap: wrap; align-items: center; }
+.bld .blog { color: var(--faint); font-size: 12px; font-family: ui-monospace, monospace; word-break: break-word; }
+.boards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 12px 0; }
+.board { border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: var(--panel2); display: grid; gap: 8px; align-content: start; }
+.board.picked { border-color: #fff; }
+.board .shots { display: grid; gap: 6px; }
+.board .shots img { width: 100%; border-radius: 6px; display: block; cursor: zoom-in; background: #000; }
+.board.rej { opacity: .6; }
+.lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.88); display: grid; place-items: center; padding: 16px; cursor: zoom-out; }
+.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.inplayer { position: relative; width: min(300px, 100%); aspect-ratio: 9/16; background: #000; border: 1px solid var(--line); overflow: hidden; }
+.inplayer video { width: 100%; height: 100%; display: block; object-fit: cover; }
+.clock { position: absolute; top: 8px; left: 8px; padding: 4px 9px; background: rgba(0,0,0,.78); color: #fff; font-family: ui-monospace, monospace; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .02em; pointer-events: none; }
+.clockline { color: var(--dim); font-size: 13px; margin: 4px 0 6px; }
+.beats .hookrow { grid-template-columns: 26px minmax(0, 1fr) 76px; background: rgba(255,255,255,.03); }
+.beats .br.replaced .tm { color: var(--red); }
+.refshots { margin-top: 12px; } .refshots .strip img { height: 150px; border-radius: 6px; cursor: zoom-in; scroll-snap-align: start; background: #000; }
+.sbplace { padding: 18px; border: 1px dashed var(--line2); border-radius: 10px; color: var(--dim); }
+.make { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.make > h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+
+@media (max-width: 900px) {
+  .app { display: block; height: auto; }
+  #left { border-right: 0; overflow: visible; padding: 14px 16px; }
+  #right { overflow: visible; padding: 14px 16px 90px; }
+  .app.detail #left { display: none; }
+  .app:not(.detail) #right { display: none; }
+  .back { display: inline-flex; }
+  .app.wide #left { padding: 14px 16px; }
+  header { padding: 8px 16px; gap: 10px; }
+  .card { padding: 16px; }
+  .source.thumb { grid-template-columns: 84px 1fr; }
+  .source img { width: 84px; height: 116px; }
+  .linerow { grid-template-columns: 1fr; }
+  .linerow .n { text-align: left; padding: 0; }
+  .beats .bh { display: none; }
+  .beats .br { grid-template-columns: 1fr; gap: 6px; }
+  .beats .br .n, .beats .vc, .beats .tm { text-align: left; padding: 0; align-items: flex-start; }
+  .beats .mv { flex-direction: row; }
+  .beats .mobile-l { display: block; color: var(--faint); font-size: 12px; }
+  .pnl > .ph { padding: 12px 14px; flex-wrap: wrap; }
+  .pnl > .pb { padding: 0 14px 16px; }
+  .piece { grid-template-columns: 1fr; }
+  .piece .pact { grid-column: 1; }
+  .rail .st { font-size: 11px; padding: 6px 2px; }
+  .hook { grid-template-columns: 28px 1fr; }
+  .hook .tools { grid-column: 2; justify-content: flex-start; }
+  .gridwrap { max-height: 70dvh; }
+  table.g th.corner, table.g tbody th { min-width: 130px; max-width: 150px; }
+}
 </style>
 </head>
 <body>
-<header>
-  <h1>WMV <em>Ideas</em></h1>
+<header data-pb-header>
+  <h1>WMV <span>Ideas</span></h1>
   <nav id="wmv-nav"></nav>
   <div class="spacer"></div>
   <form method="post" action="logout"><button class="logout" type="submit">Log out</button></form>
 </header>
-<div class="bar">
-  <select id="mode" aria-label="Mode"><option value="gap">Gap search</option><option value="transfer">Transfer a structure</option></select>
-  <select id="angle" aria-label="Angle"><option value="">Any angle</option></select>
-  <select id="persona" aria-label="Persona"><option value="">Any persona</option></select>
-  <select id="emotion" aria-label="Emotion"><option value="">Any emotion</option></select>
-  <select id="structure" aria-label="Structure" hidden><option value="">Pick a structure</option></select>
-  <input id="n" type="number" min="1" max="10" value="10" aria-label="How many">
-  <button class="go" id="go">Discover</button>
+<div class="app" id="app">
+  <aside id="left">
+    <div class="toolbar">
+      <div class="seg" id="viewseg" role="group" aria-label="View"></div>
+      <button class="btn primary" id="newbtn" type="button">New idea</button>
+    </div>
+    <div id="newpanel" hidden></div>
+    <div id="filters"></div>
+    <div id="listmsg" class="msg" aria-live="polite"></div>
+    <div id="listbody"></div>
+  </aside>
+  <main id="right"></main>
 </div>
-<div class="tabs" id="tabs">
-  <span class="tab on" data-status="new">New</span><span class="tab" data-status="saved">Saved</span>
-  <span class="tab" data-status="rejected">Rejected</span><span class="tab" data-status="all">All</span>
-  <span class="hint">J/K move · S save · R reject, then 1–6 for the reason</span>
+<div class="leave" id="leave" hidden role="alertdialog" aria-live="assertive">
+  <span style="flex:1 1 220px">You have unsaved changes to this script.</span>
+  <button class="btn small" id="leave-go" type="button">Leave without saving</button>
+  <button class="btn small primary" id="leave-stay" type="button">Keep editing</button>
 </div>
-<div class="msg" id="msg" aria-live="polite"></div>
-<main class="deck" id="deck"></main>
 
 <script src="nav.js"></script>
+<script src="publish.js"></script>
 <script>
-// Same 6 categories as the mind map (categories.py): colour and label by category, not stored type.
-const CAT_OF_TYPE = { pillar: 'pillar', emotion: 'emotion', angle: 'content', hook: 'hook', live_hook: 'hook', reel: 'reel',
-  format: 'format', structure: 'format', idea: 'content', story_thread: 'content', script: 'content' };
-const TAG_LABELS = { persona: ["Who it's for", '#60a5fa'], enemy: ['Against', '#f87171'], style: ['Styled as', '#e879f9'] };
-let CATS = {};
-const provLabel = p => CAT_OF_TYPE[p.type] && CATS[CAT_OF_TYPE[p.type]]
-  ? [CATS[CAT_OF_TYPE[p.type]].label, CATS[CAT_OF_TYPE[p.type]].colour]
-  : TAG_LABELS[p.type] || [p.type.replace('_', ' '), '#888'];
-const HOOK_LABELS = { A: 'question', B: 'behaviour', C: 'in medias res / UI' };
-const state = { status: 'new', ideas: [], focus: 0, reasons: [] };
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const $ = id => document.getElementById(id);
+'use strict';
+// ───────── helpers ─────────
+const $ = (s, r = document) => r.querySelector(s);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// append() that quietly skips null, false and undefined, and accepts arrays
+const rawAppend = Element.prototype.append;
+Element.prototype.append = function (...a) { return rawAppend.apply(this, a.flat(Infinity).filter((x) => x != null && x !== false)); };
+function add(e, kids) { for (const k of kids.flat(Infinity)) { if (k == null || k === false) continue; e.append(k.nodeType ? k : document.createTextNode(String(k))); } }
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  let value;
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'value') value = v;
+    else if (k === 'checked') e.checked = true;
+    else if (k === 'disabled') e.disabled = true;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  add(e, kids);
+  if (value !== undefined) e.value = value;
+  return e;
+}
+const clear = (e) => { e.textContent = ''; return e; };
+const human = (k) => { const s = String(k).replace(/[_-]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').trim(); return s.charAt(0).toUpperCase() + s.slice(1); };
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const CITY = { dubai: 'Dubai', bangalore: 'Bangalore' };
+const cityName = (c) => CITY[c] || (c ? human(c) : 'Both cities');
+const STAGES = { idea: 'Idea', scripted: 'Scripted', storyboarded: 'Storyboarded', building: 'Building', made: 'Made', posted: 'Posted' };
+const RAIL = ['Idea', 'Script', 'Storyboard', 'Build', 'Made', 'Posted'];
+const trunc = (t, n = 24) => { const x = String(t || ''); return x.length > n ? x.slice(0, n - 1).trimEnd() + '…' : x; };
+const n1 = (n) => (Math.round(n * 10) / 10).toFixed(1);
+const TYPES = { reel: 'Reel', carousel: 'Carousel', either: 'Either' };
+const ORIGINS = { discover: 'Discover', reel: 'From a reel', manual: 'Written by me', backfill: 'Imported' };
+const SCRIPT_STATUS = { drafted: 'Draft', in_review: 'Ready to review', approved: 'Approved', rejected: 'Rejected', exported: 'Sent to build' };
+const fmtDate = (s) => { try { return new Date(s).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return s || ''; } };
+const plural = (n, w, pl) => `${n} ${n === 1 ? w : (pl || w + 's')}`;
 
 async function api(path, opts = {}) {
-  const res = await fetch(path, { credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, ...opts });
-  if (res.status === 401) { location.href = 'login'; throw new Error('unauthorised'); }
-  if (!res.ok) { let d = await res.text(); try { d = JSON.parse(d).detail; } catch (e) { /* plain text */ } throw new Error(d); }
-  return res.json();
+  const o = { credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, ...opts };
+  if (o.body && typeof o.body !== 'string') o.body = JSON.stringify(o.body);
+  const res = await fetch(path, o);
+  if (res.status === 401) { location.href = 'login'; throw new Error('Please log in again.'); }
+  const text = await res.text();
+  let data = text;
+  try { data = JSON.parse(text); } catch (e) { /* plain text */ }
+  if (!res.ok) {
+    let d = data && typeof data === 'object' && data.detail !== undefined ? data.detail : text;
+    if (Array.isArray(d)) d = d.map((x) => x.msg || JSON.stringify(x)).join('; ');
+    const err = new Error(typeof d === 'string' ? d : JSON.stringify(d));
+    err.status = res.status;
+    throw err;
+  }
+  return data;
 }
-function say(text, err = false) { const m = $('msg'); m.textContent = text; m.classList.toggle('err', err); }
+const post = (p, body) => api(p, { method: 'POST', body: body || {} });
+const patch = (p, body) => api(p, { method: 'PATCH', body });
 
-async function loadCategories() {
-  try { CATS = Object.fromEntries((await api('api/categories')).categories.map(c => [c.key, c])); } catch (e) { /* labels fall back to types */ }
+const JOB_WORDS = { blueprint: 'Reading the reel…', idea_from_ref: 'Writing the idea…', idea_from_node: 'Writing the idea…', carousel_script: 'Writing the script…', script: 'Writing the script…', hooks_more: 'Thinking up more hooks…', idea_breakdown: 'Filling the empty fields…' };
+const jobWords = (j) => (j.status === 'queued' ? 'Waiting in line…' : JOB_WORDS[j.kind] || 'Working…');
+function jobError(j) {
+  const e = String(j.error || 'Something went wrong.');
+  if (e.startsWith('mac_offline')) return 'The Mac that does the writing is offline. Try again later.';
+  return e.replace(/^[a-z_]+:\s*/, '') || e;
 }
-
-async function loadOptions() {
-  const opts = await api('api/ideas/options');
-  state.reasons = opts.reason_tags;
-  const fill = (id, items) => { $(id).insertAdjacentHTML('beforeend', items.map(i => `<option value="${i.id}">${esc(i.title)}</option>`).join('')); };
-  fill('angle', opts.angle); fill('persona', opts.persona); fill('emotion', opts.emotion); fill('structure', opts.structure);
-  const q = new URLSearchParams(location.search);
-  for (const k of ['angle', 'persona', 'emotion', 'structure']) if (q.get(k + '_id')) $(k).value = q.get(k + '_id');
-  if (q.get('mode')) { $('mode').value = q.get('mode'); syncMode(); }
-  if (q.get('status')) setTab(q.get('status'));
-  return q.get('auto') === '1';
-}
-
-function syncMode() { $('structure').hidden = $('mode').value !== 'transfer'; $('n').disabled = $('mode').value === 'transfer'; }
-$('mode').addEventListener('change', syncMode);
-
-async function loadIdeas() {
-  state.ideas = await api(`api/ideas?status=${state.status}`);
-  state.focus = Math.min(state.focus, Math.max(0, state.ideas.length - 1));
-  render();
-}
-
-function chip(label, value, signed = false) {
-  const v = Number(value ?? 0);
-  const cls = signed ? (v < 0 ? 'neg' : v > 0 ? 'pos' : '') : '';
-  return `<span class="chip ${cls}" title="${esc(label)}">${esc(label)} ${v.toFixed(2)}</span>`;
+async function pollJob(id, onTick) {
+  for (;;) {
+    const j = await api('api/jobs/' + id);
+    if (onTick) onTick(j);
+    if (j.status === 'done' || j.status === 'failed') return j;
+    await sleep(2000);
+  }
 }
 
-function card(idea, i) {
-  const s = idea.score || {};
-  const hooks = ['A', 'B', 'C'].map(k => idea.hooks[k] ? `<div class="hook"><b>${k}</b><div><small>${HOOK_LABELS[k]}</small>${esc(idea.hooks[k])}</div></div>` : '').join('');
-  const prov = idea.provenance.map(p => { const [label, colour] = provLabel(p); return `<a href="./#node=${p.id}" title="Open in the mind map"><span class="dot" style="background:${colour}"></span><span>${esc(label)} · ${esc(p.title)}</span></a>`; }).join('');
-  const beats = (idea.beats || []).length ? `<ol class="beats">${idea.beats.map(b => `<li><b>${esc(b.placeholder)}:</b> ${esc(b.line)}</li>`).join('')}</ol>` : '';
-  const flags = (idea.brand_flags || []).map(f => `<span class="chip flag">⚠ ${esc(f)}</span>`).join('');
-  const reasons = state.reasons.map((r, j) => `<button data-reason="${esc(r)}">${j + 1} · ${esc(r)}</button>`).join('');
-  const fb = idea.feedback && idea.feedback.reason_tag ? ` · ${esc(idea.feedback.reason_tag)}` : '';
-  return `<article class="card ${idea.status} ${i === state.focus ? 'focus' : ''}" data-i="${i}" tabindex="0">
-    <div class="chips"><span class="status ${esc(idea.status)}">${esc(idea.status)}${fb}</span>${idea.format ? `<span class="chip">${esc(idea.format)}</span>` : ''}${idea.mode === 'transfer' ? '<span class="chip">transfer</span>' : ''}</div>
-    <h2>${esc(idea.title)}</h2>
-    <div class="pitch">${esc(idea.pitch)}</div>
-    <div class="hooks">${hooks}</div>${beats}
-    <div class="chips"><span class="chip total">score ${Number(s.total ?? 0).toFixed(2)}</span>${chip('novelty', s.novelty)}${chip('coherence', s.coherence)}${chip('prior', s.prior)}${chip('feedback', s.feedback, true)}${flags}</div>
-    <div class="prov">${prov}</div>
-    <div class="actions"><button class="save">Save (S)</button><button class="reject">Reject (R)</button></div>
-    <div class="reasons">${reasons}</div>
-  </article>`;
+// ───────── state ─────────
+const S = {
+  view: 'list', f: { q: '', content_type: '', stage: '', pillar: '', emotion: '', format: '', storyline: '', series: '', origin: '' },
+  facets: {}, opts: { reason_tags: [] }, list: [], fresh: new Set(), id: null, idea: null, cache: {},
+  script: null, work: null, dirty: false, report: null, scriptId: null, panel: null, adding: false, newTab: null,
+  discover: { mode: 'gap', angle_id: '', persona_id: '', emotion: '', structure_id: '', n: 10 }, fromReel: {}, styles: null,
+  cp: null, pt: null, pending: null, stamp: 0, hookNew: new Set(), hookEdited: new Set(), editFor: null, focusPiece: null,
+  open: { idea: true, hooks: true, script: true, storyboard: false, content: true },
+};
+const isCarousel = () => S.script && S.script.kind === 'carousel';
+
+// ───────── leave guard (in page, never a browser dialog) ─────────
+function guard(next) {
+  if (!S.dirty) { next(); return; }
+  S.pending = next;
+  $('#leave').hidden = false;
+}
+$('#leave-go').onclick = () => { $('#leave').hidden = true; S.dirty = false; const n = S.pending; S.pending = null; if (n) n(); };
+$('#leave-stay').onclick = () => { $('#leave').hidden = true; S.pending = null; };
+
+// ───────── hash ─────────
+let hashSet = null;
+function setHash(code) {
+  hashSet = code ? '#' + code : '';
+  if (location.hash !== hashSet) { if (code) location.hash = code; else history.pushState(null, '', location.pathname + location.search); }
+}
+function parseHash() {
+  const t = location.hash.slice(1);
+  let m;
+  if ((m = t.match(/^I-(\d+)(?:\/([A-Za-z0-9._-]+))?$/i))) return { number: +m[1], piece: m[2] || null };
+  if ((m = t.match(/^id=(\d+)$/))) return { id: +m[1] };
+  if ((m = t.match(/^script=(\d+)$/))) return { script: +m[1] };
+  if (/^\d+$/.test(t)) return { id: +t };
+  return null;
+}
+async function openFromHash() {
+  const p = parseHash();
+  if (!p) { if (S.id) closeIdea(); return; }
+  try {
+    if (p.script) {
+      const r = await api(`api/scripts/${p.script}/idea`);
+      if (r.idea_id) await openIdea(r.idea_id, { scriptId: p.script, focus: 'script' }); else say('That script has no idea yet.', true);
+    } else if (p.id) await openIdea(p.id);
+    else {
+      let hit = S.list.find((i) => i.number === p.number);
+      if (!hit) hit = (await api('api/ideas?view=v2&limit=1000')).find((i) => i.number === p.number);
+      if (hit && hit.id === S.id && S.idea && p.piece) focusPiece(p.piece);
+      else if (hit) await openIdea(hit.id, { piece: p.piece });
+      else say(`There is no idea I-${String(p.number).padStart(3, '0')}.`, true);
+    }
+  } catch (e) { say(e.message, true); }
+}
+window.addEventListener('hashchange', () => {
+  if (location.hash === hashSet) return;
+  if (S.dirty) { history.replaceState(null, '', location.pathname + location.search + (hashSet || '')); guard(() => { hashSet = null; openFromHash(); }); return; }
+  openFromHash();
+});
+
+function say(text, err = false) { const m = $('#listmsg'); m.textContent = text || ''; m.className = 'msg' + (err ? ' err' : ''); }
+
+// ───────── left: view switch, filters, list ─────────
+function drawViewSeg() {
+  const seg = clear($('#viewseg'));
+  for (const [v, t] of [['list', 'List'], ['gaps', 'Gaps'], ['matrix', 'Matrix']]) {
+    seg.append(h('button', { type: 'button', 'aria-pressed': String(S.view === v), text: t, onclick: () => setView(v) }));
+  }
+}
+function setView(v) {
+  S.view = v;
+  $('#app').classList.toggle('wide', v !== 'list');
+  if (v !== 'list') $('#app').classList.remove('detail');
+  drawViewSeg();
+  say('');
+  if (v === 'list') { renderList(); if (S.id) $('#app').classList.add('detail'); }
+  else if (v === 'gaps') loadGaps();
+  else loadMatrix();
 }
 
-function render() {
-  const deck = $('deck');
-  if (!state.ideas.length) {
-    deck.innerHTML = `<div class="empty">${state.status === 'new' ? 'No new ideas. Press Discover to find gaps in the mind map.' : 'Nothing here yet.'}</div>`;
+const FILTERS = [['content_type', 'Type', TYPES], ['stage', 'Stage', STAGES], ['pillar', 'Pillar'], ['emotion', 'Emotion'], ['format', 'Format'], ['storyline', 'Storyline'], ['series', 'Series'], ['origin', 'Origin', ORIGINS]];
+function drawFilters() {
+  const box = clear($('#filters'));
+  let q = S.qEl;
+  if (!q) {
+    q = S.qEl = h('input', { class: 'field', type: 'search', placeholder: 'Search ideas', 'aria-label': 'Search ideas', value: S.f.q });
+    let t;
+    q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { S.f.q = q.value; loadList(); }, 250); });
+  } else q.value = S.f.q;
+  const grid = h('div', { class: 'grid' });
+  for (const [key, label, names] of FILTERS) {
+    const vals = (S.facets[key] || []).filter((x) => x.value);
+    const sel = h('select', { class: 'field', 'aria-label': label, onchange: (e) => { S.f[key] = e.target.value; drawFilters(); loadList(); } },
+      h('option', { value: '', text: label === 'Series' ? 'Any series' : `Any ${label.toLowerCase()}` }),
+      vals.map((x) => h('option', { value: x.value, text: `${(names && names[x.value]) || x.value} (${x.count})` })));
+    if (S.f[key] && !vals.some((x) => x.value === S.f[key])) sel.append(h('option', { value: S.f[key], text: (names && names[S.f[key]]) || S.f[key] }));
+    sel.value = S.f[key];
+    grid.append(sel);
+  }
+  const on = Object.entries(S.f).filter(([k, v]) => k !== 'q' && v).length;
+  const det = h('details', { class: 'fdet', open: on > 0 || S.filtersOpen }, h('summary', { text: on ? `Filters (${on} on)` : 'Filters' }), grid);
+  det.addEventListener('toggle', () => { S.filtersOpen = det.open; });
+  const active = Object.values(S.f).some(Boolean);
+  add(box, [q, det, active ? h('div', { class: 'row' }, h('button', { class: 'btn link', type: 'button', text: 'Clear all filters',
+    onclick: () => { Object.keys(S.f).forEach((k) => { S.f[k] = ''; }); drawFilters(); loadList(); } })) : null]);
+}
+
+async function loadFacets() { try { S.facets = await api('api/ideas/facets'); } catch (e) { S.facets = {}; } }
+async function loadList() {
+  const p = new URLSearchParams({ view: 'v2', limit: '1000' });
+  for (const [k, v] of Object.entries(S.f)) if (v) p.set(k, v);
+  const stamp = ++S.stamp;
+  try {
+    const list = await api('api/ideas?' + p);
+    if (stamp !== S.stamp) return;
+    S.list = list;
+    drawFilters();
+    if (S.view === 'list') renderList();
+  } catch (e) { say('Could not load the ideas: ' + e.message, true); }
+}
+const score100 = (s) => (s > 10 ? s : s * 10);
+const scoreText = (s) => (s > 10 ? String(Math.round(s)) : Number(s).toFixed(1));
+function scoreDot(s) { const n = score100(s); return n >= 65 ? 'good' : n >= 45 ? 'mid' : ''; }
+function renderList() {
+  const box = clear($('#listbody'));
+  const list = S.list.slice().sort((a, b) => (S.fresh.has(b.id) - S.fresh.has(a.id)) || (b.number - a.number));
+  box.append(h('div', { class: 'listcount' }, h('span', { text: plural(list.length, 'idea') })));
+  if (!list.length) { box.append(h('p', { class: 'empty', text: Object.values(S.f).some(Boolean) ? 'No ideas match these filters.' : 'No ideas yet. Use New idea to add one.' })); return; }
+  const items = h('div', { class: 'items', role: 'listbox', 'aria-label': 'Ideas' });
+  for (const i of list) {
+    const tags = [i.pillar, i.emotion].filter(Boolean);
+    const c = i.counts || {};
+    const hooks = c.hooks != null ? c.hooks : (i.hooks || []).length, pieces = c.pieces != null ? c.pieces : (c.outputs || 0);
+    items.append(h('div', { class: 'item', role: 'option', tabindex: '0', 'data-id': i.id, 'aria-selected': String(i.id === S.id),
+      onclick: () => guard(() => openIdea(i.id)), onkeydown: (e) => { if (e.key === 'Enter') guard(() => openIdea(i.id)); } },
+      h('div', { class: 't' }, h('span', { class: 'code', text: i.code }), h('span', { class: 'title', text: i.title })),
+      h('div', { class: 'meta' }, S.fresh.has(i.id) ? h('span', { class: 'chip new', text: 'New' }) : null,
+        h('span', { text: TYPES[i.content_type] || '' }),
+        h('span', { class: 'st' }, h('span', { class: 'dot ' + i.stage }), STAGES[i.stage] || i.stage),
+        i.best_hook_score != null ? h('span', { class: 'st', title: 'Best hook score' }, h('span', { class: 'dot ' + scoreDot(i.best_hook_score) }), `Hook ${scoreText(i.best_hook_score)}`) : null),
+      h('div', { class: 'counts' }, `${plural(hooks, 'hook')} · ${plural(c.scripts || 0, 'script')} · ${plural(pieces, 'piece')}`,
+        (c.posted > 0 || i.stage === 'posted') ? [' · ', h('span', { class: 'posted', text: 'posted' })] : null),
+      tags.length ? h('div', { class: 'tags' }, tags.map((t) => h('span', { class: 'chip', title: t, text: trunc(t) }))) : null));
+  }
+  box.append(items);
+}
+function markSelected() {
+  document.querySelectorAll('#listbody .item').forEach((n) => n.setAttribute('aria-selected', String(Number(n.dataset.id) === S.id)));
+  const el = $('#listbody .item[aria-selected=true]');
+  if (el) el.scrollIntoView({ block: 'nearest' });
+}
+function refreshRow(idea) {
+  const i = S.list.findIndex((x) => x.id === idea.id);
+  if (i >= 0) { S.list[i] = { ...S.list[i], ...idea }; if (S.view === 'list') renderList(); }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('input, select, textarea') || e.metaKey || e.ctrlKey || e.altKey || S.view !== 'list') return;
+  const k = e.key.toLowerCase();
+  if (k !== 'j' && k !== 'k') return;
+  const list = S.list.slice().sort((a, b) => (S.fresh.has(b.id) - S.fresh.has(a.id)) || (b.number - a.number));
+  if (!list.length) return;
+  const at = list.findIndex((i) => i.id === S.id);
+  const next = list[Math.max(0, Math.min(list.length - 1, at + (k === 'j' ? 1 : -1)))];
+  if (next && next.id !== S.id) { e.preventDefault(); guard(() => openIdea(next.id)); }
+});
+
+// ───────── New idea ─────────
+const NEW_TABS = [['discover', 'Discover', 'Let the mind map suggest ideas'], ['reel', 'From a reel', 'Turn a reel you saw into an idea'],
+  ['own', 'Write my own', 'Type an idea yourself']];
+function toggleNew(tab) {
+  const p = $('#newpanel');
+  if (tab === undefined) tab = p.hidden ? (S.newTab || 'discover') : null;
+  S.newTab = tab;
+  p.hidden = !tab;
+  if (tab) drawNew();
+}
+$('#newbtn').onclick = () => toggleNew();
+function drawNew() {
+  const p = clear($('#newpanel'));
+  const tabs = h('div', { class: 'newtabs' }, NEW_TABS.map(([k, t, d]) => h('button', { type: 'button', title: d, 'aria-pressed': String(S.newTab === k), text: t, onclick: () => toggleNew(k) })));
+  const about = (NEW_TABS.find((x) => x[0] === S.newTab) || [])[2];
+  p.append(tabs, about ? h('p', { class: 'dim', text: about }) : null);
+  if (S.newTab === 'discover') p.append(discoverForm());
+  if (S.newTab === 'reel') p.append(reelForm());
+  if (S.newTab === 'own') p.append(ownForm());
+}
+const optSel = (key, items, label, cur, onchange) => h('select', { class: 'field', 'aria-label': label, onchange, value: cur },
+  h('option', { value: '', text: label }), (items || []).map((x) => h('option', { value: x.id, text: x.title })));
+function discoverForm() {
+  const d = S.discover;
+  const msg = h('div', { class: 'msg', 'aria-live': 'polite' });
+  const structure = optSel('structure', S.opts.structure, 'Pick a structure', d.structure_id, (e) => { d.structure_id = e.target.value; });
+  structure.hidden = d.mode !== 'transfer';
+  const n = h('input', { class: 'field', style: 'width:84px', type: 'number', min: '1', max: '10', value: d.n, 'aria-label': 'How many ideas', onchange: (e) => { d.n = e.target.value; } });
+  n.disabled = d.mode === 'transfer';
+  const go = h('button', { class: 'btn primary', type: 'button', text: 'Discover' });
+  go.onclick = () => runDiscover(go, msg);
+  const mode = h('select', { class: 'field', 'aria-label': 'Mode', onchange: (e) => { d.mode = e.target.value; structure.hidden = d.mode !== 'transfer'; n.disabled = d.mode === 'transfer'; } },
+    h('option', { value: 'gap', text: 'Fill a gap in the mind map' }), h('option', { value: 'transfer', text: 'Copy a structure into WMV' }));
+  mode.value = d.mode;
+  return h('div', { class: 'form' }, mode,
+    h('div', { class: 'two' }, optSel('angle', S.opts.angle, 'Any angle', d.angle_id, (e) => { d.angle_id = e.target.value; }), optSel('persona', S.opts.persona, 'Any persona', d.persona_id, (e) => { d.persona_id = e.target.value; })),
+    h('div', { class: 'two' }, optSel('emotion', S.opts.emotion, 'Any emotion', d.emotion, (e) => { d.emotion = e.target.value; }), structure),
+    h('div', { class: 'row' }, h('label', { class: 'dim' }, 'How many '), n, go), msg);
+}
+async function runDiscover(btn, msg, extra = {}) {
+  const d = S.discover;
+  const body = { mode: d.mode, n: Number(d.n) || 10, ...extra };
+  if (d.angle_id && !body.angle_id) body.angle_id = Number(d.angle_id);
+  if (d.persona_id && !body.persona_id) body.persona_id = Number(d.persona_id);
+  if (d.structure_id) body.structure_id = Number(d.structure_id);
+  if (d.emotion) body.emotion = Number(d.emotion);
+  if (d.mode === 'transfer' && !body.structure_id) { msg.textContent = 'Pick a structure to copy.'; msg.className = 'msg err'; return null; }
+  btn.disabled = true;
+  msg.className = 'msg'; msg.textContent = d.mode === 'transfer' ? 'Copying the structure into 3 WMV ideas…' : `Searching for gaps and writing ${body.n} ideas…`;
+  try {
+    const res = await post('api/ideas/discover', body);
+    msg.textContent = `${plural(res.ideas.length, 'new idea')}${res.errors && res.errors.length ? `, ${res.errors.length} could not be written` : ''}.`;
+    await showFresh(res.ideas.map((i) => i.id));
+    return res;
+  } catch (e) { msg.className = 'msg err'; msg.textContent = 'Discover failed: ' + e.message; return null; } finally { btn.disabled = false; }
+}
+async function showFresh(ids) {
+  S.newTab = null; $('#newpanel').hidden = true;
+  ids.forEach((i) => S.fresh.add(i));
+  Object.keys(S.f).forEach((k) => { S.f[k] = ''; });
+  await Promise.all([loadFacets(), loadList()]);
+  if (S.view !== 'list') setView('list');
+  if (ids.length) { say(`${plural(ids.length, 'new idea')} added at the top of the list.`); await openIdea(ids[0]); }
+}
+
+function reelForm() {
+  const r = S.fromReel;
+  const msg = h('div', { class: 'msg', 'aria-live': 'polite' });
+  const url = h('input', { class: 'field', type: 'url', placeholder: 'Paste an Instagram post or reel, TikTok or X link', 'aria-label': 'Reel link', value: r.url || '', oninput: (e) => { r.url = e.target.value; } });
+  const type = h('select', { class: 'field', 'aria-label': 'Make it a', onchange: (e) => { r.content_type = e.target.value; } },
+    h('option', { value: 'either', text: 'Reel or carousel, either' }), h('option', { value: 'reel', text: 'A reel' }), h('option', { value: 'carousel', text: 'A carousel' }));
+  type.value = r.content_type || 'either';
+  const city = h('select', { class: 'field', 'aria-label': 'City', onchange: (e) => { r.city = e.target.value; } }, h('option', { value: '', text: "The original's city" }), h('option', { value: 'dubai', text: 'Dubai' }), h('option', { value: 'bangalore', text: 'Bangalore' }));
+  city.value = r.city || '';
+  const match = h('select', { class: 'field', 'aria-label': 'How close to the original', onchange: (e) => { r.match = e.target.value; } },
+    h('option', { value: '', text: "Keep the original's format and look" }), h('option', { value: 'yes', text: "Keep the original's format", hidden: true }), h('option', { value: 'no', text: 'Borrow the pattern only' }));
+  match.value = r.match || '';
+  const go = h('button', { class: 'btn primary', type: 'button', text: 'Make an idea from this reel' });
+  const run = () => runFromReel(go, msg);
+  go.onclick = run;
+  const using = r.ref_id ? `Using saved reference #${r.ref_id}.` : r.reel_node_id ? 'Using the reel you picked on the Reels page.' : '';
+  return h('div', { class: 'form' }, using ? h('p', { class: 'dim', text: using }) : null, url, h('div', { class: 'two' }, type, city), match, go, msg);
+}
+async function runFromReel(btn, msg) {
+  const r = S.fromReel;
+  const body = { content_type: r.content_type || 'either' };
+  if (r.city) body.city = r.city;
+  if (r.match) body.match = r.match === 'yes';
+  if (r.url && r.url.trim()) body.url = r.url.trim(); else if (r.ref_id) body.ref_id = r.ref_id; else if (r.reel_node_id) body.reel_node_id = r.reel_node_id;
+  else { msg.className = 'msg err'; msg.textContent = 'Paste a reel link first.'; return; }
+  btn.disabled = true;
+  msg.className = 'msg'; msg.textContent = 'Sending the reel…';
+  const fail = (text) => {
+    msg.className = 'msg err'; clear(msg);
+    msg.append(text + ' ', h('button', { class: 'btn small', type: 'button', text: 'Try again', onclick: () => runFromReel(btn, msg) }));
+    btn.disabled = false;
+  };
+  try {
+    const start = await post('api/ideas/from-reel', body);
+    let job = await pollJob(start.job_id, (j) => { msg.className = 'msg'; msg.textContent = jobWords(j); });
+    if (job.status === 'failed') return fail(jobError(job));
+    if (job.kind === 'blueprint' || (job.result && job.result.next_job_id && !job.result.idea_id)) {
+      const nid = job.result && job.result.next_job_id;
+      if (!nid) return fail((job.result && job.result.next_error) || 'The reel was read, but the idea was not written.');
+      job = await pollJob(nid, (j) => { msg.className = 'msg'; msg.textContent = jobWords(j); });
+      if (job.status === 'failed') return fail(jobError(job));
+    }
+    const id = job.result && job.result.idea_id;
+    if (!id) return fail('The idea was not saved.');
+    msg.textContent = 'Done.';
+    S.fromReel = {};
+    btn.disabled = false;
+    await showFresh([id]);
+  } catch (e) { fail(e.message); }
+}
+
+function ownForm() {
+  const o = { title: '', pitch: '', content_type: 'either', pillar: '', emotion: '', format: '', storyline: '' };
+  const msg = h('div', { class: 'msg', 'aria-live': 'polite' });
+  const inp = (k, label, ph) => h('input', { class: 'field', 'aria-label': label, placeholder: ph || label, list: 'dl-' + k, oninput: (e) => { o[k] = e.target.value; } });
+  const type = h('select', { class: 'field', 'aria-label': 'Type', onchange: (e) => { o.content_type = e.target.value; } },
+    h('option', { value: 'either', text: 'Reel or carousel, either' }), h('option', { value: 'reel', text: 'A reel' }), h('option', { value: 'carousel', text: 'A carousel' }));
+  const go = h('button', { class: 'btn primary', type: 'button', text: 'Add idea' });
+  go.onclick = async () => {
+    if (!o.title.trim()) { msg.className = 'msg err'; msg.textContent = 'Give it a title first.'; return; }
+    go.disabled = true;
+    try {
+      const body = {};
+      for (const [k, v] of Object.entries(o)) if (String(v).trim()) body[k] = String(v).trim();
+      const idea = await post('api/ideas', body);
+      toggleNew(null);
+      await showFresh([idea.id]);
+    } catch (e) { msg.className = 'msg err'; msg.textContent = e.message; } finally { go.disabled = false; }
+  };
+  return h('div', { class: 'form' }, h('input', { class: 'field', 'aria-label': 'Title', placeholder: 'Title', oninput: (e) => { o.title = e.target.value; } }),
+    h('textarea', { class: 'field', 'aria-label': 'The idea in a few lines', placeholder: 'The idea in a few lines', rows: '3', oninput: (e) => { o.pitch = e.target.value; } }),
+    type, h('div', { class: 'two' }, inp('pillar', 'Pillar (optional)'), inp('emotion', 'Emotion (optional)')),
+    h('div', { class: 'two' }, inp('format', 'Format (optional)'), inp('storyline', 'Storyline (optional)')), go, msg);
+}
+
+// ───────── Gaps ─────────
+function gapColor(c) {
+  if (c.best_score != null) return `rgba(255,255,255,${(0.14 + Math.max(0, Math.min(1, c.best_score)) * 0.6).toFixed(2)})`;
+  if (c.scripts) return 'rgba(59,179,201,.22)';
+  return '#0e0e0e';
+}
+async function loadGaps() {
+  const box = clear($('#listbody'));
+  box.append(h('p', { class: 'dim', text: 'Loading the grid…' }));
+  try {
+    const grid = await api('api/gapgrid');
+    const cells = new Map(grid.cells.map((c) => [`${c.angle_id}:${c.persona_id}`, c]));
+    const head = h('thead', {}, h('tr', {}, h('th', { class: 'corner', text: 'Angle (down) and persona (across)' }), grid.personas.map((p) => h('th', { title: p.title }, h('span', { text: p.title })))));
+    const body = h('tbody', {}, grid.angles.map((a) => h('tr', {}, h('th', { title: a.title, text: a.title }), grid.personas.map((p) => {
+      const c = cells.get(`${a.id}:${p.id}`);
+      const bright = c.best_score != null && c.best_score > 0.55;
+      const label = `${a.title} with ${p.title}: ${plural(c.ideas, 'idea')} (${c.saved} saved, ${c.rejected} rejected), ${plural(c.scripts, 'script')}${c.best_score != null ? `, best score ${c.best_score.toFixed(2)}` : ''}`;
+      const b = h('button', { type: 'button', class: c.linked >= 1 ? 'linked' : '', style: `background:${gapColor(c)};${bright ? 'color:#000' : ''}`, title: label, 'aria-label': label,
+        onclick: () => gapCell(b, a, p) }, h('span', { text: c.ideas || '' }), c.scripts ? h('span', { class: 's', style: bright ? 'color:#064' : '', text: String(c.scripts) }) : null);
+      return h('td', {}, b);
+    }))));
+    const gaps = grid.cells.filter((c) => !c.ideas && !c.scripts).length;
+    clear(box).append(
+      h('p', { class: 'dim', text: `${gaps} of ${grid.cells.length} angle and persona pairs have nothing yet. Tap any cell to write 3 ideas for that pair.` }),
+      h('div', { class: 'legend' }, h('span', {}, h('span', { class: 'sw', style: 'background:#0e0e0e' }), 'Empty gap'), h('span', {}, h('span', { class: 'sw', style: 'background:rgba(255,255,255,.3)' }), 'Has ideas (brighter is a better score)'),
+        h('span', {}, h('span', { class: 'sw', style: 'background:rgba(59,179,201,.4)' }), 'Has scripts (the blue number says how many)'), h('span', {}, h('span', { class: 'dot', style: 'background:var(--purple)' }), ' Linked in the mind map')),
+      h('div', { class: 'msg', id: 'gapmsg', 'aria-live': 'polite' }), h('div', { class: 'gridwrap' }, h('table', { class: 'g' }, head, body)));
+  } catch (e) { clear(box).append(h('p', { class: 'err', text: 'Could not load the grid: ' + e.message })); }
+}
+async function gapCell(btn, a, p) {
+  if (btn.classList.contains('busy')) return;
+  btn.classList.add('busy');
+  const msg = $('#gapmsg');
+  msg.className = 'msg'; msg.textContent = `Writing 3 ideas for ${a.title} and ${p.title}…`;
+  try {
+    const res = await post('api/ideas/discover', { n: 3, angle_id: a.id, persona_id: p.id });
+    await showFresh(res.ideas.map((i) => i.id));
+  } catch (e) { msg.className = 'msg err'; msg.textContent = 'Could not write ideas: ' + e.message; } finally { btn.classList.remove('busy'); }
+}
+
+// ───────── Matrix ─────────
+const LEVEL_NAMES = { none: 'stills', cover: 'first slide moves', all: 'every slide moves' };
+const topLevel = (levels) => (levels || []).slice(-1)[0] || '';
+S.mx = { city: 'dubai' };
+async function mapLimit(items, n, fn) {
+  const out = []; let i = 0;
+  await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => { while (i < items.length) { const k = i++; out[k] = await fn(items[k]); } }));
+  return out;
+}
+async function loadMatrix() {
+  const box = clear($('#listbody'));
+  box.append(h('p', { class: 'dim', text: 'Loading the matrix…' }));
+  try {
+    const city = S.mx.city;
+    const [ds, mx, all] = await Promise.all([api('api/carousel-studio/designs'), api('api/carousel-studio/matrix?city=' + city), api('api/ideas?view=v2&content_type=carousel&limit=1000')]);
+    const withScripts = all.filter((i) => i.counts && i.counts.scripts > 0);
+    const details = await mapLimit(withScripts, 6, async (i) => S.cache[i.id] || (S.cache[i.id] = await api('api/ideas/' + i.id)));
+    const rows = details.map((d) => ({ d, s: d.scripts.find((s) => s.kind === 'carousel' && s.city === city && s.studio_id) })).filter((r) => r.s);
+    const head = h('thead', {}, h('tr', {}, h('th', { class: 'corner', text: 'Idea' }), ds.designs.map((d) => h('th', { title: d.name }, h('span', { text: d.name })))));
+    const body = h('tbody', {}, rows.map(({ d, s }) => h('tr', {}, h('th', { title: d.title, text: `${d.code} ${d.title}` }), ds.designs.map((g) => {
+      const levels = ((mx.rows[s.studio_id] || {})[g.slug]) || [];
+      const b = h('button', { type: 'button', 'aria-label': `${d.title}, ${g.name}: ${levels.length ? LEVEL_NAMES[topLevel(levels)] : 'not made yet'}`, title: levels.length ? `Made: ${LEVEL_NAMES[topLevel(levels)]}` : 'Not made yet. Open to make it.',
+        onclick: () => { setView('list'); guard(() => openIdea(d.id, { scriptId: s.id, design: g.slug })); } }, levels.length ? h('span', { class: 'rdot ' + topLevel(levels) }) : h('span', { class: 'faint', text: '·' }));
+      return h('td', {}, b);
+    }))));
+    clear(box).append(
+      h('div', { class: 'row' }, h('div', { class: 'seg', role: 'group', 'aria-label': 'City' }, ['dubai', 'bangalore'].map((c) => h('button', { type: 'button', 'aria-pressed': String(c === city), text: CITY[c], onclick: () => { S.mx.city = c; loadMatrix(); } }))),
+        h('span', { class: 'dim', text: `${plural(rows.length, 'idea')} with a carousel script in ${CITY[city]}` })),
+      h('p', { class: 'dim', text: 'A dot means that design has been made for the idea. A small dot is stills, a ringed dot has the first slide moving, a blue dot moves on every slide. Click any cell to open the idea with that design ready.' }),
+      h('div', { class: 'gridwrap' }, h('table', { class: 'g' }, head, body)));
+  } catch (e) { clear(box).append(h('p', { class: 'err', text: 'Could not load the matrix: ' + e.message })); }
+}
+
+// ───────── right: one idea ─────────
+function closeIdea() {
+  clearTimeout(buildTimer); S.pt = null;
+  S.id = null; S.idea = null; S.script = null; S.work = null; S.dirty = false; S.scriptId = null; S.cp = null; S.editFor = null;
+  $('#app').classList.remove('detail');
+  drawEmptyRight(); markSelected();
+}
+function drawEmptyRight() { clear($('#right')).append(h('div', { class: 'empty-right' }, h('div', {}, h('p', { text: 'Pick an idea on the left to see it here.' }), h('p', { class: 'dim', text: 'Or press New idea to add one.' })))); }
+
+async function openIdea(id, o = {}) {
+  S.id = id;
+  S.dirty = false; S.panel = null; S.adding = false; S.cp = null; S.report = null; S.hookNew = new Set(); S.hookEdited = new Set(); S.editFor = null;
+  S.pendingDesign = o.design || null;
+  markSelected();
+  $('#app').classList.add('detail');
+  if (S.view !== 'list') { S.view = 'list'; $('#app').classList.remove('wide'); drawViewSeg(); renderList(); markSelected(); }
+  const right = clear($('#right'));
+  right.append(h('p', { class: 'dim', text: 'Opening…' }));
+  try {
+    const idea = await api('api/ideas/' + id);
+    if (S.id !== id) return;
+    S.idea = idea; S.cache[id] = idea;
+    setHash(idea.code + (o.piece ? '/' + o.piece : ''));
+    const pick = o.scriptId || (idea.scripts.find((s) => s.id === S.scriptId) || {}).id || defaultScript(idea);
+    S.scriptId = pick || null; S.script = null; S.work = null;
+    drawIdea();
+    right.scrollTop = 0; window.scrollTo(0, 0);
+    if (S.scriptId) await loadScript(S.scriptId);
+    if (o.piece) focusPiece(o.piece);
+    else if (o.focus === 'script') scrollToPanel('script');
+  } catch (e) { clear(right).append(h('p', { class: 'err', text: 'Could not open this idea: ' + e.message }), h('button', { class: 'btn back', type: 'button', text: 'Back to the list', onclick: closeIdeaToList })); }
+}
+function defaultScript(idea) {
+  const want = idea.content_type === 'either' ? null : idea.content_type;
+  const s = idea.scripts.find((x) => x.kind === want) || idea.scripts[0];
+  return s ? s.id : null;
+}
+function closeIdeaToList() { guard(() => { closeIdea(); setHash(''); }); }
+
+// panels: five collapsible sections under the stage rail
+const PANELS = [['idea', 'Idea'], ['hooks', 'Hooks'], ['script', 'Script'], ['storyboard', 'Storyboard'], ['content', 'Content']];
+function drawIdea() {
+  const right = clear($('#right'));
+  right.append(h('button', { class: 'btn small back', type: 'button', text: '‹ Back to the list', onclick: closeIdeaToList }), h('section', { class: 'card head', id: 'c-head' }),
+    PANELS.map(([k, t], n) => {
+      const open = S.open[k];
+      const pnl = h('section', { class: 'pnl' + (open ? '' : ' closed'), id: 'p-' + k });
+      const head = h('button', { class: 'ph', type: 'button', 'aria-expanded': String(open), 'aria-controls': 'b-' + k, onclick: () => togglePanel(k) },
+        h('span', { class: 'pn', text: String(n + 1) }), h('span', { class: 'pt', text: t }), h('span', { class: 'ps', id: 's-' + k }), h('span', { class: 'pc', 'aria-hidden': 'true', text: open ? '–' : '+' }));
+      pnl.append(head, h('div', { class: 'pb', id: 'b-' + k }, k === 'content' ? [h('div', { class: 'builder-line', id: 'builderline' }), h('div', { id: 'pieces' }), h('div', { class: 'make', id: 'c-create' })] : null));
+      return pnl;
+    }));
+  drawHead(); drawBreakdown(); drawHooks(); drawScript(); drawStoryboard(); drawCreate(); drawOutputs(); schedulePoll();
+}
+function togglePanel(k, want) {
+  const open = want === undefined ? !S.open[k] : want;
+  S.open[k] = open;
+  const p = $('#p-' + k); if (!p) return;
+  p.classList.toggle('closed', !open);
+  const head = p.querySelector('.ph');
+  head.setAttribute('aria-expanded', String(open)); head.querySelector('.pc').textContent = open ? '–' : '+';
+}
+function scrollToPanel(k) {
+  togglePanel(k, true);
+  const p = $('#p-' + k); if (!p) return;
+  p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  p.classList.add('flash'); setTimeout(() => p.classList.remove('flash'), 1400);
+}
+function setSummary(k, text) { const e = $('#s-' + k); if (e) e.textContent = text; }
+function summarize() {
+  const i = S.idea; if (!i) return;
+  const filled = FILLABLE.filter((f) => i[f]).length;
+  setSummary('idea', [TYPES[i.content_type] || 'Either', cityName(i.city_scope), i.pillar, i.emotion].filter(Boolean).join(' · ') + (filled < 5 ? ` · ${5 - filled} fields empty` : ''));
+  const pick = i.hooks.find((k) => k.pick);
+  setSummary('hooks', i.hooks.length ? `${plural(i.hooks.length, 'hook')}${pick ? ` · ${pick.id.toUpperCase()} starred` : ''}${i.best_hook_score != null ? ` · best ${scoreText(i.best_hook_score)}` : ''}` : 'No hooks yet');
+  const s = S.script, ls = i.scripts.find((x) => x.id === S.scriptId);
+  setSummary('script', !i.scripts.length ? 'Not written yet' : !s || !ls ? plural(i.scripts.length, 'script') : [plural(i.scripts.length, 'script'), `v${s.versions.length}`, SCRIPT_STATUS[s.status] || s.status,
+    ls.runtime_s != null ? `${Math.round(ls.runtime_s)} s` : null, (ls.silences || []).length ? plural(ls.silences.length, 'silent stretch', 'silent stretches') : null].filter(Boolean).join(' · '));
+  setSummary('storyboard', storyboardSummary());
+  const pieces = pieceGroups(i.outputs || []);
+  setSummary('content', pieces.length ? `${plural(pieces.length, 'piece')}${pieces.some((g) => g.posted) ? ` · ${pieces.filter((g) => g.posted).length} posted` : ''}` : 'Nothing made yet');
+}
+function dataLists() {
+  const box = h('div', { hidden: true });
+  const fromFacet = (k) => (S.facets[k] || []).map((x) => x.value).filter(Boolean);
+  const titles = (a) => (a || []).map((x) => x.title);
+  const sets = { pillar: fromFacet('pillar'), emotion: [...new Set([...fromFacet('emotion'), ...titles(S.opts.emotion)])], format: [...new Set([...fromFacet('format'), ...titles(S.opts.format)])],
+    storyline: fromFacet('storyline'), series: fromFacet('series'), persona: titles(S.opts.persona), angle: (S.opts.angle || []).map((a) => a.title.split(' · ')[0]) };
+  for (const [k, v] of Object.entries(sets)) box.append(h('datalist', { id: 'dl-' + k }, v.map((x) => h('option', { value: x }))));
+  return box;
+}
+// the "Write my own" form uses the same lists; keep them on the page once
+function ensureLists() { if (!$('#dl-host')) document.body.append(Object.assign(dataLists(), { id: 'dl-host' })); }
+
+// stage rail (read only): Idea → Script → Storyboard → Build → Made → Posted
+const RAIL_AT = { idea: 0, scripted: 1, storyboarded: 2, building: 3, made: 4, posted: 5 };
+const railIndex = (i) => RAIL_AT[i.stage] || 0;
+function drawRail(i) {
+  const at = railIndex(i);
+  const rail = h('div', { class: 'rail', role: 'list', 'aria-label': 'Where this idea is' }, RAIL.map((t, n) => h('div', { class: 'st' + (n < at ? ' done' : n === at ? ' now' : ''), role: 'listitem', 'aria-current': n === at ? 'step' : null, text: t })));
+  const open = (i.builds || []).filter((b) => b.open);
+  // a made or posted idea stays where it is: an open build shows as a badge
+  const badge = open.length && (i.stage === 'made' || i.stage === 'posted')
+    ? h('div', { class: 'row', style: 'margin-top:8px' }, open.map((b) => h('span', { class: 'chip' }, h('span', { class: 'dot building' }), `Building ${b.new_piece_code}: ${stepWords(b)}`))) : null;
+  return h('div', {}, rail, badge);
+}
+
+// header
+function drawHead() {
+  const i = S.idea, box = clear($('#c-head'));
+  const title = h('h2', { text: i.title, tabindex: '0', title: 'Click to rename', role: 'button' });
+  const edit = () => {
+    const inp = h('input', { class: 'field', value: i.title, 'aria-label': 'Title', style: 'font-size:20px;font-weight:600' });
+    title.replaceWith(inp); inp.focus(); inp.select();
+    let done = false;
+    const finish = async (save) => {
+      if (done) return; done = true;
+      const v = inp.value.trim();
+      if (save && v && v !== i.title) { try { await savePatch({ title: v }); } catch (e) { say(e.message, true); } }
+      drawHead();
+    };
+    inp.addEventListener('blur', () => finish(true));
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') finish(true); if (e.key === 'Escape') finish(false); });
+  };
+  title.onclick = edit; title.onkeydown = (e) => { if (e.key === 'Enter') edit(); };
+  box.append(h('div', { class: 'code', text: i.code }), title,
+    h('div', { class: 'meta' }, h('span', { class: 'row', style: 'gap:6px' }, h('span', { class: 'dot ' + i.stage }), STAGES[i.stage] || i.stage), h('span', { text: TYPES[i.content_type] || 'Either' }),
+      h('span', { text: ORIGINS[i.origin] || i.origin }), h('a', { href: `./#node=${i.id}`, text: 'Open in mind map' }),
+      h('button', { class: 'btn small danger', type: 'button', text: 'Delete', onclick: () => confirmDelete(box) })),
+    drawRail(i));
+  if (i.origin === 'discover' && i.stage === 'idea' && i.status === 'new') {
+    const reasons = h('div', { class: 'reasons', hidden: true }, h('span', { class: 'dim', text: 'Why?' }), (S.opts.reason_tags || []).map((r) => h('button', { class: 'btn small', type: 'button', text: r, onclick: () => feedback('reject', r) })));
+    box.append(h('div', { class: 'row', style: 'margin-top:12px' }, h('span', { class: 'dim', text: 'Is this one any good?' }), h('button', { class: 'btn small', type: 'button', text: 'Save', onclick: () => feedback('save') }),
+      h('button', { class: 'btn small', type: 'button', text: 'Reject', onclick: () => { reasons.hidden = !reasons.hidden; } })), reasons);
+  }
+  summarize();
+}
+async function feedback(action, reason) {
+  try {
+    const r = await post(`api/ideas/${S.id}/feedback`, { action, reason_tag: reason || '' });
+    if (action === 'reject') { S.list = S.list.filter((x) => x.id !== S.id); closeIdea(); setHash(''); renderList(); say(`Rejected${reason ? ` (${reason})` : ''}. Discover will learn from it.`); }
+    else { S.idea.status = r.status || 'saved'; drawHead(); say('Saved. Discover will learn from it.'); }
+  } catch (e) { say('Could not record that: ' + e.message, true); }
+}
+function confirmDelete(box, force) {
+  const old = box.querySelector('.confirm'); if (old) old.remove();
+  const note = h('span', { text: force ? 'Content was made from this idea. Delete it anyway? The content stays in the Library.' : 'Delete this idea? You will not see it in the list any more.' });
+  const yes = h('button', { class: 'btn small danger', type: 'button', text: 'Yes, delete', onclick: async () => {
+    try {
+      await api(`api/ideas/${S.id}${force ? '?force=1' : ''}`, { method: 'DELETE' });
+      S.list = S.list.filter((x) => x.id !== S.id); S.dirty = false; closeIdea(); setHash(''); renderList(); say('Idea deleted.');
+    } catch (e) { if (e.status === 409 && !force) confirmDelete(box, true); else say(e.message, true); }
+  } });
+  box.append(h('div', { class: 'confirm' }, note, yes, h('button', { class: 'btn small', type: 'button', text: 'Cancel', onclick: (e) => e.target.closest('.confirm').remove() })));
+}
+async function savePatch(fields) {
+  const res = await patch('api/ideas/' + S.id, fields);
+  S.idea = { ...S.idea, ...res, scripts: res.scripts || S.idea.scripts, outputs: res.outputs || S.idea.outputs, hooks: res.hooks || S.idea.hooks };
+  refreshRow(S.idea);
+  return res;
+}
+async function reloadIdea() {
+  const fresh = await api('api/ideas/' + S.id);
+  S.idea = { ...S.idea, ...fresh }; refreshRow(S.idea);
+  return fresh;
+}
+
+// ── Panel 1: Idea (breakdown + source) ──
+const BREAK_FIELDS = [['content_type', 'Type'], ['city_scope', 'City'], ['pillar', 'Pillar'], ['emotion', 'Emotion'], ['format', 'Format'], ['storyline', 'Storyline'], ['persona', 'Persona'], ['angle', 'Angle'], ['series', 'Series']];
+const FILLABLE = ['pillar', 'emotion', 'storyline', 'persona', 'angle'];
+function drawBreakdown() {
+  const i = S.idea, box = clear($('#b-idea'));
+  const grid = h('div', { class: 'fgrid' });
+  const wrap = (label, ctl, cls) => {
+    const tick = h('span', { class: 'tick', text: 'Saved' });
+    const save = async () => {
+      const key = ctl.dataset.key;
+      const v = ctl.value.trim();
+      if ((i[key] || '') === v) return;
+      try { await savePatch({ [key]: v }); tick.className = 'tick on'; tick.textContent = 'Saved'; setTimeout(() => { tick.className = 'tick'; }, 1800); drawHead(); if (key === 'content_type') drawScript(); }
+      catch (e) { tick.className = 'tick bad'; tick.textContent = e.message; }
+    };
+    ctl.addEventListener(ctl.tagName === 'SELECT' ? 'change' : 'blur', save);
+    return h('div', { class: cls || '' }, h('label', { class: 'lbl' }, label, tick), ctl);
+  };
+  grid.append(wrap('The idea', h('textarea', { class: 'field', 'data-key': 'pitch', rows: '3', value: i.pitch || '' }), 'full'));
+  for (const [key, label] of BREAK_FIELDS) {
+    let ctl;
+    if (key === 'content_type') ctl = h('select', { class: 'field', 'data-key': key }, Object.entries(TYPES).map(([v, t]) => h('option', { value: v, text: t })));
+    else if (key === 'city_scope') ctl = h('select', { class: 'field', 'data-key': key }, h('option', { value: '', text: 'Both cities' }), h('option', { value: 'dubai', text: 'Dubai' }), h('option', { value: 'bangalore', text: 'Bangalore' }));
+    else ctl = h('input', { class: 'field', 'data-key': key, list: 'dl-' + key, placeholder: 'Not set' });
+    ctl.value = i[key] || '';
+    grid.append(wrap(label, ctl));
+  }
+  grid.append(wrap('Notes', h('textarea', { class: 'field', 'data-key': 'notes', rows: '3', placeholder: 'Anything to remember about this idea', value: i.notes || '' }), 'full'));
+  const empty = FILLABLE.filter((f) => !i[f]);
+  if (empty.length) {
+    const msg = h('span', { class: 'msg', id: 'fillmsg', 'aria-live': 'polite' });
+    const go = h('button', { class: 'btn small', type: 'button', text: 'Fill the empty fields' });
+    go.onclick = () => fillBreakdown(go, msg);
+    box.append(h('div', { class: 'row', style: 'margin-bottom:14px' }, go, h('span', { class: 'dim', text: `${empty.map(human).join(', ')} ${empty.length === 1 ? 'is' : 'are'} empty.` }), msg));
+  }
+  box.append(grid);
+  const src = i.source;
+  if (src) {
+    const bp = src.blueprint;
+    const reel = src.reel_node;
+    const url = (reel && reel.url) || (src.ref && src.ref.url);
+    box.append(h('div', { class: 'source' + (src.thumb ? ' thumb' : '') },
+      src.thumb ? h('img', { src: src.thumb, alt: 'Thumbnail of the source reel', loading: 'lazy' }) : null,
+      h('div', {}, h('h4', { text: 'Where it came from' }),
+        reel && reel.title ? h('p', { text: reel.title }) : null,
+        h('p', { class: 'row' }, url ? h('a', { href: url, target: '_blank', rel: 'noopener', text: 'Open the original' }) : null, reel ? h('a', { href: `reels#${reel.id}`, text: 'See it on the Reels page' }) : null),
+        bp ? [bp.hook_why_it_works ? h('p', {}, h('b', { text: 'Why the hook works: ' }), bp.hook_why_it_works) : null,
+          bp.pattern ? h('p', {}, h('b', { text: 'Pattern: ' }), bp.pattern) : null,
+          (bp.pattern_why_it_works || []).length ? h('ul', {}, bp.pattern_why_it_works.map((x) => h('li', { text: x }))) : null] : h('p', { class: 'dim', text: 'This reel has no breakdown yet.' }))));
+    const shots = src.ref_slides || [];
+    if (shots.length) {
+      const lk = src.look;
+      box.append(h('div', { class: 'refshots' },
+        h('h4', { text: `The original (${shots.length} ${shots.length === 1 ? 'picture' : 'pictures'})` }),
+        lk ? h('p', { class: 'dim', text: `${CARRIED[lk.carried_by] || ''} ${lk.why || ''}${lk.borrowed_style ? ' Style it borrows: ' + lk.borrowed_style + '.' : ''}`.trim() }) : null,
+        h('div', { class: 'strip' }, shots.map((u, n) => h('img', { src: u, alt: `The original, picture ${n + 1}`, loading: 'lazy', tabindex: '0', onclick: () => openLightbox(u), onkeydown: (e) => { if (e.key === 'Enter') openLightbox(u); } })))));
+    }
+  }
+  summarize();
+}
+async function fillBreakdown(btn, msg) {
+  btn.disabled = true; msg.className = 'msg'; msg.textContent = 'Waiting in line…';
+  const id = S.id;
+  try {
+    const r = await post(`api/ideas/${id}/breakdown`);
+    if (!r.job_id) { msg.textContent = 'Nothing to fill.'; btn.disabled = false; return; }
+    const job = await pollJob(r.job_id, (j) => { msg.textContent = jobWords(j); });
+    if (job.status === 'failed') { msg.className = 'msg err'; msg.textContent = jobError(job); btn.disabled = false; return; }
+    if (S.id !== id) return;
+    await reloadIdea();
+    drawBreakdown(); drawHead();
+    const m = $('#fillmsg'); const n = Object.keys((job.result || {}).filled || {}).length, sk = ((job.result || {}).skipped || []).length;
+    if (m) m.textContent = `${plural(n, 'field')} filled${sk ? `, ${sk} left empty (no matching mind-map name)` : ''}.`;
+  } catch (e) { msg.className = 'msg err'; msg.textContent = e.message; btn.disabled = false; }
+}
+
+// ── Panel 2: Hooks (the only place hooks are edited) ──
+function scoreChip(sc) {
+  if (!sc || sc.score == null) return h('span', { class: 'chip', text: 'no score' });
+  const tip = [sc.weakest && `Weakest: ${sc.weakest}`, sc.fix && `Fix: ${sc.fix}`].filter(Boolean).join('. ');
+  return h('span', { class: 'chip', title: tip || sc.verdict || '' }, h('span', { class: 'dot ' + scoreDot(sc.score) }), `${scoreText(sc.score)}${sc.verdict ? ' · ' + sc.verdict : ''}`);
+}
+async function refreshHooks() {
+  const f = await api('api/ideas/' + S.id);
+  S.idea.hooks = f.hooks; S.idea.best_hook_score = f.best_hook_score;
+  S.idea.counts = { ...(S.idea.counts || {}), hooks: f.hooks.length };
+  refreshRow(S.idea);
+}
+function drawHooks() {
+  const i = S.idea, box = clear($('#b-hooks'));
+  const msg = h('div', { class: 'msg', id: 'hookmsg', 'aria-live': 'polite' });
+  const sug = h('button', { class: 'btn small', type: 'button', text: 'Suggest 5 more' });
+  sug.onclick = async () => {
+    sug.disabled = true; msg.className = 'msg'; msg.textContent = 'Waiting in line…';
+    try {
+      const { job_id } = await post(`api/ideas/${S.id}/hooks/suggest`, { n: 5 });
+      const job = await pollJob(job_id, (j) => { msg.textContent = jobWords(j); });
+      if (job.status === 'failed') { msg.className = 'msg err'; msg.textContent = jobError(job); sug.disabled = false; return; }
+      (job.result.added || []).forEach((x) => S.hookNew.add(x.id + ':' + x.line));
+      await refreshHooks();
+      drawHooks(); refreshOpening();
+      const m = $('#hookmsg'); if (m) m.textContent = `${plural((job.result.added || []).length, 'new hook')} added${(job.result.skipped || []).length ? `, ${(job.result.skipped || []).length} dropped for breaking brand rules or repeating a hook` : ''}.`;
+    } catch (e) { msg.className = 'msg err'; msg.textContent = e.message; sug.disabled = false; }
+  };
+  if (!i.hooks.length) box.append(h('p', { class: 'dim', text: 'No hooks yet. Add one, or ask for suggestions.' }));
+  for (const k of i.hooks) box.append(hookRow(k));
+  box.append(h('div', { class: 'row', style: 'margin-top:14px' }, h('button', { class: 'btn small', type: 'button', text: 'Add a hook', onclick: () => addHookForm(box) }), sug), msg);
+  summarize();
+}
+function hookRow(k) {
+  const row = h('div', { class: 'hook', id: 'hook-' + k.id });
+  const show = () => {
+    clear(row);
+    const isNew = S.hookNew.has(k.id + ':' + k.line);
+    const star = h('button', { class: 'star', type: 'button', 'aria-pressed': String(!!k.pick), 'aria-label': 'Mark as my favourite', title: 'My favourite', text: k.pick ? 'Favourite' : 'Star',
+      onclick: async () => { try { const r = await post(`api/ideas/${S.id}/hooks/${k.id}/star`); S.idea.hooks = r.hooks; drawHooks(); refreshOpening(); } catch (e) { say(e.message, true); } } });
+    row.append(h('div', { class: 'ltr', text: k.id }),
+      h('div', {}, h('div', { class: 'line', text: k.line }),
+        (k.sub || k.visual) ? h('div', { class: 'meta2' }, k.sub ? h('div', {}, h('b', { text: 'On screen  ' }), k.sub) : null, k.visual ? h('div', {}, h('b', { text: 'We see  ' }), k.visual) : null) : null,
+        h('div', { class: 'row', style: 'margin-top:6px' }, k.type ? h('span', { class: 'chip', title: k.type, text: trunc(k.type, 24) }) : null, k.format ? h('span', { class: 'chip', title: k.format, text: trunc(k.format, 24) }) : null,
+          scoreChip(k.score), k.built ? h('span', { class: 'chip', title: 'A video with this opening has been built', text: 'built' }) : null, isNew ? h('span', { class: 'chip new', text: 'new' }) : null)),
+      h('div', { class: 'tools' }, star, h('button', { class: 'btn small', type: 'button', text: 'Edit', onclick: editMode }),
+        h('button', { class: 'btn small danger', type: 'button', text: 'Delete', onclick: async () => {
+          try { const r = await api(`api/ideas/${S.id}/hooks/${k.id}`, { method: 'DELETE' }); S.idea.hooks = r.hooks; await refreshHooks(); drawHooks(); refreshOpening(); } catch (e) { say(e.message, true); } } })));
+  };
+  const editMode = () => {
+    clear(row);
+    const line = h('textarea', { class: 'field', rows: '2', value: k.line, 'aria-label': 'Hook line' });
+    const sub = h('input', { class: 'field', value: k.sub || '', placeholder: 'On-screen text', 'aria-label': 'On-screen text' });
+    const visual = h('textarea', { class: 'field', rows: '2', value: k.visual || '', placeholder: 'What we see', 'aria-label': 'What we see' });
+    const type = h('input', { class: 'field', value: k.type || '', placeholder: 'Type, for example question', 'aria-label': 'Hook type' });
+    const err = h('span', { class: 'err' });
+    row.append(h('div', { class: 'ltr', text: k.id }), h('div', { class: 'edit', style: 'grid-column:2/-1' }, h('label', { class: 'lbl', text: 'Said' }), line, h('label', { class: 'lbl', text: 'On screen' }), sub, h('label', { class: 'lbl', text: 'What we see' }), visual, h('label', { class: 'lbl', text: 'Type' }), type,
+      h('div', { class: 'row' }, h('button', { class: 'btn small primary', type: 'button', text: 'Save hook', onclick: async () => {
+        try { const r = await patch(`api/ideas/${S.id}/hooks/${k.id}`, { line: line.value, type: type.value, sub: sub.value, visual: visual.value }); Object.assign(k, r); S.hookEdited.add(String(k.id).toLowerCase()); await refreshHooks(); drawHooks(); refreshOpening(); drawCreate(); }
+        catch (e) { err.textContent = e.message; } } }), h('button', { class: 'btn small', type: 'button', text: 'Cancel', onclick: show }), err)));
+  };
+  show();
+  return row;
+}
+function addHookForm(box) {
+  if ($('#newhook')) return;
+  const line = h('textarea', { class: 'field', rows: '2', placeholder: 'The hook line', 'aria-label': 'Hook line' });
+  const sub = h('input', { class: 'field', placeholder: 'On-screen text (optional)', 'aria-label': 'On-screen text' });
+  const type = h('input', { class: 'field', placeholder: 'Type (optional), for example question', 'aria-label': 'Hook type' });
+  const err = h('span', { class: 'err' });
+  const form = h('div', { class: 'panelbox', id: 'newhook' }, line, sub, type, h('div', { class: 'row' },
+    h('button', { class: 'btn small primary', type: 'button', text: 'Add hook', onclick: async () => {
+      if (!line.value.trim()) { err.textContent = 'Write the hook line first.'; return; }
+      try { const nh = await post(`api/ideas/${S.id}/hooks`, { line: line.value, sub: sub.value, type: type.value }); if (nh && nh.id) S.hookEdited.add(String(nh.id).toLowerCase()); await refreshHooks(); drawHooks(); refreshOpening(); drawCreate(); }
+      catch (e) { err.textContent = e.message; } } }), h('button', { class: 'btn small', type: 'button', text: 'Cancel', onclick: () => form.remove() }), err));
+  box.append(form); line.focus();
+}
+
+// ───────── 4. Script ─────────
+function scriptLabel(s) { return `${s.kind === 'carousel' ? 'Carousel' : 'Reel'} · ${cityName(s.city || 'dubai')} · ${s.label && s.label !== 'backfill' ? s.label : 'v' + s.versions}`; }
+// the hook the script opens with: the piece being edited, else the script's pick, else the starred hook, else the first
+function openingHook() {
+  const hooks = (S.idea && S.idea.hooks) || [];
+  const want = (S.editFor && S.editFor.hook) || (S.script && S.script.hook_pick) || (hooks.find((k) => k.pick) || {}).id || (hooks[0] || {}).id;
+  return hooks.find((k) => String(k.id).toLowerCase() === String(want || '').toLowerCase()) || hooks[0] || null;
+}
+function openingBox() {
+  const k = openingHook();
+  const box = h('div', { class: 'opening', id: 'opening' });
+  if (!k) box.append(h('span', { class: 'ol dim', text: 'No opening hook yet. Add one in the Hooks panel.' }));
+  else box.append(h('span', { class: 'ol' }, h('b', { text: `Opening hook: ${String(k.id).toUpperCase()} · ` }), k.line));
+  box.append(h('a', { href: '#hooks', class: 'dim', text: 'Change it in Hooks', onclick: (e) => { e.preventDefault(); scrollToPanel('hooks'); } }));
+  return box;
+}
+function refreshOpening() { const o = $('#opening'); if (o) o.replaceWith(openingBox()); drawCreate(); }
+function bannerBox() {
+  if (!S.editFor) return null;
+  return h('div', { class: 'banner', id: 'editbanner' }, h('span', {}, `Editing for ${S.editFor.code}${S.editFor.hook ? ' · hook ' + String(S.editFor.hook).toUpperCase() : ''}`),
+    h('span', { class: 'dim', text: 'Saving makes a new script version. Rebuilding is started from the Content panel.' }), h('span', { class: 'spacer' }),
+    h('button', { class: 'btn small', type: 'button', text: 'Done', onclick: () => { S.editFor = null; S.pt = null; drawScript(); refreshOpening(); } }));
+}
+function drawScript() {
+  const i = S.idea, box = clear($('#b-script'));
+  if (!i) return;
+  summarize();
+  if (i.scripts.length) {
+    const tabs = h('div', { class: 'stabs', role: 'tablist' }, i.scripts.map((s) => h('button', { type: 'button', role: 'tab', 'aria-pressed': String(s.id === S.scriptId && !S.adding), text: scriptLabel(s),
+      onclick: () => { if (s.id === S.scriptId && !S.adding) return; guard(() => { S.adding = false; S.scriptId = s.id; S.dirty = false; S.panel = null; S.report = null; loadScript(s.id); }); } })),
+      h('button', { type: 'button', 'aria-pressed': String(S.adding), text: '+ Write another', onclick: () => { S.adding = true; drawScript(); } }));
+    box.append(tabs);
+  }
+  if (!i.scripts.length || S.adding) { box.append(generatePanel()); return; }
+  if (!S.script) { box.append(h('p', { class: 'dim', text: 'Opening the script…' })); return; }
+  const sc = S.script;
+  if (!sc.draft || !Object.keys(sc.draft).length) { box.append(waitingPanel()); return; }
+  const ls = i.scripts.find((x) => x.id === sc.id) || {};
+  box.append(bannerBox(), h('div', { class: 'row', style: 'margin-bottom:10px' }, h('span', { class: 'chip' }, SCRIPT_STATUS[sc.status] || sc.status),
+    h('span', { class: 'chip' }, `Version ${sc.versions.length}`), h('span', { class: 'chip dirty', id: 'dirtychip', hidden: !S.dirty, text: 'Unsaved changes' }),
+    (ls.recovered || (sc.draft.recovered && sc.draft._origin === 'recovered')) ? h('span', { class: 'dim', text: 'Recovered from the finished video: wording and timings are as built.' }) : null));
+  if (!isCarousel()) box.append(h('div', { id: 'runtime', style: 'margin-bottom:12px' }), openingBox());
+  box.append(isCarousel() ? carouselEditor() : reelEditor(), actionsBar());
+  updateMetrics();
+}
+const fmtSecs = (a, b) => `${n1(a)}–${n1(b)} s`;
+function runtimeBox() {
+  const sc = S.script, box = $('#runtime'); if (!box || !sc || isCarousel()) return;
+  clear(box);
+  const w = S.work || {};
+  const words = (w.lines || []).reduce((n, l) => n + (l.voiced === false ? 0 : String(l.say || '').trim().split(/\s+/).filter(Boolean).length), 0);
+  const bits = [];
+  const pt = S.editFor && S.pt && S.pt.timed && S.pt.clock && S.pt.clock.time_offset_s != null ? S.pt : null;
+  if (pt) bits.push(`Runtime ${n1(pt.runtime_s)} s in ${S.editFor.code}`);
+  else if (sc.timed && sc.runtime_s != null) bits.push(`Runtime ${n1(sc.runtime_s)} s as built`);
+  else bits.push(`${plural(words, 'spoken word')} · about ${Math.round(words / 2.6)} s (estimate; this script has no timings)`);
+  box.append(h('div', { class: 'runtime', text: bits.join(' · ') }));
+  for (const sl of ((pt || sc).silences || [])) box.append(h('div', { class: 'silence', role: 'alert', text: `No voice for ${n1(sl.to - sl.from)} s (${fmtSecs(sl.from, sl.to)})` }));
+  if (S.dirty && sc.timed) box.append(h('div', { class: 'faint', text: 'Silent stretches are recalculated when you save.' }));
+}
+function waitingPanel() {
+  const sc = S.script, j = sc.latest_job;
+  if (j && j.status === 'failed') return h('div', {}, h('p', { class: 'err', text: jobError(j) }), h('button', { class: 'btn', type: 'button', text: 'Write it again', onclick: () => rewrite('') }));
+  return h('p', { class: 'dim', id: 'waitmsg', text: j ? jobWords({ ...j, kind: sc.kind === 'carousel' ? 'carousel_script' : 'script' }) : 'Waiting for the script…' });
+}
+function generatePanel() {
+  const msg = h('div', { class: 'msg', 'aria-live': 'polite' });
+  const city = h('select', { class: 'field', 'aria-label': 'City', style: 'max-width:200px' }, h('option', { value: 'dubai', text: 'Dubai' }), h('option', { value: 'bangalore', text: 'Bangalore' }));
+  if (S.idea.city_scope) city.value = S.idea.city_scope;
+  const label = h('input', { class: 'field', placeholder: 'Name for this version (optional)', 'aria-label': 'Version name', style: 'max-width:300px' });
+  const mk = (kind, text) => h('button', { class: S.idea.content_type === kind || S.idea.content_type === 'either' ? 'btn primary' : 'btn', type: 'button', text, onclick: async (e) => {
+    const btns = e.target.parentElement.querySelectorAll('button'); btns.forEach((b) => { b.disabled = true; });
+    try {
+      const body = { idea_id: S.id, kind, city: city.value }; if (label.value.trim()) body.label = label.value.trim();
+      const r = await post('api/scripts/generate', body);
+      S.adding = false;
+      const fresh = await api('api/ideas/' + S.id); S.idea.scripts = fresh.scripts; S.scriptId = r.script_id; S.script = null; drawScript();
+      await loadScript(r.script_id);
+    } catch (x) { msg.className = 'msg err'; msg.textContent = x.message; btns.forEach((b) => { b.disabled = false; }); }
+  } });
+  return h('div', {}, h('p', { class: 'dim', text: S.idea.scripts.length ? 'Write a fresh script for this idea.' : 'There is no script for this idea yet. Pick what to write.' }),
+    h('div', { class: 'row', style: 'margin:12px 0' }, h('label', { class: 'dim', text: 'City' }), city, label), h('div', { class: 'row' }, mk('reel', 'Write a reel script'), mk('carousel', 'Write a carousel script')), msg);
+}
+
+const scriptUrl = (id) => 'api/scripts/' + id + (S.editFor && S.editFor.id ? '?piece=' + S.editFor.id : '');
+async function loadScript(id) {
+  S.script = null; S.work = null; S.dirty = false;
+  drawScript();
+  try {
+    const sc = await api(scriptUrl(id));
+    if (S.scriptId !== id) return;
+    S.script = sc; S.work = sc.draft ? clone(sc.draft) : null; S.pt = sc.piece_timing || null;
+    S.report = sc.guardrail_report && Object.keys(sc.guardrail_report).length ? sc.guardrail_report : null;
+    S.cp = null;
+    drawScript(); drawStoryboard(); drawCreate();
+    const j = sc.latest_job;
+    if (j && (j.status === 'queued' || j.status === 'running') && (!sc.draft || !Object.keys(sc.draft).length || sc.status === 'drafted')) watchScriptJob(id, j.id);
+  } catch (e) { clear($('#b-script')).append(h('p', { class: 'err', text: 'Could not open the script: ' + e.message })); }
+}
+async function watchScriptJob(sid, jobId) {
+  try {
+    const job = await pollJob(jobId, (j) => { const w = $('#waitmsg'); if (w && S.scriptId === sid) w.textContent = jobWords(j); const m = $('#jobmsg'); if (m && S.scriptId === sid) { m.className = 'msg'; m.textContent = jobWords(j); } });
+    if (S.scriptId !== sid) return;
+    if (job.status === 'failed') { const sc = await api('api/scripts/' + sid); S.script = sc; drawScript(); const m = $('#jobmsg'); if (m) { m.className = 'msg err'; m.textContent = jobError(job); } return; }
+    const fresh = await api('api/ideas/' + S.id); S.idea = { ...S.idea, ...fresh }; refreshRow(S.idea); drawHead();
+    await loadScript(sid); drawOutputs();
+    if (S.script) msgText(`Done. Version ${S.script.versions.length} is ready.`);
+  } catch (e) { say(e.message, true); }
+}
+
+// report in plain words
+function plainProblem(p) {
+  let s = String(p);
+  s = s.replace(/^\$\.slides\[(\d+)\]\.?/, (m, n) => `Slide ${+n + 1}, `).replace(/^\$\.hooks\[(\d+)\]\.?/, (m, n) => `Hook ${'ABC'[+n] || +n + 1}, `).replace(/^\$\.?/, '');
+  return s.replace(/^(Slide \d+, |Hook \w, )?([a-z_]+)(\[\d+\])?:/, (m, a, k) => `${a || ''}${human(k).toLowerCase()}:`);
+}
+function reportProblems(r) {
+  if (!r) return [];
+  if (Array.isArray(r.problems) && r.problems.length) return r.problems.map(plainProblem);
+  const out = [];
+  if (r.wmv && r.wmv.violations) r.wmv.violations.forEach((v) => out.push(`${v.where ? human(v.where) + ': ' : ''}${v.detail || v.rule}`));
+  if (r.similarity && r.similarity.passed === false) out.push('Too close to the original reel. Reword it in your own voice.');
+  if (r.impersonation && r.impersonation.passed === false) out.push('It copies the voice of someone else.');
+  if (r.claims && r.claims.blocked && r.claims.blocked.length) out.push('Claims WMV cannot make: ' + r.claims.blocked.join(', '));
+  if (!out.length && r.passed === false) out.push('The checks did not pass.');
+  return out;
+}
+function drawReport() {
+  const box = $('#report'); if (!box) return;
+  clear(box); box.className = '';
+  const r = S.report; if (!r) return;
+  const probs = reportProblems(r);
+  box.className = 'report';
+  if (!probs.length) box.append(h('span', { class: 'ok' }, h('span', { class: 'dot good' }), ' No problems'), r.note ? h('span', { class: 'dim', text: ' · ' + r.note }) : null);
+  else box.append(h('span', { class: 'err', text: plural(probs.length, 'problem') + ' to look at' }), h('ul', {}, probs.map((p) => h('li', { text: p }))));
+}
+
+// dirty + metrics
+function touch() {
+  S.dirty = true;
+  const c = $('#dirtychip'); if (c) c.hidden = false;
+  const b = $('#savebtn'); if (b) b.disabled = false;
+  const ab = $('#approvebtn'); if (ab) ab.disabled = true;
+  updateMetrics();
+}
+function updateMetrics() { runtimeBox(); }
+function bindText(ctl, obj, key, opts = {}) {
+  ctl.value = obj[key] == null ? '' : obj[key];
+  ctl.addEventListener('input', () => { obj[key] = opts.nullable && ctl.value === '' ? null : ctl.value; touch(); });
+  return ctl;
+}
+const input = (obj, key, ph, label) => bindText(h('input', { class: 'field', placeholder: ph || '', 'aria-label': label || human(key) }), obj, key, { nullable: obj[key] == null });
+const area = (obj, key, ph, label) => bindText(h('textarea', { class: 'field', rows: '2', placeholder: ph || '', 'aria-label': label || human(key) }), obj, key, { nullable: obj[key] == null });
+const lab = (text, ctl) => h('div', {}, h('label', { class: 'lbl', text }), ctl);
+function tagsField() {
+  const w = S.work;
+  const ctl = h('input', { class: 'field', 'aria-label': 'Hashtags', placeholder: 'dubainightlife thingstodo' });
+  ctl.value = (w.hashtags || []).map((t) => '#' + String(t).replace(/^#/, '')).join(' ');
+  ctl.addEventListener('input', () => { w.hashtags = ctl.value.split(/[\s,]+/).map((t) => t.replace(/^#/, '').trim()).filter(Boolean); touch(); });
+  return lab('Hashtags', ctl);
+}
+
+// the clock of the piece being edited (from the idea detail), or null when the table shows the full video
+function pieceClock() {
+  if (!S.editFor || !S.editFor.clock) return null;
+  const c = (S.pt && S.pt.clock) || S.editFor.clock;
+  return c.time_offset_s == null ? { time_offset_s: null, hook_dur_s: null, replaces_line_1: false } : c;
+}
+function clockLine() {
+  const e = S.editFor;
+  if (!e) return 'Times are for the full video';
+  const c = pieceClock();
+  if (!c || c.time_offset_s == null) return `No timing data for ${e.code}: showing the full video's times.`;
+  const letter = e.hook ? 'hook ' + String(e.hook).toUpperCase() : 'hook';
+  if (c.replaces_line_1) return `Times are for ${e.code} (${letter} replaces line 1${c.time_offset_s ? `; later lines move by ${n1(c.time_offset_s)} s` : '; later lines keep their times'})`;
+  if (c.hook_dur_s) return `Times are for ${e.code} (${letter} adds ${n1(c.hook_dur_s)} s)`;
+  return `Times are for ${e.code} (full cut)`;
+}
+
+// reel editor: one beat table (the opening hook is edited in the Hooks panel)
+function reelEditor() {
+  const w = S.work;
+  const wrap = h('div', {});
+  wrap.append(h('div', { class: 'sect', text: 'The beats' }), h('div', { class: 'clockline', id: 'clockline', text: clockLine() }));
+  const beats = h('div', { class: 'beats' });
+  const clk = pieceClock();
+  const draw = () => {
+    clear(beats);
+    beats.append(h('div', { class: 'bh', 'aria-hidden': 'true' }, h('span', { text: '#' }), h('span', { text: 'Said' }), h('span', { text: 'On screen' }), h('span', { text: 'What we see' }), h('span', { text: 'Voiced · time', style: 'text-align:center' }), h('span')));
+    if (clk && clk.hook_dur_s) beats.append(h('div', { class: 'br hookrow' }, h('div', { class: 'n', text: 'H' }),
+      h('div', {}, h('b', { text: `Hook ${S.editFor.hook ? String(S.editFor.hook).toUpperCase() : ''} · ${fmtSecs(0, clk.hook_dur_s)}` }), ' ', h('span', { class: 'dim', text: 'plays first in this piece. Read only here.' }), ' ',
+        h('a', { href: '#hooks', text: 'Edit it in Hooks', onclick: (e) => { e.preventDefault(); scrollToPanel('hooks'); } })), h('div', { class: 'tm', text: fmtSecs(0, clk.hook_dur_s) })));
+    (w.lines || []).forEach((l, n) => {
+      if (typeof l.voiced !== 'boolean') l.voiced = !!String(l.say || '').trim();
+      const mv = (d) => { const a = w.lines; const t = n + d; if (t < 0 || t >= a.length) return; [a[n], a[t]] = [a[t], a[n]]; touch(); draw(); };
+      const say = area(l, 'say', l.voiced ? 'What is said' : 'On screen only', 'Said');
+      say.disabled = !l.voiced;
+      const row = h('div', { class: 'br' + (l.voiced ? '' : ' silent'), 'data-n': String(n + 1) });
+      const vbox = h('input', { type: 'checkbox', 'aria-label': `Line ${n + 1} is voiced`, checked: l.voiced, onchange: () => { l.voiced = vbox.checked; say.disabled = !l.voiced; row.classList.toggle('silent', !l.voiced); tag.hidden = l.voiced; say.placeholder = l.voiced ? 'What is said' : 'On screen only'; touch(); } });
+      const tag = h('span', { class: 'tag', text: 'on screen only', hidden: l.voiced });
+      const timed = typeof l.at === 'number';
+      const off = clk && clk.time_offset_s != null ? clk.time_offset_s : 0;
+      const gone = !!(clk && clk.replaces_line_1 && n === 0);
+      if (gone) row.classList.add('replaced');
+      const tmText = gone ? 'replaced' : timed ? fmtSecs(l.at + off, l.at + off + (l.dur || 0)) : '–';
+      const tmTitle = gone ? `Replaced by hook ${String(S.editFor.hook).toUpperCase()} in ${S.editFor.code}` : !timed ? 'Not timed' : clk && clk.time_offset_s != null ? `As in ${S.editFor.code}` : 'As built in the finished video';
+      row.append(h('div', { class: 'n', text: String(n + 1) }),
+        h('div', {}, h('span', { class: 'mobile-l', text: 'Said' }), say, tag),
+        h('div', {}, h('span', { class: 'mobile-l', text: 'On screen' }), area(l, 'on_screen', 'On screen', 'On screen')),
+        h('div', {}, h('span', { class: 'mobile-l', text: 'What we see' }), area(l, 'visual', 'What we see', 'What we see')),
+        h('div', { class: 'vc' }, h('span', { class: 'mobile-l', text: 'Voiced' }), vbox,
+          h('span', { class: 'tm', title: tmTitle }, tmText)),
+        h('div', { class: 'mv' }, h('button', { class: 'btn small', type: 'button', 'aria-label': 'Move up', text: '↑', onclick: () => mv(-1) }), h('button', { class: 'btn small', type: 'button', 'aria-label': 'Move down', text: '↓', onclick: () => mv(1) }),
+          h('button', { class: 'btn small danger', type: 'button', 'aria-label': 'Remove this line', text: '×', onclick: () => { w.lines.splice(n, 1); touch(); draw(); } })));
+      beats.append(row);
+    });
+  };
+  draw();
+  wrap.append(beats, h('div', { style: 'margin-top:10px' }, h('button', { class: 'btn small', type: 'button', text: 'Add a beat', onclick: () => { (w.lines = w.lines || []).push({ say: '', on_screen: '', visual: '', voiced: true }); touch(); draw(); } })));
+  wrap.append(h('div', { class: 'sect', text: 'Caption' }), lab('Caption', area(w, 'caption', '', 'Caption')), tagsField());
+  if (w.end_card && typeof w.end_card === 'object') wrap.append(h('div', { class: 'sect', text: 'End card' }), h('div', { class: 'cols3' }, Object.keys(w.end_card).map((k) => lab(human(k), input(w.end_card, k)))));
+  return wrap;
+}
+
+// carousel editor (fields drawn from whatever the slide holds)
+const BIG = /body|text|caption|fact|note|verdict_text|myth|question|description/i;
+function fieldFor(obj, key) {
+  const v = obj[key];
+  const label = human(key);
+  if (v === null || v === undefined || typeof v === 'string') {
+    const long = BIG.test(key) || String(v || '').length > 60 || String(v || '').includes('\n');
+    return lab(label, long ? area(obj, key, '', label) : input(obj, key, '', label));
+  }
+  if (typeof v === 'number') {
+    const ctl = h('input', { class: 'field', type: 'number', value: v, 'aria-label': label });
+    ctl.addEventListener('input', () => { obj[key] = ctl.value === '' ? null : Number(ctl.value); touch(); });
+    return lab(label, ctl);
+  }
+  if (typeof v === 'boolean') {
+    const ctl = h('input', { type: 'checkbox', checked: v, 'aria-label': label, onchange: () => { obj[key] = ctl.checked; touch(); } });
+    return h('label', { class: 'row' }, ctl, h('span', { text: label }));
+  }
+  if (Array.isArray(v)) return arrayField(obj, key, label);
+  return h('div', {}, h('label', { class: 'lbl', text: label }), objectFields(v));
+}
+function objectFields(o, skip = []) {
+  const keys = Object.keys(o).filter((k) => !skip.includes(k));
+  return h('div', { class: 'obj' }, keys.length ? keys.map((k) => fieldFor(o, k)) : h('span', { class: 'dim', text: 'Nothing to edit here.' }));
+}
+function blank(x) {
+  if (typeof x === 'string') return '';
+  if (typeof x === 'number') return 0;
+  if (typeof x === 'boolean') return false;
+  if (Array.isArray(x)) return [];
+  if (x && typeof x === 'object') return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, blank(v)]));
+  return '';
+}
+function arrayField(obj, key, label) {
+  const arr = obj[key];
+  const box = h('div', { class: 'obj' });
+  const draw = () => {
+    clear(box);
+    arr.forEach((it, n) => {
+      const del = h('button', { class: 'btn small danger', type: 'button', 'aria-label': `Remove ${label.toLowerCase()} ${n + 1}`, text: '×', onclick: () => { arr.splice(n, 1); touch(); draw(); } });
+      let ctl;
+      if (it && typeof it === 'object' && !Array.isArray(it)) ctl = objectFields(it);
+      else if (typeof it === 'number') { ctl = h('input', { class: 'field', type: 'number', value: it }); ctl.addEventListener('input', () => { arr[n] = Number(ctl.value); touch(); }); }
+      else { ctl = h('input', { class: 'field', 'aria-label': `${label} ${n + 1}`, value: it == null ? '' : String(it) }); ctl.addEventListener('input', () => { arr[n] = ctl.value; touch(); }); }
+      box.append(h('div', { class: 'arrrow' }, ctl, del));
+    });
+    box.append(h('div', {}, h('button', { class: 'btn small', type: 'button', text: `Add ${label.toLowerCase().replace(/s$/, '')}`, onclick: () => { arr.push(arr.length ? blank(arr[arr.length - 1]) : ''); touch(); draw(); } })));
+  };
+  draw();
+  return h('div', {}, h('label', { class: 'lbl', text: label }), box);
+}
+function carouselEditor() {
+  const w = S.work;
+  const wrap = h('div', {});
+  wrap.append(h('div', { class: 'sect', text: 'Three cover hooks' }));
+  wrap.append(h('div', { class: 'cols3' }, (w.hooks || []).map((o, n) => h('div', { class: 'hookcard' }, h('b', { text: `Cover ${(o.id || 'abc'[n] || n + 1).toString().toUpperCase()}${o.type ? ' · ' + o.type : ''}` }),
+    lab('Cover line', area(o, 'cover', '', 'Cover line')), lab('Second line', input(o, 'sub', '', 'Second line'))))));
+  wrap.append(h('div', { class: 'sect', text: 'Slides' }));
+  const slides = h('div', {});
+  const draw = () => {
+    clear(slides);
+    (w.slides || []).forEach((s, n) => {
+      const mv = (d) => { const a = w.slides; const t = n + d; if (t < 0 || t >= a.length) return; [a[n], a[t]] = [a[t], a[n]]; touch(); draw(); };
+      const fields = Object.keys(s).filter((k) => k !== 'layout');
+      slides.append(h('div', { class: 'slide-ed' }, h('div', { class: 'sh' }, h('b', { text: `Slide ${n + 1}` }), h('span', { class: 'chip', text: human(s.layout || 'slide') }), h('span', { class: 'spacer' }),
+        h('div', { class: 'mv' }, h('button', { class: 'btn small', type: 'button', 'aria-label': 'Move this slide up', text: '↑', onclick: () => mv(-1) }), h('button', { class: 'btn small', type: 'button', 'aria-label': 'Move this slide down', text: '↓', onclick: () => mv(1) }),
+          h('button', { class: 'btn small danger', type: 'button', 'aria-label': 'Remove this slide', text: '×', onclick: () => { w.slides.splice(n, 1); touch(); draw(); } }))),
+        fields.length ? h('div', { class: 'sfields' }, fields.map((k) => fieldFor(s, k))) : h('p', { class: 'dim', text: s.layout === 'cover' ? 'The cover takes its words from the three cover hooks above.' : 'This slide has no text fields.' })));
+    });
+  };
+  draw();
+  wrap.append(slides, h('div', { class: 'sect', text: 'Caption' }), lab('Caption', area(w, 'caption', '', 'Caption')), tagsField());
+  if (Array.isArray(w.alt) && w.alt.length) wrap.append(h('details', { style: 'margin-top:14px' }, h('summary', { class: 'dim', text: 'Descriptions of each slide for people who cannot see them' }), h('div', { style: 'margin-top:10px' }, arrayField(w, 'alt', 'Slide descriptions'))));
+  return wrap;
+}
+
+// The idea's hooks (a-e) are copied into the script's own hook slots on save so exports keep working: a slot the script
+// lacks is filled, and a hook edited on this page since the idea was opened replaces its slot. Other slots are untouched.
+function withIdeaHooks(draft) {
+  const out = clone(draft);
+  const hooks = out.hooks && !Array.isArray(out.hooks) ? out.hooks : {};
+  for (const k of (S.idea.hooks || [])) {
+    const id = String(k.id).toLowerCase();
+    if (!/^[a-e]$/.test(id)) continue;
+    const have = hooks[id];
+    if (have && !S.hookEdited.has(id)) continue;
+    hooks[id] = { ...(have || {}), say: k.line, on_screen: k.sub || '', visual: k.visual || '', type: k.type || (have && have.type) || '', ...(k.format ? { format: k.format } : {}) };
+  }
+  out.hooks = hooks;
+  return out;
+}
+// action bar
+function actionsBar() {
+  const sc = S.script;
+  const note = h('input', { class: 'field note', placeholder: 'What changed? (optional)', 'aria-label': 'What changed' });
+  const save = h('button', { class: 'btn primary', id: 'savebtn', type: 'button', text: 'Save as new version', disabled: !S.dirty });
+  save.onclick = async () => {
+    save.disabled = true; msgText('Saving…');
+    try {
+      const body = { draft: isCarousel() ? S.work : withIdeaHooks(S.work) }; if (note.value.trim()) body.note = note.value.trim();
+      const r = await api(`api/scripts/${sc.id}`, { method: 'PUT', body });
+      S.dirty = false; S.report = r.guardrail_report; S.hookEdited = new Set();
+      const fresh = await api('api/ideas/' + S.id); S.idea = { ...S.idea, ...fresh }; refreshRow(S.idea);
+      const detail = await api(scriptUrl(sc.id)); S.script = detail; S.work = clone(detail.draft); S.pt = detail.piece_timing || null;
+      S.report = r.guardrail_report; S.cp = null;
+      drawHead(); drawScript(); drawStoryboard(); drawCreate(); drawOutputs();
+      msgText(`Saved as version ${r.version}.${r.stale_outputs ? ` ${plural(r.stale_outputs, 'finished piece')} will need a fresh render.` : ''}`);
+    } catch (e) { save.disabled = false; msgText('Could not save: ' + e.message, true); }
+  };
+  const btn = (t, panel) => h('button', { class: 'btn', type: 'button', text: t, onclick: () => { S.panel = S.panel === panel ? null : panel; drawPanel(); } });
+  const done = sc.status === 'approved' || sc.status === 'exported';
+  const ap = h('button', { class: 'btn', id: 'approvebtn', type: 'button', text: done ? 'Approved' : 'Approve script', disabled: done || S.dirty,
+    title: S.dirty ? 'Save your changes first' : 'Marks this version as the one to build from', onclick: () => review('approve') });
+  const rj = h('button', { class: 'btn link', type: 'button', text: 'Reject', onclick: () => review('reject') });
+  const wrap = h('div', {}, h('div', { id: 'report' }), h('div', { class: 'actions' }, note, save, btn('Rewrite with notes', 'rewrite'), btn('Duplicate as a variant', 'dup'), btn('History', 'history'), ap, rj),
+    h('div', { class: 'msg', id: 'jobmsg', 'aria-live': 'polite', style: 'margin-top:10px' }), h('div', { id: 'panel' }));
+  setTimeout(() => { drawReport(); drawPanel(); }, 0);
+  return wrap;
+}
+function msgText(t, err) { const m = $('#jobmsg'); if (m) { m.className = 'msg' + (err ? ' err' : ''); m.textContent = t; } }
+async function review(action, notes) {
+  try {
+    const r = await post(`api/scripts/${S.script.id}/review`, { action, notes: notes || undefined });
+    if (action === 'regenerate') return r;
+    S.script.status = r.status || (action === 'approve' ? 'approved' : 'rejected');
+    const fresh = await api('api/ideas/' + S.id); S.idea = { ...S.idea, ...fresh };
+    drawScript(); drawCreate(); msgText(action === 'approve' ? 'Approved. Start the build from the Content panel.' : 'Rejected.');
+    return r;
+  } catch (e) { msgText(e.message, true); }
+}
+async function rewrite(notes) {
+  const sid = S.script.id;
+  msgText('Waiting in line…');
+  try {
+    const r = await review('regenerate', notes);
+    if (!r || !r.job_id) return;
+    S.dirty = false;
+    watchScriptJob(sid, r.job_id);
+  } catch (e) { msgText(e.message, true); }
+}
+function drawPanel() {
+  const box = $('#panel'); if (!box) return;
+  clear(box);
+  const sc = S.script;
+  if (S.panel === 'rewrite') {
+    const notes = h('textarea', { class: 'field', rows: '3', placeholder: 'What should be different? For example: shorter, funnier, less salesy.', 'aria-label': 'Notes for the rewrite' });
+    box.append(h('div', { class: 'panelbox' }, h('p', { class: 'dim', text: 'The script is written again with your notes. It arrives as a new version, so nothing is lost.' }), notes,
+      h('div', { class: 'row' }, h('button', { class: 'btn primary small', type: 'button', text: 'Rewrite', onclick: () => { S.panel = null; drawPanel(); guard(() => rewrite(notes.value)); } }))));
+  } else if (S.panel === 'dup') {
+    const label = h('input', { class: 'field', placeholder: 'Name this variant, for example sharper', 'aria-label': 'Variant name' });
+    const city = h('select', { class: 'field', 'aria-label': 'City' }, h('option', { value: '', text: 'Same city' }), h('option', { value: 'dubai', text: 'Dubai' }), h('option', { value: 'bangalore', text: 'Bangalore' }));
+    const err = h('span', { class: 'err' });
+    box.append(h('div', { class: 'panelbox' }, h('p', { class: 'dim', text: 'Makes a copy you can reword without touching this one.' }), label, city, h('div', { class: 'row' }, h('button', { class: 'btn primary small', type: 'button', text: 'Make a copy', onclick: async () => {
+      if (!label.value.trim()) { err.textContent = 'Give the variant a name.'; return; }
+      try {
+        const body = { label: label.value.trim() }; if (city.value) body.city = city.value;
+        const r = await post(`api/scripts/${sc.id}/duplicate`, body);
+        const fresh = await api('api/ideas/' + S.id); S.idea = { ...S.idea, ...fresh }; S.panel = null; S.scriptId = r.script_id; S.dirty = false; await loadScript(r.script_id);
+      } catch (e) { err.textContent = e.message; } } }), err)));
+  } else if (S.panel === 'history') {
+    const vs = sc.versions.slice().reverse();
+    box.append(h('div', { class: 'panelbox' }, vs.map((v, n) => {
+      const probs = reportProblems(v.guardrail_report);
+      return h('div', { class: 'ver' }, h('span', { class: 'vn', text: 'v' + v.version }), h('span', { text: fmtDate(v.created_at) }), n === 0 ? h('span', { class: 'chip', text: 'Current' }) : null,
+        h('span', { class: 'dim', text: probs.length ? plural(probs.length, 'problem') : 'No problems' }), v.guardrail_report && v.guardrail_report.note ? h('span', { class: 'dim', text: v.guardrail_report.note }) : null, h('span', { class: 'spacer' }),
+        n === 0 ? null : h('button', { class: 'btn small', type: 'button', text: 'Restore', onclick: () => guard(async () => {
+          try { const r = await post(`api/scripts/${sc.id}/restore`, { version: v.version }); S.panel = 'history'; await loadScript(sc.id); S.report = r.guardrail_report; drawScript(); drawCreate(); msgText(`Restored version ${v.version} as version ${r.version}.`); }
+          catch (e) { msgText(e.message, true); } }) }));
+    })));
+  }
+}
+
+// ───────── builds: status words, the build box, polling ─────────
+const CARRIED = { pictures: 'Its pictures are what sells it.', design: 'Its design is what sells it.', data: 'Its information is what sells it.', words: 'Its words are what sell it.' };
+const BUILD_STATUS = { queued: 'Waiting', claimed: 'Working', waiting_approval: 'Needs you', done: 'Done', failed: 'Failed', cancelled: 'Cancelled' };
+function stepWords(b) {
+  if (b.status === 'queued' && b.kind === 'carousel') return b.step === 'render' ? 'approved, waiting for the Mac to make the rest' : 'waiting for the Mac to make the cover and one slide';
+  if (b.status === 'waiting_approval' && b.kind === 'carousel') return 'first two slides ready, waiting for your approval';
+  if (b.status === 'queued') return { storyboard: 'waiting for the Mac to make the storyboard', render: 'approved, waiting for the Mac to render', rollback: 'waiting for the Mac to undo its changes' }[b.step] || 'waiting';
+  if (b.status === 'claimed') return b.stage ? `working on the Mac (${b.stage})` : `working on the Mac (${b.step})`;
+  if (b.status === 'waiting_approval') return 'storyboard ready, waiting for your approval';
+  if (b.status === 'done') return 'done';
+  if (b.status === 'failed') return 'failed';
+  return 'cancelled';
+}
+function buildBox(b, withLink) {
+  const msg = h('span', { class: 'err', role: 'alert' });
+  const act = (path, label, cls) => h('button', { class: 'btn small' + (cls ? ' ' + cls : ''), type: 'button', text: label, onclick: async (e) => {
+    e.target.disabled = true;
+    try { await post(`api/builds/${b.id}/${path}`); await refreshBuilds(true); } catch (x) { e.target.disabled = false; msg.textContent = x.message; }
+  } });
+  return h('div', { class: 'bld' },
+    h('div', { class: 'brow' }, h('span', { class: 'chip' }, h('span', { class: 'dot ' + (b.status === 'failed' ? 'bad' : b.status === 'done' ? 'good' : b.status === 'cancelled' ? '' : 'building') }), BUILD_STATUS[b.status] || b.status),
+      h('b', { text: b.kind === 'carousel' ? 'Pictures for this carousel' : b.piece ? `Rebuild ${b.piece.code} as ${b.new_piece_code}` : `New video ${b.new_piece_code}` }),
+      h('span', { class: 'dim', text: `${b.kind === 'reel_new' || b.kind === 'carousel' ? '' : (b.path === 'voice' ? 'voice only · ' : 'video edit · ')}${stepWords(b)}` }),
+      b.can_cancel ? act('cancel', 'Cancel', 'danger') : null, b.can_retry ? act('retry', 'Retry') : null,
+      withLink && b.status === 'waiting_approval' ? h('a', { href: '#storyboard', text: 'Open the storyboard', onclick: (e) => { e.preventDefault(); scrollToPanel('storyboard'); } }) : null),
+    b.status === 'failed' ? h('div', { class: 'err', text: b.error || 'The build failed.' }) : null,
+    b.status === 'cancelled' && b.error ? h('div', { class: 'dim', text: b.error }) : null,
+    b.status === 'claimed' && b.last_log ? h('div', { class: 'blog', text: b.last_log }) : null, msg);
+}
+let buildTimer = null;
+function schedulePoll() {
+  clearTimeout(buildTimer);
+  if (S.idea && (S.idea.builds || []).some((b) => b.open)) buildTimer = setTimeout(() => refreshBuilds(false), 7000);
+}
+const buildSig = (i) => JSON.stringify([(i.builds || []).map((b) => [b.id, b.status, b.step, b.stage, b.storyboards.length, b.error]), (i.outputs || []).map((o) => [o.id, o.state, !!o.rebuild]), i.stage]);
+async function refreshBuilds(force) {
+  if (!S.id) return;
+  const id = S.id;
+  try {
+    const fresh = await api('api/ideas/' + id);
+    if (S.id !== id) return;
+    const changed = buildSig(fresh) !== buildSig(S.idea);
+    const playing = [...document.querySelectorAll('#pieces video')].some((v) => !v.paused && !v.ended);
+    S.idea.scripts = S.idea.scripts.map((sc) => ({ ...sc, ...Object.fromEntries(['latest_version', 'approval'].map((k) => [k, (fresh.scripts.find((x) => x.id === sc.id) || {})[k]])) }));
+    Object.assign(S.idea, { builds: fresh.builds, builder: fresh.builder, outputs: fresh.outputs, stage: fresh.stage, counts: fresh.counts });
+    refreshRow(S.idea);
+    if (changed || force) {
+      drawHead(); drawStoryboard(); drawCreateIfIdle();
+      if (!playing || force) drawOutputs();
+    }
+  } catch (e) { /* the next poll tries again */ }
+  schedulePoll();
+}
+function drawCreateIfIdle() { if (S.cp && S.cp.kind === 'carousel' && $('#studio')) drawStudio(S.cp); }
+const scriptBuilds = () => (S.idea.builds || []).filter((b) => b.script_id === S.scriptId);
+function storyboardSummary() {
+  if (!S.idea) return '';
+  if (isCarousel()) { const ls = S.idea.scripts.find((x) => x.id === S.scriptId); const mb = scriptBuilds().find((b) => b.kind === 'carousel'); if (mb && mb.open) return `Pictures: ${stepWords(mb)}`; return ls && ls.approval ? `Look approved: ${human(ls.approval.design)}` : ls && ls.match && !mb ? 'Pictures not made yet' : 'Look not approved yet'; }
+  const b = scriptBuilds()[0];
+  return b ? `${b.new_piece_code}: ${stepWords(b)}` : 'None yet';
+}
+function openLightbox(url) {
+  const box = h('div', { class: 'lightbox', role: 'dialog', 'aria-label': 'Storyboard picture', onclick: () => box.remove() }, h('img', { src: url, alt: 'Storyboard' }));
+  const esc = (e) => { if (e.key === 'Escape') { box.remove(); document.removeEventListener('keydown', esc); } };
+  document.addEventListener('keydown', esc); document.body.append(box);
+}
+function boardCard(b, board) {
+  const live = b.status === 'waiting_approval' && board.rejected_note == null;
+  const msg = h('span', { class: 'err', role: 'alert' });
+  const approve = h('button', { class: 'btn primary', type: 'button', text: b.kind === 'reel_new' ? 'Pick this one' : b.kind === 'carousel' ? 'Approve and make the rest' : 'Approve and render', onclick: async (e) => {
+    e.target.disabled = true;
+    try { await post(`api/builds/${b.id}/storyboards/${board.id}/approve`); await refreshBuilds(true); } catch (x) { e.target.disabled = false; msg.textContent = x.message; }
+  } });
+  return h('div', { class: 'board' + (board.picked ? ' picked' : '') + (board.rejected_note != null ? ' rej' : '') },
+    h('div', { class: 'row' }, h('b', { text: `Option ${board.option}${board.title ? ' · ' + board.title : ''}` }), board.picked ? h('span', { class: 'chip' }, 'Picked') : null, board.rejected_note != null ? h('span', { class: 'chip' }, 'Rejected') : null),
+    board.note ? h('div', { class: 'dim', text: board.note }) : null,
+    h('div', { class: 'shots' }, board.files.map((f) => h('img', { src: f.url, alt: `${board.title || 'Storyboard'} ${f.name}`, loading: 'lazy', tabindex: '0', onclick: () => openLightbox(f.url), onkeydown: (e) => { if (e.key === 'Enter') openLightbox(f.url); } }))),
+    board.rejected_note ? h('div', { class: 'dim', text: 'Your note: ' + board.rejected_note }) : null, live ? h('div', { class: 'row' }, approve, msg) : null);
+}
+function rejectBox(b) {
+  const note = h('input', { class: 'field', style: 'flex:1 1 260px;width:auto', placeholder: b.kind === 'reel_new' ? 'What should change? The Mac makes new boards from your note.' : b.kind === 'carousel' ? 'What should change? The Mac makes the two slides again from your note.' : 'Why not? (optional)', 'aria-label': 'Why you are rejecting it' });
+  const msg = h('span', { class: 'err', role: 'alert' });
+  const first = b.storyboards.find((x) => x.rejected_note == null);
+  const btn = h('button', { class: 'btn danger', type: 'button', text: b.kind === 'reel_new' || b.kind === 'carousel' ? 'Reject these and try again' : 'Reject and undo the changes', onclick: async (e) => {
+    e.target.disabled = true;
+    try { await post(`api/builds/${b.id}/storyboards/${first.id}/reject`, { note: note.value.trim() }); await refreshBuilds(true); } catch (x) { e.target.disabled = false; msg.textContent = x.message; }
+  } });
+  return h('div', { class: 'row', style: 'margin-top:4px' }, note, btn, msg);
+}
+function drawStoryboard() {
+  const box = $('#b-storyboard'); if (!box) return;
+  clear(box);
+  summarize();
+  if (!S.idea) return;
+  if (isCarousel()) { carouselStoryboard(box); return; }
+  const all = scriptBuilds().filter((b) => b.storyboards.length || b.open || b.status === 'failed');
+  const latest = all[0];
+  if (!latest) {
+    box.append(h('div', { class: 'sbplace', text: 'A storyboard appears here after you press Rebuild or Build.' }));
+    const paths = ((S.script && S.script.draft && S.script.draft.recovered) || {}).storyboards || [];
+    if (paths.length) box.append(h('p', { class: 'sub2', style: 'margin-top:14px', text: 'Storyboard files recorded for this video:' }), h('ul', { class: 'dim', style: 'padding-left:18px' }, paths.map((x) => h('li', { text: x }))));
     return;
   }
-  deck.innerHTML = state.ideas.map(card).join('');
-  deck.querySelectorAll('.card').forEach(el => {
-    const i = Number(el.dataset.i);
-    el.addEventListener('click', () => setFocus(i, false));
-    el.querySelector('.save').addEventListener('click', e => { e.stopPropagation(); feedback(i, 'save'); });
-    el.querySelector('.reject').addEventListener('click', e => { e.stopPropagation(); setFocus(i, false); toggleReasons(i); });
-    el.querySelectorAll('.reasons button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); feedback(i, 'reject', b.dataset.reason); }));
+  box.append(h('p', { class: 'sub2', text: `Script version ${latest.script_version}. ${latest.kind === 'reel_new' ? 'Pick one look and the Mac builds the video.' : 'Before and after of what changed. Approve it and the Mac renders the new video.'}` }), buildBox(latest));
+  const live = latest.storyboards.filter((x) => x.rejected_note == null);
+  if (live.length) box.append(h('div', { class: 'boards' }, live.map((x) => boardCard(latest, x))));
+  else if (latest.open) box.append(h('p', { class: 'dim', style: 'margin-top:10px', text: 'The storyboard has not arrived yet.' }));
+  if (latest.status === 'waiting_approval') box.append(rejectBox(latest));
+  const old = [...latest.storyboards.filter((x) => x.rejected_note != null).map((x) => ({ b: latest, x })), ...all.slice(1).flatMap((b) => b.storyboards.map((x) => ({ b, x })))];
+  if (old.length) box.append(h('details', { style: 'margin-top:16px' }, h('summary', { class: 'dim', text: `Earlier storyboards (${old.length})` }),
+    h('div', { class: 'boards' }, old.map(({ b, x }) => boardCard({ ...b, status: 'done' }, x)))));
+}
+function matchStoryboard(box, ls) {
+  // a carousel whose reference is carried by its pictures: the Mac generates them, two slides first
+  const all = scriptBuilds().filter((b) => b.kind === 'carousel');
+  const latest = all[0];
+  const plan = ls.match;
+  const bl = (S.idea && S.idea.builder) || {};
+  if (!latest && !plan) return false;
+  box.append(h('h4', { text: 'Pictures made to match the original' }));
+  if (plan && !(latest && latest.open)) {
+    const msg = h('span', { class: 'err', role: 'alert' });
+    box.append(h('p', { class: 'sub2', text: `This script copies a picture-led original, so its ${plan.slides} slides need ${plan.pictures} generated pictures (about ${plan.credits} credits). The Mac looks at the original, makes the cover and one slide, and shows them here beside the original. Nothing else is made until you approve them.` }),
+      bl.image_credits_low ? h('p', { class: 'err', text: `Picture credits are low: ${bl.image_credits} left.` }) : null,
+      h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', text: latest && latest.status === 'done' ? 'Make the pictures again' : 'Make the pictures', onclick: async (e) => {
+        e.target.disabled = true;
+        try { await post(`api/scripts/${S.scriptId}/build-carousel`); await refreshBuilds(true); } catch (x) { e.target.disabled = false; msg.textContent = x.message; }
+      } }), msg));
+  }
+  if (!latest) return true;
+  box.append(buildBox(latest));
+  const live = latest.storyboards.filter((x) => x.rejected_note == null);
+  if (live.length) box.append(h('div', { class: 'boards' }, live.map((x) => boardCard(latest, x))));
+  else if (latest.open) box.append(h('p', { class: 'dim', style: 'margin-top:10px', text: 'The first two slides have not arrived yet.' }));
+  if (latest.status === 'waiting_approval') box.append(rejectBox(latest));
+  if (latest.status === 'done') box.append(h('p', { class: 'dim', text: 'The finished carousel is in the Content panel, in the Picture Grid design.' }));
+  return true;
+}
+function carouselStoryboard(box) {
+  const ls = S.idea.scripts.find((x) => x.id === S.scriptId) || {};
+  const ap = ls.approval;
+  if (matchStoryboard(box, ls)) box.append(h('h4', { style: 'margin-top:18px', text: 'Look approval' }));
+  box.append(ap ? h('p', { text: `Look approved for this version of the script: ${human(ap.design)}, ${cityName(ap.city)}. The other designs, movement and the other city can be rendered.` })
+    : h('div', { class: 'sbplace', text: 'The first render of a script version is its storyboard. Render one design in the Content panel, look at it, then press "Approve this look" to unlock the other designs, movement and the other city.' }));
+}
+
+// ───────── 5. Content: pieces, and making a new one ─────────
+function pieceGroups(outs) {
+  const m = new Map();
+  for (const o of outs) { const k = o.code || `${o.label || o.kind}|${o.city || ''}`; if (!m.has(k)) m.set(k, []); m.get(k).push(o); }
+  return [...m.entries()].map(([key, rows]) => {
+    const rep = rows.find((x) => x.post && x.post.status === 'published') || rows[0];
+    return { key, code: rep.code || rep.label || human(rep.kind), legacy: [...new Set(rows.map((r) => r.legacy_code).filter(Boolean))], rows, rep, posted: rows.some((x) => x.post && x.post.status === 'published') };
+  });
+}
+const CUTS = { full: 'Full cut', hook: 'Hook cut', test: 'Test cut', study: 'Study cut' };
+const agoWords = (iso) => {
+  if (!iso) return null;
+  const secs = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+  if (secs < 90) return 'just now';
+  if (secs < 5400) return `${Math.round(secs / 60)} min ago`;
+  return secs < 172800 ? `${Math.round(secs / 3600)} h ago` : `${Math.round(secs / 86400)} days ago`;
+};
+function drawBuilderLine() {
+  const box = $('#builderline'); if (!box) return;
+  const b = (S.idea && S.idea.builder) || null;
+  clear(box);
+  if (!b) return;
+  const seen = agoWords(b.last_seen);
+  box.append(h('span', { text: `Builder: ${b.builds_today} of ${b.cap} builds today` }), ' · ', h('span', { text: seen ? `Mac builder last seen ${seen}` : 'Mac builder has not called yet' }));
+}
+// a small inline player with the running seconds, so a moment can be read off the video and found in the beat table
+function inlinePlayer(o) {
+  const stem = String(o.key).replace(/\.mp4$/, '');
+  const video = h('video', { src: 'media/library/' + encodeURIComponent(o.key), poster: 'media/library-posters/' + encodeURIComponent(stem) + '.jpg', controls: '', playsinline: '', preload: 'metadata', 'aria-label': `Video ${o.code}` });
+  const clock = h('div', { class: 'clock', 'aria-hidden': 'true', text: '0.0 s' });
+  const show = () => { const total = Number.isFinite(video.duration) ? ' / ' + video.duration.toFixed(1) + ' s' : ' s'; clock.textContent = video.currentTime.toFixed(1) + total; };
+  let raf = 0;
+  const tick = () => { show(); raf = video.paused || video.ended ? 0 : requestAnimationFrame(tick); };
+  video.addEventListener('play', () => { if (!raf) tick(); });
+  for (const name of ['pause', 'seeked', 'timeupdate', 'loadedmetadata', 'ended']) video.addEventListener(name, show);
+  return h('div', { class: 'inplayer' }, video, clock);
+}
+function rebuildBox(g) {
+  const o = g.rep, rb = o.rebuild;
+  if (!rb) return null;
+  const msg = h('div', { class: 'msg', 'aria-live': 'polite' });
+  const confirm = h('div', { class: 'panelbox rebuildbox', hidden: true });
+  const go = h('button', { class: 'btn primary', type: 'button', text: `Start the rebuild as ${rb.next_code}`, onclick: async () => {
+    go.disabled = true;
+    try {
+      await post(`api/pieces/${o.id}/rebuild`, { script_id: o.script_id });
+      msg.className = 'msg ok'; msg.textContent = `Queued as ${rb.next_code}. A storyboard will appear in the Storyboard panel.`;
+      await refreshBuilds(true); togglePanel('storyboard', true);
+    } catch (e) { go.disabled = false; msg.className = 'msg err'; msg.textContent = e.message; }
+  } });
+  confirm.append(h('b', { text: `What changed since ${g.code} was built (script v${rb.base_version} to v${rb.latest_version})` }),
+    h('ul', {}, rb.texts.map((t) => h('li', { text: t }))),
+    h('p', { class: rb.path === 'voice' ? 'ok' : 'dim', text: rb.path === 'voice' ? 'Path: voice only, no AI. The Mac makes the voice again for these lines.' : `Path: needs an edit of the video (${rb.path_reason}). Done with AI on the Mac.` }),
+    h('p', { class: 'dim', text: `The new video is ${rb.next_code}. ${g.code} stays as it is. A storyboard comes first and you approve it before anything renders.` }),
+    h('div', { class: 'row' }, go, h('button', { class: 'btn', type: 'button', text: 'Not now', onclick: () => { confirm.hidden = true; } })), msg);
+  return h('div', { class: 'row' }, h('button', { class: 'btn primary', type: 'button', text: `Rebuild as ${rb.next_code}`, onclick: () => { confirm.hidden = !confirm.hidden; } }), confirm);
+}
+function pieceBuildBox(o) {
+  if (o.open_build) return buildBox(o.open_build, true);
+  const last = (S.idea.builds || []).find((b) => b.piece_id === o.id);
+  return last && last.status === 'failed' && !o.replaced_by ? buildBox(last) : null;
+}
+function pieceRow(g) {
+  const o = g.rep, rows = g.rows;
+  const sc = S.idea.scripts.find((x) => x.id === o.script_id);
+  const newer = sc && o.script_version != null && sc.versions > o.script_version;
+  const designs = [...new Set(rows.map((x) => x.design).filter(Boolean))].map(human);
+  const stale = rows.some((x) => x.stale);
+  const cut = o.kind === 'video' ? [CUTS[o.cut] || (o.cut ? human(o.cut) : ''), o.hook_id ? 'hook ' + String(o.hook_id).toUpperCase() : ''].filter(Boolean).join(' · ') : '';
+  const row = h('div', { class: 'piece', id: 'piece-' + g.code, 'data-code': g.code });
+  const player = h('div', { hidden: true });
+  const playBtn = h('button', { class: 'btn small', type: 'button', text: 'Play', 'aria-expanded': 'false', onclick: () => {
+    if (!player.firstChild) player.append(inlinePlayer(o));
+    player.hidden = !player.hidden; playBtn.textContent = player.hidden ? 'Play' : 'Hide player'; playBtn.setAttribute('aria-expanded', String(!player.hidden));
+    const v = player.querySelector('video'); if (v) { if (player.hidden) v.pause(); else v.play().catch(() => {}); }
+  } });
+  const looks = h('button', { class: 'btn small primary', type: 'button', text: 'Looks good', onclick: async (e) => {
+    e.target.disabled = true;
+    try { await post(`api/pieces/${o.id}/state`, { state: 'made' }); await refreshBuilds(true); } catch (x) { e.target.disabled = false; say(x.message, true); }
+  } });
+  row.append(h('div', {}, h('div', { class: 'pcode', text: g.code }), g.legacy.length ? h('div', { class: 'pleg', title: 'Old number', text: g.legacy.join(' · ') }) : null),
+    h('div', { class: 'pbody' }, h('span', { text: o.kind === 'carousel' ? 'Carousel' : 'Video' }), o.city ? h('span', { class: 'dim', text: cityName(o.city) }) : null, cut ? h('span', { class: 'dim', text: cut }) : null,
+      designs.length ? h('span', { class: 'dim', title: designs.join(', '), text: designs.length > 3 ? `${designs.slice(0, 2).join(', ')} and ${designs.length - 2} more` : designs.join(', ') }) : null,
+      o.script_version != null ? h('span', { class: 'dim', text: `script v${o.script_version}` }) : null,
+      newer && !o.rebuild && !o.replaced_by ? h('span', { class: 'chip', title: `The script is now at v${sc.versions}` }, h('span', { class: 'dot bad' }), 'older script') : null,
+      stale && !o.rebuild && !o.replaced_by ? h('span', { class: 'chip' }, h('span', { class: 'dot bad' }), 'Script changed since') : null,
+      o.state === 'review' ? h('span', { class: 'chip' }, h('span', { class: 'dot building' }), 'New, review it') : h('span', { class: 'chip', text: human(o.state || 'made') }),
+      o.replaced_by ? h('span', { class: 'dim', text: `replaced by ${o.replaced_by}` }) : null,
+      o.supersedes_code ? h('span', { class: 'dim', text: `new version of ${o.supersedes_code}` }) : null),
+    h('div', { class: 'pact' }, o.state === 'review' ? looks : null, postSlot(o),
+      o.kind === 'video' ? playBtn : h('button', { class: 'btn link', type: 'button', text: 'Open in the studio', onclick: () => openInStudio(g) }),
+      h('a', { href: `library#${g.code}`, text: 'See it in the Library' }),
+      h('button', { class: 'btn small', type: 'button', text: 'Edit this piece', onclick: () => editPiece(g) })),
+    h('div', { class: 'pextra' }, player, o.kind === 'video' ? editorBox(o) : null, o.kind === 'video' ? rebuildBox(g) : null, o.kind === 'video' ? pieceBuildBox(o) : null));
+  return row;
+}
+// The visual editor (HyperFrames Studio) runs on the Mac where the video projects live; a small local service there
+// (scripts/wmv_editor.py, 127.0.0.1:3010) opens it. These links only work in a browser on that Mac.
+const EDITOR = 'http://127.0.0.1:3010';
+function editorBox(o) {
+  if (o.replaced_by) return null;
+  if (!o.project_dir) return h('p', { class: 'dim', text: 'This video cannot be opened in the editor yet: its project folder is not recorded.' });
+  const link = (path, text, cls, title) => h('a', { class: 'btn small' + (cls ? ' ' + cls : ''), href: `${EDITOR}/${path}?piece=${o.id}&back=${encodeURIComponent(location.href)}`, target: '_blank', rel: 'opener', referrerpolicy: 'origin', title, text });
+  const discard = link('discard', 'Discard this edit', '', 'Puts the project back as it was before you opened the editor');
+  return h('div', { class: 'editorbox' },
+    h('div', { class: 'pact' },
+      link('open', 'Open in editor', 'primary', 'Opens this video in the visual editor on the Mac'),
+      o.open_build ? null : link('render', 'Render this edit', '', 'Renders the project as it stands into a new piece. No AI run.'),
+      discard),
+    h('p', { class: 'dim', text: `Edit text, timing, position and keyframes in the editor; changes save as you go. Then press Render this edit: a new piece arrives here for review in a few minutes. Works on the Mac only. Project: ${o.project_dir}` }));
+}
+function drawOutputs() {
+  const box = $('#pieces'); if (!box) return;
+  clear(box);
+  const outs = S.idea.outputs || [];
+  summarize(); drawBuilderLine();
+  const fresh = (S.idea.builds || []).filter((b) => !b.piece_id && (b.open || (b.status === 'failed' && !b.output_id)));
+  if (fresh.length) box.append(h('div', { class: 'pieces', style: 'margin-bottom:8px' }, fresh.slice(0, 3).map((b) => buildBox(b, true))));
+  if (!outs.length) { if (!fresh.length) box.append(h('p', { class: 'dim', text: 'Nothing has been made from this idea yet.' })); return; }
+  wallPromise = null;  // fresh captions and covers every time the section is drawn
+  box.append(h('div', { class: 'pieces' }, pieceGroups(outs).map(pieceRow)));
+  if (S.focusPiece) { const c = S.focusPiece; S.focusPiece = null; focusPiece(c); }
+}
+function focusPiece(code) {
+  togglePanel('content', true);
+  const want = String(code).toLowerCase();
+  const g = pieceGroups(S.idea.outputs || []).find((x) => x.code.toLowerCase() === want || x.legacy.some((l) => l.toLowerCase() === want));
+  if (!g) { say(`There is no piece ${code} on ${S.idea.code}.`, true); scrollToPanel('content'); return; }
+  const el = document.getElementById('piece-' + g.code); if (!el) return;
+  document.querySelectorAll('.piece.hl').forEach((n) => n.classList.remove('hl'));
+  el.classList.add('hl');
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function editPiece(g) {
+  const o = g.rep;
+  guard(async () => {
+    S.editFor = { code: g.code, hook: o.hook_id || '', id: o.kind === 'video' ? o.id : null, cut: o.cut || '',
+      clock: o.kind === 'video' ? { time_offset_s: o.time_offset_s, hook_dur_s: o.hook_dur_s, replaces_line_1: !!o.replaces_line_1 } : null };
+    S.adding = false; S.panel = null; S.pt = null;
+    if (o.script_id && S.idea.scripts.some((s) => s.id === o.script_id)) { S.scriptId = o.script_id; S.dirty = false; S.script = null; drawScript(); await loadScript(o.script_id); }
+    else drawScript();
+    scrollToPanel('script');
+  });
+}
+function openInStudio(g) {
+  const o = g.rep;
+  guard(async () => {
+    S.pendingDesign = o.design || null;
+    if (o.script_id && o.script_id !== S.scriptId && S.idea.scripts.some((s) => s.id === o.script_id)) { S.scriptId = o.script_id; S.dirty = false; S.cp = null; S.script = null; drawScript(); await loadScript(o.script_id); }
+    const t = $('#c-create'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 }
 
-function setFocus(i, scroll = true) {
-  state.focus = Math.max(0, Math.min(i, state.ideas.length - 1));
-  document.querySelectorAll('.card').forEach(el => el.classList.toggle('focus', Number(el.dataset.i) === state.focus));
-  const el = document.querySelector(`.card[data-i="${state.focus}"]`);
-  if (el && scroll) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+const MOTION = [['none', 'Off'], ['cover', 'First slide'], ['all', 'All slides']];
+function drawCreate() {
+  const box = $('#c-create');
+  if (!box) return;
+  clear(box);
+  box.append(h('h4', { text: 'Make a new piece' }));
+  const sc = S.script;
+  if (!sc || !sc.draft || !Object.keys(sc.draft).length) { box.append(h('p', { class: 'dim', text: 'Write a script first. Then you can turn it into a carousel or a video here.' })); return; }
+  if (S.dirty) box.append(h('p', { class: 'dim', text: 'Save your changes to the script as a new version before making a piece from it.' }));
+  if (sc.kind === 'carousel') carouselCreate(box); else reelCreate(box);
 }
-function toggleReasons(i, open) {
-  const el = document.querySelector(`.card[data-i="${i}"] .reasons`);
-  if (el) el.classList.toggle('open', open);
+function reelCreate(box) {
+  const sc = S.script;
+  const starred = ((S.idea.hooks || []).find((k) => k.pick) || {}).id;
+  const cp = S.cp && S.cp.kind === 'reel' ? S.cp : (S.cp = { kind: 'reel', style: ((S.idea.extra || {}).match_reference && (((S.idea.source || {}).reel_node) || {}).shortcode) ? 'reference' : (sc.style_id || ''), hook: sc.hook_pick || (/^[abc]$/.test(starred || '') ? starred : 'a'), sent: null });
+  const msg = h('div', { class: 'msg', id: 'buildmsg', 'aria-live': 'polite' });
+  const area2 = h('div', {});
+  box.append(h('p', { class: 'dim', text: 'Pick how the video should look and which opening to use, then press Build. A storyboard arrives first (in the Storyboard panel): you pick one, and only then does the Mac render the video. It lands here for review.' }), area2);
+  const drawStyles = (list) => {
+    clear(area2);
+    // An idea made from a reel can be built to match that reel: the Mac gets the original video's frames.
+    const ref = ((S.idea.source || {}).reel_node) || {};
+    const looks = ref.shortcode ? [{ id: 'reference', name: 'Match the reference reel', thumb: ref.thumb, url: ref.url,
+      description: 'Copies the layout, motion, pacing and length of the reel this idea came from, with WMV words and real events. One storyboard, shown side by side with the reel.' }, ...list] : list;
+    area2.append(h('div', { class: 'sect', text: 'Look' }), h('div', { class: 'stylegrid' }, looks.map((st) => {
+      const ex = (st.examples || [])[0];
+      return h('div', { class: 'stylecard', role: 'button', tabindex: '0', 'aria-pressed': String(cp.style === st.id), onclick: () => { cp.style = st.id; drawStyles(list); },
+        onkeydown: (e) => { if (e.key === 'Enter') { cp.style = st.id; drawStyles(list); } } },
+        st.thumb ? h('img', { src: st.thumb, alt: 'The reference reel', loading: 'lazy', style: 'width:72px;border-radius:6px' }) : null,
+        h('b', { text: st.name }), h('span', { class: 'd', text: st.description || st.sub || '' }),
+        ex ? h('a', { href: 'media/library/' + encodeURIComponent(ex.file), target: '_blank', rel: 'noopener', class: 'dim', text: 'Watch an example', onclick: (e) => e.stopPropagation() }) : null,
+        st.url ? h('a', { href: st.url, target: '_blank', rel: 'noopener', class: 'dim', text: 'Open the reel', onclick: (e) => e.stopPropagation() }) : null);
+    })));
+    const picks = (S.idea.hooks || []).filter((k) => /^[abc]$/.test(String(k.id)));
+    if (picks.length && !picks.some((k) => k.id === cp.hook)) cp.hook = picks[0].id;
+    area2.append(h('div', { class: 'sect', text: 'Opening hook' }), picks.length ? h('div', { class: 'stylegrid' }, picks.map((k) => h('div', { class: 'stylecard', role: 'button', tabindex: '0', 'aria-pressed': String(cp.hook === k.id), onclick: () => { cp.hook = k.id; drawStyles(list); }, onkeydown: (e) => { if (e.key === 'Enter') { cp.hook = k.id; drawStyles(list); } } },
+      h('b', { text: 'Hook ' + k.id.toUpperCase() }), h('span', { class: 'd', text: k.line || '' })))) : h('p', { class: 'dim', text: 'Add hook A, B or C in the Hooks panel to pick an opening.' }));
+    const unsynced = S.hookEdited.size > 0;
+    const open = scriptBuilds().some((x) => x.open && x.kind === 'reel_new');
+    const send = h('button', { class: 'btn primary', type: 'button', text: 'Build this reel', disabled: S.dirty || !cp.style || unsynced || open });
+    send.onclick = async () => {
+      send.disabled = true;
+      try {
+        const r = await post(`api/scripts/${sc.id}/build`, { style: cp.style, hook: cp.hook, city: sc.city || 'dubai' });
+        cp.sent = r; S.script.status = 'approved'; S.script.style_id = cp.style;
+        msg.className = 'msg ok'; msg.textContent = `Queued as ${r.new_piece_code}. A storyboard will arrive first: pick it in the Storyboard panel.`;
+        drawScriptStatusOnly();
+        await refreshBuilds(true); togglePanel('storyboard', true);
+      } catch (e) { send.disabled = false; msg.className = 'msg err'; msg.textContent = e.message; }
+    };
+    area2.append(h('div', { class: 'row', style: 'margin-top:16px' }, send, h('span', { class: 'dim', text: open ? 'A build for this script is already open.' : unsynced ? 'You changed hooks. Save the script as a new version so they are copied into it.' : cp.style ? '' : 'Pick a look first.' })), msg);
+    if (cp.sent) { msg.className = 'msg ok'; msg.textContent = `Queued as ${cp.sent.new_piece_code}. A storyboard will arrive first: pick it in the Storyboard panel.`; }
+    else if (sc.status === 'approved' || sc.status === 'exported') { msg.className = 'msg dim'; msg.textContent = 'This script is approved. Pressing Build queues it for the Mac.'; }
+  };
+  if (S.styles) drawStyles(S.styles);
+  else api('api/styles').then((l) => { S.styles = l; if (S.cp === cp) drawStyles(l); }).catch((e) => area2.append(h('p', { class: 'err', text: 'Could not load the looks: ' + e.message })));
 }
-function reasonsOpen(i) { const el = document.querySelector(`.card[data-i="${i}"] .reasons`); return el && el.classList.contains('open'); }
+function drawScriptStatusOnly() { const chip = $('#b-script .chip'); if (chip) chip.textContent = SCRIPT_STATUS[S.script.status] || S.script.status; }
 
-async function feedback(i, action, reason_tag = '') {
-  const idea = state.ideas[i];
-  if (!idea) return;
+// carousel studio panel
+async function carouselCreate(box) {
+  const sc = S.script;
+  const cp = S.cp && S.cp.kind === 'carousel' ? S.cp : (S.cp = { kind: 'carousel', city: sc.city || 'dubai', design: S.pendingDesign || '', motion: 'none', hook: 'a', data: null, pair: null, token: 0, timer: null, req: null });
+  S.pendingDesign = null;
+  const host = h('div', { id: 'studio' }, h('p', { class: 'dim', text: 'Loading designs…' }));
+  box.append(host);
+  try { if (!cp.data) cp.data = await api('api/carousel-studio/for-idea/' + S.id); } catch (e) { clear(host).append(h('p', { class: 'err', text: 'Could not load the designs: ' + e.message })); return; }
+  if (S.cp !== cp) return;
+  cp.city = sc.city || cp.city;
+  if (!cp.design) { const r = cp.data.rendered.find((x) => x.script_id === studioId() && x.city === cp.city) || cp.data.rendered[0]; cp.design = r ? r.design : (cp.data.designs[0] || {}).slug || ''; }
+  drawStudio(cp);
+}
+function studioId() { const s = S.idea.scripts.find((x) => x.id === S.scriptId); return s && s.studio_id; }
+const rendersFor = (cp, slug) => cp.data.rendered.find((r) => r.script_id === studioId() && r.city === cp.city && r.design === slug);
+// the storyboard rule for carousels (page flow only): the first render of a script version, in one design, is its
+// storyboard; other designs, movement and the other city stay off until the owner approves that look
+function lookState(cp) {
+  const ls = S.idea.scripts.find((x) => x.id === S.scriptId) || {};
+  const sid = studioId();
+  const current = cp.data.rendered.filter((r) => r.script_id === sid && r.city === cp.city && !r.stale);
+  return { approved: !!ls.approval, rendered: current[0] || null };
+}
+function drawStudio(cp) {
+  const host = clear($('#studio')); if (!host) return;
+  const sid = studioId();
+  if (!sid) { host.append(h('p', { class: 'dim', text: 'This script has no carousel id yet. Save it once and try again.' })); return; }
+  const cities = Object.keys(cp.data.scripts).filter((c) => (cp.data.scripts[c] || []).length);
+  const design = cp.data.designs.find((d) => d.slug === cp.design);
+  const look = lookState(cp);
+  if (!look.approved) cp.motion = 'none';
+  if (!look.approved && look.rendered && cp.design !== look.rendered.design) cp.design = look.rendered.design;
+  if (design && !design.motion.includes(cp.motion)) cp.motion = 'none';
+  host.append(h('div', { class: 'row' }, h('div', { class: 'seg', role: 'group', 'aria-label': 'City' }, ['dubai', 'bangalore'].map((c) => {
+    const there = (cp.data.scripts[c] || []);
+    const locked = !look.approved && c !== cp.city;
+    return h('button', { type: 'button', 'aria-pressed': String(c === cp.city), disabled: !there.length || locked, title: locked ? 'Approve the look first' : there.length ? '' : `No ${CITY[c]} script yet`, text: CITY[c],
+      onclick: () => guard(() => { const s = there.find((x) => x.script_id === S.scriptId) || there[0]; S.scriptId = s.script_id; S.dirty = false; loadScript(s.script_id); }) });
+  })), cities.length < 2 ? h('span', { class: 'dim', text: 'Write the other city\'s script above to use it here.' }) : null));
+  const groups = cp.data.groups.length ? cp.data.groups : [''];
+  for (const g of groups) {
+    const items = cp.data.designs.filter((d) => (d.group || '') === g);
+    if (!items.length) continue;
+    host.append(h('div', { class: 'sect', text: g || 'Designs' }), h('div', { class: 'designs' }, items.map((d) => {
+      const r = rendersFor(cp, d.slug);
+      const off = !look.approved && look.rendered && d.slug !== look.rendered.design;
+      return h('button', { class: 'dcard', type: 'button', 'aria-pressed': String(d.slug === cp.design), disabled: off, title: off ? 'Approve the look first' : (d.description || d.name), onclick: () => { cp.design = d.slug; cp.pair = null; drawStudio(cp); } },
+        h('div', { class: 'th' }, d.thumb ? h('img', { src: d.thumb, loading: 'lazy', alt: '' }) : 'No sample'), h('div', { class: 'dn', text: d.name }), d.description ? h('div', { class: 'dd', text: d.description }) : null,
+        r ? h('span', { class: 'rd', title: `Made for this script: ${LEVEL_NAMES[topLevel(r.levels)]}${r.stale ? '. Script changed since.' : ''}` }, h('span', { class: 'rdot ' + (r.stale ? 'stale' : topLevel(r.levels)) })) : null);
+    })));
+  }
+  host.append(h('div', { class: 'sect', text: 'Movement' }), h('div', { class: 'seg', role: 'group', 'aria-label': 'Movement' }, MOTION.map(([v, t]) => {
+    const off = (design && !design.motion.includes(v)) || (!look.approved && v !== 'none');
+    return h('button', { type: 'button', 'aria-pressed': String(cp.motion === v), disabled: off, title: !look.approved && v !== 'none' ? 'Approve the look first' : off ? 'This design does not support it' : '', text: t, onclick: () => { cp.motion = v; drawStudio(cp); } });
+  })), h('div', { id: 'result', style: 'margin-top:18px' }));
+  if (design) drawResult(cp);
+}
+async function drawResult(cp) {
+  const host = $('#result'); if (!host) return;
+  const token = ++cp.token; clearTimeout(cp.timer);
+  const sid = studioId();
+  let pair;
+  try { pair = await api(`api/carousel-studio/pair/${encodeURIComponent(sid)}/${cp.city}/${encodeURIComponent(cp.design)}`); } catch (e) { clear(host).append(h('p', { class: 'err', text: 'Could not load this design: ' + e.message })); return; }
+  if (token !== cp.token || S.cp !== cp) return;
+  cp.pair = pair;
+  const design = cp.data.designs.find((d) => d.slug === cp.design);
+  const r = rendersFor(cp, cp.design);
+  clear(host);
+  const mword = MOTION.find(([v]) => v === cp.motion)[1];
+  const look = lookState(cp);
+  host.append(h('div', { class: 'row' }, h('b', { text: design.name }), h('span', { class: 'chip', text: CITY[cp.city] }), h('span', { class: 'chip', text: 'Movement: ' + mword })));
+  if (!look.approved) {
+    const amsg = h('span', { class: 'err', role: 'alert' });
+    const can = look.rendered && look.rendered.design === cp.design && !S.dirty;
+    host.append(h('div', { class: 'report', style: 'margin-top:12px' }, h('b', { text: 'Storyboard: approve to render other designs, motion and the other city. ' }),
+      look.rendered ? 'This is the first render of this version of the script. Look at it, then approve it.' : 'Render this design first. It is the storyboard for this version of the script.',
+      h('div', { class: 'row', style: 'margin-top:8px' }, h('button', { class: 'btn primary', type: 'button', text: 'Approve this look', disabled: !can, title: can ? '' : 'Render the storyboard first', onclick: async (e) => {
+        e.target.disabled = true;
+        try { await post(`api/scripts/${S.scriptId}/look-approval`, { design: cp.design, city: cp.city }); await refreshBuilds(true); drawStudio(cp); } catch (x) { e.target.disabled = false; amsg.textContent = x.message; }
+      } }), amsg)));
+  }
+  const status = h('div', { class: 'rstat', 'aria-live': 'polite' });
+  const reqs = (cp.data.requests || []).filter((q) => q.script_id === sid && q.city === cp.city && q.design === cp.design).sort((a, b) => b.id - a.id);
+  const latest = cp.req && cp.req.design === cp.design ? cp.req : reqs[0];
+  const active = latest && (latest.status === 'queued' || latest.status === 'rendering');
+  const renderBtn = (text) => h('button', { class: 'btn primary', type: 'button', text, disabled: !!active || S.dirty, onclick: () => startRender(cp, status) });
+  if (pair.levels.includes(cp.motion)) {
+    if (r && r.stale) host.append(h('div', { class: 'report', style: 'margin-top:12px' }, h('b', { text: 'Script changed since this render. ' }), 'The pictures below show the old words. ', renderBtn('Render again')));
+    host.append(resultView(cp, pair, design));
+    host.append(status);
+    if (r && r.stale) { /* button above */ } else host.append(h('div', { class: 'row', style: 'margin-top:12px' }, renderBtn('Render again'), h('span', { class: 'dim', text: `Made: ${pair.levels.map((l) => LEVEL_NAMES[l]).join(', ')}` })));
+  } else {
+    const have = pair.levels.length ? `This design has been made with ${pair.levels.map((l) => LEVEL_NAMES[l]).join(' and ')}, but not with movement set to "${mword}".` : `This script has not been made in ${design.name} yet.`;
+    host.append(h('div', { class: 'panelbox' }, h('b', { text: 'Not made yet' }), h('p', { class: 'dim', text: have }), h('div', { class: 'row' }, renderBtn('Render')), status));
+  }
+  if (latest && (active || latest.status === 'failed') && latest.motion === cp.motion) showReq(status, latest);
+  if (active) pollRender(cp, latest.id, status, token);
+}
+function showReq(node, req) {
+  const text = { queued: 'Waiting for your Mac to pick it up…', rendering: 'Rendering on your Mac…', done: 'Done. Loading the result…', failed: 'It did not render.' }[req.status] || req.status;
+  clear(node).append(h('span', { class: req.status === 'failed' ? 'err' : 'dim', text }));
+  if (req.status === 'failed' && req.error) node.append(h('div', { class: 'err', style: 'margin-top:4px', text: req.error }));
+}
+async function startRender(cp, status) {
+  status.textContent = 'Sending…';
   try {
-    const updated = await api(`api/ideas/${idea.id}/feedback`, { method: 'POST', body: JSON.stringify({ action, reason_tag }) });
-    say(`${action === 'save' ? 'Saved' : 'Rejected'} "${updated.title}"${reason_tag ? ` (${reason_tag})` : ''}. The next discover learns from it.`);
-    if (state.status === 'all') { state.ideas[i] = updated; render(); setFocus(i, false); }
-    else { state.ideas.splice(i, 1); render(); setFocus(i); }
-  } catch (err) { say(`Could not record feedback: ${err.message}`, true); }
+    const r = await post('api/carousel-studio/render-requests', { script_id: studioId(), city: cp.city, design: cp.design, motion: cp.motion });
+    cp.req = r.request; showReq(status, r.request); pollRender(cp, r.request.id, status, cp.token);
+    drawResultButtonsOff();
+  } catch (e) { clear(status).append(h('span', { class: 'err', text: 'Could not start: ' + e.message })); }
+}
+function drawResultButtonsOff() { document.querySelectorAll('#result .btn.primary').forEach((b) => { b.disabled = true; }); }
+function pollRender(cp, id, status, token) {
+  clearTimeout(cp.timer);
+  cp.timer = setTimeout(async () => {
+    if (S.cp !== cp || token !== cp.token) return;
+    try {
+      const req = await api('api/carousel-studio/render-requests/' + id);
+      if (S.cp !== cp) return;
+      cp.req = req; showReq(status, req);
+      if (req.status === 'queued' || req.status === 'rendering') { pollRender(cp, id, status, token); return; }
+      cp.data = await api('api/carousel-studio/for-idea/' + S.id); cp.req = null;
+      if (req.status === 'done') { const fresh = await api('api/ideas/' + S.id); S.idea = { ...S.idea, ...fresh }; refreshRow(S.idea); drawHead(); drawOutputs(); }
+      drawStudio(cp);
+      if (req.status === 'failed') { const st = $('#result .rstat'); if (st) showReq(st, req); }
+    } catch (e) { if (S.cp === cp) pollRender(cp, id, status, token); }
+  }, 4000);
 }
 
-async function discover(extra = {}) {
-  const mode = $('mode').value;
-  const body = { mode, n: Number($('n').value) || 10, ...extra };
-  for (const k of ['angle', 'persona', 'structure']) if ($(k).value) body[k + '_id'] = Number($(k).value);
-  if ($('emotion').value) body.emotion = Number($('emotion').value);
-  if (mode === 'transfer' && !body.structure_id) { say('Pick a structure to transfer.', true); return; }
-  $('go').disabled = true;
-  say(mode === 'transfer' ? 'Transferring the structure into 3 WMV variants…' : `Searching the gaps and writing ${body.n} ideas…`);
-  try {
-    const res = await api('api/ideas/discover', { method: 'POST', body: JSON.stringify(body) });
-    say(`${res.ideas.length} new ideas from a pool of ${res.pool} combinations${res.errors.length ? ` · ${res.errors.length} failed` : ''}${res.cost_usd ? ` · $${res.cost_usd.toFixed(4)}` : ''}.`, res.errors.length > 0 && !res.ideas.length);
-    setTab('new');
-    await loadIdeas();
-    setFocus(0);
-  } catch (err) { say(`Discover failed: ${err.message}`, true); }
-  finally { $('go').disabled = false; }
+// result strip, covers, zip, caption
+const playView = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+  for (const e of entries) { const v = e.target; if (e.isIntersecting) { if (!v.getAttribute('src') && v.dataset.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }
+}, { threshold: 0.5 }) : null;
+const stemOf = (u) => u.split('?')[0].split('/').pop().replace(/\.\w+$/, '');
+const COVER_ORDER = ['m', 'a', 'b', 'c'];
+const coverName = (k) => (k === 'm' ? 'Animated cover' : 'Cover ' + k.toUpperCase());
+function resultView(cp, pair, design) {
+  const covers = COVER_ORDER.filter((k) => pair.covers && pair.covers[k]);
+  if (!covers.includes(cp.hook)) cp.hook = covers[0] || 'a';
+  const wrap = h('div', { style: 'margin-top:14px' });
+  const strip = h('div', { class: 'strip', tabindex: '0', role: 'region', 'aria-label': `Slides of ${S.idea.title} in ${design.name}` });
+  const picker = h('div', { class: 'covers', role: 'group', 'aria-label': 'Cover options' });
+  const hooksOf = (S.work && S.work.hooks) || [];
+  const dl = h('a', { class: 'btn', text: 'Download zip' });
+  const copy = h('button', { class: 'btn', type: 'button', text: 'Copy caption' });
+  const caption = [(S.script.draft || {}).caption, ((S.script.draft || {}).hashtags || []).map((t) => '#' + String(t).replace(/^#/, '')).join(' ')].filter(Boolean).join('\n\n');
+  copy.onclick = () => copyText(caption, copy);
+  const draw = () => {
+    const urls = pair.slides.slice();
+    if (pair.covers[cp.hook] && urls.length) urls[0] = pair.covers[cp.hook];
+    const clips = cp.motion === 'all' ? (pair.motion || {}) : cp.motion === 'cover' && (pair.motion || {})['cover-' + cp.hook] ? { ['cover-' + cp.hook]: pair.motion['cover-' + cp.hook] } : {};
+    clear(strip).append(...urls.map((u, n) => {
+      const clip = clips[stemOf(u)];
+      let media;
+      if (clip) { media = h('video', { 'data-src': clip, poster: u, loop: '', playsinline: '', preload: 'none', 'aria-label': `Slide ${n + 1}` }); media.muted = true; if (playView) playView.observe(media); else { media.src = clip; media.controls = true; } }
+      else media = h('img', { src: u, loading: 'lazy', alt: `Slide ${n + 1}` });
+      return h('div', { class: 'slide' }, media, h('span', { class: 'sn', text: n === 0 ? `1 · ${coverName(cp.hook)}` : String(n + 1) }), clip ? h('span', { class: 'mo', text: 'moving' }) : null);
+    }));
+    dl.href = `media/library-carousels/${encodeURIComponent(studioId())}/${encodeURIComponent(cp.city)}/${encodeURIComponent(design.slug)}.zip?hook=${cp.hook}&motion=${cp.motion}`;
+    dl.setAttribute('download', `${studioId()}-${cp.city}-${design.slug}-${cp.hook}-${cp.motion}.zip`);
+    clear(picker).append(...covers.map((k) => {
+      const info = k === 'm' ? (pair.motion_hooks || {}) : (hooksOf.find((x) => x.id === k) || {});
+      return h('button', { class: 'cover', type: 'button', 'aria-pressed': String(k === cp.hook), 'aria-label': `Use ${coverName(k).toLowerCase()} as slide 1`, onclick: () => { cp.hook = k; draw(); } },
+        h('div', { class: 'ct' }, h('img', { src: pair.covers[k], loading: 'lazy', alt: '' })), h('b', { text: coverName(k) }), info.cover ? h('span', { class: 'cl', text: info.cover }) : null);
+    }));
+  };
+  draw();
+  wrap.append(h('div', { class: 'sect', text: 'Pick the cover' }), picker, h('div', { class: 'sect', text: 'The slides (swipe sideways)' }), strip, h('div', { class: 'row', style: 'margin-top:12px' }, dl, copy));
+  return wrap;
 }
-$('go').addEventListener('click', () => discover());
-
-function setTab(status) {
-  state.status = status;
-  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.status === status));
+function copyText(text, btn) {
+  const done = () => { btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = 'Copy caption'; }, 1600); };
+  if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done, () => {}); return; }
+  const t = h('textarea', { 'aria-hidden': 'true', style: 'position:fixed;left:-9999px;top:0' });
+  t.value = text; document.body.append(t); t.select();
+  try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = 'Select and copy'; }
+  t.remove();
 }
-$('tabs').addEventListener('click', e => {
-  const t = e.target.closest('.tab');
-  if (!t) return;
-  setTab(t.dataset.status); state.focus = 0; loadIdeas().catch(err => say(err.message, true));
-});
 
-document.addEventListener('keydown', e => {
-  if (e.target.matches('input, select, textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
-  const k = e.key.toLowerCase();
-  if (k === 'j' || e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); setFocus(state.focus + 1); }
-  else if (k === 'k' || e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); setFocus(state.focus - 1); }
-  else if (k === 's') feedback(state.focus, 'save');
-  else if (k === 'r') toggleReasons(state.focus);
-  else if (/^[1-6]$/.test(e.key) && reasonsOpen(state.focus)) feedback(state.focus, 'reject', state.reasons[Number(e.key) - 1]);
-  else if (e.key === 'Escape') toggleReasons(state.focus, false);
-});
+// ───────── 6. Made from this idea ─────────
+// The post dialog is the Library's (publish.js). It needs the caption and, for a carousel, the style and cover,
+// which the Library wall already holds, so the wall is fetched once for this page.
+let wallPromise = null;
+const loadWall = () => (wallPromise = wallPromise || api('api/library/wall').catch((e) => { wallPromise = null; throw e; }));
 
-(async () => {
-  try {
-    await loadCategories();
-    const auto = await loadOptions();
-    await loadIdeas();
-    if (auto) discover();
-  } catch (err) { say(`Could not load: ${err.message}`, true); }
-})();
+function postItem(o, wall) {
+  if (o.kind === 'video') {
+    const v = (wall.videos || []).find((x) => x.file === o.key);
+    if (!v || !v.url) return null;
+    return { kind: 'video', key: o.key, title: v.title || S.idea.title, caption: () => v.caption || '' };
+  }
+  const c = (wall.carousels || []).find((x) => x.id === o.key);
+  const d = c && c.cities && c.cities[o.city];
+  if (!d) return null;
+  const style = d.styles.includes(o.design) ? o.design : (d.styles.includes(c.style) ? c.style : d.styles[0]);
+  const have = COVER_ORDER.filter((x) => d.covers[style] && d.covers[style][x]);
+  const hook = have.includes(c.hook) ? c.hook : (have[0] || 'a');
+  return { kind: 'carousel', key: o.key, title: c.title || c.id, selection: () => ({ city: o.city, style, hook }),
+    caption: () => [c.caption || d.caption || '', (d.hashtags || []).map((t) => '#' + String(t).replace(/^#/, '')).join(' ')].filter(Boolean).join('\n\n') };
+}
+
+function postSlot(o) {
+  const slot = h('span', { class: 'postslot' });
+  const posted = o.post && o.post.status === 'published';
+  if (posted) slot.append(o.post.permalink ? h('a', { class: 'pb-link', href: o.post.permalink, target: '_blank', rel: 'noopener', text: 'Posted' }) : h('span', { class: 'pb-link', text: 'Posted' }));
+  else if (o.post && ['queued', 'uploading', 'processing'].includes(o.post.status)) slot.append(h('span', { class: 'dim', text: 'Posting…' }));
+  if (!window.wmvPublish || !o.city && o.kind === 'carousel') return slot;
+  loadWall().then((wall) => {
+    const item = postItem(o, wall);
+    if (item) slot.append(window.wmvPublish.button(item));
+  }).catch(() => {});
+  return slot;
+}
+
+// ───────── boot ─────────
+async function boot() {
+  drawViewSeg(); drawEmptyRight();
+  const q = new URLSearchParams(location.search);
+  for (const k of Object.keys(S.f)) if (q.get(k)) S.f[k] = q.get(k);
+  for (const k of ['angle', 'persona', 'emotion', 'structure']) if (q.get(k + '_id')) S.discover[k === 'emotion' ? 'emotion' : k + '_id'] = q.get(k + '_id');
+  if (q.get('mode')) S.discover.mode = q.get('mode');
+  if (q.get('ref') && /^\d+$/.test(q.get('ref'))) S.fromReel.ref_id = Number(q.get('ref'));
+  if (q.get('reel') && /^\d+$/.test(q.get('reel'))) S.fromReel.reel_node_id = Number(q.get('reel'));
+  await Promise.all([loadFacets(), api('api/ideas/options').then((o) => { S.opts = o; }).catch(() => {}), loadList()]);
+  ensureLists();
+  if (q.get('new') === 'reel' || S.fromReel.ref_id || S.fromReel.reel_node_id) { S.newTab = 'reel'; $('#newpanel').hidden = false; drawNew(); }
+  else if (['angle_id', 'persona_id', 'emotion_id', 'structure_id', 'mode', 'auto'].some((k) => q.get(k))) { S.newTab = 'discover'; $('#newpanel').hidden = false; drawNew(); }
+  if (q.get('view') === 'gaps') setView('gaps');
+  if (q.get('view') === 'matrix') setView('matrix');
+  if (parseHash()) await openFromHash();
+  if (q.get('auto') === '1') { const g = $('#newpanel .btn.primary'); if (g) g.click(); }
+}
+boot().catch((e) => say('Could not load: ' + e.message, true));
 </script>
 </body>
 </html>

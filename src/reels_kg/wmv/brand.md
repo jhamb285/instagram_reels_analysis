@@ -72,10 +72,10 @@ Rejected (don't reuse or lightly reword): stat-led statements ("45 minutes. Zero
 **Tone map (faceless):** serious → black field, pale ink, slow serif; concerned → "you're missing…", softer pace; loud → 300 px slabs on every 8th; roast → staccato cuts, deadpan copy (roast the behaviour, never the person); casual → lowercase serif line, chat UI. Default WMV tone: **casual + playful roast**, warm underneath.
 
 ## Guardrails (wmv-hooks skill)
-Only Instagram may be named. Ticket platforms and maps apps: unbranded lookalike UI, small unaltered logos only, never named in text ("ticket platforms", "your maps app"). No "AI", no "download", no emojis. Dubai and Bangalore only. Attack the incentive, never claim a competitor feature gap. Every count comes from data (`counts.json`, `data/venues-scanned.json`, `ex-data.js`) via `data-value`; narrative numbers (3, 31, 4 min) must read as jokes, not claims. Roast the behaviour, never a person. Female ElevenLabs voices per video (client's choice).
+Instagram may be named, and so may Meta and its IRL app (Arpit, 2026-12-04: "we can keep competitors name", said about the Meta IRL news hook; facts in `marketing/strategy/META_IRL_PLAYBOOK.md`). Naming a competitor never licenses a feature-gap claim or use of its logo. Whether the same now applies to ticket platforms and maps apps is not confirmed, so until he says so: ticket platforms and maps apps: unbranded lookalike UI, small unaltered logos only, never named in text ("ticket platforms", "your maps app"). No "AI", no "download", no emojis. Dubai and Bangalore only. Attack the incentive, never claim a competitor feature gap. Every count comes from data (`counts.json`, `data/venues-scanned.json`, `ex-data.js`) via `data-value`; narrative numbers (3, 31, 4 min) must read as jokes, not claims. Roast the behaviour, never a person. Female ElevenLabs voices per video (client's choice).
 
 ## {{tokens}} (vo-scripts.json; filled from live counts at build time)
-{{city}}, {{city_monday_posted}}, {{city_venues_live}}, {{city_venues_scanned}}, {{city_weekend_events}}, {{stories_last_run}}, {{weekend_dates}}
+{{city}}, {{city_monday_posted}}, {{city_today}}, {{city_venues_live}}, {{city_venues_scanned}}, {{city_weekend_events}}, {{stories_last_run}}, {{weekend_dates}}
 
 ## End card
 payoff line → "Tonight is allowed." → wheresmyvibe.com

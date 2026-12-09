@@ -511,6 +511,29 @@ def wmv_agent(
     serve(once=once, intake=not no_intake)
 
 
+@wmv_app.command("reel-refs")
+def wmv_reel_refs(
+    videos: list[Path] = typer.Option(..., "--videos", help="Folder of <shortcode>.mp4 / <shortcode>/ images (repeatable)"),
+    out: Path = typer.Option(..., "--out", help="Reference pack folder (serve it with WMV_REEL_REFS_DIR)"),
+    db_path: Optional[Path] = typer.Option(None, "--db", help="WMV DB path (default: WMV_DB_PATH)"),
+) -> None:
+    """Every slide of each saved post (eight frames of each reel) as <shortcode>/<NN>.jpg. Existing packs are kept."""
+    from .wmv.db import WMVDB
+    from .wmv.reels import ensure_schema, make_ref_packs
+
+    db = WMVDB(db_path)
+    ensure_schema(db)
+    try:
+        result = make_ref_packs(db, list(videos), out)
+    finally:
+        db.close()
+    if result.get("error"):
+        console.print(f"[red]{result['error']}[/red]")
+        raise typer.Exit(1)
+    console.print(f"{result['made']} made · {result['skipped']} already there · {len(result['missing'])} without "
+                  f"local media → {result['out']}")
+
+
 @wmv_app.command("reel-thumbs")
 def wmv_reel_thumbs(
     videos: list[Path] = typer.Option(..., "--videos", help="Folder of <shortcode>.mp4 / <shortcode>/ images (repeatable)"),

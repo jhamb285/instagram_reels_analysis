@@ -239,6 +239,20 @@ def stage_thumbs(db: ReelsDB, out_dir: Path | None = None) -> int:
     return made
 
 
+def stage_refs(db: ReelsDB, out_dir: Path | None = None) -> int:
+    """A reference pack (every slide of a post, eight frames of a reel) for every analysed reel that lacks one.
+    WMV content made from a reference is written and built while looking at these."""
+    from .wmv.reels import make_ref_pack
+
+    out_dir = out_dir or config.REFS_DIR
+    out_dir.mkdir(parents=True, exist_ok=True)
+    made = 0
+    for row in db.conn.execute("SELECT shortcode, local_path FROM reels WHERE status=?", (ReelStatus.EXTRACTED.value,)):
+        if make_ref_pack(row["shortcode"] or "", row["local_path"], [config.VIDEOS_DIR], out_dir):
+            made += 1
+    return made
+
+
 def make_client() -> GoogleAIClient:
     """REELS_LLM=claude → headless Claude Code (subscription, no API key); default Gemini."""
     if config.REELS_LLM == "claude":
@@ -273,7 +287,9 @@ def run_pipeline(urls: list[str]) -> dict[str, int]:
     console.rule("[bold]Stage 5: Bridge[/]")
     bridged = stage_bridge(db)
     thumbs = stage_thumbs(db)
-    console.print(f"  Thumbnails made: {thumbs} → {config.THUMBS_DIR}\n")
+    refs = stage_refs(db)
+    console.print(f"  Thumbnails made: {thumbs} → {config.THUMBS_DIR}")
+    console.print(f"  Reference packs made: {refs} → {config.REFS_DIR}\n")
 
     stats = db.stats()
     console.rule("[bold]Summary[/]")
