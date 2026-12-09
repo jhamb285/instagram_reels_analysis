@@ -109,3 +109,28 @@ def test_should_mark_a_reel_done_once_its_idea_has_a_carousel(client, ideas) -> 
     state = reels.done_state([{"code": idea["code"], "outputs": outputs}])
 
     assert (state["done"], state["done_idea"]) == (True, idea["code"])
+
+
+@pytest.mark.parametrize("city", ["mumbai", "delhi"])
+def test_should_attach_a_carousel_for_any_city_in_the_library_folder(client, ideas, libdir, city) -> None:
+    folder = libdir / "carousels" / CID / city
+    (folder / "wrapped-glow").mkdir(parents=True)
+    (folder / "meta.json").write_text(json.dumps({"id": CID, "title": "Wrapped"}))
+    library.clear_carousel_cache()
+    res = _post(client, ideas["wrapped"], carousel=CID, city=city, design="wrapped-glow")
+    assert (res.status_code, res.json()["city"]) == (201, city)
+
+
+def test_should_refuse_a_city_with_no_library_folder(client, ideas) -> None:
+    res = _post(client, ideas["wrapped"], carousel=CID, city="chennai")
+    assert res.status_code == 404
+
+
+def test_should_refuse_a_malformed_city(client, ideas) -> None:
+    res = _post(client, ideas["wrapped"], carousel=CID, city="../dubai")
+    assert res.status_code in (400, 422)
+
+
+def test_should_still_refuse_a_video_outside_dubai_and_bangalore(client, ideas) -> None:
+    res = _post(client, ideas["wrapped"], kind="video", file="x.mp4", city="mumbai")
+    assert res.status_code == 422

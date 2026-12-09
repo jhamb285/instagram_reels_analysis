@@ -497,15 +497,17 @@ def register_video(db: WMVDB, idea_id: int, file: str, city: str = "", script_id
 def register_carousel(db: WMVDB, idea_id: int, cid: str, city: str, design: str = "",
                       script_id: int | None = None) -> tuple[dict, bool]:
     """Record a carousel already in the library (carousels/<id>/<city>/meta.json, optionally rendered in `design`)
-    against an existing idea; returns (output, created). Same rules as register_video: posting it again returns the
+    against an existing idea, for any city that has a folder there; returns (output, created). Same rules as register_video: posting it again returns the
     existing output, a carousel city recorded against another idea is a conflict, and the idea moves to made."""
     store.ensure_schema(db)
     if not ideas_store.is_feature_idea(db.get_node(idea_id)):
         raise OutputNotFound(f"Idea {idea_id} not found")
     if not CAROUSEL_ID_RE.match(cid or ""):
         raise OutputError(f"Not a valid carousel id: {cid!r}")
-    if city not in ("dubai", "bangalore"):
-        raise OutputError("city must be dubai or bangalore for a carousel")
+    # The library folder is the city list: any city the carousel was copied in for (dubai, bangalore, mumbai,
+    # delhi, ...) can be attached, so a new city needs no code change.
+    if not CAROUSEL_CITY_RE.match(city or ""):
+        raise OutputError(f"Not a valid carousel city: {city!r}")
     if design and not CAROUSEL_STYLE_RE.match(design):
         raise OutputError(f"Not a valid carousel style: {design!r}")
     city_dir = carousels_dir() / cid / city

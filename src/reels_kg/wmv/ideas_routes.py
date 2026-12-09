@@ -8,7 +8,7 @@ from typing import Iterator, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from . import auth, config, idea_jobs, idea_service, ideas, ideas_store, jobs, library, store
 from .db import NODE_STATUSES, WMVDB
@@ -201,11 +201,18 @@ class OutputIn(BaseModel):
     kind: Literal["video", "carousel"]
     file: str = Field("", max_length=200)  # video: the file in the library folder
     carousel: str = Field("", max_length=90)  # carousel: its id (folder under library/carousels)
-    city: Literal["", "dubai", "bangalore"] = ""
+    # videos: "", dubai or bangalore (checked in register_video); carousels: any city folder in the library
+    city: str = Field("", max_length=31, pattern=r"^([a-z][a-z-]{0,30})?$")
     script_id: int | None = Field(None, ge=1)
     design: str = Field("", max_length=60)
     cut: Literal["full", "hook", "test", "study"] | None = None
     hook: str | None = Field(None, max_length=20)
+
+    @model_validator(mode="after")
+    def _video_city(self) -> "OutputIn":
+        if self.kind == "video" and self.city not in library.VIDEO_CITIES:
+            raise ValueError(f"city must be one of {list(library.VIDEO_CITIES)} for a video")
+        return self
 
 
 class SuggestIn(BaseModel):
